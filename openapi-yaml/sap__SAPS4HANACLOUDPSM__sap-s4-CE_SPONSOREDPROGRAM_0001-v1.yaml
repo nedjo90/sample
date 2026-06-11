@@ -1,0 +1,623 @@
+openapi: 3.0.0
+info:
+  title: Sponsored Program (A2X)
+  version: 1.0.0
+  description: |-
+    This service enables you to create, read, update, and delete the sponsored program master data from SAPS/4HANA Cloud system.
+
+    This service is based on the OData V4 protocol and can be consumed in SAP Fiori apps and other user interfaces.
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2608.latest/EN/2f/b5022452ed4c84992fd1cb62c57d40/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, update, and delete sponsored program master data synchronously using this inbound service
+x-sap-software-min-version: '2608'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Public Sector API Integration (SAP_COM_0761), format: plain}
+- name: Custom Communication Scenario
+  values:
+  - {text: 'You can use this API in custom communication scenarios. For more information, see Custom Communication Scenario app.', format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Government Budget Planning (6UC)](https://me.sap.com/processnavigator/SolP/6UC " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SPONSOREDPROGRAM, format: plain}
+- name: Business Object
+  values:
+  - {text: Sponsored Program, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_sponsoredprogram/srvd_a2x/sap/sponsoredprogram/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Manage Sponsored Program}
+- {name: Manage Sponsored Program - Text}
+paths:
+  /SponsoredProgram:
+    get:
+      summary: Get entities from SponsoredProgram
+      tags: [Manage Sponsored Program]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, SponsoredProgram desc, SponsoredProgramName, SponsoredProgramName desc, SponsoredProgramDescription, SponsoredProgramDescription desc, CreatedByUser, CreatedByUser desc, CreationDate, CreationDate desc, LastChangedByUser, LastChangedByUser desc, LastChangeDate, LastChangeDate desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, SponsoredProgramName, SponsoredProgramDescription, CreatedByUser, CreationDate, LastChangedByUser, LastChangeDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SponsoredProgramText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SponsoredProgram_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to SponsoredProgram
+      tags: [Manage Sponsored Program]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SponsoredProgram/{SponsoredProgram}:
+    parameters:
+    - name: SponsoredProgram
+      in: path
+      required: true
+      description: Sponsored Program
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from SponsoredProgram by key
+      tags: [Manage Sponsored Program]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, SponsoredProgramName, SponsoredProgramDescription, CreatedByUser, CreationDate, LastChangedByUser, LastChangeDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SponsoredProgramText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in SponsoredProgram
+      tags: [Manage Sponsored Program]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type-update'}
+      responses:
+        '200':
+          description: Updated entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from SponsoredProgram
+      tags: [Manage Sponsored Program]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /SponsoredProgram/{SponsoredProgram}/_SponsoredProgramText:
+    parameters:
+    - name: SponsoredProgram
+      in: path
+      required: true
+      description: Sponsored Program
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entities from related _SponsoredProgramText
+      tags: [Manage Sponsored Program, Manage Sponsored Program - Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, SponsoredProgram desc, Language, Language desc, SponsoredProgramDescription, SponsoredProgramDescription desc, SponsoredProgramName, SponsoredProgramName desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, Language, SponsoredProgramDescription, SponsoredProgramName, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SponsoredProgram]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SponsoredProgramText_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _SponsoredProgramText
+      tags: [Manage Sponsored Program, Manage Sponsored Program - Text]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SponsoredProgramText:
+    get:
+      summary: Get entities from SponsoredProgramText
+      tags: [Manage Sponsored Program - Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, SponsoredProgram desc, Language, Language desc, SponsoredProgramDescription, SponsoredProgramDescription desc, SponsoredProgramName, SponsoredProgramName desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, Language, SponsoredProgramDescription, SponsoredProgramName, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SponsoredProgram]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SponsoredProgramText_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SponsoredProgramText/{SponsoredProgram}/{Language}:
+    parameters:
+    - name: SponsoredProgram
+      in: path
+      required: true
+      description: Sponsored Program
+      schema: {type: string, maxLength: 20}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from SponsoredProgramText by key
+      tags: [Manage Sponsored Program - Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, Language, SponsoredProgramDescription, SponsoredProgramName, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SponsoredProgram]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in SponsoredProgramText
+      tags: [Manage Sponsored Program - Text]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type-update'}
+      responses:
+        '200':
+          description: Updated entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SponsoredProgramText/{SponsoredProgram}/{Language}/_SponsoredProgram:
+    parameters:
+    - name: SponsoredProgram
+      in: path
+      required: true
+      description: Sponsored Program
+      schema: {type: string, maxLength: 20}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related _SponsoredProgram
+      tags: [Manage Sponsored Program - Text, Manage Sponsored Program]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SponsoredProgram, SponsoredProgramName, SponsoredProgramDescription, CreatedByUser, CreationDate, LastChangedByUser, LastChangeDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SponsoredProgramText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SponsoredProgram HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  securitySchemes:
+    basicAuthentication: {type: http, scheme: basic}
+  schemas:
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type:
+      type: object
+      properties:
+        SponsoredProgram: {type: string, maxLength: 20, title: Sponsored Program}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        SponsoredProgramDescription: {type: string, maxLength: 30, title: Program Desc., description: Sponsored Program Description}
+        SponsoredProgramName: {type: string, maxLength: 24, title: Program Name, description: Sponsored Program Name}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message'}
+        _SponsoredProgram: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type'}
+      title: Manage Sponsored Program - Text
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type-create:
+      type: object
+      properties:
+        SponsoredProgram: {type: string, maxLength: 20, title: Sponsored Program}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        SponsoredProgramDescription: {type: string, maxLength: 30, title: Program Desc., description: Sponsored Program Description}
+        SponsoredProgramName: {type: string, maxLength: 24, title: Program Name, description: Sponsored Program Name}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message-create'}
+        _SponsoredProgram: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type-create'}
+      required: [SponsoredProgramDescription, SponsoredProgramName]
+      title: Manage Sponsored Program - Text (for create)
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type-update:
+      type: object
+      properties:
+        SponsoredProgramDescription: {type: string, maxLength: 30, title: Program Desc., description: Sponsored Program Description}
+        SponsoredProgramName: {type: string, maxLength: 24, title: Program Name, description: Sponsored Program Name}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message-update'}
+      title: Manage Sponsored Program - Text (for update)
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type:
+      type: object
+      x-sap-object-node-type: SponsoredProgram
+      properties:
+        SponsoredProgram: {type: string, maxLength: 20, title: Sponsored Program}
+        SponsoredProgramName: {type: string, maxLength: 24, title: Program Name, description: Sponsored Program Name}
+        SponsoredProgramDescription: {type: string, maxLength: 30, title: Program Desc., description: Sponsored Program Description}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Record Created by}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Created on}
+        LastChangedByUser: {type: string, maxLength: 12, title: Last Modified By, description: Last Modified by}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Last Modified On, description: Date last modified}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message'}
+        _SponsoredProgramText:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type'}
+      title: Manage Sponsored Program
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type-create:
+      type: object
+      x-sap-object-node-type: SponsoredProgram
+      properties:
+        SponsoredProgram: {type: string, maxLength: 20, title: Sponsored Program}
+        SponsoredProgramName: {type: string, maxLength: 24, title: Program Name, description: Sponsored Program Name}
+        SponsoredProgramDescription: {type: string, maxLength: 30, title: Program Desc., description: Sponsored Program Description}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message-create'}
+        _SponsoredProgramText:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgramText_Type-create'}
+      required: [SponsoredProgramName, SponsoredProgramDescription]
+      title: Manage Sponsored Program (for create)
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SponsoredProgram_Type-update:
+      type: object
+      x-sap-object-node-type: SponsoredProgram
+      properties:
+        SponsoredProgramName: {type: string, maxLength: 24, title: Program Name, description: Sponsored Program Name}
+        SponsoredProgramDescription: {type: string, maxLength: 30, title: Program Desc., description: Sponsored Program Description}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message-update'}
+      title: Manage Sponsored Program (for update)
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_sponsoredprogram.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}

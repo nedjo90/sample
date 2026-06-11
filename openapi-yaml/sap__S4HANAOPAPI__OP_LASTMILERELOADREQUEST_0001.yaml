@@ -1,0 +1,958 @@
+openapi: 3.0.0
+info: {title: Reload Request, version: 1.0.0, description: 'This service is used to send reload request information that is created during route execution, for example, to fulfill rush orders. An upload request contains the relevant route and request type and information about the products to be loaded onto a vehicle, which are required either for a customer delivery or for van sales. It can also contains information about the reload location and whether a new or existing stop is to be used for reloading. After a reload request is released, the corresponding route is updated with this information.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/e0/e037c14c034f2fa14e6ce714e41932/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, update, delete, and release reload requests using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_LASTMILERELOADREQUEST, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_lastmilereloadrequest/srvd_a2x/sap/lastmilereloadrequest/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* LMD Reload Request Delivery (LE_LMD_RELOAD_REQUEST_DLVR)\r\n* LMD Reload Request Header (LE_LMD_RELOAD_REQUEST_HEADER)\r\n* LMD Reload Request Item (LE_LMD_RELOAD_REQUEST_ITEM)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Reload Request}
+- {name: Reload Request Delivery}
+- {name: Reload Request Item}
+paths:
+  /ReloadRequest:
+    get:
+      summary: Get entities from ReloadRequest
+      tags: [Reload Request]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestUUID, LastMileReloadRequestUUID desc, LastMileReloadRequestID, LastMileReloadRequestID desc, LastMileReloadRequestType, LastMileReloadRequestType desc, LastMileRouteUUID, LastMileRouteUUID desc, LstMiReloadRequestStopUUID, LstMiReloadRequestStopUUID desc, LstMiReloadRequestIsNewStop, LstMiReloadRequestIsNewStop desc, LastMileReferenceStopUUID, LastMileReferenceStopUUID desc, LstMiReloadRequestLocationID, LstMiReloadRequestLocationID desc, LastMileReloadRequestStatus, LastMileReloadRequestStatus desc, LstMiRldReqRouteStockStatus, LstMiRldReqRouteStockStatus desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SalesDocument, SalesDocument desc, DeliveryDocument, DeliveryDocument desc, CreationDateTime, CreationDateTime desc, CreatedByUser, CreatedByUser desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestUUID, LastMileReloadRequestID, LastMileReloadRequestType, LastMileRouteUUID, LstMiReloadRequestStopUUID, LstMiReloadRequestIsNewStop, LastMileReferenceStopUUID, LstMiReloadRequestLocationID, LastMileReloadRequestStatus, LstMiRldReqRouteStockStatus, SalesOrganization, DistributionChannel, Division, SalesDocument, DeliveryDocument, CreationDateTime, CreatedByUser, LastChangeDateTime, LastChangedByUser, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequestDelivery, _ReloadRequestItem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LastMileReloadRequest_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ReloadRequest
+      tags: [Reload Request]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequest/{LastMileReloadRequestUUID}:
+    parameters:
+    - name: LastMileReloadRequestUUID
+      in: path
+      required: true
+      description: Reload Request UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReloadRequest by key
+      tags: [Reload Request]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestUUID, LastMileReloadRequestID, LastMileReloadRequestType, LastMileRouteUUID, LstMiReloadRequestStopUUID, LstMiReloadRequestIsNewStop, LastMileReferenceStopUUID, LstMiReloadRequestLocationID, LastMileReloadRequestStatus, LstMiRldReqRouteStockStatus, SalesOrganization, DistributionChannel, Division, SalesDocument, DeliveryDocument, CreationDateTime, CreatedByUser, LastChangeDateTime, LastChangedByUser, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequestDelivery, _ReloadRequestItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReloadRequest
+      tags: [Reload Request]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReloadRequest
+      tags: [Reload Request]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequest/{LastMileReloadRequestUUID}/SAP__self.Release:
+    post:
+      summary: Invoke action Release
+      tags: [Reload Request]
+      parameters:
+      - name: LastMileReloadRequestUUID
+        in: path
+        required: true
+        description: Reload Request UUID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequest/{LastMileReloadRequestUUID}/SAP__self.TransferRouteStock:
+    post:
+      summary: Invoke action TransferRouteStock
+      tags: [Reload Request]
+      parameters:
+      - name: LastMileReloadRequestUUID
+        in: path
+        required: true
+        description: Reload Request UUID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequest/{LastMileReloadRequestUUID}/_ReloadRequestDelivery:
+    parameters:
+    - name: LastMileReloadRequestUUID
+      in: path
+      required: true
+      description: Reload Request UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReloadRequestDelivery
+      tags: [Reload Request, Reload Request Delivery]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiRldReqDeliveryUUID, LstMiRldReqDeliveryUUID desc, LastMileReloadRequestUUID, LastMileReloadRequestUUID desc, DeliveryDocument, DeliveryDocument desc, LastMileReferenceStopUUID, LastMileReferenceStopUUID desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiRldReqDeliveryUUID, LastMileReloadRequestUUID, DeliveryDocument, LastMileReferenceStopUUID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LastMileReloadRequestDelivery_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReloadRequestDelivery
+      tags: [Reload Request, Reload Request Delivery]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequest/{LastMileReloadRequestUUID}/_ReloadRequestItem:
+    parameters:
+    - name: LastMileReloadRequestUUID
+      in: path
+      required: true
+      description: Reload Request UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReloadRequestItem
+      tags: [Reload Request, Reload Request Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestItemUUID, LastMileReloadRequestItemUUID desc, LastMileReloadRequestUUID, LastMileReloadRequestUUID desc, Product, Product desc, Quantity, Quantity desc, QuantityUnit, QuantityUnit desc, SDDocumentItem, SDDocumentItem desc, Plant, Plant desc, StorageLocation, StorageLocation desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestItemUUID, LastMileReloadRequestUUID, Product, Quantity, QuantityUnit, SDDocumentItem, Plant, StorageLocation, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LastMileReloadRequestItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReloadRequestItem
+      tags: [Reload Request, Reload Request Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequestDelivery:
+    get:
+      summary: Get entities from ReloadRequestDelivery
+      tags: [Reload Request Delivery]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiRldReqDeliveryUUID, LstMiRldReqDeliveryUUID desc, LastMileReloadRequestUUID, LastMileReloadRequestUUID desc, DeliveryDocument, DeliveryDocument desc, LastMileReferenceStopUUID, LastMileReferenceStopUUID desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiRldReqDeliveryUUID, LastMileReloadRequestUUID, DeliveryDocument, LastMileReferenceStopUUID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LastMileReloadRequestDelivery_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequestDelivery/{LstMiRldReqDeliveryUUID}:
+    parameters:
+    - name: LstMiRldReqDeliveryUUID
+      in: path
+      required: true
+      description: Reload Request Delivery UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReloadRequestDelivery by key
+      tags: [Reload Request Delivery]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiRldReqDeliveryUUID, LastMileReloadRequestUUID, DeliveryDocument, LastMileReferenceStopUUID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequest]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReloadRequestDelivery
+      tags: [Reload Request Delivery]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReloadRequestDelivery
+      tags: [Reload Request Delivery]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequestDelivery/{LstMiRldReqDeliveryUUID}/_ReloadRequest:
+    parameters:
+    - name: LstMiRldReqDeliveryUUID
+      in: path
+      required: true
+      description: Reload Request Delivery UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ReloadRequest
+      tags: [Reload Request Delivery, Reload Request]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestUUID, LastMileReloadRequestID, LastMileReloadRequestType, LastMileRouteUUID, LstMiReloadRequestStopUUID, LstMiReloadRequestIsNewStop, LastMileReferenceStopUUID, LstMiReloadRequestLocationID, LastMileReloadRequestStatus, LstMiRldReqRouteStockStatus, SalesOrganization, DistributionChannel, Division, SalesDocument, DeliveryDocument, CreationDateTime, CreatedByUser, LastChangeDateTime, LastChangedByUser, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequestDelivery, _ReloadRequestItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequestItem:
+    get:
+      summary: Get entities from ReloadRequestItem
+      tags: [Reload Request Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestItemUUID, LastMileReloadRequestItemUUID desc, LastMileReloadRequestUUID, LastMileReloadRequestUUID desc, Product, Product desc, Quantity, Quantity desc, QuantityUnit, QuantityUnit desc, SDDocumentItem, SDDocumentItem desc, Plant, Plant desc, StorageLocation, StorageLocation desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestItemUUID, LastMileReloadRequestUUID, Product, Quantity, QuantityUnit, SDDocumentItem, Plant, StorageLocation, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LastMileReloadRequestItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequestItem/{LastMileReloadRequestItemUUID}:
+    parameters:
+    - name: LastMileReloadRequestItemUUID
+      in: path
+      required: true
+      description: Reload Request Item UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReloadRequestItem by key
+      tags: [Reload Request Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestItemUUID, LastMileReloadRequestUUID, Product, Quantity, QuantityUnit, SDDocumentItem, Plant, StorageLocation, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequest]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReloadRequestItem
+      tags: [Reload Request Item]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReloadRequestItem
+      tags: [Reload Request Item]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReloadRequestItem/{LastMileReloadRequestItemUUID}/_ReloadRequest:
+    parameters:
+    - name: LastMileReloadRequestItemUUID
+      in: path
+      required: true
+      description: Reload Request Item UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ReloadRequest
+      tags: [Reload Request Item, Reload Request]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileReloadRequestUUID, LastMileReloadRequestID, LastMileReloadRequestType, LastMileRouteUUID, LstMiReloadRequestStopUUID, LstMiReloadRequestIsNewStop, LastMileReferenceStopUUID, LstMiReloadRequestLocationID, LastMileReloadRequestStatus, LstMiRldReqRouteStockStatus, SalesOrganization, DistributionChannel, Division, SalesDocument, DeliveryDocument, CreationDateTime, CreatedByUser, LastChangeDateTime, LastChangedByUser, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReloadRequestDelivery, _ReloadRequestItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ReloadRequest HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type:
+      type: object
+      properties:
+        LastMileReloadRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Reload Request UUID}
+        LastMileReloadRequestID: {type: string, maxLength: 10, title: Reload Request ID}
+        LastMileReloadRequestType: {type: string, maxLength: 3, title: Reload Request Type}
+        LastMileRouteUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Route UUID}
+        LstMiReloadRequestStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Reload Stop UUID}
+        LstMiReloadRequestIsNewStop: {type: boolean, title: Last Mile Distribution Boolean Value}
+        LastMileReferenceStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Stop UUID}
+        LstMiReloadRequestLocationID: {type: string, maxLength: 20, title: Reload Location}
+        LastMileReloadRequestStatus: {type: string, maxLength: 2, title: Reload Request Status}
+        LstMiRldReqRouteStockStatus: {type: string, maxLength: 3, title: Route Stock Status, description: Route Stock Status for Reload Request}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SalesDocument: {type: string, maxLength: 10, title: Sales Document}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created On, description: Reload Request Created On}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Reload Request Created By}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Reload Request Changed On}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Reload Request Changed By}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message'}
+        _ReloadRequestDelivery:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type'}
+        _ReloadRequestItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type'}
+      title: Reload Request
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type-create:
+      type: object
+      properties:
+        LastMileReloadRequestType: {type: string, maxLength: 3, title: Reload Request Type}
+        LastMileRouteUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Route UUID}
+        LstMiReloadRequestStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Reload Stop UUID}
+        LstMiReloadRequestIsNewStop: {type: boolean, title: Last Mile Distribution Boolean Value}
+        LastMileReferenceStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Stop UUID}
+        LstMiReloadRequestLocationID: {type: string, maxLength: 20, title: Reload Location}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-create'}
+        _ReloadRequestDelivery:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type-create'}
+        _ReloadRequestItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type-create'}
+      title: Reload Request (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type-update:
+      type: object
+      properties:
+        LstMiReloadRequestStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Reload Stop UUID}
+        LstMiReloadRequestIsNewStop: {type: boolean, title: Last Mile Distribution Boolean Value}
+        LastMileReferenceStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Stop UUID}
+        LstMiReloadRequestLocationID: {type: string, maxLength: 20, title: Reload Location}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-update'}
+      title: Reload Request (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type:
+      type: object
+      properties:
+        LastMileReloadRequestItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Item UUID, description: Reload Request Item UUID}
+        LastMileReloadRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Reload Request UUID}
+        Product: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Quantity
+          description: Quantity field, 15 characters
+        QuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SDDocumentItem: {type: string, maxLength: 6, title: Sales Document Item}
+        Plant: {type: string, maxLength: 4, title: Plant, description: Plant (Own or External)}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message'}
+        _ReloadRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type'}
+      title: Reload Request Item
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type-create:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Quantity
+          description: Quantity field, 15 characters
+        QuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-create'}
+        _ReloadRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type-create'}
+      required: [Quantity, QuantityUnit]
+      title: Reload Request Item (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestItem_Type-update:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Quantity
+          description: Quantity field, 15 characters
+        QuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-update'}
+      title: Reload Request Item (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type:
+      type: object
+      properties:
+        LstMiRldReqDeliveryUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Delivery UUID, description: Reload Request Delivery UUID}
+        LastMileReloadRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Reload Request UUID}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        LastMileReferenceStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Stop UUID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message'}
+        _ReloadRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type'}
+      title: Reload Request Delivery
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type-create:
+      type: object
+      properties:
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        LastMileReferenceStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Stop UUID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-create'}
+        _ReloadRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequest_Type-create'}
+      required: [DeliveryDocument]
+      title: Reload Request Delivery (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.LastMileReloadRequestDelivery_Type-update:
+      type: object
+      properties:
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        LastMileReferenceStopUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Stop UUID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-update'}
+      title: Reload Request Delivery (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilereloadrequest.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

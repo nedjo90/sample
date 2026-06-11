@@ -1,0 +1,1660 @@
+openapi: 3.0.0
+info: {title: 'Treasury Trade Request - Read, Create', version: 1.0.0, description: 'This service enables you to read the existing treasury trade requests in your SAP S/4HANA system, such as hedge trade requests, B/S hedge trade requests, cash trade requests, or manual trade requests. The service also enables you to create manual trade requests for FX and MM instrument categories. You can create manual trade requests using the ''Process Trade Requests'' app (App ID: TPITRO) or via this API. Further processing of the manual trade requests created via the API is done in the ''Process Trade Requests'' app.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/49/e6afd88f92496da41e8b02464a62ee/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read treasury trade requests and create manual treasury trade requests for FX and MM instrument categories using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_TREASURYTRADEREQUEST, format: plain}
+- name: Business Object
+  values:
+  - {text: Treasury Trade Request, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_treasurytraderequest/srvd_a2x/sap/api_treasurytraderequest/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Treasury Trade Request}
+- {name: Treasury Trade Request Total Amounts}
+- {name: Trsy Trade Request Additional Attributes}
+- {name: Trsy Trade Request Financial Transaction}
+- {name: Treasury Trade Request Action History}
+paths:
+  /TreasuryTradeRequest:
+    get:
+      summary: Get entities from TreasuryTradeRequest
+      tags: [Treasury Trade Request]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequestUUID desc, TreasuryTradeRequest, TreasuryTradeRequest desc, TrsyTrdReqInstrumentGroup, TrsyTrdReqInstrumentGroup desc, TreasuryTradeRequestStatus, TreasuryTradeRequestStatus desc, TreasuryTradeRequestStatusName, TreasuryTradeRequestStatusName desc, TreasuryTradeRequestCategory, TreasuryTradeRequestCategory desc, TrsyTradeRequestCategoryName, TrsyTradeRequestCategoryName desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, TrsyTrdReqInstrumentCategory, TrsyTrdReqInstrumentCategory desc, CmmdtyHdgFXHdgReqInstrCatText, CmmdtyHdgFXHdgReqInstrCatText desc, HedgingArea, HedgingArea desc, HedgeRequestIdentifier, HedgeRequestIdentifier desc, TrsyTradeReqCancellationReason, TrsyTradeReqCancellationReason desc, TrsyTradeReqCanclnRsnName, TrsyTradeReqCanclnRsnName desc, TrsyTradeRequestDescription, TrsyTradeRequestDescription desc, TrsyTrdReqRefObjectCategory, TrsyTrdReqRefObjectCategory desc, TrsyTrdReqRefObjectIdentifier, TrsyTrdReqRefObjectIdentifier desc, ForeignExchangeValueDate, ForeignExchangeValueDate desc, TrsyTrdReqRequestedAmount, TrsyTrdReqRequestedAmount desc, TrsyTradeRequestTradedCurrency, TrsyTradeRequestTradedCurrency desc, TrsyTrdReqTradedCurrencyName, TrsyTrdReqTradedCurrencyName desc, TrsyTrdRequestOppositeCurrency, TrsyTrdRequestOppositeCurrency desc, TrsyTrdReqOppositeCurrencyName, TrsyTrdReqOppositeCurrencyName desc, TreasuryFXLeadingCurrency, TreasuryFXLeadingCurrency desc, TreasuryFXLeadingCurrencyName, TreasuryFXLeadingCurrencyName desc, TreasuryFXFollowingCurrency, TreasuryFXFollowingCurrency desc, TrsyFXFollowingCurrencyName, TrsyFXFollowingCurrencyName desc, TrsyTradedAmountBuySellCode, TrsyTradedAmountBuySellCode desc, TrsyTrddAmountBuySellCodeName, TrsyTrddAmountBuySellCodeName desc, FinTransFixingDate, FinTransFixingDate desc, ForeignExchangeFixingReference, ForeignExchangeFixingReference desc, CashSettlementCurrency, CashSettlementCurrency desc, CashSettlementCurrencyName, CashSettlementCurrencyName desc, FXLeg2ValueDate, FXLeg2ValueDate desc, FXLeg2TradedAmount, FXLeg2TradedAmount desc, FXLeg2TradedCurrency, FXLeg2TradedCurrency desc, FXLeg2TradedCurrencyName, FXLeg2TradedCurrencyName desc, FXSwapLeg2FixingDate, FXSwapLeg2FixingDate desc, FXSwapLeg2FixingReference, FXSwapLeg2FixingReference desc, FXSwapLeg2CashSettleCurrency, FXSwapLeg2CashSettleCurrency desc, FXSwapLeg2CashSettleCrcyName, FXSwapLeg2CashSettleCrcyName desc, TrsyTradeReqInvestBorrow, TrsyTradeReqInvestBorrow desc, TrsyTradeReqInterestRateStruc, TrsyTradeReqInterestRateStruc desc, NominalAmountInNominalCurrency, NominalAmountInNominalCurrency desc, NominalCurrency, NominalCurrency desc, TrsyTradeReqMinStartDate, TrsyTradeReqMinStartDate desc, TrsyTradeReqMaxStartDate, TrsyTradeReqMaxStartDate desc, TrsyTradeReqMinEndDate, TrsyTradeReqMinEndDate desc, TrsyTradeReqMaxEndDate, TrsyTradeReqMaxEndDate desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqInstrumentGroup, TreasuryTradeRequestStatus, TreasuryTradeRequestStatusName, TreasuryTradeRequestCategory, TrsyTradeRequestCategoryName, CompanyCode, CompanyCodeName, TrsyTrdReqInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, HedgingArea, HedgeRequestIdentifier, TrsyTradeReqCancellationReason, TrsyTradeReqCanclnRsnName, TreasuryTradeRequestNote, TrsyTradeRequestDescription, TrsyTrdReqRefObjectCategory, TrsyTrdReqRefObjectIdentifier, ForeignExchangeValueDate, TrsyTrdReqRequestedAmount, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdRequestOppositeCurrency, TrsyTrdReqOppositeCurrencyName, TreasuryFXLeadingCurrency, TreasuryFXLeadingCurrencyName, TreasuryFXFollowingCurrency, TrsyFXFollowingCurrencyName, TrsyTradedAmountBuySellCode, TrsyTrddAmountBuySellCodeName, FinTransFixingDate, ForeignExchangeFixingReference, CashSettlementCurrency, CashSettlementCurrencyName, FXLeg2ValueDate, FXLeg2TradedAmount, FXLeg2TradedCurrency, FXLeg2TradedCurrencyName, FXSwapLeg2FixingDate, FXSwapLeg2FixingReference, FXSwapLeg2CashSettleCurrency, FXSwapLeg2CashSettleCrcyName, TrsyTradeReqInvestBorrow, TrsyTradeReqInterestRateStruc, NominalAmountInNominalCurrency, NominalCurrency, TrsyTradeReqMinStartDate, TrsyTradeReqMaxStartDate, TrsyTradeReqMinEndDate, TrsyTradeReqMaxEndDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ActionHistory, _AdditionalAttributes, _FinancialTransaction, _TotalAmount]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TreasuryTradeRequestType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to TreasuryTradeRequest
+      tags: [Treasury Trade Request]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TreasuryTradeRequest/{TreasuryTradeRequestUUID}:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from TreasuryTradeRequest by key
+      tags: [Treasury Trade Request]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqInstrumentGroup, TreasuryTradeRequestStatus, TreasuryTradeRequestStatusName, TreasuryTradeRequestCategory, TrsyTradeRequestCategoryName, CompanyCode, CompanyCodeName, TrsyTrdReqInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, HedgingArea, HedgeRequestIdentifier, TrsyTradeReqCancellationReason, TrsyTradeReqCanclnRsnName, TreasuryTradeRequestNote, TrsyTradeRequestDescription, TrsyTrdReqRefObjectCategory, TrsyTrdReqRefObjectIdentifier, ForeignExchangeValueDate, TrsyTrdReqRequestedAmount, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdRequestOppositeCurrency, TrsyTrdReqOppositeCurrencyName, TreasuryFXLeadingCurrency, TreasuryFXLeadingCurrencyName, TreasuryFXFollowingCurrency, TrsyFXFollowingCurrencyName, TrsyTradedAmountBuySellCode, TrsyTrddAmountBuySellCodeName, FinTransFixingDate, ForeignExchangeFixingReference, CashSettlementCurrency, CashSettlementCurrencyName, FXLeg2ValueDate, FXLeg2TradedAmount, FXLeg2TradedCurrency, FXLeg2TradedCurrencyName, FXSwapLeg2FixingDate, FXSwapLeg2FixingReference, FXSwapLeg2CashSettleCurrency, FXSwapLeg2CashSettleCrcyName, TrsyTradeReqInvestBorrow, TrsyTradeReqInterestRateStruc, NominalAmountInNominalCurrency, NominalCurrency, TrsyTradeReqMinStartDate, TrsyTradeReqMaxStartDate, TrsyTradeReqMinEndDate, TrsyTradeReqMaxEndDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ActionHistory, _AdditionalAttributes, _FinancialTransaction, _TotalAmount]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TreasuryTradeRequest/{TreasuryTradeRequestUUID}/_ActionHistory:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ActionHistory
+      tags: [Treasury Trade Request, Treasury Trade Request Action History]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrsyTrdRecActHistUUID, TrsyTrdRecActHistUUID desc, TreasuryTradeRequestUUID, TreasuryTradeRequestUUID desc, TreasuryTradeRequest, TreasuryTradeRequest desc, TrsyTrdReqActHistEntrDteTme, TrsyTrdReqActHistEntrDteTme desc, TrsyTrdReqActHistActionCode, TrsyTrdReqActHistActionCode desc, TrsyTrdReqActHistActnCodeName, TrsyTrdReqActHistActnCodeName desc, TrsyTrdReqActHistLastChangedBy, TrsyTrdReqActHistLastChangedBy desc, ChangedByName, ChangedByName desc, TrsyTrdReqActHistVersion, TrsyTrdReqActHistVersion desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrsyTrdRecActHistUUID, TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqActHistEntrDteTme, TrsyTrdReqActHistActionCode, TrsyTrdReqActHistActnCodeName, TrsyTrdReqActHistLastChangedBy, ChangedByName, TrsyTrdReqActHistVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrsyTrdRequestActionHistoryType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TreasuryTradeRequest/{TreasuryTradeRequestUUID}/_AdditionalAttributes:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _AdditionalAttributes
+      tags: [Treasury Trade Request, Trsy Trade Request Additional Attributes]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, FinancialTransactionPortfolio, PortfolioName, FinTransHedgingClassification, HedgingClassificationName, TrsyTrdReqExternalReference, FinancialTransactionAssignment, FinancialInstrAssignmentDesc, FinTransInternalReference, FinancialInstrReferenceDesc, FinTransactionCharacteristics, FinancialInstrCharcDesc, ProfitCenter, ProfitCenterName, CostCenter, CostCenterName, WBSElementInternalID, WBSElementName, OnBehalfOfCompany, OnBehalfOfCompanyName, Country, CountryName, Segment, SegmentName, BusinessArea, BusinessAreaName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TreasuryTradeRequest/{TreasuryTradeRequestUUID}/_FinancialTransaction:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _FinancialTransaction
+      tags: [Treasury Trade Request, Trsy Trade Request Financial Transaction]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryExposureFlowUUID, TreasuryExposureFlowUUID desc, TreasuryTradeRequestUUID, TreasuryTradeRequestUUID desc, TreasuryTradeRequest, TreasuryTradeRequest desc, FinTransactionCompanyCode, FinTransactionCompanyCode desc, CompanyCodeName, CompanyCodeName desc, FinTransactionDealIdentifier, FinTransactionDealIdentifier desc, FinancialInstrumentStatus, FinancialInstrumentStatus desc, FinancialInstrumentStatusName, FinancialInstrumentStatusName desc, FinancialTransactionAmount, FinancialTransactionAmount desc, TradedCurrency, TradedCurrency desc, TradedCurrencyName, TradedCurrencyName desc, FinancialTransactionLeg, FinancialTransactionLeg desc, TrsyFinTransactionBuySellCode, TrsyFinTransactionBuySellCode desc, TrsyFinTransBuySellCodeName, TrsyFinTransBuySellCodeName desc, OptionPutCallCode, OptionPutCallCode desc, OptionPutCallCodeName, OptionPutCallCodeName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryExposureFlowUUID, TreasuryTradeRequestUUID, TreasuryTradeRequest, FinTransactionCompanyCode, CompanyCodeName, FinTransactionDealIdentifier, FinancialInstrumentStatus, FinancialInstrumentStatusName, FinancialInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, FinancialTransactionAmount, TradedCurrency, TradedCurrencyName, FinancialTransactionLeg, TrsyFinTransactionBuySellCode, TrsyFinTransBuySellCodeName, OptionPutCallCode, OptionPutCallCodeName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrsyTrdReqFinancialTransactionType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TreasuryTradeRequest/{TreasuryTradeRequestUUID}/_TotalAmount:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _TotalAmount
+      tags: [Treasury Trade Request, Treasury Trade Request Total Amounts]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdReqRequestedAmount, TrsyTrdReqFulfilledAmount, TrsyTrdReqRejectedAmount, TrsyTrdReqOpenAmount, TrsyTrdReqAverageRate, TrsyTradeRequestLeg2Currency, TrsyTradeReqLeg2CurrencyName, TrsyTrdReqLeg2RequestedAmount, TrsyTrdReqLeg2FulfilledAmount, TrsyTrdReqLeg2RejectedAmount, TrsyTrdReqLeg2OpenAmount, TrsyTrdReqLeg2AverageRate]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTradeRequestTotalAmounts:
+    get:
+      summary: Get entities from TrsyTradeRequestTotalAmounts
+      tags: [Treasury Trade Request Total Amounts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequestUUID desc, TreasuryTradeRequest, TreasuryTradeRequest desc, TrsyTradeRequestTradedCurrency, TrsyTradeRequestTradedCurrency desc, TrsyTrdReqTradedCurrencyName, TrsyTrdReqTradedCurrencyName desc, TrsyTrdReqRequestedAmount, TrsyTrdReqRequestedAmount desc, TrsyTrdReqFulfilledAmount, TrsyTrdReqFulfilledAmount desc, TrsyTrdReqRejectedAmount, TrsyTrdReqRejectedAmount desc, TrsyTrdReqOpenAmount, TrsyTrdReqOpenAmount desc, TrsyTrdReqAverageRate, TrsyTrdReqAverageRate desc, TrsyTradeRequestLeg2Currency, TrsyTradeRequestLeg2Currency desc, TrsyTradeReqLeg2CurrencyName, TrsyTradeReqLeg2CurrencyName desc, TrsyTrdReqLeg2RequestedAmount, TrsyTrdReqLeg2RequestedAmount desc, TrsyTrdReqLeg2FulfilledAmount, TrsyTrdReqLeg2FulfilledAmount desc, TrsyTrdReqLeg2RejectedAmount, TrsyTrdReqLeg2RejectedAmount desc, TrsyTrdReqLeg2OpenAmount, TrsyTrdReqLeg2OpenAmount desc, TrsyTrdReqLeg2AverageRate, TrsyTrdReqLeg2AverageRate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdReqRequestedAmount, TrsyTrdReqFulfilledAmount, TrsyTrdReqRejectedAmount, TrsyTrdReqOpenAmount, TrsyTrdReqAverageRate, TrsyTradeRequestLeg2Currency, TrsyTradeReqLeg2CurrencyName, TrsyTrdReqLeg2RequestedAmount, TrsyTrdReqLeg2FulfilledAmount, TrsyTrdReqLeg2RejectedAmount, TrsyTrdReqLeg2OpenAmount, TrsyTrdReqLeg2AverageRate]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrsyTradeRequestTotalAmountsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTradeRequestTotalAmounts/{TreasuryTradeRequestUUID}:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from TrsyTradeRequestTotalAmounts by key
+      tags: [Treasury Trade Request Total Amounts]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdReqRequestedAmount, TrsyTrdReqFulfilledAmount, TrsyTrdReqRejectedAmount, TrsyTrdReqOpenAmount, TrsyTrdReqAverageRate, TrsyTradeRequestLeg2Currency, TrsyTradeReqLeg2CurrencyName, TrsyTrdReqLeg2RequestedAmount, TrsyTrdReqLeg2FulfilledAmount, TrsyTrdReqLeg2RejectedAmount, TrsyTrdReqLeg2OpenAmount, TrsyTrdReqLeg2AverageRate]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdReqAddlAttributes:
+    get:
+      summary: Get entities from TrsyTrdReqAddlAttributes
+      tags: [Trsy Trade Request Additional Attributes]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequestUUID desc, FinancialTransactionPortfolio, FinancialTransactionPortfolio desc, PortfolioName, PortfolioName desc, FinTransHedgingClassification, FinTransHedgingClassification desc, HedgingClassificationName, HedgingClassificationName desc, TrsyTrdReqExternalReference, TrsyTrdReqExternalReference desc, FinancialTransactionAssignment, FinancialTransactionAssignment desc, FinancialInstrAssignmentDesc, FinancialInstrAssignmentDesc desc, FinTransInternalReference, FinTransInternalReference desc, FinancialInstrReferenceDesc, FinancialInstrReferenceDesc desc, FinTransactionCharacteristics, FinTransactionCharacteristics desc, FinancialInstrCharcDesc, FinancialInstrCharcDesc desc, ProfitCenter, ProfitCenter desc, ProfitCenterName, ProfitCenterName desc, CostCenter, CostCenter desc, CostCenterName, CostCenterName desc, WBSElementInternalID, WBSElementInternalID desc, WBSElementName, WBSElementName desc, OnBehalfOfCompany, OnBehalfOfCompany desc, OnBehalfOfCompanyName, OnBehalfOfCompanyName desc, Country, Country desc, CountryName, CountryName desc, Segment, Segment desc, SegmentName, SegmentName desc, BusinessArea, BusinessArea desc, BusinessAreaName, BusinessAreaName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, FinancialTransactionPortfolio, PortfolioName, FinTransHedgingClassification, HedgingClassificationName, TrsyTrdReqExternalReference, FinancialTransactionAssignment, FinancialInstrAssignmentDesc, FinTransInternalReference, FinancialInstrReferenceDesc, FinTransactionCharacteristics, FinancialInstrCharcDesc, ProfitCenter, ProfitCenterName, CostCenter, CostCenterName, WBSElementInternalID, WBSElementName, OnBehalfOfCompany, OnBehalfOfCompanyName, Country, CountryName, Segment, SegmentName, BusinessArea, BusinessAreaName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrsyTrdReqAddlAttributesType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdReqAddlAttributes/{TreasuryTradeRequestUUID}:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from TrsyTrdReqAddlAttributes by key
+      tags: [Trsy Trade Request Additional Attributes]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, FinancialTransactionPortfolio, PortfolioName, FinTransHedgingClassification, HedgingClassificationName, TrsyTrdReqExternalReference, FinancialTransactionAssignment, FinancialInstrAssignmentDesc, FinTransInternalReference, FinancialInstrReferenceDesc, FinTransactionCharacteristics, FinancialInstrCharcDesc, ProfitCenter, ProfitCenterName, CostCenter, CostCenterName, WBSElementInternalID, WBSElementName, OnBehalfOfCompany, OnBehalfOfCompanyName, Country, CountryName, Segment, SegmentName, BusinessArea, BusinessAreaName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdReqAddlAttributes/{TreasuryTradeRequestUUID}/_TradeRequest:
+    parameters:
+    - name: TreasuryTradeRequestUUID
+      in: path
+      required: true
+      description: Trade Request GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _TradeRequest
+      tags: [Trsy Trade Request Additional Attributes, Treasury Trade Request]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqInstrumentGroup, TreasuryTradeRequestStatus, TreasuryTradeRequestStatusName, TreasuryTradeRequestCategory, TrsyTradeRequestCategoryName, CompanyCode, CompanyCodeName, TrsyTrdReqInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, HedgingArea, HedgeRequestIdentifier, TrsyTradeReqCancellationReason, TrsyTradeReqCanclnRsnName, TreasuryTradeRequestNote, TrsyTradeRequestDescription, TrsyTrdReqRefObjectCategory, TrsyTrdReqRefObjectIdentifier, ForeignExchangeValueDate, TrsyTrdReqRequestedAmount, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdRequestOppositeCurrency, TrsyTrdReqOppositeCurrencyName, TreasuryFXLeadingCurrency, TreasuryFXLeadingCurrencyName, TreasuryFXFollowingCurrency, TrsyFXFollowingCurrencyName, TrsyTradedAmountBuySellCode, TrsyTrddAmountBuySellCodeName, FinTransFixingDate, ForeignExchangeFixingReference, CashSettlementCurrency, CashSettlementCurrencyName, FXLeg2ValueDate, FXLeg2TradedAmount, FXLeg2TradedCurrency, FXLeg2TradedCurrencyName, FXSwapLeg2FixingDate, FXSwapLeg2FixingReference, FXSwapLeg2CashSettleCurrency, FXSwapLeg2CashSettleCrcyName, TrsyTradeReqInvestBorrow, TrsyTradeReqInterestRateStruc, NominalAmountInNominalCurrency, NominalCurrency, TrsyTradeReqMinStartDate, TrsyTradeReqMaxStartDate, TrsyTradeReqMinEndDate, TrsyTradeReqMaxEndDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ActionHistory, _AdditionalAttributes, _FinancialTransaction, _TotalAmount]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdReqFinancialTransaction:
+    get:
+      summary: Get entities from TrsyTrdReqFinancialTransaction
+      tags: [Trsy Trade Request Financial Transaction]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryExposureFlowUUID, TreasuryExposureFlowUUID desc, TreasuryTradeRequestUUID, TreasuryTradeRequestUUID desc, TreasuryTradeRequest, TreasuryTradeRequest desc, FinTransactionCompanyCode, FinTransactionCompanyCode desc, CompanyCodeName, CompanyCodeName desc, FinTransactionDealIdentifier, FinTransactionDealIdentifier desc, FinancialInstrumentStatus, FinancialInstrumentStatus desc, FinancialInstrumentStatusName, FinancialInstrumentStatusName desc, FinancialTransactionAmount, FinancialTransactionAmount desc, TradedCurrency, TradedCurrency desc, TradedCurrencyName, TradedCurrencyName desc, FinancialTransactionLeg, FinancialTransactionLeg desc, TrsyFinTransactionBuySellCode, TrsyFinTransactionBuySellCode desc, TrsyFinTransBuySellCodeName, TrsyFinTransBuySellCodeName desc, OptionPutCallCode, OptionPutCallCode desc, OptionPutCallCodeName, OptionPutCallCodeName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryExposureFlowUUID, TreasuryTradeRequestUUID, TreasuryTradeRequest, FinTransactionCompanyCode, CompanyCodeName, FinTransactionDealIdentifier, FinancialInstrumentStatus, FinancialInstrumentStatusName, FinancialInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, FinancialTransactionAmount, TradedCurrency, TradedCurrencyName, FinancialTransactionLeg, TrsyFinTransactionBuySellCode, TrsyFinTransBuySellCodeName, OptionPutCallCode, OptionPutCallCodeName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrsyTrdReqFinancialTransactionType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdReqFinancialTransaction/{TreasuryExposureFlowUUID}:
+    parameters:
+    - name: TreasuryExposureFlowUUID
+      in: path
+      required: true
+      description: Globally Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from TrsyTrdReqFinancialTransaction by key
+      tags: [Trsy Trade Request Financial Transaction]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryExposureFlowUUID, TreasuryTradeRequestUUID, TreasuryTradeRequest, FinTransactionCompanyCode, CompanyCodeName, FinTransactionDealIdentifier, FinancialInstrumentStatus, FinancialInstrumentStatusName, FinancialInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, FinancialTransactionAmount, TradedCurrency, TradedCurrencyName, FinancialTransactionLeg, TrsyFinTransactionBuySellCode, TrsyFinTransBuySellCodeName, OptionPutCallCode, OptionPutCallCodeName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdReqFinancialTransaction/{TreasuryExposureFlowUUID}/_TradeRequest:
+    parameters:
+    - name: TreasuryExposureFlowUUID
+      in: path
+      required: true
+      description: Globally Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _TradeRequest
+      tags: [Trsy Trade Request Financial Transaction, Treasury Trade Request]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqInstrumentGroup, TreasuryTradeRequestStatus, TreasuryTradeRequestStatusName, TreasuryTradeRequestCategory, TrsyTradeRequestCategoryName, CompanyCode, CompanyCodeName, TrsyTrdReqInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, HedgingArea, HedgeRequestIdentifier, TrsyTradeReqCancellationReason, TrsyTradeReqCanclnRsnName, TreasuryTradeRequestNote, TrsyTradeRequestDescription, TrsyTrdReqRefObjectCategory, TrsyTrdReqRefObjectIdentifier, ForeignExchangeValueDate, TrsyTrdReqRequestedAmount, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdRequestOppositeCurrency, TrsyTrdReqOppositeCurrencyName, TreasuryFXLeadingCurrency, TreasuryFXLeadingCurrencyName, TreasuryFXFollowingCurrency, TrsyFXFollowingCurrencyName, TrsyTradedAmountBuySellCode, TrsyTrddAmountBuySellCodeName, FinTransFixingDate, ForeignExchangeFixingReference, CashSettlementCurrency, CashSettlementCurrencyName, FXLeg2ValueDate, FXLeg2TradedAmount, FXLeg2TradedCurrency, FXLeg2TradedCurrencyName, FXSwapLeg2FixingDate, FXSwapLeg2FixingReference, FXSwapLeg2CashSettleCurrency, FXSwapLeg2CashSettleCrcyName, TrsyTradeReqInvestBorrow, TrsyTradeReqInterestRateStruc, NominalAmountInNominalCurrency, NominalCurrency, TrsyTradeReqMinStartDate, TrsyTradeReqMaxStartDate, TrsyTradeReqMinEndDate, TrsyTradeReqMaxEndDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ActionHistory, _AdditionalAttributes, _FinancialTransaction, _TotalAmount]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdRequestActionHistory:
+    get:
+      summary: Get entities from TrsyTrdRequestActionHistory
+      tags: [Treasury Trade Request Action History]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrsyTrdRecActHistUUID, TrsyTrdRecActHistUUID desc, TreasuryTradeRequestUUID, TreasuryTradeRequestUUID desc, TreasuryTradeRequest, TreasuryTradeRequest desc, TrsyTrdReqActHistEntrDteTme, TrsyTrdReqActHistEntrDteTme desc, TrsyTrdReqActHistActionCode, TrsyTrdReqActHistActionCode desc, TrsyTrdReqActHistActnCodeName, TrsyTrdReqActHistActnCodeName desc, TrsyTrdReqActHistLastChangedBy, TrsyTrdReqActHistLastChangedBy desc, ChangedByName, ChangedByName desc, TrsyTrdReqActHistVersion, TrsyTrdReqActHistVersion desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrsyTrdRecActHistUUID, TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqActHistEntrDteTme, TrsyTrdReqActHistActionCode, TrsyTrdReqActHistActnCodeName, TrsyTrdReqActHistLastChangedBy, ChangedByName, TrsyTrdReqActHistVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrsyTrdRequestActionHistoryType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdRequestActionHistory/{TrsyTrdRecActHistUUID}:
+    parameters:
+    - name: TrsyTrdRecActHistUUID
+      in: path
+      required: true
+      description: Generic OID for SAP Trading Platform Integration
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from TrsyTrdRequestActionHistory by key
+      tags: [Treasury Trade Request Action History]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrsyTrdRecActHistUUID, TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqActHistEntrDteTme, TrsyTrdReqActHistActionCode, TrsyTrdReqActHistActnCodeName, TrsyTrdReqActHistLastChangedBy, ChangedByName, TrsyTrdReqActHistVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TradeRequest]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrsyTrdRequestActionHistory/{TrsyTrdRecActHistUUID}/_TradeRequest:
+    parameters:
+    - name: TrsyTrdRecActHistUUID
+      in: path
+      required: true
+      description: Generic OID for SAP Trading Platform Integration
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _TradeRequest
+      tags: [Treasury Trade Request Action History, Treasury Trade Request]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TreasuryTradeRequestUUID, TreasuryTradeRequest, TrsyTrdReqInstrumentGroup, TreasuryTradeRequestStatus, TreasuryTradeRequestStatusName, TreasuryTradeRequestCategory, TrsyTradeRequestCategoryName, CompanyCode, CompanyCodeName, TrsyTrdReqInstrumentCategory, CmmdtyHdgFXHdgReqInstrCatText, HedgingArea, HedgeRequestIdentifier, TrsyTradeReqCancellationReason, TrsyTradeReqCanclnRsnName, TreasuryTradeRequestNote, TrsyTradeRequestDescription, TrsyTrdReqRefObjectCategory, TrsyTrdReqRefObjectIdentifier, ForeignExchangeValueDate, TrsyTrdReqRequestedAmount, TrsyTradeRequestTradedCurrency, TrsyTrdReqTradedCurrencyName, TrsyTrdRequestOppositeCurrency, TrsyTrdReqOppositeCurrencyName, TreasuryFXLeadingCurrency, TreasuryFXLeadingCurrencyName, TreasuryFXFollowingCurrency, TrsyFXFollowingCurrencyName, TrsyTradedAmountBuySellCode, TrsyTrddAmountBuySellCodeName, FinTransFixingDate, ForeignExchangeFixingReference, CashSettlementCurrency, CashSettlementCurrencyName, FXLeg2ValueDate, FXLeg2TradedAmount, FXLeg2TradedCurrency, FXLeg2TradedCurrencyName, FXSwapLeg2FixingDate, FXSwapLeg2FixingReference, FXSwapLeg2CashSettleCurrency, FXSwapLeg2CashSettleCrcyName, TrsyTradeReqInvestBorrow, TrsyTradeReqInterestRateStruc, NominalAmountInNominalCurrency, NominalCurrency, TrsyTradeReqMinStartDate, TrsyTradeReqMaxStartDate, TrsyTradeReqMinEndDate, TrsyTradeReqMaxEndDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ActionHistory, _AdditionalAttributes, _FinancialTransaction, _TotalAmount]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET TreasuryTradeRequest HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType:
+      type: object
+      properties:
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        FinancialTransactionPortfolio: {type: string, maxLength: 10, title: Portfolio}
+        PortfolioName: {type: string, maxLength: 30, title: Portfolio Name, description: Name of the Portfolio}
+        FinTransHedgingClassification: {type: string, maxLength: 5, title: Hedging Classificatn, description: Hedging Classification}
+        HedgingClassificationName: {type: string, maxLength: 60, title: Description}
+        TrsyTrdReqExternalReference: {type: string, maxLength: 16, title: External Ref., description: External Reference}
+        FinancialTransactionAssignment: {type: string, maxLength: 18, title: Assignment}
+        FinancialInstrAssignmentDesc: {type: string, maxLength: 60, title: Value Description}
+        FinTransInternalReference: {type: string, maxLength: 16, title: Internal Reference}
+        FinancialInstrReferenceDesc: {type: string, maxLength: 60, title: Value Description}
+        FinTransactionCharacteristics: {type: string, maxLength: 25, title: Characteristics}
+        FinancialInstrCharcDesc: {type: string, maxLength: 60, title: Value Description}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        ProfitCenterName: {type: string, maxLength: 20, title: Profit Center Name, description: Description of Profit Center}
+        CostCenter: {type: string, maxLength: 10, title: Cost Center}
+        CostCenterName: {type: string, maxLength: 20, title: Cost Center Name}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS Internal ID, description: WBS Element}
+        WBSElementName: {type: string, maxLength: 40, title: WBS Element Name, description: Work Breakdown Structure Element Name}
+        OnBehalfOfCompany: {type: string, maxLength: 4, title: On Behalf of CoCode, description: On Behalf of Company Code}
+        OnBehalfOfCompanyName: {type: string, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        CountryName: {type: string, maxLength: 50, title: Country/Region Name}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        SegmentName: {type: string, maxLength: 50, title: Segment Name}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        BusinessAreaName: {type: string, maxLength: 30, title: Business Area Name}
+        _TradeRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+      title: Trsy Trade Request Additional Attributes
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType-create:
+      type: object
+      properties:
+        FinancialTransactionPortfolio: {type: string, maxLength: 10, title: Portfolio}
+        FinTransHedgingClassification: {type: string, maxLength: 5, title: Hedging Classificatn, description: Hedging Classification}
+        TrsyTrdReqExternalReference: {type: string, maxLength: 16, title: External Ref., description: External Reference}
+        FinancialTransactionAssignment: {type: string, maxLength: 18, title: Assignment}
+        FinTransInternalReference: {type: string, maxLength: 16, title: Internal Reference}
+        FinTransactionCharacteristics: {type: string, maxLength: 25, title: Characteristics}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CostCenter: {type: string, maxLength: 10, title: Cost Center}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS Internal ID, description: WBS Element}
+        OnBehalfOfCompany: {type: string, maxLength: 4, title: On Behalf of CoCode, description: On Behalf of Company Code}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        _TradeRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType-create'}
+      title: Trsy Trade Request Additional Attributes (for create)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType-update:
+      type: object
+      properties:
+        FinancialTransactionPortfolio: {type: string, maxLength: 10, title: Portfolio}
+        FinTransHedgingClassification: {type: string, maxLength: 5, title: Hedging Classificatn, description: Hedging Classification}
+        TrsyTrdReqExternalReference: {type: string, maxLength: 16, title: External Ref., description: External Reference}
+        FinancialTransactionAssignment: {type: string, maxLength: 18, title: Assignment}
+        FinTransInternalReference: {type: string, maxLength: 16, title: Internal Reference}
+        FinTransactionCharacteristics: {type: string, maxLength: 25, title: Characteristics}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CostCenter: {type: string, maxLength: 10, title: Cost Center}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS Internal ID, description: WBS Element}
+        OnBehalfOfCompany: {type: string, maxLength: 4, title: On Behalf of CoCode, description: On Behalf of Company Code}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+      title: Trsy Trade Request Additional Attributes (for update)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType:
+      type: object
+      x-sap-object-node-type: TrsyTradeRequestTotalAmount
+      properties:
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        TrsyTradeRequestTradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTrdReqTradedCurrencyName: {type: string, maxLength: 40, title: Long Text}
+        TrsyTrdReqRequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Requested Amount
+        TrsyTrdReqFulfilledAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Fulfilled Amount
+        TrsyTrdReqRejectedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Declined Amount
+        TrsyTrdReqOpenAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Open Amount
+        TrsyTrdReqAverageRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 9
+          multipleOf: 1.0E-9
+          minimum: -9999.999999999
+          maximum: 9999.999999999
+          example: 0
+          title: Transaction Rate
+          description: Rate of Foreign Exchange Transaction
+        TrsyTradeRequestLeg2Currency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTradeReqLeg2CurrencyName: {type: string, maxLength: 40, title: Long Text}
+        TrsyTrdReqLeg2RequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Requested Amount
+        TrsyTrdReqLeg2FulfilledAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Fulfilled Amount
+        TrsyTrdReqLeg2RejectedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Declined Amount
+        TrsyTrdReqLeg2OpenAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Open Amount
+        TrsyTrdReqLeg2AverageRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 9
+          multipleOf: 1.0E-9
+          minimum: -9999.999999999
+          maximum: 9999.999999999
+          example: 0
+          title: Transaction Rate
+          description: Rate of Foreign Exchange Transaction
+      title: Treasury Trade Request Total Amounts
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType-create:
+      type: object
+      x-sap-object-node-type: TrsyTradeRequestTotalAmount
+      properties:
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        TrsyTradeRequestTradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTrdReqTradedCurrencyName: {type: string, maxLength: 40, title: Long Text}
+        TrsyTrdReqRequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Requested Amount
+        TrsyTrdReqFulfilledAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Fulfilled Amount
+        TrsyTrdReqRejectedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Declined Amount
+        TrsyTrdReqOpenAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Open Amount
+        TrsyTrdReqAverageRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 9
+          multipleOf: 1.0E-9
+          minimum: -9999.999999999
+          maximum: 9999.999999999
+          example: 0
+          title: Transaction Rate
+          description: Rate of Foreign Exchange Transaction
+        TrsyTradeRequestLeg2Currency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTradeReqLeg2CurrencyName: {type: string, maxLength: 40, title: Long Text}
+        TrsyTrdReqLeg2RequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Requested Amount
+        TrsyTrdReqLeg2FulfilledAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Fulfilled Amount
+        TrsyTrdReqLeg2RejectedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Declined Amount
+        TrsyTrdReqLeg2OpenAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Open Amount
+        TrsyTrdReqLeg2AverageRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 9
+          multipleOf: 1.0E-9
+          minimum: -9999.999999999
+          maximum: 9999.999999999
+          example: 0
+          title: Transaction Rate
+          description: Rate of Foreign Exchange Transaction
+      required: [TreasuryTradeRequestUUID]
+      title: Treasury Trade Request Total Amounts (for create)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType-update:
+      type: object
+      x-sap-object-node-type: TrsyTradeRequestTotalAmount
+      properties:
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        TrsyTradeRequestTradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTrdReqTradedCurrencyName: {type: string, maxLength: 40, title: Long Text}
+        TrsyTrdReqRequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Requested Amount
+        TrsyTrdReqFulfilledAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Fulfilled Amount
+        TrsyTrdReqRejectedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Declined Amount
+        TrsyTrdReqOpenAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Open Amount
+        TrsyTrdReqAverageRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 9
+          multipleOf: 1.0E-9
+          minimum: -9999.999999999
+          maximum: 9999.999999999
+          example: 0
+          title: Transaction Rate
+          description: Rate of Foreign Exchange Transaction
+        TrsyTradeRequestLeg2Currency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTradeReqLeg2CurrencyName: {type: string, maxLength: 40, title: Long Text}
+        TrsyTrdReqLeg2RequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Requested Amount
+        TrsyTrdReqLeg2FulfilledAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Fulfilled Amount
+        TrsyTrdReqLeg2RejectedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Declined Amount
+        TrsyTrdReqLeg2OpenAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Open Amount
+        TrsyTrdReqLeg2AverageRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 9
+          multipleOf: 1.0E-9
+          minimum: -9999.999999999
+          maximum: 9999.999999999
+          example: 0
+          title: Transaction Rate
+          description: Rate of Foreign Exchange Transaction
+      title: Treasury Trade Request Total Amounts (for update)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType:
+      type: object
+      properties:
+        TrsyTrdRecActHistUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Generic OID for TPI, description: Generic OID for SAP Trading Platform Integration}
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        TrsyTrdReqActHistEntrDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changing Time, description: Time of Change}
+        TrsyTrdReqActHistActionCode: {type: string, maxLength: 1, title: Action History of TR, description: Action for Action History of Trade Request}
+        TrsyTrdReqActHistActnCodeName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        TrsyTrdReqActHistLastChangedBy: {type: string, maxLength: 12, title: Last Changed By, description: Employee ID}
+        ChangedByName: {type: string, maxLength: 80, title: Full Name, description: Full Name of Person}
+        TrsyTrdReqActHistVersion:
+          anyOf:
+          - {type: integer}
+          - {type: string}
+          format: int64
+          example: '42'
+          title: Version
+          description: Version Number
+        _TradeRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+      title: Treasury Trade Request Action History
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType-create:
+      type: object
+      properties:
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        TrsyTrdReqActHistEntrDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changing Time, description: Time of Change}
+        TrsyTrdReqActHistActionCode: {type: string, maxLength: 1, title: Action History of TR, description: Action for Action History of Trade Request}
+        TrsyTrdReqActHistLastChangedBy: {type: string, maxLength: 12, title: Last Changed By, description: Employee ID}
+        TrsyTrdReqActHistVersion:
+          anyOf:
+          - {type: integer}
+          - {type: string}
+          format: int64
+          example: '42'
+          title: Version
+          description: Version Number
+        _TradeRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType-create'}
+      title: Treasury Trade Request Action History (for create)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType-update:
+      type: object
+      properties:
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        TrsyTrdReqActHistEntrDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changing Time, description: Time of Change}
+        TrsyTrdReqActHistActionCode: {type: string, maxLength: 1, title: Action History of TR, description: Action for Action History of Trade Request}
+        TrsyTrdReqActHistLastChangedBy: {type: string, maxLength: 12, title: Last Changed By, description: Employee ID}
+        TrsyTrdReqActHistVersion:
+          anyOf:
+          - {type: integer}
+          - {type: string}
+          format: int64
+          example: '42'
+          title: Version
+          description: Version Number
+      title: Treasury Trade Request Action History (for update)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType:
+      type: object
+      properties:
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        TrsyTrdReqInstrumentGroup: {type: string, maxLength: 3, title: Instrument Group, description: Trade Request Instrument Group}
+        TreasuryTradeRequestStatus: {type: string, maxLength: 1, title: Trade Req. Status, description: Trade Request Status}
+        TreasuryTradeRequestStatusName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        TreasuryTradeRequestCategory: {type: string, maxLength: 1, title: Trade Request Cat., description: Trade Request Category}
+        TrsyTradeRequestCategoryName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        TrsyTrdReqInstrumentCategory: {type: string, maxLength: 4, title: Instrument Cat., description: Trade Request Instrument Category}
+        CmmdtyHdgFXHdgReqInstrCatText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        HedgingArea: {type: string, maxLength: 6, title: Hedging Area}
+        HedgeRequestIdentifier: {type: string, maxLength: 13, title: Hedge Request ID}
+        TrsyTradeReqCancellationReason: {type: string, maxLength: 2, title: Cancel Reason, description: 'Trade Request: Cancel Reason'}
+        TrsyTradeReqCanclnRsnName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        TreasuryTradeRequestNote: {type: string, title: TradeRequest Comment, description: Trade Request Comment}
+        TrsyTradeRequestDescription: {type: string, maxLength: 50, title: TReq Description, description: Trade Request Description}
+        TrsyTrdReqRefObjectCategory: {type: string, maxLength: 8, title: Object Category, description: Referencable Object Category}
+        TrsyTrdReqRefObjectIdentifier: {type: string, maxLength: 40, title: Object Ref., description: Object Reference}
+        ForeignExchangeValueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date}
+        TrsyTrdReqRequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Traded Amount
+        TrsyTradeRequestTradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTrdReqTradedCurrencyName: {type: string, maxLength: 40, title: Description}
+        TrsyTrdRequestOppositeCurrency: {type: string, maxLength: 3, title: Following Crcy, description: Following Currency}
+        TrsyTrdReqOppositeCurrencyName: {type: string, maxLength: 40, title: Description}
+        TreasuryFXLeadingCurrency: {type: string, maxLength: 3, title: Leading Currency}
+        TreasuryFXLeadingCurrencyName: {type: string, maxLength: 40, title: Description}
+        TreasuryFXFollowingCurrency: {type: string, maxLength: 3, title: Following Crcy, description: Following Currency}
+        TrsyFXFollowingCurrencyName: {type: string, maxLength: 40, title: Description}
+        TrsyTradedAmountBuySellCode: {type: string, maxLength: 1, title: Buy/Sell, description: Buy/Sell Indicator}
+        TrsyTrddAmountBuySellCodeName: {type: string, maxLength: 60, title: FX Trading Acty Name, description: Names for foreign exchange trading activities}
+        FinTransFixingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Fixing Date}
+        ForeignExchangeFixingReference: {type: string, maxLength: 30, title: Fixing Reference ID}
+        CashSettlementCurrency: {type: string, maxLength: 3, title: NDF Settlement Currency}
+        CashSettlementCurrencyName: {type: string, maxLength: 40, title: Description}
+        FXLeg2ValueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date}
+        FXLeg2TradedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Traded Amount
+        FXLeg2TradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        FXLeg2TradedCurrencyName: {type: string, maxLength: 40, title: Description}
+        FXSwapLeg2FixingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Fixing Date}
+        FXSwapLeg2FixingReference: {type: string, maxLength: 30, title: Fixing Reference ID}
+        FXSwapLeg2CashSettleCurrency: {type: string, maxLength: 3, title: NDF Settlement Currency}
+        FXSwapLeg2CashSettleCrcyName: {type: string, maxLength: 40, title: Description}
+        TrsyTradeReqInvestBorrow: {type: string, maxLength: 6, title: Invest/Borrow, description: Invest or Borrow}
+        TrsyTradeReqInterestRateStruc: {type: string, maxLength: 1, title: Interest Rate Str., description: Interest Rate Structure}
+        NominalAmountInNominalCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Nominal Amount
+        NominalCurrency: {type: string, maxLength: 3, title: Nominal Currency}
+        TrsyTradeReqMinStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Earliest Term Start, description: Earliest Term Start Date}
+        TrsyTradeReqMaxStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Latest Term Start, description: Latest Term Start Date}
+        TrsyTradeReqMinEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Earliest Term End, description: Earliest Term End Date}
+        TrsyTradeReqMaxEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Latest Term End, description: Latest Term End Date}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.SAP__Message'}
+        _ActionHistory:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType'}
+        _AdditionalAttributes: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType'}
+        _FinancialTransaction:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType'}
+        _TotalAmount: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType'}
+      title: Treasury Trade Request
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType-create:
+      type: object
+      properties:
+        TrsyTrdReqInstrumentGroup: {type: string, maxLength: 3, title: Instrument Group, description: Trade Request Instrument Group}
+        TreasuryTradeRequestStatus: {type: string, maxLength: 1, title: Trade Req. Status, description: Trade Request Status}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        TrsyTrdReqInstrumentCategory: {type: string, maxLength: 4, title: Instrument Cat., description: Trade Request Instrument Category}
+        HedgingArea: {type: string, maxLength: 6, title: Hedging Area}
+        HedgeRequestIdentifier: {type: string, maxLength: 13, title: Hedge Request ID}
+        TrsyTradeReqCancellationReason: {type: string, maxLength: 2, title: Cancel Reason, description: 'Trade Request: Cancel Reason'}
+        TreasuryTradeRequestNote: {type: string, title: TradeRequest Comment, description: Trade Request Comment}
+        TrsyTradeRequestDescription: {type: string, maxLength: 50, title: TReq Description, description: Trade Request Description}
+        TrsyTrdReqRefObjectCategory: {type: string, maxLength: 8, title: Object Category, description: Referencable Object Category}
+        TrsyTrdReqRefObjectIdentifier: {type: string, maxLength: 40, title: Object Ref., description: Object Reference}
+        ForeignExchangeValueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date}
+        TrsyTrdReqRequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Traded Amount
+        TrsyTradeRequestTradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTrdRequestOppositeCurrency: {type: string, maxLength: 3, title: Following Crcy, description: Following Currency}
+        TrsyTradedAmountBuySellCode: {type: string, maxLength: 1, title: Buy/Sell, description: Buy/Sell Indicator}
+        FinTransFixingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Fixing Date}
+        ForeignExchangeFixingReference: {type: string, maxLength: 30, title: Fixing Reference ID}
+        CashSettlementCurrency: {type: string, maxLength: 3, title: NDF Settlement Currency}
+        FXLeg2ValueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date}
+        FXLeg2TradedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Traded Amount
+        FXLeg2TradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        FXSwapLeg2FixingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Fixing Date}
+        FXSwapLeg2FixingReference: {type: string, maxLength: 30, title: Fixing Reference ID}
+        FXSwapLeg2CashSettleCurrency: {type: string, maxLength: 3, title: NDF Settlement Currency}
+        TrsyTradeReqInvestBorrow: {type: string, maxLength: 6, title: Invest/Borrow, description: Invest or Borrow}
+        TrsyTradeReqInterestRateStruc: {type: string, maxLength: 1, title: Interest Rate Str., description: Interest Rate Structure}
+        NominalAmountInNominalCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Nominal Amount
+        NominalCurrency: {type: string, maxLength: 3, title: Nominal Currency}
+        TrsyTradeReqMinStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Earliest Term Start, description: Earliest Term Start Date}
+        TrsyTradeReqMaxStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Latest Term Start, description: Latest Term Start Date}
+        TrsyTradeReqMinEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Earliest Term End, description: Earliest Term End Date}
+        TrsyTradeReqMaxEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Latest Term End, description: Latest Term End Date}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.SAP__Message-create'}
+        _ActionHistory:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdRequestActionHistoryType-create'}
+        _AdditionalAttributes: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqAddlAttributesType-create'}
+        _FinancialTransaction:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType-create'}
+        _TotalAmount: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTradeRequestTotalAmountsType-create'}
+      title: Treasury Trade Request (for create)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType-update:
+      type: object
+      properties:
+        TrsyTrdReqInstrumentGroup: {type: string, maxLength: 3, title: Instrument Group, description: Trade Request Instrument Group}
+        TreasuryTradeRequestStatus: {type: string, maxLength: 1, title: Trade Req. Status, description: Trade Request Status}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        TrsyTrdReqInstrumentCategory: {type: string, maxLength: 4, title: Instrument Cat., description: Trade Request Instrument Category}
+        HedgingArea: {type: string, maxLength: 6, title: Hedging Area}
+        HedgeRequestIdentifier: {type: string, maxLength: 13, title: Hedge Request ID}
+        TrsyTradeReqCancellationReason: {type: string, maxLength: 2, title: Cancel Reason, description: 'Trade Request: Cancel Reason'}
+        TreasuryTradeRequestNote: {type: string, title: TradeRequest Comment, description: Trade Request Comment}
+        TrsyTradeRequestDescription: {type: string, maxLength: 50, title: TReq Description, description: Trade Request Description}
+        TrsyTrdReqRefObjectCategory: {type: string, maxLength: 8, title: Object Category, description: Referencable Object Category}
+        TrsyTrdReqRefObjectIdentifier: {type: string, maxLength: 40, title: Object Ref., description: Object Reference}
+        ForeignExchangeValueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date}
+        TrsyTrdReqRequestedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Traded Amount
+        TrsyTradeRequestTradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        TrsyTrdRequestOppositeCurrency: {type: string, maxLength: 3, title: Following Crcy, description: Following Currency}
+        TrsyTradedAmountBuySellCode: {type: string, maxLength: 1, title: Buy/Sell, description: Buy/Sell Indicator}
+        FinTransFixingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Fixing Date}
+        ForeignExchangeFixingReference: {type: string, maxLength: 30, title: Fixing Reference ID}
+        CashSettlementCurrency: {type: string, maxLength: 3, title: NDF Settlement Currency}
+        FXLeg2ValueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date}
+        FXLeg2TradedAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Traded Amount
+        FXLeg2TradedCurrency: {type: string, maxLength: 3, title: Traded Currency}
+        FXSwapLeg2FixingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Fixing Date}
+        FXSwapLeg2FixingReference: {type: string, maxLength: 30, title: Fixing Reference ID}
+        FXSwapLeg2CashSettleCurrency: {type: string, maxLength: 3, title: NDF Settlement Currency}
+        TrsyTradeReqInvestBorrow: {type: string, maxLength: 6, title: Invest/Borrow, description: Invest or Borrow}
+        TrsyTradeReqInterestRateStruc: {type: string, maxLength: 1, title: Interest Rate Str., description: Interest Rate Structure}
+        NominalAmountInNominalCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Nominal Amount
+        NominalCurrency: {type: string, maxLength: 3, title: Nominal Currency}
+        TrsyTradeReqMinStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Earliest Term Start, description: Earliest Term Start Date}
+        TrsyTradeReqMaxStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Latest Term Start, description: Latest Term Start Date}
+        TrsyTradeReqMinEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Earliest Term End, description: Earliest Term End Date}
+        TrsyTradeReqMaxEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Latest Term End, description: Latest Term End Date}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.SAP__Message-update'}
+      title: Treasury Trade Request (for update)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType:
+      type: object
+      properties:
+        TreasuryExposureFlowUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Globally Unique Identifier}
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        FinTransactionCompanyCode: {type: string, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        FinTransactionDealIdentifier: {type: string, maxLength: 13, title: Transaction, description: Financial Transaction}
+        FinancialInstrumentStatus: {type: string, maxLength: 1, title: Active Status, description: Active Status of Transaction or Activity}
+        FinancialInstrumentStatusName: {type: string, maxLength: 60, title: Active Status Name, description: Name of Active Status}
+        FinancialInstrumentCategory: {type: string, maxLength: 4, title: Instrument Cat., description: Trade Request Instrument Category}
+        CmmdtyHdgFXHdgReqInstrCatText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        FinancialTransactionAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount
+        TradedCurrency: {type: string, maxLength: 3, title: Risk Currency}
+        TradedCurrencyName: {type: string, maxLength: 40, title: Description}
+        FinancialTransactionLeg: {type: string, maxLength: 1}
+        TrsyFinTransactionBuySellCode: {type: string, maxLength: 1}
+        TrsyFinTransBuySellCodeName: {type: string, maxLength: 60, title: FX Trading Acty Name, description: Names for foreign exchange trading activities}
+        OptionPutCallCode: {type: string, maxLength: 1, title: Put/Call, description: Put/Call Indicator}
+        OptionPutCallCodeName: {type: string, maxLength: 60, title: Put/Call Ind. Name, description: Options Put/Call Indicator Text}
+        _TradeRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType'}
+      title: Trsy Trade Request Financial Transaction
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType-create:
+      type: object
+      properties:
+        TreasuryTradeRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Trade Request GUID}
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        FinTransactionCompanyCode: {type: string, maxLength: 4, title: Company Code}
+        FinTransactionDealIdentifier: {type: string, maxLength: 13, title: Transaction, description: Financial Transaction}
+        FinancialInstrumentStatus: {type: string, maxLength: 1, title: Active Status, description: Active Status of Transaction or Activity}
+        FinancialTransactionAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount
+        TradedCurrency: {type: string, maxLength: 3, title: Risk Currency}
+        FinancialTransactionLeg: {type: string, maxLength: 1}
+        TrsyFinTransactionBuySellCode: {type: string, maxLength: 1}
+        OptionPutCallCode: {type: string, maxLength: 1, title: Put/Call, description: Put/Call Indicator}
+        _TradeRequest: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TreasuryTradeRequestType-create'}
+      title: Trsy Trade Request Financial Transaction (for create)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.TrsyTrdReqFinancialTransactionType-update:
+      type: object
+      properties:
+        TreasuryTradeRequest: {type: string, maxLength: 20, title: Trade Request ID}
+        FinTransactionCompanyCode: {type: string, maxLength: 4, title: Company Code}
+        FinTransactionDealIdentifier: {type: string, maxLength: 13, title: Transaction, description: Financial Transaction}
+        FinancialInstrumentStatus: {type: string, maxLength: 1, title: Active Status, description: Active Status of Transaction or Activity}
+        FinancialTransactionAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount
+        TradedCurrency: {type: string, maxLength: 3, title: Risk Currency}
+        FinancialTransactionLeg: {type: string, maxLength: 1}
+        TrsyFinTransactionBuySellCode: {type: string, maxLength: 1}
+        OptionPutCallCode: {type: string, maxLength: 1, title: Put/Call, description: Put/Call Indicator}
+      title: Trsy Trade Request Financial Transaction (for update)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_treasurytraderequest.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,412 @@
+swagger: '2.0'
+info: {title: Marketing Recommendation Cache, version: '1.0', description: 'This service is hosted on SAP Cloud Platform and enables a client system to retrieve recommendations from the SAP Marketing Cloud. No authorization is required to access this service. However, a security string must be passed with every request for validation. Security string can be obtained from the Recommendation Scenarios app in SAP Marketing Cloud.'}
+securityDefinitions:
+  BasicAuth: {type: basic}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/viewer/0f9408e4921e4ba3bb4a7a1f75f837a7/latest/en-US/b208d7b6452440039e2c63cb9a97311b.html'}
+x-sap-api-type: ODATA
+x-sap-shortText: Retrieve recommendations from SAP Marketing Cloud using this synchronous outbound service.
+x-sap-api-deprecated: 'No'
+schemes: [https]
+x-servers:
+- url: https://{RecommendationScenarioURL}/api/API_MKT_RECOMMENDATION_SRV
+  description: Marketing Recommendation OData endpoints
+  templates:
+    RecommendationScenarioURL: {description: 'The Recommendation Scenario URL for a given recommendation scenario, can be obtained through the Recommendation Scenarios application.'}
+security: []
+consumes: [application/json]
+produces: [application/json]
+definitions:
+  odata.error:
+    type: object
+    required: [error]
+    properties:
+      error: {$ref: '#/definitions/odata.error.main'}
+  odata.error.main:
+    type: object
+    required: [code, message]
+    properties:
+      code: {type: string}
+      message: {$ref: '#/definitions/odata.error.message'}
+  odata.error.message:
+    type: object
+    required: [lang, value]
+    properties:
+      lang: {type: string}
+      value: {type: string}
+  API_MKT_RECOMMENDATION_SRV.OfferContent:
+    type: object
+    properties:
+      MarketingOffer: {type: string}
+      MarketingOfferContent: {type: string}
+      OfferContentType: {type: string}
+      OfferContentTypeName: {type: string}
+      CommunicationMedium: {type: string}
+      CommunicationMediumName: {type: string}
+      LanguageISOCode: {type: string}
+      MarketingArea: {type: string}
+      OfferContentPosition: {type: string}
+      OfferContentSourceURL: {type: string}
+      OfferContentSourceURLDesc: {type: string}
+      OfferContentTargetURL: {type: string}
+      OfferContentTargetURLDesc: {type: string}
+      CouponUUID: {type: string}
+      ExternalOffers: {type: string}
+    title: Offer Content
+  API_MKT_RECOMMENDATION_SRV.Product:
+    type: object
+    properties:
+      ProductId: {type: string}
+      ProductDescription: {type: string}
+      ProductName: {type: string}
+      ProductTargetUrl: {type: string}
+      ProductImageUrl: {type: string}
+    title: Product
+  API_MKT_RECOMMENDATION_SRV.Recommendation:
+    type: object
+    properties:
+      ResultObjectId: {type: string}
+      ResultObjectType: {type: string}
+      ResultObjectScore: {type: number, format: double, example: 3.14}
+    title: Recommendation
+paths:
+  /GetOfferRecommendations:
+    get:
+      summary: Get offer recommendations.
+      description: This function import returns offer recommendations with content from either SAP Cloud Platform (cached recommendations) or SAP Marketing Cloud.
+      tags: [Service Operations]
+      parameters:
+      - name: _L54AD1F204_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Encrypted key information.
+          Example: c2NlbmFyaW89UkVDTyZ0ZW5hbnQ9W01ZLU1LVC1URU5BTlRdLnM0aGFuYS5vbmRlbWFuZC5jb20mcmVjb19zY2VuYXJpbz1TQVBfVE9QX1NFTExFUl9IT01FX1BBR0U=
+      - name: _K13_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Secret key version.
+          Example: 1
+      - name: _K14_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Generated HMAC string from the key information.
+          Example: 9fd60e90b810e9c24fbabd44d2158d564333b4a5f13fc597b343c5bdafc50ea4
+      - name: _V_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Version of the validation.
+          Example: 2
+      responses:
+        '200':
+          description: Success
+          schema:
+            title: Result
+            type: object
+            properties:
+              d:
+                title: Related Collection(API_MKT_RECOMMENDATION_SRV.OfferContent)
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/definitions/API_MKT_RECOMMENDATION_SRV.OfferContent'}
+        default: {$ref: '#/responses/error'}
+  /GetProducts:
+    get:
+      summary: Get product master data.
+      description: This function import returns product master data from either SAP Cloud Platform (cached products) or SAP Marketing Cloud.
+      tags: [Service Operations]
+      parameters:
+      - name: ProductOrigin
+        in: query
+        required: true
+        type: string
+        description: |-
+          The product type (origin) as defined in SAP Marketing Cloud.
+          Example: SAP_COMMERCE_PRODUCT
+        maxLength: 50
+      - name: ProductIds
+        in: query
+        required: true
+        type: string
+        description: |-
+          The comma-separated product IDs to be passed to the recommendation scenario.
+          Example: PRODUCT1,PRODUCT2
+        maxLength: 2000
+      - name: Language
+        in: query
+        required: true
+        type: string
+        description: |-
+          The Language of the master data.
+          Example: EN
+        maxLength: 2
+      - name: _L54AD1F204_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Encrypted key information.
+          Example: c2NlbmFyaW89UkVDTyZ0ZW5hbnQ9W01ZLU1LVC1URU5BTlRdLnM0aGFuYS5vbmRlbWFuZC5jb20mcmVjb19zY2VuYXJpbz1TQVBfVE9QX1NFTExFUl9IT01FX1BBR0U=
+      - name: _K13_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Secret key version.
+          Example: 1
+      - name: _K14_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Generated HMAC string from the key information.
+          Example: 9fd60e90b810e9c24fbabd44d2158d564333b4a5f13fc597b343c5bdafc50ea4
+      - name: _V_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Version of the validation.
+          Example: 2
+      responses:
+        '200':
+          description: Success
+          schema:
+            title: Result
+            type: object
+            properties:
+              d:
+                title: Related Collection(API_MKT_RECOMMENDATION_SRV.Product)
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/definitions/API_MKT_RECOMMENDATION_SRV.Product'}
+        default: {$ref: '#/responses/error'}
+  /GetRecommendations:
+    get:
+      summary: Get recommendations based on the recommendation scenario.
+      description: This function import returns recommendations from either the SAP Cloud Platform (cached recommendations) or the SAP Marketing Cloud. Depending on the Recommendation Scenario, the function import can either return product or offer (offer content GUID and score) recommendations. Each call to this service results in an impression being recorded for the scenario.
+      tags: [Service Operations]
+      parameters:
+      - name: _L54AD1F204_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Encrypted key information.
+          Example: c2NlbmFyaW89UkVDTyZ0ZW5hbnQ9W01ZLU1LVC1URU5BTlRdLnM0aGFuYS5vbmRlbWFuZC5jb20mcmVjb19zY2VuYXJpbz1TQVBfVE9QX1NFTExFUl9IT01FX1BBR0U=
+      - name: _K13_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Secret key version.
+          Example: 1
+      - name: _K14_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Generated HMAC string from the key information.
+          Example: 9fd60e90b810e9c24fbabd44d2158d564333b4a5f13fc597b343c5bdafc50ea4
+      - name: _V_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Version of the validation.
+          Example: 2
+      responses:
+        '200':
+          description: Success
+          schema:
+            title: Result
+            type: object
+            properties:
+              d:
+                title: Related Collection(API_MKT_RECOMMENDATION_SRV.Recommendation)
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/definitions/API_MKT_RECOMMENDATION_SRV.Recommendation'}
+        default: {$ref: '#/responses/error'}
+  /SendProductClickThrough:
+    get:
+      summary: Posts interactions that occur between consumers and the products.
+      description: This function import posts interactions that occur between consumers and the products that are recommended.
+      tags: [Service Operations]
+      parameters:
+      - name: ItemId
+        in: query
+        required: true
+        type: string
+        description: |-
+          The comma-separated item IDs to be passed to the recommendation scenario.
+          Example: item1,item2
+        maxLength: 50
+      - name: ItemType
+        in: query
+        required: true
+        type: string
+        description: |-
+          The item type as defined in SAP Marketing Cloud.
+          Example: SAP_PRODUCT
+        maxLength: 30
+      - name: CommunicationMedium
+        in: query
+        required: true
+        type: string
+        description: |-
+          The Communication Medium configured for the recommendation scenario in SAP Marketing Cloud.
+          Example: EMAIL
+        maxLength: 20
+      - name: SourceObjectId
+        in: query
+        required: true
+        type: string
+        description: |-
+          The ID of the object that triggered the interaction. For example, a session or sales order ID.
+          Example: SL12345678
+        maxLength: 50
+      - name: SourceObjectType
+        in: query
+        required: true
+        type: string
+        description: |-
+          A custom defined string that describes the type of object passed as the SourceObjectId.
+          Example: SALE
+        maxLength: 30
+      - name: _L54AD1F204_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Encrypted key information.
+          Example: c2NlbmFyaW89UkVDTyZ0ZW5hbnQ9W01ZLU1LVC1URU5BTlRdLnM0aGFuYS5vbmRlbWFuZC5jb20mcmVjb19zY2VuYXJpbz1TQVBfVE9QX1NFTExFUl9IT01FX1BBR0U=
+      - name: _K13_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Secret key version.
+          Example: 1
+      - name: _K14_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Generated HMAC string from the key information.
+          Example: 9fd60e90b810e9c24fbabd44d2158d564333b4a5f13fc597b343c5bdafc50ea4
+      - name: _V_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Version of the validation.
+          Example: 2
+      responses:
+        '200':
+          description: Success
+          schema:
+            title: Result
+            type: object
+            properties:
+              d: {type: boolean}
+        default: {$ref: '#/responses/error'}
+  /SendOfferClickThrough:
+    get:
+      summary: Posts interactions that occur between consumers and the offers.
+      description: This function import posts interactions that occur between consumers and the offers that are recommended.
+      tags: [Service Operations]
+      parameters:
+      - name: MarketingOffer
+        in: query
+        required: true
+        type: string
+        description: |-
+          The comma-separated offer IDs to be passed to the recommendation scenario.
+          Example: 101,102,103
+        maxLength: 10
+      - name: MarketingOfferContent
+        in: query
+        required: true
+        type: string
+        description: |-
+          The Marketing Offer Content ID.
+          Example: 00001
+        maxLength: 5
+      - name: CommunicationMedium
+        in: query
+        required: true
+        type: string
+        description: |-
+          The Communication Medium configured for the recommendation scenario in SAP Marketing Cloud.
+          Example: EMAIL
+        maxLength: 20
+      - name: SourceObjectId
+        in: query
+        required: true
+        type: string
+        description: |-
+          The ID of the object that triggered the interaction. For example, a session or sales order ID.
+          Example: SL12345678
+        maxLength: 50
+      - name: SourceObjectType
+        in: query
+        required: true
+        type: string
+        description: |-
+          A custom defined string that describes the type of object passed as the SourceObjectId.
+          Example: SALE
+        maxLength: 30
+      - name: _L54AD1F204_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Encrypted key information.
+          Example: c2NlbmFyaW89UkVDTyZ0ZW5hbnQ9W01ZLU1LVC1URU5BTlRdLnM0aGFuYS5vbmRlbWFuZC5jb20mcmVjb19zY2VuYXJpbz1TQVBfVE9QX1NFTExFUl9IT01FX1BBR0U=
+      - name: _K13_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Secret key version.
+          Example: 1
+      - name: _K14_
+        in: query
+        required: true
+        type: string
+        description: |-
+          Generated HMAC string from the key information.
+          Example: 9fd60e90b810e9c24fbabd44d2158d564333b4a5f13fc597b343c5bdafc50ea4
+      - name: _V_
+        in: query
+        required: true
+        type: integer
+        description: |-
+          Version of the validation.
+          Example: 2
+      responses:
+        '200':
+          description: Success
+          schema:
+            title: Result
+            type: object
+            properties:
+              d: {type: boolean}
+        default: {$ref: '#/responses/error'}
+responses:
+  error:
+    description: Error
+    schema: {$ref: '#/definitions/odata.error'}

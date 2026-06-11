@@ -1,0 +1,234 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Import Messages', version: 1.0.0, description: This service can be used by all API services whose imports are processed via the staging area. Use it to read the specific messages that are triggered in the staging area when you call other API services. This service returns the notifications that are also output in the Import Monitor app.}
+x-sap-api-type: ODATA
+x-sap-shortText: Read messages output for a specific data import using the import header ID
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Master Data Integration (SAP_COM_0003), format: plain}
+  - {text: Marketing - Business Data Integration (SAP_COM_0004), format: plain}
+  - {text: Marketing - Interaction Integration (SAP_COM_0206), format: plain}
+  - {text: Marketing - Interaction Contact Integration (SAP_COM_0207), format: plain}
+  - {text: Marketing - CDC Integration (SAP_COM_0264), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 " Link To BP ")', format: markdown}
+  - {text: '[Load Social Media Data for SAP Marketing Cloud (11G)](https://me.sap.com/processnavigator/SolP/11G " Link To BP ")', format: markdown}
+  - {text: '[File Based Data Load for SAP Marketing Cloud (14F)](https://me.sap.com/processnavigator/SolP/14F " Link To BP ")', format: markdown}
+  - {text: '[SAP Marketing Cloud Integration with SAP Cloud for Customer (1J9)](https://me.sap.com/processnavigator/SolP/1J9 " Link To BP ")', format: markdown}
+  - {text: '[Marketing Planning (JC5)](https://me.sap.com/processnavigator/SolP/JC5 " Link To BP ")', format: markdown}
+  - {text: '[Offer and Coupon Management in Marketing (1HQ)](https://me.sap.com/processnavigator/SolP/1HQ " Link To BP ")', format: markdown}
+  - {text: '[Product Recommendation (JC3)](https://me.sap.com/processnavigator/SolP/JC3 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_IMPORT_MONITORING_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: ImportHeaders}
+- {name: ImportAggregatedMessages}
+paths:
+  /ImportHeaders(guid'{ImportHeaderUUID}')/HeaderToMessage:
+    parameters:
+    - name: ImportHeaderUUID
+      in: path
+      required: true
+      description: Import Hdr UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related HeaderToMessage
+      tags: [ImportHeaders, ImportAggregatedMessages]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ImportAggregatedMessageUUID, ImportAggregatedMessageUUID desc, ImportHeaderUUID, ImportHeaderUUID desc, SystemMessageText, SystemMessageText desc, SystemMessageType, SystemMessageType desc, SystemMessageClass, SystemMessageClass desc, SystemMessageNumber, SystemMessageNumber desc, SystemMessageCount, SystemMessageCount desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ImportAggregatedMessageUUID, ImportHeaderUUID, SystemMessageText, SystemMessageType, SystemMessageClass, SystemMessageNumber, SystemMessageCount]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ImportAggregatedMessage
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_IMPORT_MONITORING_SRV.ImportAggregatedMessage'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ImportHeaders HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_IMPORT_MONITORING_SRV.ImportHeader:
+      type: object
+      properties:
+        ImportHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Import Hdr UUID}
+        UTCDateTime: {type: string, nullable: true, format: decimal, x-sap-precision: 27, x-sap-scale: 7, multipleOf: 1.0E-7, example: '0', title: Import Hdr DT}
+        Status: {type: string, nullable: true, maxLength: 1, title: Imp Hdr Status}
+        StatusName: {type: string, nullable: true, maxLength: 30, title: Imp Hdr St Name}
+        ExternalReference: {type: string, nullable: true, maxLength: 32, title: Imp Hd Ref Me}
+        FileName: {type: string, nullable: true, maxLength: 255, title: Imp Hdr File N}
+        HasStagingArea: {type: string, nullable: true, maxLength: 1, title: Imp Hdr St Area}
+        CreationUTCDateTime: {type: string, nullable: true, format: decimal, x-sap-precision: 27, x-sap-scale: 7, multipleOf: 1.0E-7, example: '0', title: Imp Hdr Cr DT}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Imp Hdr Cr Ur}
+        LastChangedUTCDateTime: {type: string, nullable: true, format: decimal, x-sap-precision: 27, x-sap-scale: 7, multipleOf: 1.0E-7, example: '0', title: Imp Hdr LC DT}
+        LastChangedUser: {type: string, nullable: true, maxLength: 12, title: Imp Hdr LC Ur}
+        ServiceName: {type: string, nullable: true, maxLength: 30, title: Imp Hdr Service}
+        RecordCount: {type: integer, nullable: true, format: int16, title: Imp Hdr Records}
+        SynchronousImportIsForced: {type: string, nullable: true, maxLength: 1, title: Sync Imp Forced}
+        HeaderToMessage:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_IMPORT_MONITORING_SRV.ImportAggregatedMessage'}
+      title: ImportHeader
+    API_MKT_IMPORT_MONITORING_SRV.ImportHeader-create:
+      type: object
+      properties:
+        HeaderToMessage:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_IMPORT_MONITORING_SRV.ImportAggregatedMessage-create'}
+      title: ImportHeader (for create)
+    API_MKT_IMPORT_MONITORING_SRV.ImportHeader-update: {type: object, title: ImportHeader (for update)}
+    API_MKT_IMPORT_MONITORING_SRV.ImportAggregatedMessage:
+      type: object
+      properties:
+        ImportAggregatedMessageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Sg A S UID}
+        ImportHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Sg Ar Ip Hr UID}
+        SystemMessageText: {type: string, nullable: true, maxLength: 80, title: Sg Ar Sy Mg Txt}
+        SystemMessageType: {type: string, nullable: true, maxLength: 1, title: Sg Ar Sy Mg Typ}
+        SystemMessageClass: {type: string, nullable: true, maxLength: 20, title: Sg Ar Sy Mg Cl}
+        SystemMessageNumber: {type: string, nullable: true, maxLength: 3, title: Sg Ar Sy Mg Nr}
+        SystemMessageCount: {type: integer, nullable: true, format: int16, title: Nr Sg Ar Sy Msg}
+      title: ImportAggregatedMessage
+    API_MKT_IMPORT_MONITORING_SRV.ImportAggregatedMessage-create: {type: object, title: ImportAggregatedMessage (for create)}
+    API_MKT_IMPORT_MONITORING_SRV.ImportAggregatedMessage-update: {type: object, title: ImportAggregatedMessage (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

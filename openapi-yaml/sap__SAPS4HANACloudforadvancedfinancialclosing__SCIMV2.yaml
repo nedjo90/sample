@@ -1,0 +1,1657 @@
+openapi: 3.0.2
+info: {title: System for Cross Domain Identity Management, description: SAP Advanced Financial Closing provides a public API exposing the SCIM V2 protocol for external consumption. The System for Cross-domain Identity Management (SCIM) protocol is a proposed standard according to the Request For Comments (RFC) 7664 and 7643. The specification is an HTTP-based protocol that makes managing identities in multi-domain scenarios easier to support via a standardized service., version: 2.0.0}
+x-sap-shortText: Manage users, user groups, and user roles through a dedicated API.
+servers:
+- {url: /api/scim/v2}
+tags:
+- {name: Groups}
+- {name: Me}
+- {name: Resource Types}
+- {name: Roles}
+- {name: Schemas}
+- {name: Service Provider Config}
+- {name: Users}
+paths:
+  /Groups:
+    get:
+      summary: Retrieves a list of groups.
+      tags: [Groups]
+      parameters:
+      - name: filter
+        in: query
+        required: false
+        description: Clients MAY request a subset of resources by specifying the "filter" query parameter containing a filter expression.  When specified, only those resources matching the filter expression SHALL be returned.
+        schema: {type: string}
+      - name: sortBy
+        in: query
+        required: false
+        description: The "sortBy" parameter specifies the attribute whose value SHALL be used to order the returned responses
+        schema: {type: string}
+      - name: sortOrder
+        in: query
+        required: false
+        description: The order in which the "sortBy" parameter is applied. Allowed values are "ascending" and "descending"
+        schema: {type: string}
+      - name: startIndex
+        in: query
+        required: false
+        description: The 1-based index of the first query result. A value less than 1 SHALL be interpreted as 1.
+        schema: {type: string}
+      - name: count
+        in: query
+        required: false
+        description: Non-negative integer. Specifies the desired maximum number of query results per page e.g. 10
+        schema: {type: string}
+      - name: attributes
+        in: query
+        required: false
+        description: A multi-valued list of strings indicating the names of resource attributes to return in the response, overriding the set of attributes that would be returned by default
+        schema: {type: string}
+      - name: excludedAttributes
+        in: query
+        required: false
+        description: A multi-valued list of strings indicating the names of resource attributes to be removed from the default set of attributes to return.
+        schema: {type: string}
+      responses:
+        '200':
+          description: Retrieved groups
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                title: Collection of Groups
+                properties:
+                  schemas:
+                    type: array
+                    items: {type: string}
+                  totalResults: {type: number}
+                  itemsPerPage: {type: number}
+                  startIndex: {type: number}
+                  Resources:
+                    type: array
+                    items: {$ref: '#/components/schemas/SCIMV2Service.Groups'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a list of groups based on the provided filter criteria.
+    post:
+      summary: Creates a single group.
+      tags: [Groups]
+      requestBody:
+        description: New group
+        required: true
+        content:
+          application/scim+json:
+            schema: {$ref: '#/components/schemas/SCIMV2Service.Groups-create'}
+      responses:
+        '201':
+          description: Created group
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.Groups'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to create a single group based on the provided id and data.
+  /Groups/{id}:
+    parameters:
+    - description: 'key: id'
+      in: path
+      name: id
+      required: true
+      schema: {type: string}
+    get:
+      summary: Retrieves a single group.
+      tags: [Groups]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved group
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.Groups'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a single group based on the provided id.
+    delete:
+      summary: Deletes a single group.
+      tags: [Groups]
+      responses:
+        '204': {description: Success}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to delete a single group based on the provided id.
+    put:
+      summary: Changes a single group.
+      tags: [Groups]
+      requestBody:
+        description: New property values
+        required: true
+        content:
+          application/scim+json:
+            schema: {$ref: '#/components/schemas/SCIMV2Service.Groups-update'}
+      responses:
+        '204': {description: Success}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to change a single group based on the provided id and data.
+    patch:
+      summary: Patch a single group.
+      tags: [Groups]
+      requestBody:
+        description: Operation
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              properties:
+                schemas:
+                  type: array
+                  items: {type: string}
+                Operations:
+                  type: array
+                  items:
+                    allOf:
+                    - {$ref: '#/components/schemas/SCIMV2Service.Operation'}
+                    nullable: true
+            examples:
+              add:
+                value:
+                  schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp']
+                  Operations:
+                  - op: add
+                    path: members
+                    value:
+                    - {display: Babs Jensen, value: 2819c223-7f76-453a-919d-413861904646}
+                summary: Add a group member
+              remove:
+                value:
+                  schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp']
+                  Operations:
+                  - {op: remove, path: 'members[value eq "2819c223-7f76-453a-919d-413861904646"]'}
+                summary: Remove a group member
+      responses:
+        '204': {description: Operation}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to patch a single group based on the provided id and change operations.
+  /Me:
+    get:
+      summary: Retrieves me.
+      tags: [Me]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved me
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.Me'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve me.
+  /ResourceTypes:
+    get:
+      summary: Retrieves a list of resource types.
+      tags: [Resource Types]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved resource types
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                title: Collection of ResourceTypes
+                properties:
+                  schemas:
+                    type: array
+                    items: {type: string}
+                  totalResults: {type: number}
+                  itemsPerPage: {type: number}
+                  startIndex: {type: number}
+                  Resources:
+                    type: array
+                    items: {$ref: '#/components/schemas/SCIMV2Service.ResourceTypes'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a list of resource types based on the provided filter criteria.
+  /ResourceTypes/{id}:
+    parameters:
+    - description: 'key: id'
+      in: path
+      name: id
+      required: true
+      schema: {type: string}
+    get:
+      summary: Retrieves a single resource type.
+      tags: [Resource Types]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved resource type
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.ResourceTypes'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a single resource type based on the provided id.
+  /Roles:
+    get:
+      summary: Retrieves a list of roles.
+      tags: [Roles]
+      parameters:
+      - name: filter
+        in: query
+        required: false
+        description: Clients MAY request a subset of resources by specifying the "filter" query parameter containing a filter expression.  When specified, only those resources matching the filter expression SHALL be returned.
+        schema: {type: string}
+      - name: sortBy
+        in: query
+        required: false
+        description: The "sortBy" parameter specifies the attribute whose value SHALL be used to order the returned responses
+        schema: {type: string}
+      - name: sortOrder
+        in: query
+        required: false
+        description: The order in which the "sortBy" parameter is applied. Allowed values are "ascending" and "descending"
+        schema: {type: string}
+      - name: startIndex
+        in: query
+        required: false
+        description: The 1-based index of the first query result. A value less than 1 SHALL be interpreted as 1.
+        schema: {type: string}
+      - name: count
+        in: query
+        required: false
+        description: Non-negative integer. Specifies the desired maximum number of query results per page e.g. 10
+        schema: {type: string}
+      - name: attributes
+        in: query
+        required: false
+        description: A multi-valued list of strings indicating the names of resource attributes to return in the response, overriding the set of attributes that would be returned by default
+        schema: {type: string}
+      - name: excludedAttributes
+        in: query
+        required: false
+        description: A multi-valued list of strings indicating the names of resource attributes to be removed from the default set of attributes to return.
+        schema: {type: string}
+      responses:
+        '200':
+          description: Retrieved roles
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                title: Collection of Roles
+                properties:
+                  schemas:
+                    type: array
+                    items: {type: string}
+                  totalResults: {type: number}
+                  itemsPerPage: {type: number}
+                  startIndex: {type: number}
+                  Resources:
+                    type: array
+                    items: {$ref: '#/components/schemas/SCIMV2Service.Roles'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a list of roles based on the provided filter criteria.
+  /Roles/{id}:
+    parameters:
+    - description: 'key: id'
+      in: path
+      name: id
+      required: true
+      schema: {type: string}
+    get:
+      summary: Retrieves a single role.
+      tags: [Roles]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved role
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.Roles'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a single role based on the provided id.
+    put:
+      summary: Changes a single role.
+      tags: [Roles]
+      requestBody:
+        description: New property values
+        required: true
+        content:
+          application/scim+json:
+            schema: {$ref: '#/components/schemas/SCIMV2Service.Roles-update'}
+      responses:
+        '204': {description: Success}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to change a single role based on the provided id and data.
+    patch:
+      summary: Patch a single role.
+      tags: [Roles]
+      requestBody:
+        description: Operation
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              properties:
+                schemas:
+                  type: array
+                  items: {type: string}
+                Operations:
+                  type: array
+                  items:
+                    allOf:
+                    - {$ref: '#/components/schemas/SCIMV2Service.Operation'}
+                    nullable: true
+            examples:
+              add:
+                value:
+                  schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp']
+                  Operations:
+                  - op: add
+                    path: members
+                    value:
+                    - {display: Babs Jensen, value: 2819c223-7f76-453a-919d-413861904646}
+                summary: Add a role member
+              remove:
+                value:
+                  schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp']
+                  Operations:
+                  - {op: remove, path: 'members[value eq "2819c223-7f76-453a-919d-413861904646"]'}
+                summary: Remove a role member
+      responses:
+        '204': {description: Operation}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to patch a single role based on the provided id and change operations.
+  /Schemas:
+    get:
+      summary: Retrieves a list of schemas.
+      tags: [Schemas]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved schemas
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                title: Collection of Schemas
+                properties:
+                  schemas:
+                    type: array
+                    items: {type: string}
+                  totalResults: {type: number}
+                  itemsPerPage: {type: number}
+                  startIndex: {type: number}
+                  Resources:
+                    type: array
+                    items: {$ref: '#/components/schemas/SCIMV2Service.Schemas'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a list of schemas based on the provided filter criteria.
+  /Schemas/{id}:
+    parameters:
+    - description: 'key: id'
+      in: path
+      name: id
+      required: true
+      schema: {type: string}
+    get:
+      summary: Retrieves a single schema.
+      tags: [Schemas]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved schema
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.Schemas'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a single schema based on the provided id.
+  /ServiceProviderConfig:
+    get:
+      summary: Retrieves service provider config.
+      tags: [Service Provider Config]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved service provider config
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve service provider config based on the provided filter criteria.
+  /Users:
+    get:
+      summary: Retrieves a list of users.
+      tags: [Users]
+      parameters:
+      - name: filter
+        in: query
+        required: false
+        description: Clients MAY request a subset of resources by specifying the "filter" query parameter containing a filter expression.  When specified, only those resources matching the filter expression SHALL be returned.
+        schema: {type: string}
+      - name: sortBy
+        in: query
+        required: false
+        description: The "sortBy" parameter specifies the attribute whose value SHALL be used to order the returned responses
+        schema: {type: string}
+      - name: sortOrder
+        in: query
+        required: false
+        description: The order in which the "sortBy" parameter is applied. Allowed values are "ascending" and "descending"
+        schema: {type: string}
+      - name: startIndex
+        in: query
+        required: false
+        description: The 1-based index of the first query result. A value less than 1 SHALL be interpreted as 1.
+        schema: {type: string}
+      - name: count
+        in: query
+        required: false
+        description: Non-negative integer. Specifies the desired maximum number of query results per page e.g. 10
+        schema: {type: string}
+      - name: attributes
+        in: query
+        required: false
+        description: A multi-valued list of strings indicating the names of resource attributes to return in the response, overriding the set of attributes that would be returned by default
+        schema: {type: string}
+      - name: excludedAttributes
+        in: query
+        required: false
+        description: A multi-valued list of strings indicating the names of resource attributes to be removed from the default set of attributes to return.
+        schema: {type: string}
+      responses:
+        '200':
+          description: Retrieved users
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                title: Collection of Users
+                properties:
+                  schemas:
+                    type: array
+                    items: {type: string}
+                  totalResults: {type: number}
+                  itemsPerPage: {type: number}
+                  startIndex: {type: number}
+                  Resources:
+                    type: array
+                    items: {$ref: '#/components/schemas/SCIMV2Service.Users'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a list of users based on the provided filter criteria.
+    post:
+      summary: Creates a single user.
+      tags: [Users]
+      requestBody:
+        description: New user
+        required: true
+        content:
+          application/scim+json:
+            schema: {$ref: '#/components/schemas/SCIMV2Service.Users-create'}
+      responses:
+        '201':
+          description: Created user
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.Users'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to create a single user based on the provided id and data.
+  /Users/{id}:
+    parameters:
+    - description: 'key: id'
+      in: path
+      name: id
+      required: true
+      schema: {type: string}
+    get:
+      summary: Retrieves a single user.
+      tags: [Users]
+      parameters: []
+      responses:
+        '200':
+          description: Retrieved user
+          content:
+            application/scim+json:
+              schema: {$ref: '#/components/schemas/SCIMV2Service.Users'}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to retrieve a single user based on the provided id.
+    delete:
+      summary: Deletes a single user.
+      tags: [Users]
+      responses:
+        '204': {description: Success}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to delete a single user based on the provided id.
+    put:
+      summary: Changes a single user.
+      tags: [Users]
+      requestBody:
+        description: New property values
+        required: true
+        content:
+          application/scim+json:
+            schema: {$ref: '#/components/schemas/SCIMV2Service.Users-update'}
+      responses:
+        '204': {description: Success}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to change a single user based on the provided id and data.
+    patch:
+      summary: Patch a single user.
+      tags: [Users]
+      requestBody:
+        description: Operation
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              properties:
+                schemas:
+                  type: array
+                  items: {type: string}
+                Operations:
+                  type: array
+                  items:
+                    allOf:
+                    - {$ref: '#/components/schemas/SCIMV2Service.Operation'}
+                    nullable: true
+            examples:
+              add:
+                value:
+                  schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp']
+                  Operations:
+                  - op: add
+                    path: emails
+                    value:
+                    - {value: babs@jensen.org, type: home}
+                summary: Add an email address
+              remove:
+                value:
+                  schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp']
+                  Operations:
+                  - {op: remove, path: 'emails[type eq "work" and value ew "example.com"]'}
+                summary: Remove an email address
+              replace:
+                value:
+                  schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp']
+                  Operations:
+                  - op: replace
+                    emails:
+                    - {value: bjensen@example.com, type: work, primary: true}
+                    - {value: babs@jensen.org, type: home}
+                summary: Replace email addresses
+      responses:
+        '204': {description: Operation}
+        '400': {$ref: '#/components/responses/400'}
+        '401': {$ref: '#/components/responses/401'}
+        '403': {$ref: '#/components/responses/403'}
+        '404': {$ref: '#/components/responses/404'}
+        '409': {$ref: '#/components/responses/409'}
+        '429': {$ref: '#/components/responses/429'}
+        '500': {$ref: '#/components/responses/500'}
+        '501': {$ref: '#/components/responses/501'}
+      description: The operation allows you to patch a single user based on the provided id and change operations.
+components:
+  schemas:
+    SCIMV2Service.Address:
+      title: Address
+      type: object
+      properties:
+        primary: {type: boolean, nullable: true}
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.ContactInformationType'
+            enum: [work, private]
+          nullable: true
+        formatted: {type: string, nullable: true}
+    SCIMV2Service.Address-create:
+      title: Address (for create)
+      type: object
+      properties:
+        primary: {type: boolean, nullable: true}
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.ContactInformationType'
+            enum: [work, private]
+          nullable: true
+        formatted: {type: string, nullable: true}
+    SCIMV2Service.Address-update:
+      title: Address (for update)
+      type: object
+      properties:
+        primary: {type: boolean, nullable: true}
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.ContactInformationType'
+            enum: [work, private]
+          nullable: true
+        formatted: {type: string, nullable: true}
+    SCIMV2Service.ContactInformation:
+      title: ContactInformation
+      type: object
+      properties:
+        primary: {type: boolean, nullable: true}
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.ContactInformationType'
+            enum: [work, private]
+          nullable: true
+        value: {type: string, nullable: true}
+    SCIMV2Service.ContactInformation-create:
+      title: ContactInformation (for create)
+      type: object
+      properties:
+        primary: {type: boolean, nullable: true}
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.ContactInformationType'
+            enum: [work, private]
+          nullable: true
+        value: {type: string, nullable: true}
+    SCIMV2Service.ContactInformation-update:
+      title: ContactInformation (for update)
+      type: object
+      properties:
+        primary: {type: boolean, nullable: true}
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.ContactInformationType'
+            enum: [work, private]
+          nullable: true
+        value: {type: string, nullable: true}
+    SCIMV2Service.ContactInformationType:
+      type: string
+      enum: [work, private]
+      title: ContactInformationType
+    SCIMV2Service.CustomGroup:
+      title: CustomGroup
+      type: object
+      properties:
+        name: {type: string, nullable: true}
+    SCIMV2Service.CustomGroup-create:
+      title: CustomGroup (for create)
+      type: object
+      properties:
+        name: {type: string, nullable: true}
+    SCIMV2Service.CustomGroup-update:
+      title: CustomGroup (for update)
+      type: object
+      properties:
+        name: {type: string, nullable: true}
+    SCIMV2Service.EnterpriseUser:
+      title: EnterpriseUser
+      type: object
+      properties:
+        division: {type: string, nullable: true}
+        department: {type: string, nullable: true}
+    SCIMV2Service.EnterpriseUser-create:
+      title: EnterpriseUser (for create)
+      type: object
+      properties:
+        division: {type: string, nullable: true}
+        department: {type: string, nullable: true}
+    SCIMV2Service.EnterpriseUser-update:
+      title: EnterpriseUser (for update)
+      type: object
+      properties:
+        division: {type: string, nullable: true}
+        department: {type: string, nullable: true}
+    SCIMV2Service.GroupType:
+      type: string
+      enum: [userGroup, authorization]
+      title: GroupType
+    SCIMV2Service.Groups:
+      title: Groups
+      type: object
+      properties:
+        id: {type: string}
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        meta:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.Meta'}
+          nullable: true
+        displayName: {type: string, nullable: true}
+        members:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+            nullable: true
+        urn:sap:cloud:scim:schemas:extension:custom:2.0:Group:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.CustomGroup'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:sap:2.0:Group:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.SAPGroup'}
+          nullable: true
+    SCIMV2Service.Groups-create:
+      title: Groups (for create)
+      type: object
+      properties:
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        displayName: {type: string, nullable: true}
+        members:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef-create'}
+            nullable: true
+        urn:sap:cloud:scim:schemas:extension:custom:2.0:Group:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.CustomGroup-create'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:sap:2.0:Group:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.SAPGroup-create'}
+          nullable: true
+      required: [displayName]
+    SCIMV2Service.Groups-update:
+      title: Groups (for update)
+      type: object
+      properties:
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        displayName: {type: string, nullable: true}
+        members:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef-update'}
+            nullable: true
+        urn:sap:cloud:scim:schemas:extension:custom:2.0:Group:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.CustomGroup-update'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:sap:2.0:Group:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.SAPGroup-update'}
+          nullable: true
+    SCIMV2Service.Me:
+      title: Me
+      type: object
+      properties:
+        id: {type: string}
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        meta:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.Meta'}
+          nullable: true
+        displayName: {type: string, nullable: true}
+        userName: {type: string, nullable: true}
+        name:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.UserName'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.EnterpriseUser'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:sap:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.SAPUser'}
+          nullable: true
+        locale: {type: string, nullable: true}
+        emails:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation'}
+            nullable: true
+        phoneNumbers:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation'}
+            nullable: true
+        addresses:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.Address'}
+            nullable: true
+        groups:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+            nullable: true
+        roles:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+            nullable: true
+        active: {type: boolean, nullable: true}
+    SCIMV2Service.Meta:
+      title: Meta
+      type: object
+      properties:
+        resourceType: {type: string, nullable: true}
+        location: {type: string, nullable: true}
+        created: {type: string, nullable: true}
+        lastModified: {type: string, nullable: true}
+        version: {type: string, nullable: true}
+    SCIMV2Service.Meta-create:
+      title: Meta (for create)
+      type: object
+      properties:
+        resourceType: {type: string, nullable: true}
+        location: {type: string, nullable: true}
+        created: {type: string, nullable: true}
+        lastModified: {type: string, nullable: true}
+        version: {type: string, nullable: true}
+    SCIMV2Service.Meta-update:
+      title: Meta (for update)
+      type: object
+      properties:
+        resourceType: {type: string, nullable: true}
+        location: {type: string, nullable: true}
+        created: {type: string, nullable: true}
+        lastModified: {type: string, nullable: true}
+        version: {type: string, nullable: true}
+    SCIMV2Service.Mutability:
+      type: string
+      enum: [readOnly, readWrite, immutable, writeOnly]
+      title: Mutability
+    SCIMV2Service.Operation:
+      title: Operation
+      type: object
+      properties:
+        op:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.OperationType'
+            enum: [add, remove, replace]
+          nullable: true
+        path: {type: string, nullable: true}
+        value:
+          oneOf:
+          - {type: string}
+          - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+          - type: array
+            items: {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+    SCIMV2Service.Operation-create:
+      title: Operation (for create)
+      type: object
+      properties:
+        op:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.OperationType'
+            enum: [add, remove, replace]
+          nullable: true
+        path: {type: string, nullable: true}
+        value:
+          oneOf:
+          - {type: string}
+          - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+          - type: array
+            items: {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+    SCIMV2Service.Operation-update:
+      title: Operation (for update)
+      type: object
+      properties:
+        op:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.OperationType'
+            enum: [add, remove, replace]
+          nullable: true
+        path: {type: string, nullable: true}
+        value:
+          oneOf:
+          - {type: string}
+          - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+          - type: array
+            items: {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+    SCIMV2Service.OperationType:
+      type: string
+      enum: [add, remove, replace]
+      title: OperationType
+    SCIMV2Service.ResourceRef:
+      title: ResourceRef
+      type: object
+      properties:
+        value: {type: string, nullable: true}
+        display: {type: string, nullable: true}
+        type: {type: string, nullable: true}
+        $ref: {type: string, nullable: true}
+    SCIMV2Service.ResourceRef-create:
+      title: ResourceRef (for create)
+      type: object
+      properties:
+        value: {type: string, nullable: true}
+        display: {type: string, nullable: true}
+        type: {type: string, nullable: true}
+        $ref: {type: string, nullable: true}
+    SCIMV2Service.ResourceRef-update:
+      title: ResourceRef (for update)
+      type: object
+      properties:
+        value: {type: string, nullable: true}
+        display: {type: string, nullable: true}
+        type: {type: string, nullable: true}
+        $ref: {type: string, nullable: true}
+    SCIMV2Service.ResourceTypes:
+      title: ResourceTypes
+      type: object
+      properties:
+        id: {type: string}
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        meta:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.Meta'}
+          nullable: true
+        displayName: {type: string, nullable: true}
+        name: {type: string, nullable: true}
+        endpoint: {type: string, nullable: true}
+        description: {type: string, nullable: true}
+        schema: {type: string, nullable: true}
+        schemaExtensions:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceTypes_schemaExtensions'}
+            nullable: true
+    SCIMV2Service.ResourceTypes_schemaExtensions:
+      title: ResourceTypes_schemaExtensions
+      type: object
+      properties:
+        schema: {type: string, nullable: true}
+        required: {type: boolean, nullable: true}
+    SCIMV2Service.Returned:
+      type: string
+      enum: [always, never, default, request]
+      title: Returned
+    SCIMV2Service.Roles:
+      title: Roles
+      type: object
+      properties:
+        id: {type: string}
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        meta:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.Meta'}
+          nullable: true
+        displayName: {type: string, nullable: true}
+        members:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+            nullable: true
+    SCIMV2Service.Roles-update:
+      title: Roles (for update)
+      type: object
+      properties:
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        members:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef-update'}
+            nullable: true
+    SCIMV2Service.RootSchemaAttribute:
+      title: RootSchemaAttribute
+      type: object
+      properties:
+        name: {type: string, nullable: true}
+        type: {type: string, nullable: true}
+        multiValued: {type: boolean, nullable: true}
+        description: {type: string, nullable: true}
+        required: {type: boolean, nullable: true}
+        canonicalValues:
+          type: array
+          items: {type: string, nullable: true}
+        caseExact: {type: boolean, nullable: true}
+        mutability:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.Mutability'
+            enum: [readOnly, readWrite, immutable, writeOnly]
+          nullable: true
+        returned:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.Returned'
+            enum: [always, never, default, request]
+          nullable: true
+        uniqueness:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.Uniqueness'
+            enum: [none, server, global]
+          nullable: true
+        referenceTypes:
+          type: array
+          items: {type: string, nullable: true}
+        subAttributes:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.SchemaAttribute'}
+            nullable: true
+    SCIMV2Service.SAPGroup:
+      title: SAPGroup
+      type: object
+      properties:
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.GroupType'
+            enum: [userGroup, authorization]
+          nullable: true
+        supportedOperations:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.SupportedOperations'
+            enum: [readOnly, readWrite, userOnlyMembership, membership]
+          nullable: true
+    SCIMV2Service.SAPGroup-create:
+      title: SAPGroup (for create)
+      type: object
+      properties:
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.GroupType'
+            enum: [userGroup, authorization]
+          nullable: true
+        supportedOperations:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.SupportedOperations'
+            enum: [readOnly, readWrite, userOnlyMembership, membership]
+          nullable: true
+    SCIMV2Service.SAPGroup-update:
+      title: SAPGroup (for update)
+      type: object
+      properties:
+        type:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.GroupType'
+            enum: [userGroup, authorization]
+          nullable: true
+        supportedOperations:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.SupportedOperations'
+            enum: [readOnly, readWrite, userOnlyMembership, membership]
+          nullable: true
+    SCIMV2Service.SAPUser:
+      title: SAPUser
+      type: object
+      properties:
+        userUuid: {type: string, maxLength: 36, nullable: true}
+    SCIMV2Service.SAPUser-create:
+      title: SAPUser (for create)
+      type: object
+      properties:
+        userUuid: {type: string, maxLength: 36, nullable: true}
+    SCIMV2Service.SAPUser-update:
+      title: SAPUser (for update)
+      type: object
+      properties:
+        userUuid: {type: string, maxLength: 36, nullable: true}
+    SCIMV2Service.SchemaAttribute:
+      title: SchemaAttribute
+      type: object
+      properties:
+        name: {type: string, nullable: true}
+        type: {type: string, nullable: true}
+        multiValued: {type: boolean, nullable: true}
+        description: {type: string, nullable: true}
+        required: {type: boolean, nullable: true}
+        canonicalValues:
+          type: array
+          items: {type: string, nullable: true}
+        caseExact: {type: boolean, nullable: true}
+        mutability:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.Mutability'
+            enum: [readOnly, readWrite, immutable, writeOnly]
+          nullable: true
+        returned:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.Returned'
+            enum: [always, never, default, request]
+          nullable: true
+        uniqueness:
+          allOf:
+          - $ref: '#/components/schemas/SCIMV2Service.Uniqueness'
+            enum: [none, server, global]
+          nullable: true
+        referenceTypes:
+          type: array
+          items: {type: string, nullable: true}
+    SCIMV2Service.Schemas:
+      title: Schemas
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string, nullable: true}
+        description: {type: string, nullable: true}
+        attributes:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.RootSchemaAttribute'}
+            nullable: true
+    SCIMV2Service.ServiceProviderConfig:
+      title: ServiceProviderConfig
+      type: object
+      properties:
+        id: {type: string}
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        meta:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.Meta'}
+          nullable: true
+        displayName: {type: string, nullable: true}
+        patch:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig_patch'}
+          nullable: true
+        bulk:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig_bulk'}
+          nullable: true
+        filter:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig_filter'}
+          nullable: true
+        changePassword:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig_changePassword'}
+          nullable: true
+        sort:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig_sort'}
+          nullable: true
+        etag:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig_etag'}
+          nullable: true
+        authenticationSchemes:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.ServiceProviderConfig_authenticationSchemes'}
+          nullable: true
+    SCIMV2Service.ServiceProviderConfig_authenticationSchemes:
+      title: ServiceProviderConfig_authenticationSchemes
+      type: object
+      properties:
+        primary: {type: boolean, nullable: true}
+        name: {type: string, nullable: true}
+        description: {type: string, nullable: true}
+        specUri: {type: string, nullable: true}
+        documentationUri: {type: string, nullable: true}
+        type: {type: string, nullable: true}
+    SCIMV2Service.ServiceProviderConfig_bulk:
+      title: ServiceProviderConfig_bulk
+      type: object
+      properties:
+        supported: {type: boolean, nullable: true}
+        maxOperations: {type: integer, format: int32, nullable: true}
+        maxPayloadSize: {type: integer, format: int32, nullable: true}
+    SCIMV2Service.ServiceProviderConfig_changePassword:
+      title: ServiceProviderConfig_changePassword
+      type: object
+      properties:
+        supported: {type: boolean, nullable: true}
+    SCIMV2Service.ServiceProviderConfig_etag:
+      title: ServiceProviderConfig_etag
+      type: object
+      properties:
+        supported: {type: boolean, nullable: true}
+    SCIMV2Service.ServiceProviderConfig_filter:
+      title: ServiceProviderConfig_filter
+      type: object
+      properties:
+        supported: {type: boolean, nullable: true}
+        maxResults: {type: integer, format: int32, nullable: true}
+    SCIMV2Service.ServiceProviderConfig_patch:
+      title: ServiceProviderConfig_patch
+      type: object
+      properties:
+        supported: {type: boolean, nullable: true}
+    SCIMV2Service.ServiceProviderConfig_sort:
+      title: ServiceProviderConfig_sort
+      type: object
+      properties:
+        supported: {type: boolean, nullable: true}
+    SCIMV2Service.SupportedOperations:
+      type: string
+      enum: [readOnly, readWrite, userOnlyMembership, membership]
+      title: SupportedOperations
+    SCIMV2Service.Uniqueness:
+      type: string
+      enum: [none, server, global]
+      title: Uniqueness
+    SCIMV2Service.UserName:
+      title: UserName
+      type: object
+      properties:
+        formatted: {type: string, nullable: true}
+        givenName: {type: string, nullable: true}
+        familyName: {type: string, nullable: true}
+    SCIMV2Service.UserName-create:
+      title: UserName (for create)
+      type: object
+      properties:
+        formatted: {type: string, nullable: true}
+        givenName: {type: string, nullable: true}
+        familyName: {type: string, nullable: true}
+    SCIMV2Service.UserName-update:
+      title: UserName (for update)
+      type: object
+      properties:
+        formatted: {type: string, nullable: true}
+        givenName: {type: string, nullable: true}
+        familyName: {type: string, nullable: true}
+    SCIMV2Service.Users:
+      title: Users
+      type: object
+      properties:
+        id: {type: string}
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        meta:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.Meta'}
+          nullable: true
+        displayName: {type: string, nullable: true}
+        userName: {type: string, nullable: true}
+        name:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.UserName'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.EnterpriseUser'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:sap:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.SAPUser'}
+          nullable: true
+        locale: {type: string, nullable: true}
+        emails:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation'}
+            nullable: true
+        phoneNumbers:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation'}
+            nullable: true
+        addresses:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.Address'}
+            nullable: true
+        groups:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+            nullable: true
+        roles:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ResourceRef'}
+            nullable: true
+        active: {type: boolean, nullable: true}
+    SCIMV2Service.Users-create:
+      title: Users (for create)
+      type: object
+      properties:
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        userName: {type: string, nullable: true}
+        name:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.UserName-create'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.EnterpriseUser-create'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:sap:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.SAPUser-create'}
+          nullable: true
+        locale: {type: string, nullable: true}
+        emails:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation-create'}
+            nullable: true
+        phoneNumbers:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation-create'}
+            nullable: true
+        addresses:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.Address-create'}
+            nullable: true
+      required: [userName]
+    SCIMV2Service.Users-update:
+      title: Users (for update)
+      type: object
+      properties:
+        schemas:
+          type: array
+          items: {type: string, nullable: true}
+        externalId: {type: string, nullable: true}
+        userName: {type: string, nullable: true}
+        name:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.UserName-update'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.EnterpriseUser-update'}
+          nullable: true
+        urn:ietf:params:scim:schemas:extension:sap:2.0:User:
+          allOf:
+          - {$ref: '#/components/schemas/SCIMV2Service.SAPUser-update'}
+          nullable: true
+        locale: {type: string, nullable: true}
+        emails:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation-update'}
+            nullable: true
+        phoneNumbers:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.ContactInformation-update'}
+            nullable: true
+        addresses:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/SCIMV2Service.Address-update'}
+            nullable: true
+    error:
+      type: object
+      required: [error]
+      properties:
+        schemas:
+          type: array
+          items: {type: string, description: SCIM error schema, example: 'urn:ietf:params:scim:api:messages:2.0:Error'}
+        status: {type: string, description: Response status code, example: '400'}
+        scimType: {type: string, description: Technical code of the error to be used for support purposes., example: notNullAble}
+        detail: {type: string, description: User-facing message describing the error., example: The property 'userName' can't be null.}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    '400':
+      description: Incorrect request. Format or structure invalid
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '401':
+      description: Unauthorized. Action requires user authentication
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '403':
+      description: Access forbidden. The caller does not have the required permissions to access the resource
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '404':
+      description: Resource not found. The caller either provided a wrong URL or the requested resource does not exist (any longer).
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '406':
+      description: Not acceptable. The caller provided content negotiation headers such as Accept, Accept-Charset, Accept-Encoding, and Accept- Language, for which the server could not produce a matching result.
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '409':
+      description: Request conflict. State of the resource does not permit the request.
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '411':
+      description: Length required. Content-Length header required.
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '413':
+      description: Payload Too Large. The request entity is larger than limits defined by the server.
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '415':
+      description: Unsupported Media Type. The server refuses to accept the request because the payload has an unsupported format.
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '429':
+      description: Too many requests. The caller has sent too many requests in a given amount of time
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '500':
+      description: Internal server error. The requested operation led to an error during execution
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '501':
+      description: Not implemented. The server does not support the functionality required to fulfill the request
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+    '503':
+      description: Service unavailable. The server is not able to handle the request at present. If no Retry-After is given, the client SHOULD handle the response as it would for a 500 response.
+      content:
+        application/scim+json:
+          schema: {$ref: '#/components/schemas/error'}
+      headers:
+        Retry-After:
+          description: Indicates how long the client should wait before making a follow-up request, specified as a number of seconds
+          required: false
+          schema: {type: integer, minimum: 1}
+  securitySchemes:
+    oauth2:
+      description: To use this API, you need to obtain the OAuth client credentials (client ID and secret) using the SAP BTP cockpit. After that, pass these client credentials to the SAP BTP token endpoint to obtain an access token.<br>For more information, see the Service Guide for SAP Advanced Financial Closing.
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://{subdomain}.authentication.{region}.hana.ondemand.com/oauth/token
+          scopes: {}
+    bearer: {description: 'To access this API, use the HTTP bearer authentication.', type: http, scheme: bearer, bearerFormat: JWT}
+security:
+- oauth2: [AFC_API_Access]
+- bearer: [AFC_API_Access]
+externalDocs: {description: Administration Guide - How to Manage User Access Using the SCIM API Provided, url: 'https://help.sap.com/docs/advanced-financial-closing/administration/how-to-manage-user-access-using-scim-api-provided'}

@@ -1,0 +1,983 @@
+openapi: 3.0.0
+info:
+  title: Marketing Events
+  version: 1.0.0
+  description: "With this OData Service, you can import events, participants, and participants Q&amp;A from third-party event provider platforms such as ON24, Zoom, and so on.\r\n\r\nParticipants are imported as contacts and are used for event promotions and follow-up marketing activities in SAP Marketing Cloud."
+x-sap-api-type: ODATA
+x-sap-shortText: Public OData API for importing events data from third-party event provider platforms
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Event Inbound Integration (SAP_COM_0371), format: plain}
+  - {text: Marketing - Marketing Events Integration (Obsolete) (SAP_COM_0474), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Marketing Events (3ZE)](https://me.sap.com/processnavigator/SolP/3ZE " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Event, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_EVENT_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Marketing Events (MKT_EVENT)\r\n* Marketing: Marketing Event Participants (MKT_EVENT_PARTICIPANT)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: Marketing Events API}
+- {name: 'Marketing Events: Participant API'}
+- {name: Marketing Event Statuses}
+- {name: 'Marketing Events: Participant Question and Answer API'}
+paths:
+  /MarketingEvents:
+    get:
+      summary: Get entities from MarketingEvents
+      tags: [Marketing Events API]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventUUID, MktgEventUUID desc, MktgEvent, MktgEvent desc, MktgObjVersHdrUUID, MktgObjVersHdrUUID desc, MktgEventExternalId, MktgEventExternalId desc, MktgEventProvider, MktgEventProvider desc, MktgEventProviderAccount, MktgEventProviderAccount desc, MktgEventName, MktgEventName desc, MktgEventDescription, MktgEventDescription desc, MktgEventStatus, MktgEventStatus desc, MktgEventStatusName, MktgEventStatusName desc, MediaType, MediaType desc, MediaTypeName, MediaTypeName desc, MktgEventEndDateTime, MktgEventEndDateTime desc, MktgEventStartDateTime, MktgEventStartDateTime desc, MktgEvtReplayAvailFromDateTime, MktgEvtReplayAvailFromDateTime desc, MktgEvtReplayAvailToDateTime, MktgEvtReplayAvailToDateTime desc, MktgEventTimezone, MktgEventTimezone desc, MarketingArea, MarketingArea desc, MarketingAreaName, MarketingAreaName desc, Language, Language desc, MktgEventInfoURL, MktgEventInfoURL desc, MktgEventRegistrationURL, MktgEventRegistrationURL desc, MktgEventOnlineURL, MktgEventOnlineURL desc, MktgEventReplayURL, MktgEventReplayURL desc, MktgEventType, MktgEventType desc, MktgEventTypeName, MktgEventTypeName desc, CreatedByUser, CreatedByUser desc, CreatedByUserName, CreatedByUserName desc, CreationDateTime, CreationDateTime desc, LastChangedByUser, LastChangedByUser desc, LastChangedByUserName, LastChangedByUserName desc, LastChangeDateTime, LastChangeDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventUUID, MktgEvent, MktgObjVersHdrUUID, MktgEventExternalId, MktgEventProvider, MktgEventProviderAccount, MktgEventName, MktgEventDescription, MktgEventStatus, MktgEventStatusName, MediaType, MediaTypeName, MktgEventEndDateTime, MktgEventStartDateTime, MktgEvtReplayAvailFromDateTime, MktgEvtReplayAvailToDateTime, MktgEventTimezone, MarketingArea, MarketingAreaName, Language, MktgEventInfoURL, MktgEventRegistrationURL, MktgEventOnlineURL, MktgEventReplayURL, MktgEventType, MktgEventTypeName, CreatedByUser, CreatedByUserName, CreationDateTime, LastChangedByUser, LastChangedByUserName, LastChangeDateTime, to_Participant]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Participant]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingEventsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.MarketingEventsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to MarketingEvents
+      tags: [Marketing Events API]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.MarketingEventsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: MarketingEventsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.MarketingEventsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingEvents(guid'{MktgEventUUID}'):
+    parameters:
+    - name: MktgEventUUID
+      in: path
+      required: true
+      description: Marketing Event UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from MarketingEvents by key
+      tags: [Marketing Events API]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventUUID, MktgEvent, MktgObjVersHdrUUID, MktgEventExternalId, MktgEventProvider, MktgEventProviderAccount, MktgEventName, MktgEventDescription, MktgEventStatus, MktgEventStatusName, MediaType, MediaTypeName, MktgEventEndDateTime, MktgEventStartDateTime, MktgEvtReplayAvailFromDateTime, MktgEvtReplayAvailToDateTime, MktgEventTimezone, MarketingArea, MarketingAreaName, Language, MktgEventInfoURL, MktgEventRegistrationURL, MktgEventOnlineURL, MktgEventReplayURL, MktgEventType, MktgEventTypeName, CreatedByUser, CreatedByUserName, CreationDateTime, LastChangedByUser, LastChangedByUserName, LastChangeDateTime, to_Participant]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Participant]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MarketingEventsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.MarketingEventsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MarketingEvents
+      tags: [Marketing Events API]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MarketingEventsType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.MarketingEventsType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingEvents(guid'{MktgEventUUID}')/to_Participant:
+    parameters:
+    - name: MktgEventUUID
+      in: path
+      required: true
+      description: Marketing Event UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_Participant
+      tags: [Marketing Events API, 'Marketing Events: Participant API']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, MktgEventParticipantUUID desc, MktgEventUUID, MktgEventUUID desc, MktgEventParticipantExternalID, MktgEventParticipantExternalID desc, ContactOrigin, ContactOrigin desc, MktgEngagementScore, MktgEngagementScore desc, TotalNumberOfMinutesAttended, TotalNumberOfMinutesAttended desc, NumberOfQuestions, NumberOfQuestions desc, NumberOfPollsAnswered, NumberOfPollsAnswered desc, NumberOfSurveysAnswered, NumberOfSurveysAnswered desc, NumberOfContentDownloads, NumberOfContentDownloads desc, TotalNumberOfMinutesLive, TotalNumberOfMinutesLive desc, TotalNumberOfMinutesReplay, TotalNumberOfMinutesReplay desc, MktgEventParticipantStatus, MktgEventParticipantStatus desc, MktgEventParticipantID, MktgEventParticipantID desc, MktgEventParticipantStatusName, MktgEventParticipantStatusName desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, CreationDateTime, CreationDateTime desc, CreatedByUser, CreatedByUser desc, CreatedByUserName, CreatedByUserName desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, LastChangedByUserName, LastChangedByUserName desc, FullName, FullName desc, EmailAddress, EmailAddress desc, CompanyName, CompanyName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, MktgEventUUID, MktgEventParticipantExternalID, ContactOrigin, MktgEngagementScore, TotalNumberOfMinutesAttended, NumberOfQuestions, NumberOfPollsAnswered, NumberOfSurveysAnswered, NumberOfContentDownloads, TotalNumberOfMinutesLive, TotalNumberOfMinutesReplay, MktgEventParticipantStatus, MktgEventParticipantID, MktgEventParticipantStatusName, IsEndOfPurposeBlocked, CreationDateTime, CreatedByUser, CreatedByUserName, LastChangeDateTime, LastChangedByUser, LastChangedByUserName, FullName, EmailAddress, CompanyName, to_QuestionAnswer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_QuestionAnswer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of EventParticipantsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related to_Participant
+      tags: [Marketing Events API, 'Marketing Events: Participant API']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: EventParticipantsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /EventParticipants:
+    get:
+      summary: Get entities from EventParticipants
+      tags: ['Marketing Events: Participant API']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, MktgEventParticipantUUID desc, MktgEventUUID, MktgEventUUID desc, MktgEventParticipantExternalID, MktgEventParticipantExternalID desc, ContactOrigin, ContactOrigin desc, MktgEngagementScore, MktgEngagementScore desc, TotalNumberOfMinutesAttended, TotalNumberOfMinutesAttended desc, NumberOfQuestions, NumberOfQuestions desc, NumberOfPollsAnswered, NumberOfPollsAnswered desc, NumberOfSurveysAnswered, NumberOfSurveysAnswered desc, NumberOfContentDownloads, NumberOfContentDownloads desc, TotalNumberOfMinutesLive, TotalNumberOfMinutesLive desc, TotalNumberOfMinutesReplay, TotalNumberOfMinutesReplay desc, MktgEventParticipantStatus, MktgEventParticipantStatus desc, MktgEventParticipantID, MktgEventParticipantID desc, MktgEventParticipantStatusName, MktgEventParticipantStatusName desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, CreationDateTime, CreationDateTime desc, CreatedByUser, CreatedByUser desc, CreatedByUserName, CreatedByUserName desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, LastChangedByUserName, LastChangedByUserName desc, FullName, FullName desc, EmailAddress, EmailAddress desc, CompanyName, CompanyName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, MktgEventUUID, MktgEventParticipantExternalID, ContactOrigin, MktgEngagementScore, TotalNumberOfMinutesAttended, NumberOfQuestions, NumberOfPollsAnswered, NumberOfSurveysAnswered, NumberOfContentDownloads, TotalNumberOfMinutesLive, TotalNumberOfMinutesReplay, MktgEventParticipantStatus, MktgEventParticipantID, MktgEventParticipantStatusName, IsEndOfPurposeBlocked, CreationDateTime, CreatedByUser, CreatedByUserName, LastChangeDateTime, LastChangedByUser, LastChangedByUserName, FullName, EmailAddress, CompanyName, to_QuestionAnswer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_QuestionAnswer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of EventParticipantsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to EventParticipants
+      tags: ['Marketing Events: Participant API']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: EventParticipantsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /EventParticipants(guid'{MktgEventParticipantUUID}'):
+    parameters:
+    - name: MktgEventParticipantUUID
+      in: path
+      required: true
+      description: 'Marketing Events: Participant UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from EventParticipants by key
+      tags: ['Marketing Events: Participant API']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, MktgEventUUID, MktgEventParticipantExternalID, ContactOrigin, MktgEngagementScore, TotalNumberOfMinutesAttended, NumberOfQuestions, NumberOfPollsAnswered, NumberOfSurveysAnswered, NumberOfContentDownloads, TotalNumberOfMinutesLive, TotalNumberOfMinutesReplay, MktgEventParticipantStatus, MktgEventParticipantID, MktgEventParticipantStatusName, IsEndOfPurposeBlocked, CreationDateTime, CreatedByUser, CreatedByUserName, LastChangeDateTime, LastChangedByUser, LastChangedByUserName, FullName, EmailAddress, CompanyName, to_QuestionAnswer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_QuestionAnswer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: EventParticipantsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in EventParticipants
+      tags: ['Marketing Events: Participant API']
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified EventParticipantsType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from EventParticipants
+      tags: ['Marketing Events: Participant API']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /EventParticipants(guid'{MktgEventParticipantUUID}')/to_QuestionAnswer:
+    parameters:
+    - name: MktgEventParticipantUUID
+      in: path
+      required: true
+      description: 'Marketing Events: Participant UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_QuestionAnswer
+      tags: ['Marketing Events: Participant API', 'Marketing Events: Participant Question and Answer API']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEvtPrtcpntQstnAnswUUID, MktgEvtPrtcpntQstnAnswUUID desc, MktgEventParticipantUUID, MktgEventParticipantUUID desc, MktgEventUUID, MktgEventUUID desc, MktgEvtPrtcpntQstnTxt, MktgEvtPrtcpntQstnTxt desc, MktgEvtPrtcpntAnswTxt, MktgEvtPrtcpntAnswTxt desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEvtPrtcpntQstnAnswUUID, MktgEventParticipantUUID, MktgEventUUID, MktgEvtPrtcpntQstnTxt, MktgEvtPrtcpntAnswTxt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ParticipantQuestionAnswersType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related to_QuestionAnswer
+      tags: ['Marketing Events: Participant API', 'Marketing Events: Participant Question and Answer API']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ParticipantQuestionAnswersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /EventStatuses:
+    get:
+      summary: Get entities from EventStatuses
+      tags: [Marketing Event Statuses]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventStatus, MktgEventStatus desc, MktgEventStatusName, MktgEventStatusName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventStatus, MktgEventStatusName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of EventStatusesType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventStatusesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /EventStatuses('{MktgEventStatus}'):
+    parameters:
+    - name: MktgEventStatus
+      in: path
+      required: true
+      description: Status ID
+      schema: {type: string, maxLength: 4}
+    get:
+      summary: Get entity from EventStatuses by key
+      tags: [Marketing Event Statuses]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventStatus, MktgEventStatusName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: EventStatusesType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventStatusesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ParticipantQuestionAnswers:
+    get:
+      summary: Get entities from ParticipantQuestionAnswers
+      tags: ['Marketing Events: Participant Question and Answer API']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEvtPrtcpntQstnAnswUUID, MktgEvtPrtcpntQstnAnswUUID desc, MktgEventParticipantUUID, MktgEventParticipantUUID desc, MktgEventUUID, MktgEventUUID desc, MktgEvtPrtcpntQstnTxt, MktgEvtPrtcpntQstnTxt desc, MktgEvtPrtcpntAnswTxt, MktgEvtPrtcpntAnswTxt desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEvtPrtcpntQstnAnswUUID, MktgEventParticipantUUID, MktgEventUUID, MktgEvtPrtcpntQstnTxt, MktgEvtPrtcpntAnswTxt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ParticipantQuestionAnswersType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ParticipantQuestionAnswers
+      tags: ['Marketing Events: Participant Question and Answer API']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ParticipantQuestionAnswersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ParticipantQuestionAnswers(guid'{MktgEvtPrtcpntQstnAnswUUID}'):
+    parameters:
+    - name: MktgEvtPrtcpntQstnAnswUUID
+      in: path
+      required: true
+      description: 'Marketing Events: Questions and Answers UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ParticipantQuestionAnswers by key
+      tags: ['Marketing Events: Participant Question and Answer API']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEvtPrtcpntQstnAnswUUID, MktgEventParticipantUUID, MktgEventUUID, MktgEvtPrtcpntQstnTxt, MktgEvtPrtcpntAnswTxt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ParticipantQuestionAnswersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ParticipantQuestionAnswers
+      tags: ['Marketing Events: Participant Question and Answer API']
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified ParticipantQuestionAnswersType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ParticipantQuestionAnswers
+      tags: ['Marketing Events: Participant Question and Answer API']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET MarketingEvents HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_EVENT_SRV.MarketingEventsType:
+      type: object
+      properties:
+        MktgEventUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Event UUID}
+        MktgEvent: {type: string, nullable: true, maxLength: 10, title: ID, description: Marketing Event ID}
+        MktgObjVersHdrUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: 'Marketing Events: Version UUID'}
+        MktgEventExternalId: {type: string, nullable: true, maxLength: 255, title: External ID, description: 'Marketing Events: External ID'}
+        MktgEventProvider: {type: string, nullable: true, maxLength: 50, title: Provider, description: Marketing Event Provider}
+        MktgEventProviderAccount: {type: string, nullable: true, maxLength: 50, title: Provider Account, description: 'Marketing Events: Provider Account'}
+        MktgEventName: {type: string, nullable: true, maxLength: 255, title: Event Name, description: Marketing Event Name}
+        MktgEventDescription: {type: string, nullable: true, maxLength: 1333, title: Marketing Event Description}
+        MktgEventStatus: {type: string, nullable: true, maxLength: 4, title: Status ID}
+        MktgEventStatusName: {type: string, nullable: true, maxLength: 30, title: Status}
+        MediaType: {type: string, nullable: true, maxLength: 40, title: Media Type ID}
+        MediaTypeName: {type: string, nullable: true, maxLength: 120, title: Media Type}
+        MktgEventEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date, description: 'Marketing Events: End Date'}
+        MktgEventStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date, description: 'Marketing Events: Start Date'}
+        MktgEvtReplayAvailFromDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: On-demand Recording Available From}
+        MktgEvtReplayAvailToDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: On-demand Recording Available Until}
+        MktgEventTimezone: {type: string, nullable: true, maxLength: 6, title: Time Zone, description: 'Marketing Events: Time Zone'}
+        MarketingArea: {type: string, nullable: true, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, nullable: true, maxLength: 120, title: Marketing Area, description: Description for Marketing Area}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language Key}
+        MktgEventInfoURL: {type: string, nullable: true, maxLength: 512, title: Marketing Event URL}
+        MktgEventRegistrationURL: {type: string, nullable: true, maxLength: 512, title: Registration URL, description: 'Marketing Events: Registration URL'}
+        MktgEventOnlineURL: {type: string, nullable: true, maxLength: 512, title: Live URL, description: 'Marketing Events: Live URL'}
+        MktgEventReplayURL: {type: string, nullable: true, maxLength: 512, title: On-demand URL, description: 'Marketing Events: On-demand URL'}
+        MktgEventType: {type: string, nullable: true, maxLength: 2, title: 'Marketing Events: Event Type'}
+        MktgEventTypeName: {type: string, nullable: true, maxLength: 60, title: Event Type, description: 'Marketing Events: Event Type'}
+        CreatedByUser: {type: string, nullable: true, maxLength: 80, title: Created By, description: Created By Person Name}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 80, title: Created By, description: Created By Person Name}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Created On}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 80, title: Changed By, description: Changed By Person Name}
+        LastChangedByUserName: {type: string, nullable: true, maxLength: 80, title: Changed By, description: Changed By Person Name}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Changed On, description: Last Changed On}
+        to_Participant:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType'}
+      title: Marketing Events API
+    API_MKT_EVENT_SRV.MarketingEventsType-create:
+      type: object
+      properties:
+        MktgEventExternalId: {type: string, nullable: true, maxLength: 255, title: External ID, description: 'Marketing Events: External ID'}
+        MktgEventProvider: {type: string, nullable: true, maxLength: 50, title: Provider, description: Marketing Event Provider}
+        MktgEventProviderAccount: {type: string, nullable: true, maxLength: 50, title: Provider Account, description: 'Marketing Events: Provider Account'}
+        MktgEventName: {type: string, nullable: true, maxLength: 255, title: Event Name, description: Marketing Event Name}
+        MktgEventDescription: {type: string, nullable: true, maxLength: 1333, title: Marketing Event Description}
+        MktgEventStatus: {type: string, nullable: true, maxLength: 4, title: Status ID}
+        MediaType: {type: string, nullable: true, maxLength: 40, title: Media Type ID}
+        MktgEventEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date, description: 'Marketing Events: End Date'}
+        MktgEventStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date, description: 'Marketing Events: Start Date'}
+        MktgEvtReplayAvailFromDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: On-demand Recording Available From}
+        MktgEvtReplayAvailToDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: On-demand Recording Available Until}
+        MktgEventTimezone: {type: string, nullable: true, maxLength: 6, title: Time Zone, description: 'Marketing Events: Time Zone'}
+        MarketingArea: {type: string, nullable: true, maxLength: 40, title: Marketing Area ID}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language Key}
+        MktgEventInfoURL: {type: string, nullable: true, maxLength: 512, title: Marketing Event URL}
+        MktgEventRegistrationURL: {type: string, nullable: true, maxLength: 512, title: Registration URL, description: 'Marketing Events: Registration URL'}
+        MktgEventOnlineURL: {type: string, nullable: true, maxLength: 512, title: Live URL, description: 'Marketing Events: Live URL'}
+        MktgEventReplayURL: {type: string, nullable: true, maxLength: 512, title: On-demand URL, description: 'Marketing Events: On-demand URL'}
+        MktgEventType: {type: string, nullable: true, maxLength: 2, title: 'Marketing Events: Event Type'}
+        to_Participant:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.EventParticipantsType-create'}
+      required: [MktgEventProvider, MktgEventName, MktgEventStatus, MktgEventEndDateTime, MktgEventStartDateTime, MktgEventTimezone]
+      title: Marketing Events API (for create)
+    API_MKT_EVENT_SRV.MarketingEventsType-update:
+      type: object
+      properties:
+        MktgEventExternalId: {type: string, nullable: true, maxLength: 255, title: External ID, description: 'Marketing Events: External ID'}
+        MktgEventProvider: {type: string, nullable: true, maxLength: 50, title: Provider, description: Marketing Event Provider}
+        MktgEventProviderAccount: {type: string, nullable: true, maxLength: 50, title: Provider Account, description: 'Marketing Events: Provider Account'}
+        MktgEventName: {type: string, nullable: true, maxLength: 255, title: Event Name, description: Marketing Event Name}
+        MktgEventDescription: {type: string, nullable: true, maxLength: 1333, title: Marketing Event Description}
+        MktgEventStatus: {type: string, nullable: true, maxLength: 4, title: Status ID}
+        MediaType: {type: string, nullable: true, maxLength: 40, title: Media Type ID}
+        MktgEventEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date, description: 'Marketing Events: End Date'}
+        MktgEventStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date, description: 'Marketing Events: Start Date'}
+        MktgEvtReplayAvailFromDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: On-demand Recording Available From}
+        MktgEvtReplayAvailToDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: On-demand Recording Available Until}
+        MktgEventTimezone: {type: string, nullable: true, maxLength: 6, title: Time Zone, description: 'Marketing Events: Time Zone'}
+        MarketingArea: {type: string, nullable: true, maxLength: 40, title: Marketing Area ID}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language Key}
+        MktgEventInfoURL: {type: string, nullable: true, maxLength: 512, title: Marketing Event URL}
+        MktgEventRegistrationURL: {type: string, nullable: true, maxLength: 512, title: Registration URL, description: 'Marketing Events: Registration URL'}
+        MktgEventOnlineURL: {type: string, nullable: true, maxLength: 512, title: Live URL, description: 'Marketing Events: Live URL'}
+        MktgEventReplayURL: {type: string, nullable: true, maxLength: 512, title: On-demand URL, description: 'Marketing Events: On-demand URL'}
+        MktgEventType: {type: string, nullable: true, maxLength: 2, title: 'Marketing Events: Event Type'}
+      title: Marketing Events API (for update)
+    API_MKT_EVENT_SRV.EventParticipantsType:
+      type: object
+      properties:
+        MktgEventParticipantUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: 'Marketing Events: Participant UUID'}
+        MktgEventUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Event UUID}
+        MktgEventParticipantExternalID: {type: string, nullable: true, maxLength: 255, title: External ID, description: External ID of Event Participant}
+        ContactOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact, description: Origin of Interaction Contact Data}
+        MktgEngagementScore: {type: integer, nullable: true, format: int32, title: Participation Score}
+        TotalNumberOfMinutesAttended: {type: integer, nullable: true, format: int32, title: Total Duration}
+        NumberOfQuestions: {type: integer, nullable: true, format: int32, title: Questions Asked}
+        NumberOfPollsAnswered: {type: integer, nullable: true, format: int32, title: Polls Responded}
+        NumberOfSurveysAnswered: {type: integer, nullable: true, format: int32, title: Surveys Responded}
+        NumberOfContentDownloads: {type: integer, nullable: true, format: int32, title: Content Downloads}
+        TotalNumberOfMinutesLive: {type: integer, nullable: true, format: int32, title: Live Duration, description: 'Marketing Events: Live Duration'}
+        TotalNumberOfMinutesReplay: {type: integer, nullable: true, format: int32, title: On-demand Duration, description: 'Marketing Events: On-demand Duration'}
+        MktgEventParticipantStatus: {type: string, nullable: true, maxLength: 4, title: Participant Status, description: 'Marketing Events: Participant Status'}
+        MktgEventParticipantID: {type: string, nullable: true, maxLength: 255, title: 'Marketing Events: Participant ID'}
+        MktgEventParticipantStatusName: {type: string, nullable: true, maxLength: 60, title: Status, description: Participant Status}
+        IsEndOfPurposeBlocked: {type: boolean, nullable: true, title: End of Purpose, description: Object's Purpose Has Ended ('X' = Yes)}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Created On}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 80, title: Created By, description: Created By Person Name}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Changed On, description: Last Changed On}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 12, title: Changed By, description: Last Changed By}
+        LastChangedByUserName: {type: string, nullable: true, maxLength: 80, title: Changed By, description: Changed By Person Name}
+        FullName: {type: string, nullable: true, maxLength: 80, title: Name, description: Full Name of Interaction Contact}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: Email, description: Email Address}
+        CompanyName: {type: string, nullable: true, maxLength: 40, title: Company Name}
+        to_QuestionAnswer:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType'}
+      title: 'Marketing Events: Participant API'
+    API_MKT_EVENT_SRV.EventParticipantsType-create:
+      type: object
+      properties:
+        MktgEventParticipantExternalID: {type: string, nullable: true, maxLength: 255, title: External ID, description: External ID of Event Participant}
+        ContactOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact, description: Origin of Interaction Contact Data}
+        MktgEngagementScore: {type: integer, nullable: true, format: int32, title: Participation Score}
+        TotalNumberOfMinutesAttended: {type: integer, nullable: true, format: int32, title: Total Duration}
+        NumberOfQuestions: {type: integer, nullable: true, format: int32, title: Questions Asked}
+        NumberOfPollsAnswered: {type: integer, nullable: true, format: int32, title: Polls Responded}
+        NumberOfSurveysAnswered: {type: integer, nullable: true, format: int32, title: Surveys Responded}
+        NumberOfContentDownloads: {type: integer, nullable: true, format: int32, title: Content Downloads}
+        TotalNumberOfMinutesLive: {type: integer, nullable: true, format: int32, title: Live Duration, description: 'Marketing Events: Live Duration'}
+        TotalNumberOfMinutesReplay: {type: integer, nullable: true, format: int32, title: On-demand Duration, description: 'Marketing Events: On-demand Duration'}
+        MktgEventParticipantStatus: {type: string, nullable: true, maxLength: 4, title: Participant Status, description: 'Marketing Events: Participant Status'}
+        MktgEventParticipantID: {type: string, nullable: true, maxLength: 255, title: 'Marketing Events: Participant ID'}
+        IsEndOfPurposeBlocked: {type: boolean, nullable: true, title: End of Purpose, description: Object's Purpose Has Ended ('X' = Yes)}
+        to_QuestionAnswer:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EVENT_SRV.ParticipantQuestionAnswersType-create'}
+      required: [MktgEventParticipantExternalID, ContactOrigin]
+      title: 'Marketing Events: Participant API (for create)'
+    API_MKT_EVENT_SRV.EventParticipantsType-update:
+      type: object
+      properties:
+        MktgEventParticipantExternalID: {type: string, nullable: true, maxLength: 255, title: External ID, description: External ID of Event Participant}
+        ContactOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact, description: Origin of Interaction Contact Data}
+        MktgEngagementScore: {type: integer, nullable: true, format: int32, title: Participation Score}
+        TotalNumberOfMinutesAttended: {type: integer, nullable: true, format: int32, title: Total Duration}
+        NumberOfQuestions: {type: integer, nullable: true, format: int32, title: Questions Asked}
+        NumberOfPollsAnswered: {type: integer, nullable: true, format: int32, title: Polls Responded}
+        NumberOfSurveysAnswered: {type: integer, nullable: true, format: int32, title: Surveys Responded}
+        NumberOfContentDownloads: {type: integer, nullable: true, format: int32, title: Content Downloads}
+        TotalNumberOfMinutesLive: {type: integer, nullable: true, format: int32, title: Live Duration, description: 'Marketing Events: Live Duration'}
+        TotalNumberOfMinutesReplay: {type: integer, nullable: true, format: int32, title: On-demand Duration, description: 'Marketing Events: On-demand Duration'}
+        MktgEventParticipantStatus: {type: string, nullable: true, maxLength: 4, title: Participant Status, description: 'Marketing Events: Participant Status'}
+        MktgEventParticipantID: {type: string, nullable: true, maxLength: 255, title: 'Marketing Events: Participant ID'}
+        IsEndOfPurposeBlocked: {type: boolean, nullable: true, title: End of Purpose, description: Object's Purpose Has Ended ('X' = Yes)}
+      title: 'Marketing Events: Participant API (for update)'
+    API_MKT_EVENT_SRV.EventStatusesType:
+      type: object
+      properties:
+        MktgEventStatus: {type: string, maxLength: 4, title: Status ID}
+        MktgEventStatusName: {type: string, nullable: true, maxLength: 30, title: Status}
+      title: Marketing Event Statuses
+    API_MKT_EVENT_SRV.EventStatusesType-create: {type: object, title: Marketing Event Statuses (for create)}
+    API_MKT_EVENT_SRV.EventStatusesType-update: {type: object, title: Marketing Event Statuses (for update)}
+    API_MKT_EVENT_SRV.ParticipantQuestionAnswersType:
+      type: object
+      properties:
+        MktgEvtPrtcpntQstnAnswUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: 'Marketing Events: Question and Answer UU', description: 'Marketing Events: Questions and Answers UUID'}
+        MktgEventParticipantUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: 'Marketing Events: Participant UUID'}
+        MktgEventUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Event UUID}
+        MktgEvtPrtcpntQstnTxt: {type: string, nullable: true, maxLength: 1333, title: 'Marketing Events: Question Description'}
+        MktgEvtPrtcpntAnswTxt: {type: string, nullable: true, maxLength: 1333, title: 'Marketing Events: Answer Text'}
+      title: 'Marketing Events: Participant Question and Answer API'
+    API_MKT_EVENT_SRV.ParticipantQuestionAnswersType-create:
+      type: object
+      properties:
+        MktgEvtPrtcpntQstnTxt: {type: string, nullable: true, maxLength: 1333, title: 'Marketing Events: Question Description'}
+        MktgEvtPrtcpntAnswTxt: {type: string, nullable: true, maxLength: 1333, title: 'Marketing Events: Answer Text'}
+      title: 'Marketing Events: Participant Question and Answer API (for create)'
+    API_MKT_EVENT_SRV.ParticipantQuestionAnswersType-update:
+      type: object
+      properties:
+        MktgEvtPrtcpntQstnTxt: {type: string, nullable: true, maxLength: 1333, title: 'Marketing Events: Question Description'}
+        MktgEvtPrtcpntAnswTxt: {type: string, nullable: true, maxLength: 1333, title: 'Marketing Events: Answer Text'}
+      title: 'Marketing Events: Participant Question and Answer API (for update)'
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_EVENT_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_EVENT_SRV_0001]
+- BasicAuth: []

@@ -1,0 +1,1397 @@
+openapi: 3.0.0
+info: {title: Legal Document, version: 1.0.0, description: 'Legal documents are instances of legal content which are tailored to a specific legal transaction. The service contains legal document and legal document stamp nodes. The information sent in the request as a payload is used when creating a legal document, including appropriate checks for restricted values and authorizations. Once the legal documentis created, the legal document ID is sent in the response with the data included in the legal document. If there are any issues when the legal document is created, the system displays error messages in theresponse.Note that to create or change the content of the legal documentyou needto use the Attachment Service that is also published in the SAP Business Accelerator Hub. For more information, refer to the business documentation of this API.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/a4/c162a5e722489286fafe965f2b815a/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create legal documents using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Legal Document Integration (SAP_COM_0178), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[SAP S/4HANA for Enterprise Contract Management (1XV)](https://me.sap.com/processnavigator/SolP/1XV " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_LEGAL_DOCUMENT_2, format: plain}
+- name: Business Object
+  values:
+  - {text: Legal Document, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_legal_document_2/srvd_a2x/sap/legaldocument/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_legal_document_2/srvd_a2x/sap/legaldocument/0001'}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Enterprise Contract Management: Legal Document (LCM_DOCUMENT)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: Legal Document}
+- {name: Legal Document Agreement}
+- {name: Legal Document Category}
+- {name: Legal Document Parent Category}
+- {name: Legal Document Stamp}
+paths:
+  /LegalDocument:
+    get:
+      summary: Get entities from LegalDocument
+      tags: [Legal Document]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMDocument, LglCntntMDocument desc, LglCntntMDocumentLinkedObject, LglCntntMDocumentLinkedObject desc, LglCntntMDocumentLinkedObjKey, LglCntntMDocumentLinkedObjKey desc, LegalTransaction, LegalTransaction desc, LglCntntMDocContentType, LglCntntMDocContentType desc, LglCntntMLanguage, LglCntntMLanguage desc, DocumentDescription, DocumentDescription desc, LglCntntMDocAccessLvl, LglCntntMDocAccessLvl desc, LegalDocumentSource, LegalDocumentSource desc, LglCntntMDocPaperType, LglCntntMDocPaperType desc, LglCntntMChangedUTCDateTime, LglCntntMChangedUTCDateTime desc, LglCntntMChangedByUser, LglCntntMChangedByUser desc, LglCntntMCreatedUTCDateTime, LglCntntMCreatedUTCDateTime desc, LglCntntMCreatedByUser, LglCntntMCreatedByUser desc, InternalDocumentStatus, InternalDocumentStatus desc, LglCntntMDocumentIsTopVersion, LglCntntMDocumentIsTopVersion desc, LglCntntMVirtualDocVersKey, LglCntntMVirtualDocVersKey desc, LglCntntMDocAssemblyStatus, LglCntntMDocAssemblyStatus desc, LglCntntMTmplID, LglCntntMTmplID desc, LglCntntMDocType, LglCntntMDocType desc, LglCntntMDocLowTouchLevel, LglCntntMDocLowTouchLevel desc, LglCntntMParentDocument, LglCntntMParentDocument desc, LglCntntMDocumentKind, LglCntntMDocumentKind desc, LglCntntMDocAmendmentType, LglCntntMDocAmendmentType desc, LglCntntMDocEffectiveFromDate, LglCntntMDocEffectiveFromDate desc, LglCntntMDocEffectiveToDate, LglCntntMDocEffectiveToDate desc, LglCntntMSgntrPreference, LglCntntMSgntrPreference desc, LglCntntMMainLinkedObject, LglCntntMMainLinkedObject desc, LglCntntMDocLockedReasonCode, LglCntntMDocLockedReasonCode desc, LglCntntMDocLockedReasonText, LglCntntMDocLockedReasonText desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentUUID, LglCntntMDocument, LglCntntMDocumentLinkedObject, LglCntntMDocumentLinkedObjKey, LegalTransaction, LglCntntMDocContentType, LglCntntMLanguage, DocumentDescription, LglCntntMDocAccessLvl, LegalDocumentSource, LglCntntMDocPaperType, LglCntntMChangedUTCDateTime, LglCntntMChangedByUser, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser, InternalDocumentStatus, LglCntntMDocumentIsTopVersion, LglCntntMVirtualDocVersKey, LglCntntMDocAssemblyStatus, LglCntntMTmplID, LglCntntMDocType, LglCntntMDocLowTouchLevel, LglCntntMParentDocument, LglCntntMDocumentKind, LglCntntMDocAmendmentType, LglCntntMDocEffectiveFromDate, LglCntntMDocEffectiveToDate, LglCntntMSgntrPreference, LglCntntMMainLinkedObject, LglCntntMDocLockedReasonCode, LglCntntMDocLockedReasonText, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LglCntntMDocAgreement, _LglCntntMDocParCategory, _LglDocStamp]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LegalDocument_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to LegalDocument
+      tags: [Legal Document]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LegalDocument/SAP__self.GenerateLegalDocLinkedObjKey:
+    post:
+      summary: Invoke action GenerateLegalDocLinkedObjKey
+      tags: [Legal Document]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                LglCntntMDocument: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalContentManagementDocumentLinkObjectKeyCreateResult_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LegalDocument/{LglCntntMDocumentUUID}:
+    parameters:
+    - name: LglCntntMDocumentUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from LegalDocument by key
+      tags: [Legal Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentUUID, LglCntntMDocument, LglCntntMDocumentLinkedObject, LglCntntMDocumentLinkedObjKey, LegalTransaction, LglCntntMDocContentType, LglCntntMLanguage, DocumentDescription, LglCntntMDocAccessLvl, LegalDocumentSource, LglCntntMDocPaperType, LglCntntMChangedUTCDateTime, LglCntntMChangedByUser, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser, InternalDocumentStatus, LglCntntMDocumentIsTopVersion, LglCntntMVirtualDocVersKey, LglCntntMDocAssemblyStatus, LglCntntMTmplID, LglCntntMDocType, LglCntntMDocLowTouchLevel, LglCntntMParentDocument, LglCntntMDocumentKind, LglCntntMDocAmendmentType, LglCntntMDocEffectiveFromDate, LglCntntMDocEffectiveToDate, LglCntntMSgntrPreference, LglCntntMMainLinkedObject, LglCntntMDocLockedReasonCode, LglCntntMDocLockedReasonText, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LglCntntMDocAgreement, _LglCntntMDocParCategory, _LglDocStamp]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LegalDocument/{LglCntntMDocumentUUID}/SAP__self.UpdatePaperType:
+    post:
+      summary: Invoke action UpdatePaperType
+      tags: [Legal Document]
+      parameters:
+      - name: LglCntntMDocumentUUID
+        in: path
+        required: true
+        description: Universal Unique Identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                LglCntntMDocPaperType: {type: string, maxLength: 1}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /LegalDocument/{LglCntntMDocumentUUID}/SAP__self.SetLegalDocumentToAccepted:
+    post:
+      summary: Invoke action SetLegalDocumentToAccepted
+      tags: [Legal Document]
+      parameters:
+      - name: LglCntntMDocumentUUID
+        in: path
+        required: true
+        description: Universal Unique Identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LegalDocument/{LglCntntMDocumentUUID}/_LglCntntMDocAgreement:
+    parameters:
+    - name: LglCntntMDocumentUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _LglCntntMDocAgreement
+      tags: [Legal Document, Legal Document Agreement]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMAgreementUUID, LglCntntMDocumentUUID, LglCntntMContractTypeName, LglCntntMAgreementTemplateID, LglCntntMAgreementTemplateName, LglCntntMAgreementSystemID, LglCntntMDocAgrmtCoreStatus, LglCntntMDocAgrmtBizStatus, LglCntntMDocAgrmtVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LegalDocument/{LglCntntMDocumentUUID}/_LglCntntMDocParCategory:
+    parameters:
+    - name: LglCntntMDocumentUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _LglCntntMDocParCategory
+      tags: [Legal Document, Legal Document Parent Category]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocParCatUUID, LglCntntMDocParCatUUID desc, LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMParentCategory, LglCntntMParentCategory desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocParCatUUID, LglCntntMDocumentUUID, LglCntntMParentCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document, _LegalDocCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LglCntntMDocParCategory_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _LglCntntMDocParCategory
+      tags: [Legal Document, Legal Document Parent Category]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LegalDocument/{LglCntntMDocumentUUID}/_LglDocStamp:
+    parameters:
+    - name: LglCntntMDocumentUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _LglDocStamp
+      tags: [Legal Document, Legal Document Stamp]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentStampUUID, LglCntntMDocumentStampUUID desc, LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMDocumentStamp, LglCntntMDocumentStamp desc, LglCntntMCreatedUTCDateTime, LglCntntMCreatedUTCDateTime desc, LglCntntMCreatedByUser, LglCntntMCreatedByUser desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentStampUUID, LglCntntMDocumentUUID, LglCntntMDocumentStamp, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LglDocStamp_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _LglDocStamp
+      tags: [Legal Document, Legal Document Stamp]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocAgreement:
+    get:
+      summary: Get entities from LglCntntMDocAgreement
+      tags: [Legal Document Agreement]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMAgreementUUID, LglCntntMAgreementUUID desc, LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMContractTypeName, LglCntntMContractTypeName desc, LglCntntMAgreementTemplateID, LglCntntMAgreementTemplateID desc, LglCntntMAgreementTemplateName, LglCntntMAgreementTemplateName desc, LglCntntMAgreementSystemID, LglCntntMAgreementSystemID desc, LglCntntMDocAgrmtCoreStatus, LglCntntMDocAgrmtCoreStatus desc, LglCntntMDocAgrmtBizStatus, LglCntntMDocAgrmtBizStatus desc, LglCntntMDocAgrmtVersion, LglCntntMDocAgrmtVersion desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMAgreementUUID, LglCntntMDocumentUUID, LglCntntMContractTypeName, LglCntntMAgreementTemplateID, LglCntntMAgreementTemplateName, LglCntntMAgreementSystemID, LglCntntMDocAgrmtCoreStatus, LglCntntMDocAgrmtBizStatus, LglCntntMDocAgrmtVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LglCntntMDocAgreement_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocAgreement/{LglCntntMAgreementUUID}:
+    parameters:
+    - name: LglCntntMAgreementUUID
+      in: path
+      required: true
+      description: Agreement UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from LglCntntMDocAgreement by key
+      tags: [Legal Document Agreement]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMAgreementUUID, LglCntntMDocumentUUID, LglCntntMContractTypeName, LglCntntMAgreementTemplateID, LglCntntMAgreementTemplateName, LglCntntMAgreementSystemID, LglCntntMDocAgrmtCoreStatus, LglCntntMDocAgrmtBizStatus, LglCntntMDocAgrmtVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocAgreement/{LglCntntMAgreementUUID}/_Document:
+    parameters:
+    - name: LglCntntMAgreementUUID
+      in: path
+      required: true
+      description: Agreement UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _Document
+      tags: [Legal Document Agreement, Legal Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentUUID, LglCntntMDocument, LglCntntMDocumentLinkedObject, LglCntntMDocumentLinkedObjKey, LegalTransaction, LglCntntMDocContentType, LglCntntMLanguage, DocumentDescription, LglCntntMDocAccessLvl, LegalDocumentSource, LglCntntMDocPaperType, LglCntntMChangedUTCDateTime, LglCntntMChangedByUser, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser, InternalDocumentStatus, LglCntntMDocumentIsTopVersion, LglCntntMVirtualDocVersKey, LglCntntMDocAssemblyStatus, LglCntntMTmplID, LglCntntMDocType, LglCntntMDocLowTouchLevel, LglCntntMParentDocument, LglCntntMDocumentKind, LglCntntMDocAmendmentType, LglCntntMDocEffectiveFromDate, LglCntntMDocEffectiveToDate, LglCntntMSgntrPreference, LglCntntMMainLinkedObject, LglCntntMDocLockedReasonCode, LglCntntMDocLockedReasonText, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LglCntntMDocAgreement, _LglCntntMDocParCategory, _LglDocStamp]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocCategory:
+    get:
+      summary: Get entities from LglCntntMDocCategory
+      tags: [Legal Document Category]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocCategoryUUID, LglCntntMDocCategoryUUID desc, LglCntntMDocParCatUUID, LglCntntMDocParCatUUID desc, LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMCategory, LglCntntMCategory desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocCategoryUUID, LglCntntMDocParCatUUID, LglCntntMDocumentUUID, LglCntntMCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document, _LegalDocParCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LglCntntMDocCategory_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocCategory/{LglCntntMDocCategoryUUID}:
+    parameters:
+    - name: LglCntntMDocCategoryUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from LglCntntMDocCategory by key
+      tags: [Legal Document Category]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocCategoryUUID, LglCntntMDocParCatUUID, LglCntntMDocumentUUID, LglCntntMCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document, _LegalDocParCategory]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocCategory/{LglCntntMDocCategoryUUID}/_Document:
+    parameters:
+    - name: LglCntntMDocCategoryUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _Document
+      tags: [Legal Document Category, Legal Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentUUID, LglCntntMDocument, LglCntntMDocumentLinkedObject, LglCntntMDocumentLinkedObjKey, LegalTransaction, LglCntntMDocContentType, LglCntntMLanguage, DocumentDescription, LglCntntMDocAccessLvl, LegalDocumentSource, LglCntntMDocPaperType, LglCntntMChangedUTCDateTime, LglCntntMChangedByUser, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser, InternalDocumentStatus, LglCntntMDocumentIsTopVersion, LglCntntMVirtualDocVersKey, LglCntntMDocAssemblyStatus, LglCntntMTmplID, LglCntntMDocType, LglCntntMDocLowTouchLevel, LglCntntMParentDocument, LglCntntMDocumentKind, LglCntntMDocAmendmentType, LglCntntMDocEffectiveFromDate, LglCntntMDocEffectiveToDate, LglCntntMSgntrPreference, LglCntntMMainLinkedObject, LglCntntMDocLockedReasonCode, LglCntntMDocLockedReasonText, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LglCntntMDocAgreement, _LglCntntMDocParCategory, _LglDocStamp]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocCategory/{LglCntntMDocCategoryUUID}/_LegalDocParCategory:
+    parameters:
+    - name: LglCntntMDocCategoryUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _LegalDocParCategory
+      tags: [Legal Document Category, Legal Document Parent Category]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocParCatUUID, LglCntntMDocumentUUID, LglCntntMParentCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document, _LegalDocCategory]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocParCategory:
+    get:
+      summary: Get entities from LglCntntMDocParCategory
+      tags: [Legal Document Parent Category]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocParCatUUID, LglCntntMDocParCatUUID desc, LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMParentCategory, LglCntntMParentCategory desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocParCatUUID, LglCntntMDocumentUUID, LglCntntMParentCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document, _LegalDocCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LglCntntMDocParCategory_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocParCategory/{LglCntntMDocParCatUUID}:
+    parameters:
+    - name: LglCntntMDocParCatUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from LglCntntMDocParCategory by key
+      tags: [Legal Document Parent Category]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocParCatUUID, LglCntntMDocumentUUID, LglCntntMParentCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document, _LegalDocCategory]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocParCategory/{LglCntntMDocParCatUUID}/_Document:
+    parameters:
+    - name: LglCntntMDocParCatUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _Document
+      tags: [Legal Document Parent Category, Legal Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentUUID, LglCntntMDocument, LglCntntMDocumentLinkedObject, LglCntntMDocumentLinkedObjKey, LegalTransaction, LglCntntMDocContentType, LglCntntMLanguage, DocumentDescription, LglCntntMDocAccessLvl, LegalDocumentSource, LglCntntMDocPaperType, LglCntntMChangedUTCDateTime, LglCntntMChangedByUser, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser, InternalDocumentStatus, LglCntntMDocumentIsTopVersion, LglCntntMVirtualDocVersKey, LglCntntMDocAssemblyStatus, LglCntntMTmplID, LglCntntMDocType, LglCntntMDocLowTouchLevel, LglCntntMParentDocument, LglCntntMDocumentKind, LglCntntMDocAmendmentType, LglCntntMDocEffectiveFromDate, LglCntntMDocEffectiveToDate, LglCntntMSgntrPreference, LglCntntMMainLinkedObject, LglCntntMDocLockedReasonCode, LglCntntMDocLockedReasonText, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LglCntntMDocAgreement, _LglCntntMDocParCategory, _LglDocStamp]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglCntntMDocParCategory/{LglCntntMDocParCatUUID}/_LegalDocCategory:
+    parameters:
+    - name: LglCntntMDocParCatUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _LegalDocCategory
+      tags: [Legal Document Parent Category, Legal Document Category]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocCategoryUUID, LglCntntMDocCategoryUUID desc, LglCntntMDocParCatUUID, LglCntntMDocParCatUUID desc, LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMCategory, LglCntntMCategory desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocCategoryUUID, LglCntntMDocParCatUUID, LglCntntMDocumentUUID, LglCntntMCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document, _LegalDocParCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LglCntntMDocCategory_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _LegalDocCategory
+      tags: [Legal Document Parent Category, Legal Document Category]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglDocStamp:
+    get:
+      summary: Get entities from LglDocStamp
+      tags: [Legal Document Stamp]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentStampUUID, LglCntntMDocumentStampUUID desc, LglCntntMDocumentUUID, LglCntntMDocumentUUID desc, LglCntntMDocumentStamp, LglCntntMDocumentStamp desc, LglCntntMCreatedUTCDateTime, LglCntntMCreatedUTCDateTime desc, LglCntntMCreatedByUser, LglCntntMCreatedByUser desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentStampUUID, LglCntntMDocumentUUID, LglCntntMDocumentStamp, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LglDocStamp_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglDocStamp/{LglCntntMDocumentStampUUID}:
+    parameters:
+    - name: LglCntntMDocumentStampUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from LglDocStamp by key
+      tags: [Legal Document Stamp]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentStampUUID, LglCntntMDocumentUUID, LglCntntMDocumentStamp, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Document]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LglDocStamp/{LglCntntMDocumentStampUUID}/_Document:
+    parameters:
+    - name: LglCntntMDocumentStampUUID
+      in: path
+      required: true
+      description: Universal Unique Identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _Document
+      tags: [Legal Document Stamp, Legal Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LglCntntMDocumentUUID, LglCntntMDocument, LglCntntMDocumentLinkedObject, LglCntntMDocumentLinkedObjKey, LegalTransaction, LglCntntMDocContentType, LglCntntMLanguage, DocumentDescription, LglCntntMDocAccessLvl, LegalDocumentSource, LglCntntMDocPaperType, LglCntntMChangedUTCDateTime, LglCntntMChangedByUser, LglCntntMCreatedUTCDateTime, LglCntntMCreatedByUser, InternalDocumentStatus, LglCntntMDocumentIsTopVersion, LglCntntMVirtualDocVersKey, LglCntntMDocAssemblyStatus, LglCntntMTmplID, LglCntntMDocType, LglCntntMDocLowTouchLevel, LglCntntMParentDocument, LglCntntMDocumentKind, LglCntntMDocAmendmentType, LglCntntMDocEffectiveFromDate, LglCntntMDocEffectiveToDate, LglCntntMSgntrPreference, LglCntntMMainLinkedObject, LglCntntMDocLockedReasonCode, LglCntntMDocLockedReasonText, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LglCntntMDocAgreement, _LglCntntMDocParCategory, _LglDocStamp]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET LegalDocument HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type:
+      type: object
+      properties:
+        LglCntntMDocumentStampUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMDocumentUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMDocumentStamp: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalStamp, title: Stamp Name, description: Document Stamp Name}
+        LglCntntMCreatedUTCDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created On}
+        LglCntntMCreatedByUser: {type: string, maxLength: 12, title: Created By}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+      title: Legal Document Stamp
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type-create:
+      type: object
+      properties:
+        LglCntntMDocumentStamp: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalStamp, title: Stamp Name, description: Document Stamp Name}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type-create'}
+      title: Legal Document Stamp (for create)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type-update:
+      type: object
+      properties:
+        LglCntntMDocumentStamp: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalStamp, title: Stamp Name, description: Document Stamp Name}
+      title: Legal Document Stamp (for update)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type:
+      type: object
+      properties:
+        LglCntntMAgreementUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Agreement UUID}
+        LglCntntMDocumentUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMContractTypeName: {type: string, maxLength: 125, title: Contract Type}
+        LglCntntMAgreementTemplateID: {type: string, maxLength: 1000, title: Template ID, description: Agreement Template ID}
+        LglCntntMAgreementTemplateName: {type: string, maxLength: 1000, title: Agreement Tmpl Name, description: Agreement Template Name}
+        LglCntntMAgreementSystemID: {type: string, maxLength: 36, title: System ID, description: Agreement System ID}
+        LglCntntMDocAgrmtCoreStatus: {type: string, maxLength: 100, title: Agrmnt. Core Status, description: Agreement Core Status}
+        LglCntntMDocAgrmtBizStatus: {type: string, maxLength: 100, title: Agrmt Bus Status, description: Agreement Business Status}
+        LglCntntMDocAgrmtVersion: {type: string, maxLength: 8, title: External Version}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+      title: Legal Document Agreement
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type-create:
+      type: object
+      properties:
+        LglCntntMAgreementTemplateName: {type: string, maxLength: 1000, title: Agreement Tmpl Name, description: Agreement Template Name}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type-create'}
+      title: Legal Document Agreement (for create)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type-update:
+      type: object
+      properties:
+        LglCntntMAgreementTemplateName: {type: string, maxLength: 1000, title: Agreement Tmpl Name, description: Agreement Template Name}
+      title: Legal Document Agreement (for update)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type:
+      type: object
+      properties:
+        LglCntntMDocumentUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMDocument: {type: string, maxLength: 10, title: Document ID}
+        LglCntntMDocumentLinkedObject: {type: string, maxLength: 10, title: SAP Object, description: Linked SAP Object}
+        LglCntntMDocumentLinkedObjKey: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID Char32}
+        LegalTransaction: {type: string, maxLength: 10, title: Legal Transaction ID}
+        LglCntntMDocContentType: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalContentType, title: Content Type, description: Document Content Type}
+        LglCntntMLanguage: {type: string, maxLength: 2, title: Language, description: Language Key}
+        DocumentDescription: {type: string, maxLength: 255, title: Doc. Name, description: Name}
+        LglCntntMDocAccessLvl: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalAccessLevel, title: Acs. Level, description: Access Level}
+        LegalDocumentSource: {type: string, maxLength: 3, title: Legal Doc Source, description: Document Source}
+        LglCntntMDocPaperType: {type: string, maxLength: 1, title: Paper Type, description: Document Paper Type}
+        LglCntntMChangedUTCDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Changed UTC Date Time}
+        LglCntntMChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Changed By User}
+        LglCntntMCreatedUTCDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created On}
+        LglCntntMCreatedByUser: {type: string, maxLength: 12, title: Created By}
+        InternalDocumentStatus: {type: string, maxLength: 2, x-sap-object-node-type-reference: LegalDocumentStatus, title: Status, description: Document Status}
+        LglCntntMDocumentIsTopVersion: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        LglCntntMVirtualDocVersKey: {type: string, maxLength: 36, title: Virtual Doc Version, description: Virtual Document Version Key}
+        LglCntntMDocAssemblyStatus: {type: string, maxLength: 20, title: Assembly Status, description: Document Assembly Status}
+        LglCntntMTmplID: {type: string, maxLength: 10, title: Template ID}
+        LglCntntMDocType: {type: string, maxLength: 1, title: Document Type}
+        LglCntntMDocLowTouchLevel: {type: string, maxLength: 3, title: Doc Low touch level, description: Indicates the Assembly Automation Level of a Document}
+        LglCntntMParentDocument: {type: string, maxLength: 10, title: Parent Document ID}
+        LglCntntMDocumentKind: {type: string, maxLength: 1, title: Document Kind}
+        LglCntntMDocAmendmentType: {type: string, maxLength: 4, title: Amendment Type}
+        LglCntntMDocEffectiveFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Effective From, description: Effective From Date}
+        LglCntntMDocEffectiveToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From}
+        LglCntntMSgntrPreference: {type: string, maxLength: 2, title: Signature Preference, description: Document Signature Preference}
+        LglCntntMMainLinkedObject: {type: string, maxLength: 255, title: Main Linked Object}
+        LglCntntMDocLockedReasonCode: {type: string, maxLength: 2, title: Locked Reason}
+        LglCntntMDocLockedReasonText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.SAP__Message'}
+        _LglCntntMDocAgreement:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type'}
+        _LglCntntMDocParCategory:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type'}
+        _LglDocStamp:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type'}
+      title: Legal Document
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type-create:
+      type: object
+      properties:
+        LglCntntMDocumentLinkedObject: {type: string, maxLength: 10, title: SAP Object, description: Linked SAP Object}
+        LegalTransaction: {type: string, maxLength: 10, title: Legal Transaction ID}
+        LglCntntMDocContentType: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalContentType, title: Content Type, description: Document Content Type}
+        LglCntntMLanguage: {type: string, maxLength: 2, title: Language, description: Language Key}
+        DocumentDescription: {type: string, maxLength: 255, title: Doc. Name, description: Name}
+        LglCntntMDocAccessLvl: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalAccessLevel, title: Acs. Level, description: Access Level}
+        LegalDocumentSource: {type: string, maxLength: 3, title: Legal Doc Source, description: Document Source}
+        LglCntntMDocPaperType: {type: string, maxLength: 1, title: Paper Type, description: Document Paper Type}
+        LglCntntMTmplID: {type: string, maxLength: 10, title: Template ID}
+        LglCntntMDocType: {type: string, maxLength: 1, title: Document Type}
+        LglCntntMDocLowTouchLevel: {type: string, maxLength: 3, title: Doc Low touch level, description: Indicates the Assembly Automation Level of a Document}
+        LglCntntMParentDocument: {type: string, maxLength: 10, title: Parent Document ID}
+        LglCntntMDocumentKind: {type: string, maxLength: 1, title: Document Kind}
+        LglCntntMDocAmendmentType: {type: string, maxLength: 4, title: Amendment Type}
+        LglCntntMDocEffectiveFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Effective From, description: Effective From Date}
+        LglCntntMSgntrPreference: {type: string, maxLength: 2, title: Signature Preference, description: Document Signature Preference}
+        LglCntntMMainLinkedObject: {type: string, maxLength: 255, title: Main Linked Object}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.SAP__Message-create'}
+        _LglCntntMDocAgreement:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocAgreement_Type-create'}
+        _LglCntntMDocParCategory:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type-create'}
+        _LglDocStamp:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglDocStamp_Type-create'}
+      title: Legal Document (for create)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type-update:
+      type: object
+      properties:
+        LglCntntMDocumentLinkedObject: {type: string, maxLength: 10, title: SAP Object, description: Linked SAP Object}
+        LegalTransaction: {type: string, maxLength: 10, title: Legal Transaction ID}
+        LglCntntMDocContentType: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalContentType, title: Content Type, description: Document Content Type}
+        LglCntntMLanguage: {type: string, maxLength: 2, title: Language, description: Language Key}
+        DocumentDescription: {type: string, maxLength: 255, title: Doc. Name, description: Name}
+        LglCntntMDocAccessLvl: {type: string, maxLength: 4, x-sap-object-node-type-reference: LegalAccessLevel, title: Acs. Level, description: Access Level}
+        LegalDocumentSource: {type: string, maxLength: 3, title: Legal Doc Source, description: Document Source}
+        LglCntntMDocPaperType: {type: string, maxLength: 1, title: Paper Type, description: Document Paper Type}
+        LglCntntMTmplID: {type: string, maxLength: 10, title: Template ID}
+        LglCntntMDocType: {type: string, maxLength: 1, title: Document Type}
+        LglCntntMDocLowTouchLevel: {type: string, maxLength: 3, title: Doc Low touch level, description: Indicates the Assembly Automation Level of a Document}
+        LglCntntMParentDocument: {type: string, maxLength: 10, title: Parent Document ID}
+        LglCntntMDocumentKind: {type: string, maxLength: 1, title: Document Kind}
+        LglCntntMDocAmendmentType: {type: string, maxLength: 4, title: Amendment Type}
+        LglCntntMDocEffectiveFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Effective From, description: Effective From Date}
+        LglCntntMSgntrPreference: {type: string, maxLength: 2, title: Signature Preference, description: Document Signature Preference}
+        LglCntntMMainLinkedObject: {type: string, maxLength: 255, title: Main Linked Object}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.SAP__Message-update'}
+      title: Legal Document (for update)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type:
+      type: object
+      properties:
+        LglCntntMDocParCatUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMDocumentUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMParentCategory: {type: string, maxLength: 6, title: Parent Category ID}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        _LegalDocCategory:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type'}
+      title: Legal Document Parent Category
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type-create:
+      type: object
+      properties:
+        LglCntntMParentCategory: {type: string, maxLength: 6, title: Parent Category ID}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type-create'}
+        _LegalDocCategory:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type-create'}
+      title: Legal Document Parent Category (for create)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type-update:
+      type: object
+      properties:
+        LglCntntMParentCategory: {type: string, maxLength: 6, title: Parent Category ID}
+      title: Legal Document Parent Category (for update)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type:
+      type: object
+      properties:
+        LglCntntMDocCategoryUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMDocParCatUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMDocumentUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Universal Unique ID, description: Universal Unique Identifier}
+        LglCntntMCategory: {type: string, maxLength: 6, title: Category ID}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type'}
+        _LegalDocParCategory: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type'}
+      title: Legal Document Category
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type-create:
+      type: object
+      properties:
+        LglCntntMCategory: {type: string, maxLength: 6, title: Category ID}
+        _Document: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalDocument_Type-create'}
+        _LegalDocParCategory: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocParCategory_Type-create'}
+      title: Legal Document Category (for create)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LglCntntMDocCategory_Type-update:
+      type: object
+      properties:
+        LglCntntMCategory: {type: string, maxLength: 6, title: Category ID}
+      title: Legal Document Category (for update)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalContentManagementDocumentLinkObjectKeyCreateResult_Type:
+      type: object
+      properties:
+        LglCntntMDocumentLinkedObjKey: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID Char32}
+      title: LegalContentManagementDocumentLinkObjectKeyCreateResult_Type
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalContentManagementDocumentLinkObjectKeyCreateResult_Type-create:
+      type: object
+      properties:
+        LglCntntMDocumentLinkedObjKey: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID Char32}
+      title: LegalContentManagementDocumentLinkObjectKeyCreateResult_Type (for create)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.LegalContentManagementDocumentLinkObjectKeyCreateResult_Type-update:
+      type: object
+      properties:
+        LglCntntMDocumentLinkedObjKey: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID Char32}
+      title: LegalContentManagementDocumentLinkObjectKeyCreateResult_Type (for update)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_legal_document_2.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

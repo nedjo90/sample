@@ -1,0 +1,5106 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Season Process Maintenance",
+    "version": "1.1.0",
+    "description": "This OData service provides an interface for systems that can perform create, read, update, or delete (CRUD) operations on seasons, season texts, season period assignments, and product assignments.\r\n\r\nNote: You can only use the features of this service by activating the business function ISR_RETAILSYSTEM."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/e0/a927f8820444dea344cb59da23f036/frameset.htm"
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "Manage season data using this OData service",
+  "x-sap-software-min-version": "2025",
+  "x-sap-ext-overview": [
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Season",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/API_SEASON_PROCESS_SRV",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "API view for season master"
+    },
+    {
+      "name": "API view for season product assignment"
+    },
+    {
+      "name": "API view for season pp periods"
+    },
+    {
+      "name": "API view for season mm periods"
+    },
+    {
+      "name": "API view for season sd periods"
+    },
+    {
+      "name": "API view for season texts"
+    }
+  ],
+  "paths": {
+    "/A_SeasonMaster": {
+      "get": {
+        "summary": "Gets the basic data for a specific season year and season in the system.",
+        "description": "Gets the basic data for a given season year and season in the system. This operation filters and sorts the returned data. Note that this process can take some time if there are many seasons in the system. ",
+        "tags": [
+          "API view for season master"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "ProductSeasonValidFrom",
+                  "ProductSeasonValidFrom desc",
+                  "ProductSeasonValidTo",
+                  "ProductSeasonValidTo desc",
+                  "SeasonPriority",
+                  "SeasonPriority desc",
+                  "SeasonCompletenessGroup",
+                  "SeasonCompletenessGroup desc",
+                  "SeasonCategory",
+                  "SeasonCategory desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "ProductSeasonValidFrom",
+                  "ProductSeasonValidTo",
+                  "SeasonPriority",
+                  "SeasonCompletenessGroup",
+                  "SeasonCategory",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime",
+                  "to_SeasonProduct",
+                  "to_SeasonProductionPeriod",
+                  "to_SeasonPurchasePeriod",
+                  "to_SeasonSalesPeriod",
+                  "to_SeasonText"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_SeasonProduct",
+                  "to_SeasonProductionPeriod",
+                  "to_SeasonPurchasePeriod",
+                  "to_SeasonSalesPeriod",
+                  "to_SeasonText"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonMasterType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonMasterType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates a season in the system.",
+        "description": "Creates a season in the system. This operation uses the season year, season, collection, theme, validity start date, validity end date, and so on, as input to create the basic data for seasons. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season master"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonMasterType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonMasterType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonMasterType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonMaster(ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')": {
+      "parameters": [
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the basic data of a season.",
+        "description": "Gets the basic data of a season such as season, collection, and theme, and their corresponding names, validity period, priority, and so on, using the specified season year and season.",
+        "tags": [
+          "API view for season master"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "ProductSeasonValidFrom",
+                  "ProductSeasonValidTo",
+                  "SeasonPriority",
+                  "SeasonCompletenessGroup",
+                  "SeasonCategory",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime",
+                  "to_SeasonProduct",
+                  "to_SeasonProductionPeriod",
+                  "to_SeasonPurchasePeriod",
+                  "to_SeasonSalesPeriod",
+                  "to_SeasonText"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_SeasonProduct",
+                  "to_SeasonProductionPeriod",
+                  "to_SeasonPurchasePeriod",
+                  "to_SeasonSalesPeriod",
+                  "to_SeasonText"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonMasterType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonMasterType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates a specific season in the system.",
+        "description": "Updates a specific season in the system. This operation uses the season year, season, collection, theme, validity start date, validity end date, and so on, as input to update the basic data for seasons. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season master"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_SeasonMasterType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonMasterType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes a specific season in the system.",
+        "description": "Deletes the basic data for a specific season in the system using season year and season, collection, and theme. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season master"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonMaster(ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')/to_SeasonProduct": {
+      "parameters": [
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the product information of a season.",
+        "description": "Gets all the product information of a season such as product, stock segment, product season year, product season, product collection, and product theme.",
+        "tags": [
+          "API view for season master",
+          "API view for season product assignment"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Product",
+                  "Product desc",
+                  "StockSegment",
+                  "StockSegment desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "IsProductSeasonType1",
+                  "IsProductSeasonType1 desc",
+                  "IsProductSeasonType2",
+                  "IsProductSeasonType2 desc",
+                  "IsProductSeasonType3",
+                  "IsProductSeasonType3 desc",
+                  "CrossPlantConfigurableProduct",
+                  "CrossPlantConfigurableProduct desc",
+                  "ProductIsKeyForSeason",
+                  "ProductIsKeyForSeason desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Product",
+                  "StockSegment",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "IsProductSeasonType1",
+                  "IsProductSeasonType2",
+                  "IsProductSeasonType3",
+                  "CrossPlantConfigurableProduct",
+                  "ProductIsKeyForSeason"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonProductType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related to_SeasonProduct",
+        "tags": [
+          "API view for season master",
+          "API view for season product assignment"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonProductType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonMaster(ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')/to_SeasonProductionPeriod": {
+      "parameters": [
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the production periods assigned to a season.",
+        "description": "Gets all the production periods assigned to a season, including condition record, product, stock segment, product season year, product season, product collection, and product theme.",
+        "tags": [
+          "API view for season master",
+          "API view for season pp periods"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ConditionRecord desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "OrderType",
+                  "OrderType desc",
+                  "Plant",
+                  "Plant desc",
+                  "MRPArea",
+                  "MRPArea desc",
+                  "MRPController",
+                  "MRPController desc",
+                  "DeliveryStartDate",
+                  "DeliveryStartDate desc",
+                  "DeliveryEndDate",
+                  "DeliveryEndDate desc",
+                  "OrderStartDate",
+                  "OrderStartDate desc",
+                  "OrderEndDate",
+                  "OrderEndDate desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "OrderType",
+                  "Plant",
+                  "MRPArea",
+                  "MRPController",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonProductionPeriodType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related to_SeasonProductionPeriod",
+        "tags": [
+          "API view for season master",
+          "API view for season pp periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonProductionPeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonMaster(ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')/to_SeasonPurchasePeriod": {
+      "parameters": [
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the purchase periods assigned to a season.",
+        "description": "Gets all the purchase periods assigned to a season, including condition record, season year, season, collection, and theme.",
+        "tags": [
+          "API view for season master",
+          "API view for season mm periods"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ConditionRecord desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "PurchasingOrganization",
+                  "PurchasingOrganization desc",
+                  "PurchasingGroup",
+                  "PurchasingGroup desc",
+                  "Supplier",
+                  "Supplier desc",
+                  "DeliveryStartDate",
+                  "DeliveryStartDate desc",
+                  "DeliveryEndDate",
+                  "DeliveryEndDate desc",
+                  "OrderStartDate",
+                  "OrderStartDate desc",
+                  "OrderEndDate",
+                  "OrderEndDate desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "PurchasingOrganization",
+                  "PurchasingGroup",
+                  "Supplier",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonPurchasePeriodType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related to_SeasonPurchasePeriod",
+        "tags": [
+          "API view for season master",
+          "API view for season mm periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonPurchasePeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonMaster(ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')/to_SeasonSalesPeriod": {
+      "parameters": [
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the sales periods assigned to a season.",
+        "description": "Gets all the sales periods assigned to a season, including condition record, season year, season, collection, and theme.",
+        "tags": [
+          "API view for season master",
+          "API view for season sd periods"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ConditionRecord desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "SalesOrganization",
+                  "SalesOrganization desc",
+                  "DistributionChannel",
+                  "DistributionChannel desc",
+                  "Country",
+                  "Country desc",
+                  "Region",
+                  "Region desc",
+                  "CustomerGroup",
+                  "CustomerGroup desc",
+                  "SoldToParty",
+                  "SoldToParty desc",
+                  "SalesDistrict",
+                  "SalesDistrict desc",
+                  "PartnerFunction",
+                  "PartnerFunction desc",
+                  "DeliveryStartDate",
+                  "DeliveryStartDate desc",
+                  "DeliveryEndDate",
+                  "DeliveryEndDate desc",
+                  "OrderStartDate",
+                  "OrderStartDate desc",
+                  "OrderEndDate",
+                  "OrderEndDate desc",
+                  "StoreSaleStartDate",
+                  "StoreSaleStartDate desc",
+                  "StoreSaleEndDate",
+                  "StoreSaleEndDate desc",
+                  "DeliveryDateIsProposed",
+                  "DeliveryDateIsProposed desc",
+                  "ProposedDeliveryDate",
+                  "ProposedDeliveryDate desc",
+                  "ATPCheckStartDate",
+                  "ATPCheckStartDate desc",
+                  "PreferredDeliveryDate",
+                  "PreferredDeliveryDate desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "SalesOrganization",
+                  "DistributionChannel",
+                  "Country",
+                  "Region",
+                  "CustomerGroup",
+                  "SoldToParty",
+                  "SalesDistrict",
+                  "PartnerFunction",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "StoreSaleStartDate",
+                  "StoreSaleEndDate",
+                  "DeliveryDateIsProposed",
+                  "ProposedDeliveryDate",
+                  "ATPCheckStartDate",
+                  "PreferredDeliveryDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonSalesPeriodType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related to_SeasonSalesPeriod",
+        "tags": [
+          "API view for season master",
+          "API view for season sd periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonSalesPeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonMaster(ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')/to_SeasonText": {
+      "parameters": [
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the text data of a season.",
+        "description": "Gets the text data of a season such as season, collection, and theme, and so on, using the specified season year and season.",
+        "tags": [
+          "API view for season master",
+          "API view for season texts"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "Language desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "ProductSeasonText",
+                  "ProductSeasonText desc",
+                  "LongText",
+                  "LongText desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "ProductSeasonText",
+                  "LongText",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonTextType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related to_SeasonText",
+        "tags": [
+          "API view for season master",
+          "API view for season texts"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonTextType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonProduct": {
+      "get": {
+        "summary": "Gets the product information for a specific season in the system.",
+        "description": "Gets all the product information for a given season in the system. This operation filters and sorts the returned data. ",
+        "tags": [
+          "API view for season product assignment"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Product",
+                  "Product desc",
+                  "StockSegment",
+                  "StockSegment desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "IsProductSeasonType1",
+                  "IsProductSeasonType1 desc",
+                  "IsProductSeasonType2",
+                  "IsProductSeasonType2 desc",
+                  "IsProductSeasonType3",
+                  "IsProductSeasonType3 desc",
+                  "CrossPlantConfigurableProduct",
+                  "CrossPlantConfigurableProduct desc",
+                  "ProductIsKeyForSeason",
+                  "ProductIsKeyForSeason desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Product",
+                  "StockSegment",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "IsProductSeasonType1",
+                  "IsProductSeasonType2",
+                  "IsProductSeasonType3",
+                  "CrossPlantConfigurableProduct",
+                  "ProductIsKeyForSeason"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonProductType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates all the product information for a specific season in the system.",
+        "description": "Creates all the product information for a given season in the system. This operation uses the product, stock segment, product season year, product season, product collection, and product theme, and so on, as input to create season product information. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season product assignment"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonProductType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonProduct(Product='{Product}',StockSegment='{StockSegment}',ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')": {
+      "parameters": [
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Material Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "StockSegment",
+          "in": "path",
+          "required": true,
+          "description": "Requirement Segment",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the product information of a season.",
+        "description": "Gets all the product information of a season such as product, stock segment, product season year, product season, product collection, and product theme.",
+        "tags": [
+          "API view for season product assignment"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Product",
+                  "StockSegment",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "IsProductSeasonType1",
+                  "IsProductSeasonType2",
+                  "IsProductSeasonType3",
+                  "CrossPlantConfigurableProduct",
+                  "ProductIsKeyForSeason"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonProductType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the product information for a specific season in the system.",
+        "description": "Updates the product information for a given season in the system. This operation uses the product, stock segment, product season year, product season, product collection, and product theme, and so on, as input to update the season product information.  You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season product assignment"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_SeasonProductType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes all the product information for a specific season in the system.",
+        "description": "Deletes all the product information for a given season in the system using the product, stock segment, product season year, product season, product collection, and product theme. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season product assignment"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonProductionPeriod": {
+      "get": {
+        "summary": "Gets the production periods assigned to a specific season in the system.",
+        "description": "Gets all the production periods assigned to a given specific season in the system. This operation filters and sorts the returned data. ",
+        "tags": [
+          "API view for season pp periods"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ConditionRecord desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "OrderType",
+                  "OrderType desc",
+                  "Plant",
+                  "Plant desc",
+                  "MRPArea",
+                  "MRPArea desc",
+                  "MRPController",
+                  "MRPController desc",
+                  "DeliveryStartDate",
+                  "DeliveryStartDate desc",
+                  "DeliveryEndDate",
+                  "DeliveryEndDate desc",
+                  "OrderStartDate",
+                  "OrderStartDate desc",
+                  "OrderEndDate",
+                  "OrderEndDate desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "OrderType",
+                  "Plant",
+                  "MRPArea",
+                  "MRPController",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonProductionPeriodType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the production periods assigned to a season in the system.",
+        "description": "Creates all the production periods assigned to a season in the system. This operation uses the product season year, product season, product collection, and product theme, and so on, as input to create the season production periods. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season pp periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonProductionPeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonProductionPeriod('{ConditionRecord}')": {
+      "parameters": [
+        {
+          "name": "ConditionRecord",
+          "in": "path",
+          "required": true,
+          "description": "Condition Record Number for Seasons",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the production periods assigned to a season.",
+        "description": "Gets all the production periods assigned to a season, including condition record, product, stock segment, product season year, product season, product collection, and product theme.",
+        "tags": [
+          "API view for season pp periods"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "OrderType",
+                  "Plant",
+                  "MRPArea",
+                  "MRPController",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonProductionPeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the production periods assigned to a season in the system.",
+        "description": "Updates the production periods assigned to a season in the system. This operation uses condition record, product season year, product season, product collection, and product theme, and so on, as input to update the production periods assigned to a season.  You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season pp periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_SeasonProductionPeriodType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the production periods assigned to a specific season in the system.",
+        "description": "Deletes all production periods assigned to a specific season in the system using the condition record. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season pp periods"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonPurchasePeriod": {
+      "get": {
+        "summary": "Gets the purchase periods assigned to a specific season in the system.",
+        "description": "Gets all the purchase periods assigned to a given specific season in the system. This operation filters and sorts the returned data. ",
+        "tags": [
+          "API view for season mm periods"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ConditionRecord desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "PurchasingOrganization",
+                  "PurchasingOrganization desc",
+                  "PurchasingGroup",
+                  "PurchasingGroup desc",
+                  "Supplier",
+                  "Supplier desc",
+                  "DeliveryStartDate",
+                  "DeliveryStartDate desc",
+                  "DeliveryEndDate",
+                  "DeliveryEndDate desc",
+                  "OrderStartDate",
+                  "OrderStartDate desc",
+                  "OrderEndDate",
+                  "OrderEndDate desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "PurchasingOrganization",
+                  "PurchasingGroup",
+                  "Supplier",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonPurchasePeriodType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the purchase periods assigned to a season in the system.",
+        "description": "Creates all the purchase periods assigned to a season in the system. This operation uses season year, season, collection, and theme, and so on, as input to create season purchase periods. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season mm periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonPurchasePeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonPurchasePeriod('{ConditionRecord}')": {
+      "parameters": [
+        {
+          "name": "ConditionRecord",
+          "in": "path",
+          "required": true,
+          "description": "Condition Record Number for Seasons",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the purchase periods assigned to a season.",
+        "description": "Gets all the purchase periods assigned to a season, including condition record, season year, season, collection, and theme.",
+        "tags": [
+          "API view for season mm periods"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "PurchasingOrganization",
+                  "PurchasingGroup",
+                  "Supplier",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonPurchasePeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the purchase periods assigned to a season in the system.",
+        "description": "Updates the purchase periods assigned to a season in the system This operation uses condition record, season year, season, collection, theme, and so on, as input to update the purchase periods assigned to a season. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season mm periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_SeasonPurchasePeriodType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the purchase periods assigned to a specific season in the system.",
+        "description": "Deletes all purchase periods assigned to a specific season in the system using the condition record. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season mm periods"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonSalesPeriod": {
+      "get": {
+        "summary": "Gets the sales periods assigned to a specific season in the system.",
+        "description": "Gets all the sales periods assigned to a specific season in the system. This operation filters and sorts the returned data. ",
+        "tags": [
+          "API view for season sd periods"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ConditionRecord desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "SalesOrganization",
+                  "SalesOrganization desc",
+                  "DistributionChannel",
+                  "DistributionChannel desc",
+                  "Country",
+                  "Country desc",
+                  "Region",
+                  "Region desc",
+                  "CustomerGroup",
+                  "CustomerGroup desc",
+                  "SoldToParty",
+                  "SoldToParty desc",
+                  "SalesDistrict",
+                  "SalesDistrict desc",
+                  "PartnerFunction",
+                  "PartnerFunction desc",
+                  "DeliveryStartDate",
+                  "DeliveryStartDate desc",
+                  "DeliveryEndDate",
+                  "DeliveryEndDate desc",
+                  "OrderStartDate",
+                  "OrderStartDate desc",
+                  "OrderEndDate",
+                  "OrderEndDate desc",
+                  "StoreSaleStartDate",
+                  "StoreSaleStartDate desc",
+                  "StoreSaleEndDate",
+                  "StoreSaleEndDate desc",
+                  "DeliveryDateIsProposed",
+                  "DeliveryDateIsProposed desc",
+                  "ProposedDeliveryDate",
+                  "ProposedDeliveryDate desc",
+                  "ATPCheckStartDate",
+                  "ATPCheckStartDate desc",
+                  "PreferredDeliveryDate",
+                  "PreferredDeliveryDate desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "SalesOrganization",
+                  "DistributionChannel",
+                  "Country",
+                  "Region",
+                  "CustomerGroup",
+                  "SoldToParty",
+                  "SalesDistrict",
+                  "PartnerFunction",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "StoreSaleStartDate",
+                  "StoreSaleEndDate",
+                  "DeliveryDateIsProposed",
+                  "ProposedDeliveryDate",
+                  "ATPCheckStartDate",
+                  "PreferredDeliveryDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonSalesPeriodType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the sales periods assigned to a season in the system.",
+        "description": "Creates all sales periods assigned to a season in the system. This operation uses season year, season, collection, and theme, and so on, as input to create season sales periods. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season sd periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonSalesPeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonSalesPeriod('{ConditionRecord}')": {
+      "parameters": [
+        {
+          "name": "ConditionRecord",
+          "in": "path",
+          "required": true,
+          "description": "Condition Record Number for Seasons",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the sales periods assigned to a season.",
+        "description": "Gets all the sales periods assigned to a season, including condition record, season year, season, collection, and theme.",
+        "tags": [
+          "API view for season sd periods"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ConditionRecord",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "SalesOrganization",
+                  "DistributionChannel",
+                  "Country",
+                  "Region",
+                  "CustomerGroup",
+                  "SoldToParty",
+                  "SalesDistrict",
+                  "PartnerFunction",
+                  "DeliveryStartDate",
+                  "DeliveryEndDate",
+                  "OrderStartDate",
+                  "OrderEndDate",
+                  "StoreSaleStartDate",
+                  "StoreSaleEndDate",
+                  "DeliveryDateIsProposed",
+                  "ProposedDeliveryDate",
+                  "ATPCheckStartDate",
+                  "PreferredDeliveryDate",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonSalesPeriodType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the sales periods assigned to a season in the system.",
+        "description": "Updates the sales periods assigned to a season in the system. This operation uses condition record, season year, season, collection, theme, and so on, as input to update the sales periods assigned to a season. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season sd periods"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_SeasonSalesPeriodType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the sales periods assigned to a specific season in the system.",
+        "description": "Deletes all sales periods assigned to a specific season in the system using the condition record. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season sd periods"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonText": {
+      "get": {
+        "summary": "Gets the text data for a specific season year and season in the system.",
+        "description": "Gets the text data for a specific season year and season in the system. This operation filters and sorts the returned data. ",
+        "tags": [
+          "API view for season texts"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "Language desc",
+                  "ProductSeasonYear",
+                  "ProductSeasonYear desc",
+                  "ProductSeason",
+                  "ProductSeason desc",
+                  "ProductCollection",
+                  "ProductCollection desc",
+                  "ProductTheme",
+                  "ProductTheme desc",
+                  "ProductSeasonText",
+                  "ProductSeasonText desc",
+                  "LongText",
+                  "LongText desc",
+                  "CreatedByUser",
+                  "CreatedByUser desc",
+                  "CreationDate",
+                  "CreationDate desc",
+                  "CreationTime",
+                  "CreationTime desc",
+                  "LastChangedByUser",
+                  "LastChangedByUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangeTime",
+                  "LastChangeTime desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "ProductSeasonText",
+                  "LongText",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_SeasonTextType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the season text in the system.",
+        "description": "Creates the season text in the system. This operation uses season year, season, collection, theme, validity start date, validity end date, and so on, as input to create the season text data. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season texts"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonTextType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_SeasonText(Language='{Language}',ProductSeasonYear='{ProductSeasonYear}',ProductSeason='{ProductSeason}',ProductCollection='{ProductCollection}',ProductTheme='{ProductTheme}')": {
+      "parameters": [
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        },
+        {
+          "name": "ProductSeasonYear",
+          "in": "path",
+          "required": true,
+          "description": "Season Year",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "ProductSeason",
+          "in": "path",
+          "required": true,
+          "description": "Season",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductCollection",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Collection",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ProductTheme",
+          "in": "path",
+          "required": true,
+          "description": "Fashion Theme",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Gets the text data of a season.",
+        "description": "Gets the text data of a season such as season, collection, and theme, and so on, using the specified season year and season.",
+        "tags": [
+          "API view for season texts"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "ProductSeasonYear",
+                  "ProductSeason",
+                  "ProductCollection",
+                  "ProductTheme",
+                  "ProductSeasonText",
+                  "LongText",
+                  "CreatedByUser",
+                  "CreationDate",
+                  "CreationTime",
+                  "LastChangedByUser",
+                  "LastChangeDate",
+                  "LastChangeTime"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_SeasonTextType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates a specific season text in the system.",
+        "description": "Updates a specific season text in the system. This operation uses the season year, season, collection, theme, validity start date, validity end date, and so on, as input to update the season text data. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season texts"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_SeasonTextType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes a specific season text in the system.",
+        "description": "Deletes the text data for a specific season in the system, using season year and season, collection, and theme. You can use this operation by activating the business function ISR_RETAILSYSTEM.",
+        "tags": [
+          "API view for season texts"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET A_SeasonMaster HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "API_SEASON_PROCESS_SRV.A_SeasonMasterType": {
+        "type": "object",
+        "properties": {
+          "ProductSeasonYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "ProductSeasonValidFrom": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Validity From",
+            "description": "Valid From Date"
+          },
+          "ProductSeasonValidTo": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Validity To",
+            "description": "Valid To Date"
+          },
+          "SeasonPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Priority"
+          },
+          "SeasonCompletenessGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 37,
+            "title": "Season Comp.Group",
+            "description": "Season Completeness Group"
+          },
+          "SeasonCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 5,
+            "title": "Season Category"
+          },
+          "CreatedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Created by",
+            "description": "User Who Created the Object"
+          },
+          "CreationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created On",
+            "description": "Date on Which the Object Was Created"
+          },
+          "CreationTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Created at",
+            "description": "Time at Which the Object Was Created"
+          },
+          "LastChangedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Changed by",
+            "description": "Last User to Change the Object"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on",
+            "description": "Date on Which the Object Was Last Changed"
+          },
+          "LastChangeTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Changed at",
+            "description": "Time at Which the Object Was Last Changed"
+          },
+          "to_SeasonProduct": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType"
+                }
+              }
+            }
+          },
+          "to_SeasonProductionPeriod": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType"
+                }
+              }
+            }
+          },
+          "to_SeasonPurchasePeriod": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType"
+                }
+              }
+            }
+          },
+          "to_SeasonSalesPeriod": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType"
+                }
+              }
+            }
+          },
+          "to_SeasonText": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType"
+                }
+              }
+            }
+          }
+        },
+        "title": "API view for season master"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonMasterType-create": {
+        "type": "object",
+        "properties": {
+          "ProductSeasonYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "ProductSeasonValidFrom": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Validity From",
+            "description": "Valid From Date"
+          },
+          "ProductSeasonValidTo": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Validity To",
+            "description": "Valid To Date"
+          },
+          "SeasonPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Priority"
+          },
+          "SeasonCompletenessGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 37,
+            "title": "Season Comp.Group",
+            "description": "Season Completeness Group"
+          },
+          "SeasonCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 5,
+            "title": "Season Category"
+          },
+          "to_SeasonProduct": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductType-create"
+                }
+              }
+            }
+          },
+          "to_SeasonProductionPeriod": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType-create"
+                }
+              }
+            }
+          },
+          "to_SeasonPurchasePeriod": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType-create"
+                }
+              }
+            }
+          },
+          "to_SeasonSalesPeriod": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType-create"
+                }
+              }
+            }
+          },
+          "to_SeasonText": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SEASON_PROCESS_SRV.A_SeasonTextType-create"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "ProductSeasonYear",
+          "ProductSeason",
+          "ProductCollection",
+          "ProductTheme"
+        ],
+        "title": "API view for season master (for create)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonMasterType-update": {
+        "type": "object",
+        "properties": {
+          "ProductSeasonValidFrom": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Validity From",
+            "description": "Valid From Date"
+          },
+          "ProductSeasonValidTo": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Validity To",
+            "description": "Valid To Date"
+          },
+          "SeasonPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Priority"
+          },
+          "SeasonCompletenessGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 37,
+            "title": "Season Comp.Group",
+            "description": "Season Completeness Group"
+          },
+          "SeasonCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 5,
+            "title": "Season Category"
+          }
+        },
+        "title": "API view for season master (for update)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonProductType": {
+        "type": "object",
+        "properties": {
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "StockSegment": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Requirement Segment"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "IsProductSeasonType1": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 1"
+          },
+          "IsProductSeasonType2": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 2"
+          },
+          "IsProductSeasonType3": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 3"
+          },
+          "CrossPlantConfigurableProduct": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Cross-plant CM",
+            "description": "Cross-Plant Configurable Material"
+          },
+          "ProductIsKeyForSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Key Item"
+          }
+        },
+        "title": "API view for season product assignment"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonProductType-create": {
+        "type": "object",
+        "properties": {
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "StockSegment": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Requirement Segment"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "IsProductSeasonType1": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 1"
+          },
+          "IsProductSeasonType2": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 2"
+          },
+          "IsProductSeasonType3": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 3"
+          },
+          "CrossPlantConfigurableProduct": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Cross-plant CM",
+            "description": "Cross-Plant Configurable Material"
+          },
+          "ProductIsKeyForSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Key Item"
+          }
+        },
+        "required": [
+          "Product",
+          "StockSegment",
+          "ProductSeasonYear",
+          "ProductSeason",
+          "ProductCollection",
+          "ProductTheme"
+        ],
+        "title": "API view for season product assignment (for create)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonProductType-update": {
+        "type": "object",
+        "properties": {
+          "IsProductSeasonType1": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 1"
+          },
+          "IsProductSeasonType2": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 2"
+          },
+          "IsProductSeasonType3": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Season Type 3"
+          },
+          "CrossPlantConfigurableProduct": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Cross-plant CM",
+            "description": "Cross-Plant Configurable Material"
+          },
+          "ProductIsKeyForSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Key Item"
+          }
+        },
+        "title": "API view for season product assignment (for update)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType": {
+        "type": "object",
+        "properties": {
+          "ConditionRecord": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Condition Record No.",
+            "description": "Condition Record Number for Seasons"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "OrderType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Order Type"
+          },
+          "Plant": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Plant"
+          },
+          "MRPArea": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "MRP Area"
+          },
+          "MRPController": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "MRP controller",
+            "description": "MRP controller for the order"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          },
+          "CreatedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Created by",
+            "description": "User Who Created the Object"
+          },
+          "CreationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created On",
+            "description": "Date on Which the Object Was Created"
+          },
+          "CreationTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Created at",
+            "description": "Time at Which the Object Was Created"
+          },
+          "LastChangedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Changed by",
+            "description": "Last User to Change the Object"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on",
+            "description": "Date on Which the Object Was Last Changed"
+          },
+          "LastChangeTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Changed at",
+            "description": "Time at Which the Object Was Last Changed"
+          }
+        },
+        "title": "API view for season pp periods"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType-create": {
+        "type": "object",
+        "properties": {
+          "ConditionRecord": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Condition Record No.",
+            "description": "Condition Record Number for Seasons"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "OrderType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Order Type"
+          },
+          "Plant": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Plant"
+          },
+          "MRPArea": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "MRP Area"
+          },
+          "MRPController": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "MRP controller",
+            "description": "MRP controller for the order"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          }
+        },
+        "required": [
+          "ConditionRecord"
+        ],
+        "title": "API view for season pp periods (for create)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonProductionPeriodType-update": {
+        "type": "object",
+        "properties": {
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "OrderType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Order Type"
+          },
+          "Plant": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Plant"
+          },
+          "MRPArea": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "MRP Area"
+          },
+          "MRPController": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "MRP controller",
+            "description": "MRP controller for the order"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          }
+        },
+        "title": "API view for season pp periods (for update)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType": {
+        "type": "object",
+        "properties": {
+          "ConditionRecord": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Condition Record No.",
+            "description": "Condition Record Number for Seasons"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "PurchasingOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Purch. Organization",
+            "description": "Purchasing Organization"
+          },
+          "PurchasingGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Purchasing Group"
+          },
+          "Supplier": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Supplier",
+            "description": "Supplier's Account Number"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          },
+          "CreatedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Created by",
+            "description": "User Who Created the Object"
+          },
+          "CreationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created On",
+            "description": "Date on Which the Object Was Created"
+          },
+          "CreationTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Created at",
+            "description": "Time at Which the Object Was Created"
+          },
+          "LastChangedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Changed by",
+            "description": "Last User to Change the Object"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on",
+            "description": "Date on Which the Object Was Last Changed"
+          },
+          "LastChangeTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Changed at",
+            "description": "Time at Which the Object Was Last Changed"
+          }
+        },
+        "title": "API view for season mm periods"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType-create": {
+        "type": "object",
+        "properties": {
+          "ConditionRecord": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Condition Record No.",
+            "description": "Condition Record Number for Seasons"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "PurchasingOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Purch. Organization",
+            "description": "Purchasing Organization"
+          },
+          "PurchasingGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Purchasing Group"
+          },
+          "Supplier": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Supplier",
+            "description": "Supplier's Account Number"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          }
+        },
+        "required": [
+          "ConditionRecord"
+        ],
+        "title": "API view for season mm periods (for create)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonPurchasePeriodType-update": {
+        "type": "object",
+        "properties": {
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "PurchasingOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Purch. Organization",
+            "description": "Purchasing Organization"
+          },
+          "PurchasingGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Purchasing Group"
+          },
+          "Supplier": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Supplier",
+            "description": "Supplier's Account Number"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          }
+        },
+        "title": "API view for season mm periods (for update)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType": {
+        "type": "object",
+        "properties": {
+          "ConditionRecord": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Condition Record No.",
+            "description": "Condition Record Number for Seasons"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Country/Region Key"
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region",
+            "description": "Region (State, Province, County)"
+          },
+          "CustomerGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Group"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "SalesDistrict": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 6,
+            "title": "Sales District"
+          },
+          "PartnerFunction": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Partner Function"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          },
+          "StoreSaleStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Sales Store From",
+            "description": "Store Date From"
+          },
+          "StoreSaleEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Sales Store To",
+            "description": "Store Date To"
+          },
+          "DeliveryDateIsProposed": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Delivery Date Check"
+          },
+          "ProposedDeliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Deliv. Date Proposal",
+            "description": "Type for Delivery Date Proposal"
+          },
+          "ATPCheckStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Starting Date w/ATP",
+            "description": "Starting Date with ATP"
+          },
+          "PreferredDeliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Prfrd Deliv Date",
+            "description": "Preferred Delivery Date"
+          },
+          "CreatedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Created by",
+            "description": "User Who Created the Object"
+          },
+          "CreationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created On",
+            "description": "Date on Which the Object Was Created"
+          },
+          "CreationTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Created at",
+            "description": "Time at Which the Object Was Created"
+          },
+          "LastChangedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Changed by",
+            "description": "Last User to Change the Object"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on",
+            "description": "Date on Which the Object Was Last Changed"
+          },
+          "LastChangeTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Changed at",
+            "description": "Time at Which the Object Was Last Changed"
+          }
+        },
+        "title": "API view for season sd periods"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType-create": {
+        "type": "object",
+        "properties": {
+          "ConditionRecord": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Condition Record No.",
+            "description": "Condition Record Number for Seasons"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Country/Region Key"
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region",
+            "description": "Region (State, Province, County)"
+          },
+          "CustomerGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Group"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "SalesDistrict": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 6,
+            "title": "Sales District"
+          },
+          "PartnerFunction": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Partner Function"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          },
+          "StoreSaleStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Sales Store From",
+            "description": "Store Date From"
+          },
+          "StoreSaleEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Sales Store To",
+            "description": "Store Date To"
+          },
+          "DeliveryDateIsProposed": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Delivery Date Check"
+          },
+          "ProposedDeliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Deliv. Date Proposal",
+            "description": "Type for Delivery Date Proposal"
+          },
+          "ATPCheckStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Starting Date w/ATP",
+            "description": "Starting Date with ATP"
+          },
+          "PreferredDeliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Prfrd Deliv Date",
+            "description": "Preferred Delivery Date"
+          }
+        },
+        "required": [
+          "ConditionRecord"
+        ],
+        "title": "API view for season sd periods (for create)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonSalesPeriodType-update": {
+        "type": "object",
+        "properties": {
+          "ProductSeasonYear": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Country": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Country/Region Key"
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region",
+            "description": "Region (State, Province, County)"
+          },
+          "CustomerGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Group"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "SalesDistrict": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 6,
+            "title": "Sales District"
+          },
+          "PartnerFunction": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Partner Function"
+          },
+          "DeliveryStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date From"
+          },
+          "DeliveryEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Delivery Date To"
+          },
+          "OrderStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date From"
+          },
+          "OrderEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Order Date To"
+          },
+          "StoreSaleStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Sales Store From",
+            "description": "Store Date From"
+          },
+          "StoreSaleEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Sales Store To",
+            "description": "Store Date To"
+          },
+          "DeliveryDateIsProposed": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Delivery Date Check"
+          },
+          "ProposedDeliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Deliv. Date Proposal",
+            "description": "Type for Delivery Date Proposal"
+          },
+          "ATPCheckStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Starting Date w/ATP",
+            "description": "Starting Date with ATP"
+          },
+          "PreferredDeliveryDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Prfrd Deliv Date",
+            "description": "Preferred Delivery Date"
+          }
+        },
+        "title": "API view for season sd periods (for update)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonTextType": {
+        "type": "object",
+        "properties": {
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "ProductSeasonText": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Description",
+            "description": "Name of Season, Collection, or Theme"
+          },
+          "LongText": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 132,
+            "title": "Text Line"
+          },
+          "CreatedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Created by",
+            "description": "User Who Created the Object"
+          },
+          "CreationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created On",
+            "description": "Date on Which the Object Was Created"
+          },
+          "CreationTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Created at",
+            "description": "Time at Which the Object Was Created"
+          },
+          "LastChangedByUser": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 12,
+            "title": "Changed by",
+            "description": "Last User to Change the Object"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on",
+            "description": "Date on Which the Object Was Last Changed"
+          },
+          "LastChangeTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "PT15H51M04S",
+            "title": "Changed at",
+            "description": "Time at Which the Object Was Last Changed"
+          }
+        },
+        "title": "API view for season texts"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonTextType-create": {
+        "type": "object",
+        "properties": {
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "ProductSeasonYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Season Year"
+          },
+          "ProductSeason": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Season"
+          },
+          "ProductCollection": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Collection",
+            "description": "Fashion Collection"
+          },
+          "ProductTheme": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Theme",
+            "description": "Fashion Theme"
+          },
+          "ProductSeasonText": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Description",
+            "description": "Name of Season, Collection, or Theme"
+          },
+          "LongText": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 132,
+            "title": "Text Line"
+          }
+        },
+        "required": [
+          "Language",
+          "ProductSeasonYear",
+          "ProductSeason",
+          "ProductCollection",
+          "ProductTheme"
+        ],
+        "title": "API view for season texts (for create)"
+      },
+      "API_SEASON_PROCESS_SRV.A_SeasonTextType-update": {
+        "type": "object",
+        "properties": {
+          "ProductSeasonText": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Description",
+            "description": "Name of Season, Collection, or Theme"
+          },
+          "LongText": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 132,
+            "title": "Text Line"
+          }
+        },
+        "title": "API view for season texts (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {},
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": []
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

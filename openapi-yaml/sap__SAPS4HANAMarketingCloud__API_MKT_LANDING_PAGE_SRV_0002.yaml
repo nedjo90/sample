@@ -1,0 +1,499 @@
+openapi: 3.0.0
+info: {title: 'Marketing: External Landing Page Metadata (Landing Pages)', version: 2.0.0, description: This service allows you to provide your external landing pages as landing pages in the SAP Marketing Cloud system. Version 2 of the service is the default.}
+x-sap-api-type: ODATA
+x-sap-shortText: Enable access to external landing page metadata
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - External Landing Page Data Integration (SAP_COM_0342), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Permission Marketing (1T1)](https://me.sap.com/processnavigator/SolP/1T1 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Landing Page, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_LANDING_PAGE_SRV;v=0002
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: LandingPages}
+- {name: Publications}
+paths:
+  /LandingPages:
+    get:
+      summary: Get entities from LandingPages
+      tags: [LandingPages]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPageOrigin, LandingPageOrigin desc, LandingPageExternalId, LandingPageExternalId desc, LandingPageUUID, LandingPageUUID desc, LandingPageName, LandingPageName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPageOrigin, LandingPageExternalId, LandingPageUUID, LandingPageName, Publications]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Publications]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LandingPage
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.LandingPage'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to LandingPages
+      tags: [LandingPages]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.LandingPage-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: LandingPage
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.LandingPage'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LandingPages(LandingPageOrigin='{LandingPageOrigin}',LandingPageExternalId='{LandingPageExternalId}'):
+    parameters:
+    - name: LandingPageOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: LandingPageExternalId
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entity from LandingPages by key
+      tags: [LandingPages]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPageOrigin, LandingPageExternalId, LandingPageUUID, LandingPageName, Publications]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Publications]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: LandingPage
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.LandingPage'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in LandingPages
+      tags: [LandingPages]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified LandingPage
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.LandingPage-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /LandingPages(LandingPageOrigin='{LandingPageOrigin}',LandingPageExternalId='{LandingPageExternalId}')/Publications:
+    parameters:
+    - name: LandingPageOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: LandingPageExternalId
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related Publications
+      tags: [LandingPages, Publications]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPagePublicationUUID, LandingPagePublicationUUID desc, LandingPageUUID, LandingPageUUID desc, LandingPagePublishedURL, LandingPagePublishedURL desc, LandingPageOrigin, LandingPageOrigin desc, LandingPageExternalId, LandingPageExternalId desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPagePublicationUUID, LandingPageUUID, LandingPagePublishedURL, LandingPageOrigin, LandingPageExternalId]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Publication
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related Publications
+      tags: [LandingPages, Publications]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: Publication
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Publications:
+    get:
+      summary: Get entities from Publications
+      tags: [Publications]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPagePublicationUUID, LandingPagePublicationUUID desc, LandingPageUUID, LandingPageUUID desc, LandingPagePublishedURL, LandingPagePublishedURL desc, LandingPageOrigin, LandingPageOrigin desc, LandingPageExternalId, LandingPageExternalId desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPagePublicationUUID, LandingPageUUID, LandingPagePublishedURL, LandingPageOrigin, LandingPageExternalId]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Publication
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to Publications
+      tags: [Publications]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: Publication
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Publications(guid'{LandingPagePublicationUUID}'):
+    parameters:
+    - name: LandingPagePublicationUUID
+      in: path
+      required: true
+      description: Node ID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Publications by key
+      tags: [Publications]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LandingPagePublicationUUID, LandingPageUUID, LandingPagePublishedURL, LandingPageOrigin, LandingPageExternalId]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Publication
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET LandingPages HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_LANDING_PAGE_SRV.LandingPage:
+      type: object
+      properties:
+        LandingPageOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        LandingPageExternalId: {type: string, maxLength: 255, title: External Contact ID}
+        LandingPageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Node ID}
+        LandingPageName: {type: string, maxLength: 100, title: Form Name}
+        Publications:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication'}
+      title: LandingPage
+    API_MKT_LANDING_PAGE_SRV.LandingPage-create:
+      type: object
+      properties:
+        LandingPageOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        LandingPageExternalId: {type: string, maxLength: 255, title: External Contact ID}
+        LandingPageName: {type: string, maxLength: 100, title: Form Name}
+        Publications:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LANDING_PAGE_SRV.Publication-create'}
+      required: [LandingPageOrigin, LandingPageExternalId]
+      title: LandingPage (for create)
+    API_MKT_LANDING_PAGE_SRV.LandingPage-update:
+      type: object
+      properties:
+        LandingPageName: {type: string, maxLength: 100, title: Form Name}
+      title: LandingPage (for update)
+    API_MKT_LANDING_PAGE_SRV.Publication:
+      type: object
+      properties:
+        LandingPagePublicationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Node ID}
+        LandingPageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Node ID}
+        LandingPagePublishedURL: {type: string, title: URI}
+        LandingPageOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        LandingPageExternalId: {type: string, maxLength: 255, title: External Contact ID}
+      title: Publication
+    API_MKT_LANDING_PAGE_SRV.Publication-create:
+      type: object
+      properties:
+        LandingPagePublishedURL: {type: string, title: URI}
+      title: Publication (for create)
+    API_MKT_LANDING_PAGE_SRV.Publication-update: {type: object, title: Publication (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

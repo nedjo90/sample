@@ -1,0 +1,1483 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Import Survey metadata and responses', version: 1.0.0, description: 'The API can be consumed by external applications to: Get a list of surveys. Get a specific survey. Create a survey. Get list of questions of a survey. Get a specific question of a survey. Create a survey question. Get the list of responses of all surveys. Get a response of a specific survey. Create a survey response. Get a list of events of all surveys. Create an event.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Get a list of surveys, a particular survey, or create a survey or an event
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Survey Response Data Integration (SAP_COM_0073), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Segmentation and Campaign Execution by Email and Text Message (JC2)](https://me.sap.com/processnavigator/SolP/JC2 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Survey, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/CUAN_SURVEY_IMPORT_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Survey (MKT_SURVEY)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: SurveyResponseSet}
+- {name: SurveyResponseDetailSet}
+- {name: SurveySet}
+- {name: QuestionSet}
+- {name: AnswerSet}
+- {name: ChoiceSet}
+- {name: EventSet}
+- {name: ContactSet}
+paths:
+  /SurveyResponseSet:
+    get:
+      summary: Get entities from SurveyResponseSet
+      tags: [SurveyResponseSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, OutboundKey, Version, Provider, ResponseId, IsResponseAnonymous, SurveyId, IdOrigin, Id, RespondedOn, ResponseUrl, SurveyResponseContactSet, SurveyResponseSurveyResponseDetailSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyResponseContactSet, SurveyResponseSurveyResponseDetailSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of SurveyResponse
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponse'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveyResponseSet(Version={Version},Provider='{Provider}',ResponseId='{ResponseId}',SurveyId='{SurveyId}'):
+    parameters:
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 30}
+    - name: ResponseId
+      in: path
+      required: true
+      description: Survey Respondent ID
+      schema: {type: string, maxLength: 32}
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entity from SurveyResponseSet by key
+      tags: [SurveyResponseSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, OutboundKey, Version, Provider, ResponseId, IsResponseAnonymous, SurveyId, IdOrigin, Id, RespondedOn, ResponseUrl, SurveyResponseContactSet, SurveyResponseSurveyResponseDetailSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyResponseContactSet, SurveyResponseSurveyResponseDetailSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: SurveyResponse
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponse'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /SurveyResponseSet(Version={Version},Provider='{Provider}',ResponseId='{ResponseId}',SurveyId='{SurveyId}')/SurveyResponseContactSet
+  : parameters:
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 30}
+    - name: ResponseId
+      in: path
+      required: true
+      description: Survey Respondent ID
+      schema: {type: string, maxLength: 32}
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get related SurveyResponseContactSet
+      tags: [SurveyResponseSet, ContactSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactId, ResponseId, SurveyId, FirstName, Provider, LastName, Version, EmailAddress, PhoneNumber, DisableContactCreation, LanguageName, IndustryName, CompanyName, CityName, CountryName, ContactPostalCode, ContactFunctionName, DepartmentName, RegionName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Contact
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Contact'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /SurveyResponseSet(Version={Version},Provider='{Provider}',ResponseId='{ResponseId}',SurveyId='{SurveyId}')/SurveyResponseSurveyResponseDetailSet
+  : parameters:
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 30}
+    - name: ResponseId
+      in: path
+      required: true
+      description: Survey Respondent ID
+      schema: {type: string, maxLength: 32}
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entities from related SurveyResponseSurveyResponseDetailSet
+      tags: [SurveyResponseSet, SurveyResponseDetailSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionId, Version, ResponseIdCol, ResponseIdRow, ResponseText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of SurveyResponseDetail
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveyResponseDetailSet:
+    get:
+      summary: Get entities from SurveyResponseDetailSet
+      tags: [SurveyResponseDetailSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionId, Version, ResponseIdCol, ResponseIdRow, ResponseText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of SurveyResponseDetail
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveyResponseDetailSet('{QuestionId}'):
+    parameters:
+    - name: QuestionId
+      in: path
+      required: true
+      description: Survey Question ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entity from SurveyResponseDetailSet by key
+      tags: [SurveyResponseDetailSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionId, Version, ResponseIdCol, ResponseIdRow, ResponseText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: SurveyResponseDetail
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveySet:
+    get:
+      summary: Get entities from SurveySet
+      tags: [SurveySet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AccountId, SurveyId, SurveyType, Category, MarketingAreaId, Name, Version, IsSurveyAnonymous, NickName, Provider, Url, Language, ModifiedOn, ValidFrom, ValidTo, CreatedOn, IsMultipleRespAllowed, SurveyQuestionSet, SurveySurveyResponseSet, SurveyEventSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyQuestionSet, SurveySurveyResponseSet, SurveyEventSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Survey
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Survey'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveySet(SurveyId='{SurveyId}',Version={Version},Provider='{Provider}'):
+    parameters:
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from SurveySet by key
+      tags: [SurveySet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AccountId, SurveyId, SurveyType, Category, MarketingAreaId, Name, Version, IsSurveyAnonymous, NickName, Provider, Url, Language, ModifiedOn, ValidFrom, ValidTo, CreatedOn, IsMultipleRespAllowed, SurveyQuestionSet, SurveySurveyResponseSet, SurveyEventSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyQuestionSet, SurveySurveyResponseSet, SurveyEventSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Survey
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Survey'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveySet(SurveyId='{SurveyId}',Version={Version},Provider='{Provider}')/SurveyQuestionSet:
+    parameters:
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related SurveyQuestionSet
+      tags: [SurveySet, QuestionSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionId, Version, PageId, Position, Provider, Language, SurveyId, IsMandatory, SubType, Text, Type, TypeName, QuestionAnswerSet, QuestionChoiceSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionAnswerSet, QuestionChoiceSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Question
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Question'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveySet(SurveyId='{SurveyId}',Version={Version},Provider='{Provider}')/SurveySurveyResponseSet:
+    parameters:
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related SurveySurveyResponseSet
+      tags: [SurveySet, SurveyResponseSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MktgEventParticipantUUID, OutboundKey, Version, Provider, ResponseId, IsResponseAnonymous, SurveyId, IdOrigin, Id, RespondedOn, ResponseUrl, SurveyResponseContactSet, SurveyResponseSurveyResponseDetailSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyResponseContactSet, SurveyResponseSurveyResponseDetailSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of SurveyResponse
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponse'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SurveySet(SurveyId='{SurveyId}',Version={Version},Provider='{Provider}')/SurveyEventSet:
+    parameters:
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related SurveyEventSet
+      tags: [SurveySet, EventSet]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyId, SurveyId desc, Version, Version desc, MktgEventExternalID, MktgEventExternalID desc, Provider, Provider desc, MktgEventUUID, MktgEventUUID desc, MktgEventProvider, MktgEventProvider desc, MktgEventProviderAccount, MktgEventProviderAccount desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyId, Version, MktgEventExternalID, Provider, MktgEventUUID, MktgEventProvider, MktgEventProviderAccount]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Event
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related SurveyEventSet
+      tags: [SurveySet, EventSet]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: Event
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event'}
+        4XX: {$ref: '#/components/responses/error'}
+  /QuestionSet:
+    get:
+      summary: Get entities from QuestionSet
+      tags: [QuestionSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionId, Version, PageId, Position, Provider, Language, SurveyId, IsMandatory, SubType, Text, Type, TypeName, QuestionAnswerSet, QuestionChoiceSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionAnswerSet, QuestionChoiceSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Question
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Question'}
+        4XX: {$ref: '#/components/responses/error'}
+  /QuestionSet(QuestionId='{QuestionId}',Version={Version},Provider='{Provider}',SurveyId='{SurveyId}'):
+    parameters:
+    - name: QuestionId
+      in: path
+      required: true
+      description: Survey Question ID
+      schema: {type: string, maxLength: 30}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 50}
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entity from QuestionSet by key
+      tags: [QuestionSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionId, Version, PageId, Position, Provider, Language, SurveyId, IsMandatory, SubType, Text, Type, TypeName, QuestionAnswerSet, QuestionChoiceSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [QuestionAnswerSet, QuestionChoiceSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Question
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Question'}
+        4XX: {$ref: '#/components/responses/error'}
+  /QuestionSet(QuestionId='{QuestionId}',Version={Version},Provider='{Provider}',SurveyId='{SurveyId}')/QuestionAnswerSet:
+    parameters:
+    - name: QuestionId
+      in: path
+      required: true
+      description: Survey Question ID
+      schema: {type: string, maxLength: 30}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 50}
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entities from related QuestionAnswerSet
+      tags: [QuestionSet, AnswerSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, RowPosition, RowId, RowWeightage, RowText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Answer
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Answer'}
+        4XX: {$ref: '#/components/responses/error'}
+  /QuestionSet(QuestionId='{QuestionId}',Version={Version},Provider='{Provider}',SurveyId='{SurveyId}')/QuestionChoiceSet:
+    parameters:
+    - name: QuestionId
+      in: path
+      required: true
+      description: Survey Question ID
+      schema: {type: string, maxLength: 30}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 50}
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entities from related QuestionChoiceSet
+      tags: [QuestionSet, ChoiceSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChoiceId, ChoicePosition, ChoiceText, ChoiceWeightage, Language]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Choice
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Choice'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AnswerSet:
+    get:
+      summary: Get entities from AnswerSet
+      tags: [AnswerSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, RowPosition, RowId, RowWeightage, RowText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Answer
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Answer'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AnswerSet('{RowId}'):
+    parameters:
+    - name: RowId
+      in: path
+      required: true
+      description: Survey Answer ID
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entity from AnswerSet by key
+      tags: [AnswerSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, RowPosition, RowId, RowWeightage, RowText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Answer
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Answer'}
+        4XX: {$ref: '#/components/responses/error'}
+  /EventSet:
+    get:
+      summary: Get entities from EventSet
+      tags: [EventSet]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyId, SurveyId desc, Version, Version desc, MktgEventExternalID, MktgEventExternalID desc, Provider, Provider desc, MktgEventUUID, MktgEventUUID desc, MktgEventProvider, MktgEventProvider desc, MktgEventProviderAccount, MktgEventProviderAccount desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyId, Version, MktgEventExternalID, Provider, MktgEventUUID, MktgEventProvider, MktgEventProviderAccount]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Event
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to EventSet
+      tags: [EventSet]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: Event
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event'}
+        4XX: {$ref: '#/components/responses/error'}
+  /EventSet(SurveyId='{SurveyId}',Version={Version},Provider='{Provider}',MktgEventUUID=guid'{MktgEventUUID}'):
+    parameters:
+    - name: SurveyId
+      in: path
+      required: true
+      description: Survey ID
+      schema: {type: string, maxLength: 32}
+    - name: Version
+      in: path
+      required: true
+      description: Survey Version
+      schema: {type: integer, format: int32}
+    - name: Provider
+      in: path
+      required: true
+      description: Survey Provider
+      schema: {type: string, maxLength: 30}
+    - name: MktgEventUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from EventSet by key
+      tags: [EventSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SurveyId, Version, MktgEventExternalID, Provider, MktgEventUUID, MktgEventProvider, MktgEventProviderAccount]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Event
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in EventSet
+      tags: [EventSet]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified Event
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from EventSet
+      tags: [EventSet]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SurveyResponseSet HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    CUAN_SURVEY_IMPORT_SRV.SurveyResponse:
+      type: object
+      properties:
+        MktgEventParticipantUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: 'Marketing Events: Participant UUID'}
+        OutboundKey: {type: string, maxLength: 50, title: Object ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        Provider: {type: string, maxLength: 30, title: Survey Provider}
+        ResponseId: {type: string, maxLength: 32, title: Survey Respondent ID}
+        IsResponseAnonymous: {type: boolean, title: 'TRUE'}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        IdOrigin: {type: string, maxLength: 20, title: ID Origin}
+        Id: {type: string, maxLength: 255, title: Ext. ID Interaction}
+        RespondedOn: {type: string, example: /Date(1492098664000)/, title: Responded At}
+        ResponseUrl: {type: string, title: URI}
+        SurveyResponseContactSet: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Contact'}
+        SurveyResponseSurveyResponseDetailSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail'}
+      title: SurveyResponse
+    CUAN_SURVEY_IMPORT_SRV.SurveyResponse-create:
+      type: object
+      properties:
+        MktgEventParticipantUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: 'Marketing Events: Participant UUID'}
+        OutboundKey: {type: string, maxLength: 50, title: Object ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        Provider: {type: string, maxLength: 30, title: Survey Provider}
+        ResponseId: {type: string, maxLength: 32, title: Survey Respondent ID}
+        IsResponseAnonymous: {type: boolean, title: 'TRUE'}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        IdOrigin: {type: string, maxLength: 20, title: ID Origin}
+        Id: {type: string, maxLength: 255, title: Ext. ID Interaction}
+        RespondedOn: {type: string, example: /Date(1492098664000)/, title: Responded At}
+        ResponseUrl: {type: string, title: URI}
+        SurveyResponseContactSet: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Contact-create'}
+        SurveyResponseSurveyResponseDetailSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail-create'}
+      required: [Version, Provider, ResponseId, SurveyId]
+      title: SurveyResponse (for create)
+    CUAN_SURVEY_IMPORT_SRV.SurveyResponse-update: {type: object, title: SurveyResponse (for update)}
+    CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail:
+      type: object
+      properties:
+        QuestionId: {type: string, maxLength: 32, title: Survey Question ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        ResponseIdCol: {type: string, maxLength: 32, title: Survey Answer ID}
+        ResponseIdRow: {type: string, maxLength: 32, title: Survey Answer ID}
+        ResponseText: {type: string, maxLength: 1333, title: Free Text Survey}
+      title: SurveyResponseDetail
+    CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail-create:
+      type: object
+      properties:
+        QuestionId: {type: string, maxLength: 32, title: Survey Question ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        ResponseIdCol: {type: string, maxLength: 32, title: Survey Answer ID}
+        ResponseIdRow: {type: string, maxLength: 32, title: Survey Answer ID}
+        ResponseText: {type: string, maxLength: 1333, title: Free Text Survey}
+      required: [QuestionId]
+      title: SurveyResponseDetail (for create)
+    CUAN_SURVEY_IMPORT_SRV.SurveyResponseDetail-update: {type: object, title: SurveyResponseDetail (for update)}
+    CUAN_SURVEY_IMPORT_SRV.Survey:
+      type: object
+      properties:
+        AccountId: {type: string, nullable: true, maxLength: 20, title: Account ID}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        SurveyType: {type: string, maxLength: 1, title: Survey Type}
+        Category: {type: string, nullable: true, maxLength: 100, title: Survey Category}
+        MarketingAreaId: {type: string, maxLength: 40, title: Marketing Area ID}
+        Name: {type: string, maxLength: 255, title: Survey Name}
+        Version: {type: integer, format: int32, title: Survey Version}
+        IsSurveyAnonymous: {type: boolean, title: 'TRUE'}
+        NickName: {type: string, nullable: true, maxLength: 100, title: Survey Nick Name}
+        Provider: {type: string, maxLength: 50, title: Survey Provider}
+        Url: {type: string, nullable: true, maxLength: 255, title: URI}
+        Language: {type: string, maxLength: 2, title: Language}
+        ModifiedOn: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        ValidFrom: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        ValidTo: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        CreatedOn: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        IsMultipleRespAllowed: {type: boolean, nullable: true, title: 'TRUE'}
+        SurveyQuestionSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Question'}
+        SurveySurveyResponseSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponse'}
+        SurveyEventSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event'}
+      title: Survey
+    CUAN_SURVEY_IMPORT_SRV.Survey-create:
+      type: object
+      properties:
+        AccountId: {type: string, nullable: true, maxLength: 20, title: Account ID}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        SurveyType: {type: string, maxLength: 1, title: Survey Type}
+        Category: {type: string, nullable: true, maxLength: 100, title: Survey Category}
+        MarketingAreaId: {type: string, maxLength: 40, title: Marketing Area ID}
+        Name: {type: string, maxLength: 255, title: Survey Name}
+        Version: {type: integer, format: int32, title: Survey Version}
+        IsSurveyAnonymous: {type: boolean, title: 'TRUE'}
+        NickName: {type: string, nullable: true, maxLength: 100, title: Survey Nick Name}
+        Provider: {type: string, maxLength: 50, title: Survey Provider}
+        Url: {type: string, nullable: true, maxLength: 255, title: URI}
+        Language: {type: string, maxLength: 2, title: Language}
+        ModifiedOn: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        ValidFrom: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        ValidTo: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        CreatedOn: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        IsMultipleRespAllowed: {type: boolean, nullable: true, title: 'TRUE'}
+        SurveyQuestionSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Question-create'}
+        SurveySurveyResponseSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.SurveyResponse-create'}
+        SurveyEventSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Event-create'}
+      required: [SurveyId, Version, Provider]
+      title: Survey (for create)
+    CUAN_SURVEY_IMPORT_SRV.Survey-update: {type: object, title: Survey (for update)}
+    CUAN_SURVEY_IMPORT_SRV.Question:
+      type: object
+      properties:
+        QuestionId: {type: string, maxLength: 30, title: Survey Question ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        PageId: {type: integer, format: int32, title: Survey Page ID}
+        Position: {type: integer, format: int32, title: Question Position}
+        Provider: {type: string, maxLength: 50, title: Survey Provider}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        IsMandatory: {type: boolean, nullable: true, title: 'TRUE'}
+        SubType: {type: string, nullable: true, maxLength: 2, title: Question Sub Type}
+        Text: {type: string, maxLength: 1333, title: ' Question Text'}
+        Type: {type: string, maxLength: 10, title: Survey Question Type}
+        TypeName: {type: string, nullable: true, maxLength: 30, title: Survey Type Name}
+        QuestionAnswerSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Answer'}
+        QuestionChoiceSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Choice'}
+      title: Question
+    CUAN_SURVEY_IMPORT_SRV.Question-create:
+      type: object
+      properties:
+        QuestionId: {type: string, maxLength: 30, title: Survey Question ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        PageId: {type: integer, format: int32, title: Survey Page ID}
+        Position: {type: integer, format: int32, title: Question Position}
+        Provider: {type: string, maxLength: 50, title: Survey Provider}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        IsMandatory: {type: boolean, nullable: true, title: 'TRUE'}
+        SubType: {type: string, nullable: true, maxLength: 2, title: Question Sub Type}
+        Text: {type: string, maxLength: 1333, title: ' Question Text'}
+        Type: {type: string, maxLength: 10, title: Survey Question Type}
+        TypeName: {type: string, nullable: true, maxLength: 30, title: Survey Type Name}
+        QuestionAnswerSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Answer-create'}
+        QuestionChoiceSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_SURVEY_IMPORT_SRV.Choice-create'}
+      required: [QuestionId, Version, Provider, SurveyId]
+      title: Question (for create)
+    CUAN_SURVEY_IMPORT_SRV.Question-update: {type: object, title: Question (for update)}
+    CUAN_SURVEY_IMPORT_SRV.Answer:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language}
+        RowPosition: {type: integer, format: int32, title: Answer Position}
+        RowId: {type: string, maxLength: 30, title: Survey Answer ID}
+        RowWeightage: {type: integer, format: int32, title: Answer Weightage}
+        RowText: {type: string, maxLength: 1333, title: Survey Answer Text}
+      title: Answer
+    CUAN_SURVEY_IMPORT_SRV.Answer-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language}
+        RowPosition: {type: integer, format: int32, title: Answer Position}
+        RowId: {type: string, maxLength: 30, title: Survey Answer ID}
+        RowWeightage: {type: integer, format: int32, title: Answer Weightage}
+        RowText: {type: string, maxLength: 1333, title: Survey Answer Text}
+      required: [RowId]
+      title: Answer (for create)
+    CUAN_SURVEY_IMPORT_SRV.Answer-update: {type: object, title: Answer (for update)}
+    CUAN_SURVEY_IMPORT_SRV.Choice:
+      type: object
+      properties:
+        ChoiceId: {type: string, maxLength: 32, title: Survey Answer ID}
+        ChoicePosition: {type: integer, format: int32, title: Answer Position}
+        ChoiceText: {type: string, maxLength: 1333, title: Survey Answer Text}
+        ChoiceWeightage: {type: integer, format: int32, title: Answer Weightage}
+        Language: {type: string, maxLength: 2, title: Language}
+      title: Choice
+    CUAN_SURVEY_IMPORT_SRV.Choice-create:
+      type: object
+      properties:
+        ChoiceId: {type: string, maxLength: 32, title: Survey Answer ID}
+        ChoicePosition: {type: integer, format: int32, title: Answer Position}
+        ChoiceText: {type: string, maxLength: 1333, title: Survey Answer Text}
+        ChoiceWeightage: {type: integer, format: int32, title: Answer Weightage}
+        Language: {type: string, maxLength: 2, title: Language}
+      required: [ChoiceId]
+      title: Choice (for create)
+    CUAN_SURVEY_IMPORT_SRV.Choice-update: {type: object, title: Choice (for update)}
+    CUAN_SURVEY_IMPORT_SRV.Event:
+      type: object
+      properties:
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        MktgEventExternalID: {type: string, maxLength: 255, title: External ID}
+        Provider: {type: string, maxLength: 30, title: Survey Provider}
+        MktgEventUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        MktgEventProvider: {type: string, maxLength: 50, title: Provider}
+        MktgEventProviderAccount: {type: string, maxLength: 50, title: Provider Account}
+      title: Event
+    CUAN_SURVEY_IMPORT_SRV.Event-create:
+      type: object
+      properties:
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        Version: {type: integer, format: int32, title: Survey Version}
+        MktgEventExternalID: {type: string, maxLength: 255, title: External ID}
+        Provider: {type: string, maxLength: 30, title: Survey Provider}
+        MktgEventUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        MktgEventProvider: {type: string, maxLength: 50, title: Provider}
+        MktgEventProviderAccount: {type: string, maxLength: 50, title: Provider Account}
+      required: [SurveyId, Version, Provider, MktgEventUUID]
+      title: Event (for create)
+    CUAN_SURVEY_IMPORT_SRV.Event-update: {type: object, title: Event (for update)}
+    CUAN_SURVEY_IMPORT_SRV.Contact:
+      type: object
+      properties:
+        ContactId: {type: string, maxLength: 255, title: External Contact ID}
+        ResponseId: {type: string, maxLength: 32, title: Survey Respondent ID}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        FirstName: {type: string, maxLength: 40, title: First Name}
+        Provider: {type: string, maxLength: 30, title: Survey Provider}
+        LastName: {type: string, maxLength: 40, title: Last Name}
+        Version: {type: integer, format: int32, title: Survey Version}
+        EmailAddress: {type: string, maxLength: 241, title: E-Mail Address}
+        PhoneNumber: {type: string, maxLength: 30, title: Telephone No.}
+        DisableContactCreation: {type: boolean, nullable: true, title: Disable Contact Creation}
+        LanguageName: {type: string, nullable: true, maxLength: 16, title: Language Name}
+        IndustryName: {type: string, nullable: true, maxLength: 40, title: Industry Name}
+        CompanyName: {type: string, nullable: true, maxLength: 40, title: Company Name}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City Name}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country Name}
+        ContactPostalCode: {type: string, nullable: true, maxLength: 10, title: Contact Postal Code}
+        ContactFunctionName: {type: string, nullable: true, maxLength: 40, title: Contact Function Name}
+        DepartmentName: {type: string, nullable: true, maxLength: 40, title: Department Name}
+        RegionName: {type: string, nullable: true, maxLength: 40, title: Region Name}
+      title: Contact
+    CUAN_SURVEY_IMPORT_SRV.Contact-create:
+      type: object
+      properties:
+        ContactId: {type: string, maxLength: 255, title: External Contact ID}
+        ResponseId: {type: string, maxLength: 32, title: Survey Respondent ID}
+        SurveyId: {type: string, maxLength: 32, title: Survey ID}
+        FirstName: {type: string, maxLength: 40, title: First Name}
+        Provider: {type: string, maxLength: 30, title: Survey Provider}
+        LastName: {type: string, maxLength: 40, title: Last Name}
+        Version: {type: integer, format: int32, title: Survey Version}
+        EmailAddress: {type: string, maxLength: 241, title: E-Mail Address}
+        PhoneNumber: {type: string, maxLength: 30, title: Telephone No.}
+        DisableContactCreation: {type: boolean, nullable: true, title: Disable Contact Creation}
+        LanguageName: {type: string, nullable: true, maxLength: 16, title: Language Name}
+        IndustryName: {type: string, nullable: true, maxLength: 40, title: Industry Name}
+        CompanyName: {type: string, nullable: true, maxLength: 40, title: Company Name}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City Name}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country Name}
+        ContactPostalCode: {type: string, nullable: true, maxLength: 10, title: Contact Postal Code}
+        ContactFunctionName: {type: string, nullable: true, maxLength: 40, title: Contact Function Name}
+        DepartmentName: {type: string, nullable: true, maxLength: 40, title: Department Name}
+        RegionName: {type: string, nullable: true, maxLength: 40, title: Region Name}
+      required: [ContactId, ResponseId, SurveyId, Provider]
+      title: Contact (for create)
+    CUAN_SURVEY_IMPORT_SRV.Contact-update: {type: object, title: Contact (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+    search:
+      name: search
+      in: query
+      description: Search items by search phrases, see [Searching](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0#SAPAnnotationsforODataVersion2.0-Query_Option_searchQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

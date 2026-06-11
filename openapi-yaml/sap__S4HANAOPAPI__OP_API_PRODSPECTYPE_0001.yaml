@@ -1,0 +1,502 @@
+openapi: 3.0.0
+info: {title: Product Specification Type - Read, version: 1.0.0, description: 'This service reads allowed specification types assigned with the following specification category assignments: raw substance, real substance, stream substance, and packaging. You can define specification types with direct semantic assignment which has priority over the specification category based assignments. You can use the Product Specification Type - Read API to read the specification type data and description of specification types.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/e8/6d1180da7b427dbbbcb25fb858e7aa/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read allowed product specification types using this asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Recipe Product Specification, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_PRODSPECTYPE
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Product Specification Type}
+- {name: Product Specification Type - Text}
+paths:
+  /ProdSpecType:
+    get:
+      summary: Get entities from ProdSpecType
+      tags: [Product Specification Type]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecType, ProdSpecType desc, ProdSpecTypeDescription, ProdSpecTypeDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecType, ProdSpecTypeDescription, to_ProdSpecTypeText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecTypeText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecType_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecType_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecType('{ProdSpecType}'):
+    parameters:
+    - name: ProdSpecType
+      in: path
+      required: true
+      description: Product Specification Type
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from ProdSpecType by key
+      tags: [Product Specification Type]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecType, ProdSpecTypeDescription, to_ProdSpecTypeText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecTypeText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecType_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecType_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecType('{ProdSpecType}')/to_ProdSpecTypeText:
+    parameters:
+    - name: ProdSpecType
+      in: path
+      required: true
+      description: Product Specification Type
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related to_ProdSpecTypeText
+      tags: [Product Specification Type, Product Specification Type - Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, ProdSpecType, ProdSpecType desc, ProdSpecTypeDescription, ProdSpecTypeDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ProdSpecType, ProdSpecTypeDescription, to_ProdSpecType]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecTypeText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecTypeText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecTypeText:
+    get:
+      summary: Get entities from ProdSpecTypeText
+      tags: [Product Specification Type - Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, ProdSpecType, ProdSpecType desc, ProdSpecTypeDescription, ProdSpecTypeDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ProdSpecType, ProdSpecTypeDescription, to_ProdSpecType]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecTypeText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecTypeText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecTypeText(Language='{Language}',ProdSpecType='{ProdSpecType}'):
+    parameters:
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: ProdSpecType
+      in: path
+      required: true
+      description: Product Specification Type
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from ProdSpecTypeText by key
+      tags: [Product Specification Type - Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ProdSpecType, ProdSpecTypeDescription, to_ProdSpecType]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecType]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecTypeText_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecTypeText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecTypeText(Language='{Language}',ProdSpecType='{ProdSpecType}')/to_ProdSpecType:
+    parameters:
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: ProdSpecType
+      in: path
+      required: true
+      description: Product Specification Type
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related to_ProdSpecType
+      tags: [Product Specification Type - Text, Product Specification Type]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecType, ProdSpecTypeDescription, to_ProdSpecTypeText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecTypeText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecType_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecType_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ProdSpecType HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_prodspectype.ProdSpecType_Type:
+      type: object
+      properties:
+        ProdSpecType: {type: string, maxLength: 10, title: ProdSpecType, description: Product Specification Type}
+        ProdSpecTypeDescription: {type: string, nullable: true, maxLength: 40, title: ProdSpecTypeDescr, description: Product Specification Type Description}
+        to_ProdSpecTypeText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecTypeText_Type'}
+      title: Product Specification Type
+    cds_api_prodspectype.ProdSpecType_Type-create:
+      type: object
+      properties:
+        ProdSpecType: {type: string, maxLength: 10, title: ProdSpecType, description: Product Specification Type}
+        ProdSpecTypeDescription: {type: string, nullable: true, maxLength: 40, title: ProdSpecTypeDescr, description: Product Specification Type Description}
+        to_ProdSpecTypeText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecTypeText_Type-create'}
+      required: [ProdSpecType]
+      title: Product Specification Type (for create)
+    cds_api_prodspectype.ProdSpecType_Type-update:
+      type: object
+      properties:
+        ProdSpecTypeDescription: {type: string, nullable: true, maxLength: 40, title: ProdSpecTypeDescr, description: Product Specification Type Description}
+      title: Product Specification Type (for update)
+    cds_api_prodspectype.ProdSpecTypeText_Type:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        ProdSpecType: {type: string, maxLength: 10, title: ProdSpecType, description: Product Specification Type}
+        ProdSpecTypeDescription: {type: string, nullable: true, maxLength: 40, title: ProdSpecTypeDescr, description: Product Specification Type Description}
+        to_ProdSpecType: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecType_Type'}
+      title: Product Specification Type - Text
+    cds_api_prodspectype.ProdSpecTypeText_Type-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        ProdSpecType: {type: string, maxLength: 10, title: ProdSpecType, description: Product Specification Type}
+        ProdSpecTypeDescription: {type: string, nullable: true, maxLength: 40, title: ProdSpecTypeDescr, description: Product Specification Type Description}
+        to_ProdSpecType: {$ref: '#/components/schemas/cds_api_prodspectype.ProdSpecType_Type-create'}
+      required: [Language, ProdSpecType]
+      title: Product Specification Type - Text (for create)
+    cds_api_prodspectype.ProdSpecTypeText_Type-update:
+      type: object
+      properties:
+        ProdSpecTypeDescription: {type: string, nullable: true, maxLength: 40, title: ProdSpecTypeDescr, description: Product Specification Type Description}
+      title: Product Specification Type - Text (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+    search:
+      name: search
+      in: query
+      description: Search items by search phrases, see [Searching](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0#SAPAnnotationsforODataVersion2.0-Query_Option_searchQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

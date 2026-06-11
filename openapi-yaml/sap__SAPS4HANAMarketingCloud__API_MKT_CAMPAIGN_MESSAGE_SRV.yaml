@@ -1,0 +1,896 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Campaign Message Content', version: 1.0.0, description: 'This service can be used for example to create a message, export the message content for defined languages, import the message content for defined languages or update the HTML message content in an existing message.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Export and import message content for multiple languages using this asynchronous inbound and outbound service
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Show Email Content in Browser Integration (SAP_COM_0094), format: plain}
+  - {text: Marketing - Campaign Message Integration (SAP_COM_0208), format: plain}
+  - {text: Marketing - View E-Mail in Browser Integration (SAP_COM_1038), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Segmentation and Campaign Execution by Email and Text Message (JC2)](https://me.sap.com/processnavigator/SolP/JC2 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Campaign, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_CAMPAIGN_MESSAGE_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: ValueHelps}
+- {name: Messages}
+- {name: MessageContents}
+- {name: Blocks}
+- {name: BlockContents}
+paths:
+  /ValueHelps:
+    get:
+      summary: Get entities from ValueHelps
+      tags: [ValueHelps]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Filter, Filter desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Filter, ObjectType, Code, Description]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ValueHelp
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelp'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ValueHelps(ObjectType='{ObjectType}',Code='{Code}'):
+    parameters:
+    - name: ObjectType
+      in: path
+      required: true
+      description: Object Type
+      schema: {type: string, maxLength: 30}
+    - name: Code
+      in: path
+      required: true
+      description: Object ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from ValueHelps by key
+      tags: [ValueHelps]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Filter, ObjectType, Code, Description]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ValueHelp
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelp'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Messages:
+    get:
+      summary: Get entities from Messages
+      tags: [Messages]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageUUID, MessageUUID desc, Message, Message desc, MessageName, MessageName desc, MessageStatus, MessageStatus desc, MessageStatusName, MessageStatusName desc, MessageType, MessageType desc, MessageTypeName, MessageTypeName desc, CreationDateTime, CreationDateTime desc, LastChangeDateTime, LastChangeDateTime desc, CreatedByUser, CreatedByUser desc, CreatedByUserName, CreatedByUserName desc, LastChangedByUser, LastChangedByUser desc, LastChangedByUserName, LastChangedByUserName desc, MarketingArea, MarketingArea desc, MarketingAreaName, MarketingAreaName desc, DefaultLanguage, DefaultLanguage desc, DefaultLanguageName, DefaultLanguageName desc, IsTemplate, IsTemplate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageUUID, Message, MessageName, MessageStatus, MessageStatusName, MessageType, MessageTypeName, CreationDateTime, LastChangeDateTime, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, MarketingArea, MarketingAreaName, DefaultLanguage, DefaultLanguageName, IsTemplate, MessageContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageContents]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MessageEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to Messages
+      tags: [Messages]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: MessageEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Messages(guid'{MessageUUID}'):
+    parameters:
+    - name: MessageUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Messages by key
+      tags: [Messages]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageUUID, Message, MessageName, MessageStatus, MessageStatusName, MessageType, MessageTypeName, CreationDateTime, LastChangeDateTime, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, MarketingArea, MarketingAreaName, DefaultLanguage, DefaultLanguageName, IsTemplate, MessageContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MessageEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in Messages
+      tags: [Messages]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MessageEntityType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /Messages(guid'{MessageUUID}')/MessageContents:
+    parameters:
+    - name: MessageUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related MessageContents
+      tags: [Messages, MessageContents]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageUUID, LanguageCode, LanguageName, MessageContentHTMLString, MessageBlocks]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageBlocks]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MessageContentEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related MessageContents
+      tags: [Messages, MessageContents]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: MessageContentEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MessageContents:
+    post:
+      summary: Add new entity to MessageContents
+      tags: [MessageContents]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: MessageContentEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MessageContents(MessageUUID=guid'{MessageUUID}',LanguageCode='{LanguageCode}'):
+    parameters:
+    - name: MessageUUID
+      in: path
+      required: true
+      description: Message UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: LanguageCode
+      in: path
+      required: true
+      description: Language Code
+      schema: {type: string, maxLength: 2}
+    patch:
+      summary: Update entity in MessageContents
+      tags: [MessageContents]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MessageContentEntityType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /MessageContents(MessageUUID=guid'{MessageUUID}',LanguageCode='{LanguageCode}')/MessageBlocks:
+    parameters:
+    - name: MessageUUID
+      in: path
+      required: true
+      description: Message UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: LanguageCode
+      in: path
+      required: true
+      description: Language Code
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entities from related MessageBlocks
+      tags: [MessageContents, Blocks]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BlockUUID, ParentBlockUUID, MessageUUID, LanguageCode, Block, BlockType, BlockReuseType, MessageBlockContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MessageBlockContents]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of BlockEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related MessageBlocks
+      tags: [MessageContents, Blocks]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: BlockEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Blocks:
+    post:
+      summary: Add new entity to Blocks
+      tags: [Blocks]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: BlockEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Blocks(guid'{BlockUUID}')/MessageBlockContents:
+    parameters:
+    - name: BlockUUID
+      in: path
+      required: true
+      description: Block UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related MessageBlockContents
+      tags: [Blocks, BlockContents]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BlockContentUUID, BlockUUID, MessageUUID, LanguageCode, BlockContentConditionID, BlockContentConditionName, BlockContentHTMLString, BlockContentType, BlockPosition, BlockContentStyleClasses, BlockControl, BlockControlName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of BlockContentEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related MessageBlockContents
+      tags: [Blocks, BlockContents]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: BlockContentEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BlockContents:
+    post:
+      summary: Add new entity to BlockContents
+      tags: [BlockContents]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: BlockContentEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BlockContents(guid'{BlockContentUUID}'):
+    parameters:
+    - name: BlockContentUUID
+      in: path
+      required: true
+      description: Message Content UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    patch:
+      summary: Update entity in BlockContents
+      tags: [BlockContents]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified BlockContentEntityType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /GetPersonalizedMessage:
+    get:
+      summary: Invoke function GetPersonalizedMessage
+      tags: [Service Operations]
+      parameters:
+      - name: LinkTrackingIsDisabled
+        in: query
+        required: true
+        description: Link Tracking Dis.
+        schema: {type: boolean}
+      - name: CampaignOutbound
+        in: query
+        required: true
+        description: "Outbound ID  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: PersonalizedMessage
+                type: object
+                properties:
+                  d:
+                    type: object
+                    properties:
+                      GetPersonalizedMessage: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.PersonalizedMessage'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ValueHelps HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType:
+      type: object
+      properties:
+        MessageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        Message: {type: integer, format: int32, title: Message ID}
+        MessageName: {type: string, maxLength: 40, title: Message Name}
+        MessageStatus: {type: string, maxLength: 2, title: Status}
+        MessageStatusName: {type: string, maxLength: 60, title: Message Status Name}
+        MessageType: {type: string, maxLength: 3, title: Type}
+        MessageTypeName: {type: string, maxLength: 60, title: Type Name}
+        CreationDateTime: {type: string, example: /Date(1492098664000)/, title: Creation Date Time}
+        LastChangeDateTime: {type: string, example: /Date(1492098664000)/, title: Last Change Date Time}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By User}
+        CreatedByUserName: {type: string, maxLength: 80, title: Created By Username}
+        LastChangedByUser: {type: string, maxLength: 12, title: Last Changed By User}
+        LastChangedByUserName: {type: string, maxLength: 80, title: Last Changed By Username}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, maxLength: 120, title: Marketing Area}
+        DefaultLanguage: {type: string, maxLength: 2, title: Default Language}
+        DefaultLanguageName: {type: string, maxLength: 16, title: Default Language}
+        IsTemplate: {type: boolean, title: Template}
+        MessageContents:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType'}
+      title: MessageEntityType
+    API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType-create:
+      type: object
+      properties:
+        MessageName: {type: string, maxLength: 40, title: Message Name}
+        MessageType: {type: string, maxLength: 3, title: Type}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        DefaultLanguage: {type: string, maxLength: 2, title: Default Language}
+        IsTemplate: {type: boolean, title: Template}
+        MessageContents:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType-create'}
+      title: MessageEntityType (for create)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.MessageEntityType-update:
+      type: object
+      properties:
+        MessageName: {type: string, maxLength: 40, title: Message Name}
+      title: MessageEntityType (for update)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType:
+      type: object
+      properties:
+        MessageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Message UUID}
+        LanguageCode: {type: string, maxLength: 2, title: Language Code}
+        LanguageName: {type: string, maxLength: 16, title: Name}
+        MessageContentHTMLString: {type: string, title: Block HTML}
+        MessageBlocks:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType'}
+      title: MessageContentEntityType
+    API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType-create:
+      type: object
+      properties:
+        MessageContentHTMLString: {type: string, title: Block HTML}
+        MessageBlocks:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType-create'}
+      title: MessageContentEntityType (for create)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.MessageContentEntityType-update:
+      type: object
+      properties:
+        MessageContentHTMLString: {type: string, title: Block HTML}
+      title: MessageContentEntityType (for update)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType:
+      type: object
+      properties:
+        BlockUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Block UUID}
+        ParentBlockUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Block UUID}
+        MessageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Message UUID}
+        LanguageCode: {type: string, maxLength: 2, title: Language Code}
+        Block: {type: string, maxLength: 20, title: UID}
+        BlockType: {type: string, maxLength: 10, title: Block Type}
+        BlockReuseType: {type: string, maxLength: 1, title: Reuse Type}
+        MessageBlockContents:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType'}
+      title: BlockEntityType
+    API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType-create:
+      type: object
+      properties:
+        MessageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Message UUID}
+        LanguageCode: {type: string, maxLength: 2, title: Language Code}
+        BlockType: {type: string, maxLength: 10, title: Block Type}
+        MessageBlockContents:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType-create'}
+      title: BlockEntityType (for create)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.BlockEntityType-update: {type: object, title: BlockEntityType (for update)}
+    API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType:
+      type: object
+      properties:
+        BlockContentUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Message Content UUID}
+        BlockUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Block UUID}
+        MessageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Message UUID}
+        LanguageCode: {type: string, maxLength: 2, title: Language Code}
+        BlockContentConditionID: {type: string, maxLength: 20, title: Condition Name}
+        BlockContentConditionName: {type: string, nullable: true, maxLength: 20, title: Condition Name}
+        BlockContentHTMLString: {type: string, nullable: true, title: Block HTML}
+        BlockContentType: {type: string, maxLength: 10, title: Block Type}
+        BlockPosition: {type: integer, format: int16, title: Block Sort Order}
+        BlockContentStyleClasses: {type: string, title: Style Classes}
+        BlockControl: {type: string, nullable: true, title: Object ID}
+        BlockControlName: {type: string, nullable: true, maxLength: 100, title: Object Name}
+      title: BlockContentEntityType
+    API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType-create:
+      type: object
+      properties:
+        BlockUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Block UUID}
+        BlockContentConditionName: {type: string, nullable: true, maxLength: 20, title: Condition Name}
+        BlockContentHTMLString: {type: string, nullable: true, title: Block HTML}
+        BlockPosition: {type: integer, format: int16, title: Block Sort Order}
+        BlockContentStyleClasses: {type: string, title: Style Classes}
+        BlockControl: {type: string, nullable: true, title: Object ID}
+        BlockControlName: {type: string, nullable: true, maxLength: 100, title: Object Name}
+      title: BlockContentEntityType (for create)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.BlockContentEntityType-update:
+      type: object
+      properties:
+        BlockContentHTMLString: {type: string, nullable: true, title: Block HTML}
+        BlockPosition: {type: integer, format: int16, title: Block Sort Order}
+        BlockContentStyleClasses: {type: string, title: Style Classes}
+        BlockControl: {type: string, nullable: true, title: Object ID}
+        BlockControlName: {type: string, nullable: true, maxLength: 100, title: Object Name}
+      title: BlockContentEntityType (for update)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelp:
+      type: object
+      properties:
+        Filter: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelpFilterCT'}
+        ObjectType: {type: string, maxLength: 30, title: Object Type}
+        Code: {type: string, maxLength: 50, title: Object ID}
+        Description: {type: string, maxLength: 255, title: Generic Code Description}
+      title: ValueHelp
+    API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelp-create:
+      type: object
+      properties:
+        Filter: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelpFilterCT-create'}
+      title: ValueHelp (for create)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelp-update:
+      type: object
+      properties:
+        Filter: {$ref: '#/components/schemas/API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelpFilterCT-update'}
+      title: ValueHelp (for update)
+    API_MKT_CAMPAIGN_MESSAGE_SRV.PersonalizedMessage:
+      type: object
+      properties:
+        MessageContentText: {type: string, title: Message Content}
+      title: PersonalizedMessage
+    API_MKT_CAMPAIGN_MESSAGE_SRV.PersonalizedMessage-create: {type: object, title: PersonalizedMessage (for create)}
+    API_MKT_CAMPAIGN_MESSAGE_SRV.PersonalizedMessage-update: {type: object, title: PersonalizedMessage (for update)}
+    API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelpFilterCT:
+      type: object
+      properties:
+        Context1: {type: string, maxLength: 255, title: Generic Context Value 1}
+        Context2: {type: string, maxLength: 255, title: Generic Context Value 2}
+        Context3: {type: string, maxLength: 255, title: Generic Context Value 3}
+        Context4: {type: string, maxLength: 255, title: Generic Context Value 4}
+        Context5: {type: string, maxLength: 255, title: Generic Context Value 5}
+        Context6: {type: string, maxLength: 255, title: Generic Context Value 6}
+        Context7: {type: string, maxLength: 255, title: Generic Context Value 7}
+      title: ValueHelpFilterCT
+    API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelpFilterCT-create: {type: object, title: ValueHelpFilterCT (for create)}
+    API_MKT_CAMPAIGN_MESSAGE_SRV.ValueHelpFilterCT-update: {type: object, title: ValueHelpFilterCT (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_CAMPAIGN_MESSAGE_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_CAMPAIGN_MESSAGE_SRV_0001]
+- BasicAuth: []

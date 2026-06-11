@@ -1,0 +1,473 @@
+openapi: 3.0.0
+info: {title: Commodity Dedesignation Category - Read, version: 1.0.0, description: 'This service enables you to retrieve dedesignation categories and their names in the respective language. It is based on the OData protocol and can be consumed in SAP Fiori apps and on other user interfaces. This service contains header and item node for the commodity dedesignation category. When performing an operation, the necessary information is sent in the request as a payload.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/bd/345d41edac48748fc70ded2bd43dde/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Retrieve a commodity dedesignation category with an asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_CMHDGDDSGNTNCATEGORY, format: plain}
+- name: Business Object
+  values:
+  - {text: Commodity Dedesignation Request, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_cmhdgddsgntncategory/srvd_a2x/sap/cmmdtyhdgddsgntncategory/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Commodity Hedge Dedesignation Category}
+- {name: Cmm Hedge Dedesignation Category - Text}
+paths:
+  /CmmdtyHdgDdsgntnCategory:
+    get:
+      summary: Get entities from CmmdtyHdgDdsgntnCategory
+      tags: [Commodity Hedge Dedesignation Category]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory, DedesignationRequestCategory desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DedesignationCategoryText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_CmmdtyHdgDdsgntnCategory_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CmmdtyHdgDdsgntnCategory/{DedesignationRequestCategory}:
+    parameters:
+    - name: DedesignationRequestCategory
+      in: path
+      required: true
+      description: Dedesignation Category
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from CmmdtyHdgDdsgntnCategory by key
+      tags: [Commodity Hedge Dedesignation Category]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DedesignationCategoryText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CmmdtyHdgDdsgntnCategory/{DedesignationRequestCategory}/_DedesignationCategoryText:
+    parameters:
+    - name: DedesignationRequestCategory
+      in: path
+      required: true
+      description: Dedesignation Category
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entities from related _DedesignationCategoryText
+      tags: [Commodity Hedge Dedesignation Category, Cmm Hedge Dedesignation Category - Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory, DedesignationRequestCategory desc, Language, Language desc, DdsgntnRequestCategoryText, DdsgntnRequestCategoryText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory, Language, DdsgntnRequestCategoryText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DedesignationCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_CmmdtyHdgDdsgntnCategoryText_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CmmdtyHdgDdsgntnCategoryText:
+    get:
+      summary: Get entities from CmmdtyHdgDdsgntnCategoryText
+      tags: [Cmm Hedge Dedesignation Category - Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory, DedesignationRequestCategory desc, Language, Language desc, DdsgntnRequestCategoryText, DdsgntnRequestCategoryText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory, Language, DdsgntnRequestCategoryText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DedesignationCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_CmmdtyHdgDdsgntnCategoryText_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CmmdtyHdgDdsgntnCategoryText/{DedesignationRequestCategory}/{Language}:
+    parameters:
+    - name: DedesignationRequestCategory
+      in: path
+      required: true
+      description: Dedesignation Category
+      schema: {type: string, maxLength: 2}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from CmmdtyHdgDdsgntnCategoryText by key
+      tags: [Cmm Hedge Dedesignation Category - Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory, Language, DdsgntnRequestCategoryText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DedesignationCategory]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CmmdtyHdgDdsgntnCategoryText/{DedesignationRequestCategory}/{Language}/_DedesignationCategory:
+    parameters:
+    - name: DedesignationRequestCategory
+      in: path
+      required: true
+      description: Dedesignation Category
+      schema: {type: string, maxLength: 2}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related _DedesignationCategory
+      tags: [Cmm Hedge Dedesignation Category - Text, Commodity Hedge Dedesignation Category]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DedesignationRequestCategory]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DedesignationCategoryText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET CmmdtyHdgDdsgntnCategory HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type:
+      type: object
+      properties:
+        DedesignationRequestCategory: {type: string, maxLength: 2, title: Dedesig. Category, description: Dedesignation Category}
+        _DedesignationCategoryText:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type'}
+      title: Commodity Hedge Dedesignation Category
+    com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type-create:
+      type: object
+      properties:
+        DedesignationRequestCategory: {type: string, maxLength: 2, title: Dedesig. Category, description: Dedesignation Category}
+        _DedesignationCategoryText:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type-create'}
+      required: [DedesignationRequestCategory]
+      title: Commodity Hedge Dedesignation Category (for create)
+    com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type-update: {type: object, title: Commodity Hedge Dedesignation Category (for update)}
+    com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type:
+      type: object
+      properties:
+        DedesignationRequestCategory: {type: string, maxLength: 2, title: Dedesig. Category, description: Dedesignation Category}
+        Language: {type: string, maxLength: 2, title: Lang., description: Language Key}
+        DdsgntnRequestCategoryText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        _DedesignationCategory: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type'}
+      title: Cmm Hedge Dedesignation Category - Text
+    com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type-create:
+      type: object
+      properties:
+        DedesignationRequestCategory: {type: string, maxLength: 2, title: Dedesig. Category, description: Dedesignation Category}
+        Language: {type: string, maxLength: 2, title: Lang., description: Language Key}
+        DdsgntnRequestCategoryText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        _DedesignationCategory: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategory_Type-create'}
+      required: [DedesignationRequestCategory, Language]
+      title: Cmm Hedge Dedesignation Category - Text (for create)
+    com.sap.gateway.srvd_a2x.api_cmmdtyhdgddsgntncategory.v0001.A_CmmdtyHdgDdsgntnCategoryText_Type-update:
+      type: object
+      properties:
+        DdsgntnRequestCategoryText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+      title: Cmm Hedge Dedesignation Category - Text (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

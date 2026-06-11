@@ -1,0 +1,1855 @@
+openapi: 3.0.0
+info: {title: Payment Advice, version: 1.4.0, description: 'You can use this inbound synchronous service to create, read, update, and delete payment advices related to a customer or a supplier. This service supports a RAP-based collaborative draft feature that allows editing the same draft payment advice by multiple users at the same time. It is based on the OData protocol and can be consumed in SAP Fiori apps and other user interfaces. It can be used with payment advices of any supported type.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/f7/fa16ce4b7e4059a1ac7cab9dd907af/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, update, and delete payment advices synchronously using this inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Finance - Payment Advice Integration (SAP_COM_0331), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Accounts Receivable (J59)](https://me.sap.com/processnavigator/SolP/J59 " Link To BP ")', format: markdown}
+  - {text: '[Accounts Receivable (O59)](https://me.sap.com/processnavigator/SolP/O59 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_PAYMENTADVICE, format: plain}
+- name: Business Object
+  values:
+  - {text: Payment Advice, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_paymentadvice/srvd_a2x/sap/paymentadvice/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_paymentadvice/srvd_a2x/sap/paymentadvice/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Draft Administration Data}
+- {name: Draft Administrative Data Draft User}
+- {name: Payment Advice}
+- {name: Payment Advice Item}
+paths:
+  /PaymentAdvice:
+    get:
+      summary: Get entities from PaymentAdvice
+      tags: [Payment Advice]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, CompanyCode desc, PaymentAdviceAccountType, PaymentAdviceAccountType desc, PaymentAdviceAccount, PaymentAdviceAccount desc, PaymentAdvice, PaymentAdvice desc, CompanyCodeForEdit, CompanyCodeForEdit desc, PaytAdviceAccountTypeForEdit, PaytAdviceAccountTypeForEdit desc, PaymentAdviceAccountForEdit, PaymentAdviceAccountForEdit desc, PaymentAdviceAttachmentKey, PaymentAdviceAttachmentKey desc, PaymentDocument, PaymentDocument desc, AccountByShipper, AccountByShipper desc, PaymentCurrency, PaymentCurrency desc, PaymentDate, PaymentDate desc, PaidAmountInPaytCurrency, PaidAmountInPaytCurrency desc, CashDiscountAmountInPaytCrcy, CashDiscountAmountInPaytCrcy desc, PartnerBankCountry, PartnerBankCountry desc, PartnerBankSWIFTCode, PartnerBankSWIFTCode desc, CreatedByUser, CreatedByUser desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, LastChangeDate, LastChangeDate desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, PaymentAdviceHeaderText, PaymentAdviceHeaderText desc, PaymentAdviceType, PaymentAdviceType desc, PaymentAdviceStatus, PaymentAdviceStatus desc, PaytAdvcDiffDeterminationRule, PaytAdvcDiffDeterminationRule desc, PaymentAdviceSelectionRule, PaymentAdviceSelectionRule desc, OriginalReferenceDocument, OriginalReferenceDocument desc, ReferenceDocumentType, ReferenceDocumentType desc, FeeAmountInTransactionCrcy, FeeAmountInTransactionCrcy desc, PaymentTransaction, PaymentTransaction desc, BillOfExchangeFailureDate, BillOfExchangeFailureDate desc, BankReference, BankReference desc, BusinessPartnerName, BusinessPartnerName desc, PaymentAdviceIsHeld, PaymentAdviceIsHeld desc, HasDraftEntity, HasDraftEntity desc, DraftEntityCreationDateTime, DraftEntityCreationDateTime desc, DraftEntityLastChangeDateTime, DraftEntityLastChangeDateTime desc, HasActiveEntity, HasActiveEntity desc, IsActiveEntity, IsActiveEntity desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, CompanyCodeForEdit, PaytAdviceAccountTypeForEdit, PaymentAdviceAccountForEdit, PaymentAdviceAttachmentKey, PaymentDocument, AccountByShipper, PaymentCurrency, PaymentDate, PaidAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, PartnerBankCountry, PartnerBankSWIFTCode, CreatedByUser, CreationDate, CreationTime, LastChangeDate, LastChangeDateTime, LastChangedByUser, PaymentAdviceHeaderText, PaymentAdviceType, PaymentAdviceStatus, PaytAdvcDiffDeterminationRule, PaymentAdviceSelectionRule, OriginalReferenceDocument, ReferenceDocumentType, FeeAmountInTransactionCrcy, PaymentTransaction, BillOfExchangeFailureDate, BankReference, BusinessPartnerName, PaymentAdviceIsHeld, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceItem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PaymentAdvice_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to PaymentAdvice
+      tags: [Payment Advice]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}:
+    parameters:
+    - name: CompanyCode
+      in: path
+      required: true
+      description: Company Code
+      schema: {type: string, maxLength: 4}
+    - name: PaymentAdviceAccountType
+      in: path
+      required: true
+      description: Payment Advice Account Type
+      schema: {type: string, maxLength: 1}
+    - name: PaymentAdviceAccount
+      in: path
+      required: true
+      description: Account Number
+      schema: {type: string, maxLength: 10}
+    - name: PaymentAdvice
+      in: path
+      required: true
+      description: Payment Advice Number
+      schema: {type: string, maxLength: 16}
+    - name: IsActiveEntity
+      in: path
+      required: true
+      description: Draft - Indicator - Is active document
+      schema: {type: boolean}
+    get:
+      summary: Get entity from PaymentAdvice by key
+      tags: [Payment Advice]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, CompanyCodeForEdit, PaytAdviceAccountTypeForEdit, PaymentAdviceAccountForEdit, PaymentAdviceAttachmentKey, PaymentDocument, AccountByShipper, PaymentCurrency, PaymentDate, PaidAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, PartnerBankCountry, PartnerBankSWIFTCode, CreatedByUser, CreationDate, CreationTime, LastChangeDate, LastChangeDateTime, LastChangedByUser, PaymentAdviceHeaderText, PaymentAdviceType, PaymentAdviceStatus, PaytAdvcDiffDeterminationRule, PaymentAdviceSelectionRule, OriginalReferenceDocument, ReferenceDocumentType, FeeAmountInTransactionCrcy, PaymentTransaction, BillOfExchangeFailureDate, BankReference, BusinessPartnerName, PaymentAdviceIsHeld, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PaymentAdvice
+      tags: [Payment Advice]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from PaymentAdvice
+      tags: [Payment Advice]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/SAP__self.Edit
+  : post:
+      summary: Invoke action Edit
+      tags: [Payment Advice]
+      parameters:
+      - name: CompanyCode
+        in: path
+        required: true
+        description: Company Code
+        schema: {type: string, maxLength: 4}
+      - name: PaymentAdviceAccountType
+        in: path
+        required: true
+        description: Payment Advice Account Type
+        schema: {type: string, maxLength: 1}
+      - name: PaymentAdviceAccount
+        in: path
+        required: true
+        description: Account Number
+        schema: {type: string, maxLength: 10}
+      - name: PaymentAdvice
+        in: path
+        required: true
+        description: Payment Advice Number
+        schema: {type: string, maxLength: 16}
+      - name: IsActiveEntity
+        in: path
+        required: true
+        description: Draft - Indicator - Is active document
+        schema: {type: boolean}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PreserveChanges: {type: boolean}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/SAP__self.Activate
+  : post:
+      summary: Invoke action Activate
+      tags: [Payment Advice]
+      parameters:
+      - name: CompanyCode
+        in: path
+        required: true
+        description: Company Code
+        schema: {type: string, maxLength: 4}
+      - name: PaymentAdviceAccountType
+        in: path
+        required: true
+        description: Payment Advice Account Type
+        schema: {type: string, maxLength: 1}
+      - name: PaymentAdviceAccount
+        in: path
+        required: true
+        description: Account Number
+        schema: {type: string, maxLength: 10}
+      - name: PaymentAdvice
+        in: path
+        required: true
+        description: Payment Advice Number
+        schema: {type: string, maxLength: 16}
+      - name: IsActiveEntity
+        in: path
+        required: true
+        description: Draft - Indicator - Is active document
+        schema: {type: boolean}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/SAP__self.Prepare
+  : post:
+      summary: Invoke action Prepare
+      tags: [Payment Advice]
+      parameters:
+      - name: CompanyCode
+        in: path
+        required: true
+        description: Company Code
+        schema: {type: string, maxLength: 4}
+      - name: PaymentAdviceAccountType
+        in: path
+        required: true
+        description: Payment Advice Account Type
+        schema: {type: string, maxLength: 1}
+      - name: PaymentAdviceAccount
+        in: path
+        required: true
+        description: Account Number
+        schema: {type: string, maxLength: 10}
+      - name: PaymentAdvice
+        in: path
+        required: true
+        description: Payment Advice Number
+        schema: {type: string, maxLength: 16}
+      - name: IsActiveEntity
+        in: path
+        required: true
+        description: Draft - Indicator - Is active document
+        schema: {type: boolean}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/SAP__self.Share
+  : post:
+      summary: Invoke action Share
+      tags: [Payment Advice]
+      parameters:
+      - name: CompanyCode
+        in: path
+        required: true
+        description: Company Code
+        schema: {type: string, maxLength: 4}
+      - name: PaymentAdviceAccountType
+        in: path
+        required: true
+        description: Payment Advice Account Type
+        schema: {type: string, maxLength: 1}
+      - name: PaymentAdviceAccount
+        in: path
+        required: true
+        description: Account Number
+        schema: {type: string, maxLength: 10}
+      - name: PaymentAdvice
+        in: path
+        required: true
+        description: Payment Advice Number
+        schema: {type: string, maxLength: 16}
+      - name: IsActiveEntity
+        in: path
+        required: true
+        description: Draft - Indicator - Is active document
+        schema: {type: boolean}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ShareAll: {type: boolean}
+                IsDeltaUpdate: {type: boolean}
+                Users:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.DraftUserAccessType'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/SAP__self.Resume
+  : post:
+      summary: Invoke action Resume
+      tags: [Payment Advice]
+      parameters:
+      - name: CompanyCode
+        in: path
+        required: true
+        description: Company Code
+        schema: {type: string, maxLength: 4}
+      - name: PaymentAdviceAccountType
+        in: path
+        required: true
+        description: Payment Advice Account Type
+        schema: {type: string, maxLength: 1}
+      - name: PaymentAdviceAccount
+        in: path
+        required: true
+        description: Account Number
+        schema: {type: string, maxLength: 10}
+      - name: PaymentAdvice
+        in: path
+        required: true
+        description: Payment Advice Number
+        schema: {type: string, maxLength: 16}
+      - name: IsActiveEntity
+        in: path
+        required: true
+        description: Draft - Indicator - Is active document
+        schema: {type: boolean}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/SAP__self.Discard
+  : post:
+      summary: Invoke action Discard
+      tags: [Payment Advice]
+      parameters:
+      - name: CompanyCode
+        in: path
+        required: true
+        description: Company Code
+        schema: {type: string, maxLength: 4}
+      - name: PaymentAdviceAccountType
+        in: path
+        required: true
+        description: Payment Advice Account Type
+        schema: {type: string, maxLength: 1}
+      - name: PaymentAdviceAccount
+        in: path
+        required: true
+        description: Account Number
+        schema: {type: string, maxLength: 10}
+      - name: PaymentAdvice
+        in: path
+        required: true
+        description: Payment Advice Number
+        schema: {type: string, maxLength: 16}
+      - name: IsActiveEntity
+        in: path
+        required: true
+        description: Draft - Indicator - Is active document
+        schema: {type: boolean}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/SiblingEntity
+  : parameters:
+    - name: CompanyCode
+      in: path
+      required: true
+      description: Company Code
+      schema: {type: string, maxLength: 4}
+    - name: PaymentAdviceAccountType
+      in: path
+      required: true
+      description: Payment Advice Account Type
+      schema: {type: string, maxLength: 1}
+    - name: PaymentAdviceAccount
+      in: path
+      required: true
+      description: Account Number
+      schema: {type: string, maxLength: 10}
+    - name: PaymentAdvice
+      in: path
+      required: true
+      description: Payment Advice Number
+      schema: {type: string, maxLength: 16}
+    - name: IsActiveEntity
+      in: path
+      required: true
+      description: Draft - Indicator - Is active document
+      schema: {type: boolean}
+    get:
+      summary: Get related SiblingEntity
+      tags: [Payment Advice]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, CompanyCodeForEdit, PaytAdviceAccountTypeForEdit, PaymentAdviceAccountForEdit, PaymentAdviceAttachmentKey, PaymentDocument, AccountByShipper, PaymentCurrency, PaymentDate, PaidAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, PartnerBankCountry, PartnerBankSWIFTCode, CreatedByUser, CreationDate, CreationTime, LastChangeDate, LastChangeDateTime, LastChangedByUser, PaymentAdviceHeaderText, PaymentAdviceType, PaymentAdviceStatus, PaytAdvcDiffDeterminationRule, PaymentAdviceSelectionRule, OriginalReferenceDocument, ReferenceDocumentType, FeeAmountInTransactionCrcy, PaymentTransaction, BillOfExchangeFailureDate, BankReference, BusinessPartnerName, PaymentAdviceIsHeld, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdvice/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{IsActiveEntity}/_PaymentAdviceItem
+  : parameters:
+    - name: CompanyCode
+      in: path
+      required: true
+      description: Company Code
+      schema: {type: string, maxLength: 4}
+    - name: PaymentAdviceAccountType
+      in: path
+      required: true
+      description: Payment Advice Account Type
+      schema: {type: string, maxLength: 1}
+    - name: PaymentAdviceAccount
+      in: path
+      required: true
+      description: Account Number
+      schema: {type: string, maxLength: 10}
+    - name: PaymentAdvice
+      in: path
+      required: true
+      description: Payment Advice Number
+      schema: {type: string, maxLength: 16}
+    - name: IsActiveEntity
+      in: path
+      required: true
+      description: Draft - Indicator - Is active document
+      schema: {type: boolean}
+    get:
+      summary: Get entities from related _PaymentAdviceItem
+      tags: [Payment Advice, Payment Advice Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, CompanyCode desc, PaymentAdviceAccountType, PaymentAdviceAccountType desc, PaymentAdviceAccount, PaymentAdviceAccount desc, PaymentAdvice, PaymentAdvice desc, PaymentAdviceItem, PaymentAdviceItem desc, PaymentAdviceAltvAccount, PaymentAdviceAltvAccount desc, AlternativeCompanyCode, AlternativeCompanyCode desc, AccountingDocument, AccountingDocument desc, DocumentReferenceID, DocumentReferenceID desc, BillingDocument, BillingDocument desc, BranchAccount, BranchAccount desc, AccountingDocumentCreationDate, AccountingDocumentCreationDate desc, BusinessArea, BusinessArea desc, AssignmentReference, AssignmentReference desc, PaytDifferenceReasonExtCode, PaytDifferenceReasonExtCode desc, DocumentItemText, DocumentItemText desc, TaxAmountInCoCodeCrcy, TaxAmountInCoCodeCrcy desc, TaxCode, TaxCode desc, GrossAmountInPaymentCurrency, GrossAmountInPaymentCurrency desc, NetPaymentAmountInPaytCurrency, NetPaymentAmountInPaytCurrency desc, CashDiscountAmountInPaytCrcy, CashDiscountAmountInPaytCrcy desc, FiscalYear, FiscalYear desc, AccountingDocumentItem, AccountingDocumentItem desc, PaymentAdviceAltvAccountType, PaymentAdviceAltvAccountType desc, CashDiscountPercent, CashDiscountPercent desc, CashDiscountDays, CashDiscountDays desc, DifferenceAmountInCoCodeCrcy, DifferenceAmountInCoCodeCrcy desc, DifferenceAmount, DifferenceAmount desc, DiffAmtInAdditionalCurrency1, DiffAmtInAdditionalCurrency1 desc, DiffAmtInAdditionalCurrency2, DiffAmtInAdditionalCurrency2 desc, ItemIsActivated, ItemIsActivated desc, CashDiscountIsActivated, CashDiscountIsActivated desc, IsPartialPayment, IsPartialPayment desc, PaytDiffRsdlBalIsCarriedFwd, PaytDiffRsdlBalIsCarriedFwd desc, PaymentDifferenceReason, PaymentDifferenceReason desc, Currency, Currency desc, Reference1IDByBusinessPartner, Reference1IDByBusinessPartner desc, Reference2IDByBusinessPartner, Reference2IDByBusinessPartner desc, DeliveryDocument, DeliveryDocument desc, InvoiceDate, InvoiceDate desc, PurchasingDocReferenceByCust, PurchasingDocReferenceByCust desc, IsPostedOnAccount, IsPostedOnAccount desc, PaymentAdviceStatus, PaymentAdviceStatus desc, DeductionAmountInPaytCurrency, DeductionAmountInPaytCurrency desc, PaymentReference, PaymentReference desc, PaymentAdviceSelectionField, PaymentAdviceSelectionField desc, PaymentAdviceSelectionValue, PaymentAdviceSelectionValue desc, PaytAdvcExternalSelectionField, PaytAdvcExternalSelectionField desc, TaxCalculationProcedure, TaxCalculationProcedure desc, AdditionalCurrency1, AdditionalCurrency1 desc, AdditionalCurrency2, AdditionalCurrency2 desc, CompanyCodeCurrency, CompanyCodeCurrency desc, CASelectionCategory, CASelectionCategory desc, CASelectionValue, CASelectionValue desc, HasDraftEntity, HasDraftEntity desc, DraftEntityCreationDateTime, DraftEntityCreationDateTime desc, DraftEntityLastChangeDateTime, DraftEntityLastChangeDateTime desc, HasActiveEntity, HasActiveEntity desc, IsActiveEntity, IsActiveEntity desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, PaymentAdviceItem, PaymentAdviceAltvAccount, AlternativeCompanyCode, AccountingDocument, DocumentReferenceID, BillingDocument, BranchAccount, AccountingDocumentCreationDate, BusinessArea, AssignmentReference, PaytDifferenceReasonExtCode, DocumentItemText, TaxAmountInCoCodeCrcy, TaxCode, GrossAmountInPaymentCurrency, NetPaymentAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, FiscalYear, AccountingDocumentItem, PaymentAdviceAltvAccountType, CashDiscountPercent, CashDiscountDays, DifferenceAmountInCoCodeCrcy, DifferenceAmount, DiffAmtInAdditionalCurrency1, DiffAmtInAdditionalCurrency2, ItemIsActivated, CashDiscountIsActivated, IsPartialPayment, PaytDiffRsdlBalIsCarriedFwd, PaymentDifferenceReason, Currency, Reference1IDByBusinessPartner, Reference2IDByBusinessPartner, DeliveryDocument, InvoiceDate, PurchasingDocReferenceByCust, IsPostedOnAccount, PaymentAdviceStatus, DeductionAmountInPaytCurrency, PaymentReference, PaymentAdviceSelectionField, PaymentAdviceSelectionValue, PaytAdvcExternalSelectionField, TaxCalculationProcedure, AdditionalCurrency1, AdditionalCurrency2, CompanyCodeCurrency, CASelectionCategory, CASelectionValue, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PaymentAdviceItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _PaymentAdviceItem
+      tags: [Payment Advice, Payment Advice Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PaymentAdviceItem:
+    get:
+      summary: Get entities from PaymentAdviceItem
+      tags: [Payment Advice Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, CompanyCode desc, PaymentAdviceAccountType, PaymentAdviceAccountType desc, PaymentAdviceAccount, PaymentAdviceAccount desc, PaymentAdvice, PaymentAdvice desc, PaymentAdviceItem, PaymentAdviceItem desc, PaymentAdviceAltvAccount, PaymentAdviceAltvAccount desc, AlternativeCompanyCode, AlternativeCompanyCode desc, AccountingDocument, AccountingDocument desc, DocumentReferenceID, DocumentReferenceID desc, BillingDocument, BillingDocument desc, BranchAccount, BranchAccount desc, AccountingDocumentCreationDate, AccountingDocumentCreationDate desc, BusinessArea, BusinessArea desc, AssignmentReference, AssignmentReference desc, PaytDifferenceReasonExtCode, PaytDifferenceReasonExtCode desc, DocumentItemText, DocumentItemText desc, TaxAmountInCoCodeCrcy, TaxAmountInCoCodeCrcy desc, TaxCode, TaxCode desc, GrossAmountInPaymentCurrency, GrossAmountInPaymentCurrency desc, NetPaymentAmountInPaytCurrency, NetPaymentAmountInPaytCurrency desc, CashDiscountAmountInPaytCrcy, CashDiscountAmountInPaytCrcy desc, FiscalYear, FiscalYear desc, AccountingDocumentItem, AccountingDocumentItem desc, PaymentAdviceAltvAccountType, PaymentAdviceAltvAccountType desc, CashDiscountPercent, CashDiscountPercent desc, CashDiscountDays, CashDiscountDays desc, DifferenceAmountInCoCodeCrcy, DifferenceAmountInCoCodeCrcy desc, DifferenceAmount, DifferenceAmount desc, DiffAmtInAdditionalCurrency1, DiffAmtInAdditionalCurrency1 desc, DiffAmtInAdditionalCurrency2, DiffAmtInAdditionalCurrency2 desc, ItemIsActivated, ItemIsActivated desc, CashDiscountIsActivated, CashDiscountIsActivated desc, IsPartialPayment, IsPartialPayment desc, PaytDiffRsdlBalIsCarriedFwd, PaytDiffRsdlBalIsCarriedFwd desc, PaymentDifferenceReason, PaymentDifferenceReason desc, Currency, Currency desc, Reference1IDByBusinessPartner, Reference1IDByBusinessPartner desc, Reference2IDByBusinessPartner, Reference2IDByBusinessPartner desc, DeliveryDocument, DeliveryDocument desc, InvoiceDate, InvoiceDate desc, PurchasingDocReferenceByCust, PurchasingDocReferenceByCust desc, IsPostedOnAccount, IsPostedOnAccount desc, PaymentAdviceStatus, PaymentAdviceStatus desc, DeductionAmountInPaytCurrency, DeductionAmountInPaytCurrency desc, PaymentReference, PaymentReference desc, PaymentAdviceSelectionField, PaymentAdviceSelectionField desc, PaymentAdviceSelectionValue, PaymentAdviceSelectionValue desc, PaytAdvcExternalSelectionField, PaytAdvcExternalSelectionField desc, TaxCalculationProcedure, TaxCalculationProcedure desc, AdditionalCurrency1, AdditionalCurrency1 desc, AdditionalCurrency2, AdditionalCurrency2 desc, CompanyCodeCurrency, CompanyCodeCurrency desc, CASelectionCategory, CASelectionCategory desc, CASelectionValue, CASelectionValue desc, HasDraftEntity, HasDraftEntity desc, DraftEntityCreationDateTime, DraftEntityCreationDateTime desc, DraftEntityLastChangeDateTime, DraftEntityLastChangeDateTime desc, HasActiveEntity, HasActiveEntity desc, IsActiveEntity, IsActiveEntity desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, PaymentAdviceItem, PaymentAdviceAltvAccount, AlternativeCompanyCode, AccountingDocument, DocumentReferenceID, BillingDocument, BranchAccount, AccountingDocumentCreationDate, BusinessArea, AssignmentReference, PaytDifferenceReasonExtCode, DocumentItemText, TaxAmountInCoCodeCrcy, TaxCode, GrossAmountInPaymentCurrency, NetPaymentAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, FiscalYear, AccountingDocumentItem, PaymentAdviceAltvAccountType, CashDiscountPercent, CashDiscountDays, DifferenceAmountInCoCodeCrcy, DifferenceAmount, DiffAmtInAdditionalCurrency1, DiffAmtInAdditionalCurrency2, ItemIsActivated, CashDiscountIsActivated, IsPartialPayment, PaytDiffRsdlBalIsCarriedFwd, PaymentDifferenceReason, Currency, Reference1IDByBusinessPartner, Reference2IDByBusinessPartner, DeliveryDocument, InvoiceDate, PurchasingDocReferenceByCust, IsPostedOnAccount, PaymentAdviceStatus, DeductionAmountInPaytCurrency, PaymentReference, PaymentAdviceSelectionField, PaymentAdviceSelectionValue, PaytAdvcExternalSelectionField, TaxCalculationProcedure, AdditionalCurrency1, AdditionalCurrency2, CompanyCodeCurrency, CASelectionCategory, CASelectionValue, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PaymentAdviceItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdviceItem/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{PaymentAdviceItem}/{IsActiveEntity}
+  : parameters:
+    - name: CompanyCode
+      in: path
+      required: true
+      description: Company Code
+      schema: {type: string, maxLength: 4}
+    - name: PaymentAdviceAccountType
+      in: path
+      required: true
+      description: Payment Advice Account Type
+      schema: {type: string, maxLength: 1}
+    - name: PaymentAdviceAccount
+      in: path
+      required: true
+      description: Account Number
+      schema: {type: string, maxLength: 10}
+    - name: PaymentAdvice
+      in: path
+      required: true
+      description: Payment Advice Number
+      schema: {type: string, maxLength: 16}
+    - name: PaymentAdviceItem
+      in: path
+      required: true
+      description: Payment Advice Item
+      schema: {type: string, maxLength: 5}
+    - name: IsActiveEntity
+      in: path
+      required: true
+      description: Draft - Indicator - Is active document
+      schema: {type: boolean}
+    get:
+      summary: Get entity from PaymentAdviceItem by key
+      tags: [Payment Advice Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, PaymentAdviceItem, PaymentAdviceAltvAccount, AlternativeCompanyCode, AccountingDocument, DocumentReferenceID, BillingDocument, BranchAccount, AccountingDocumentCreationDate, BusinessArea, AssignmentReference, PaytDifferenceReasonExtCode, DocumentItemText, TaxAmountInCoCodeCrcy, TaxCode, GrossAmountInPaymentCurrency, NetPaymentAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, FiscalYear, AccountingDocumentItem, PaymentAdviceAltvAccountType, CashDiscountPercent, CashDiscountDays, DifferenceAmountInCoCodeCrcy, DifferenceAmount, DiffAmtInAdditionalCurrency1, DiffAmtInAdditionalCurrency2, ItemIsActivated, CashDiscountIsActivated, IsPartialPayment, PaytDiffRsdlBalIsCarriedFwd, PaymentDifferenceReason, Currency, Reference1IDByBusinessPartner, Reference2IDByBusinessPartner, DeliveryDocument, InvoiceDate, PurchasingDocReferenceByCust, IsPostedOnAccount, PaymentAdviceStatus, DeductionAmountInPaytCurrency, PaymentReference, PaymentAdviceSelectionField, PaymentAdviceSelectionValue, PaytAdvcExternalSelectionField, TaxCalculationProcedure, AdditionalCurrency1, AdditionalCurrency2, CompanyCodeCurrency, CASelectionCategory, CASelectionValue, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PaymentAdviceItem
+      tags: [Payment Advice Item]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from PaymentAdviceItem
+      tags: [Payment Advice Item]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdviceItem/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{PaymentAdviceItem}/{IsActiveEntity}/SiblingEntity
+  : parameters:
+    - name: CompanyCode
+      in: path
+      required: true
+      description: Company Code
+      schema: {type: string, maxLength: 4}
+    - name: PaymentAdviceAccountType
+      in: path
+      required: true
+      description: Payment Advice Account Type
+      schema: {type: string, maxLength: 1}
+    - name: PaymentAdviceAccount
+      in: path
+      required: true
+      description: Account Number
+      schema: {type: string, maxLength: 10}
+    - name: PaymentAdvice
+      in: path
+      required: true
+      description: Payment Advice Number
+      schema: {type: string, maxLength: 16}
+    - name: PaymentAdviceItem
+      in: path
+      required: true
+      description: Payment Advice Item
+      schema: {type: string, maxLength: 5}
+    - name: IsActiveEntity
+      in: path
+      required: true
+      description: Draft - Indicator - Is active document
+      schema: {type: boolean}
+    get:
+      summary: Get related SiblingEntity
+      tags: [Payment Advice Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, PaymentAdviceItem, PaymentAdviceAltvAccount, AlternativeCompanyCode, AccountingDocument, DocumentReferenceID, BillingDocument, BranchAccount, AccountingDocumentCreationDate, BusinessArea, AssignmentReference, PaytDifferenceReasonExtCode, DocumentItemText, TaxAmountInCoCodeCrcy, TaxCode, GrossAmountInPaymentCurrency, NetPaymentAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, FiscalYear, AccountingDocumentItem, PaymentAdviceAltvAccountType, CashDiscountPercent, CashDiscountDays, DifferenceAmountInCoCodeCrcy, DifferenceAmount, DiffAmtInAdditionalCurrency1, DiffAmtInAdditionalCurrency2, ItemIsActivated, CashDiscountIsActivated, IsPartialPayment, PaytDiffRsdlBalIsCarriedFwd, PaymentDifferenceReason, Currency, Reference1IDByBusinessPartner, Reference2IDByBusinessPartner, DeliveryDocument, InvoiceDate, PurchasingDocReferenceByCust, IsPostedOnAccount, PaymentAdviceStatus, DeductionAmountInPaytCurrency, PaymentReference, PaymentAdviceSelectionField, PaymentAdviceSelectionValue, PaytAdvcExternalSelectionField, TaxCalculationProcedure, AdditionalCurrency1, AdditionalCurrency2, CompanyCodeCurrency, CASelectionCategory, CASelectionValue, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PaymentAdviceItem/{CompanyCode}/{PaymentAdviceAccountType}/{PaymentAdviceAccount}/{PaymentAdvice}/{PaymentAdviceItem}/{IsActiveEntity}/_PaymentAdviceTP
+  : parameters:
+    - name: CompanyCode
+      in: path
+      required: true
+      description: Company Code
+      schema: {type: string, maxLength: 4}
+    - name: PaymentAdviceAccountType
+      in: path
+      required: true
+      description: Payment Advice Account Type
+      schema: {type: string, maxLength: 1}
+    - name: PaymentAdviceAccount
+      in: path
+      required: true
+      description: Account Number
+      schema: {type: string, maxLength: 10}
+    - name: PaymentAdvice
+      in: path
+      required: true
+      description: Payment Advice Number
+      schema: {type: string, maxLength: 16}
+    - name: PaymentAdviceItem
+      in: path
+      required: true
+      description: Payment Advice Item
+      schema: {type: string, maxLength: 5}
+    - name: IsActiveEntity
+      in: path
+      required: true
+      description: Draft - Indicator - Is active document
+      schema: {type: boolean}
+    get:
+      summary: Get related _PaymentAdviceTP
+      tags: [Payment Advice Item, Payment Advice]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, CompanyCodeForEdit, PaytAdviceAccountTypeForEdit, PaymentAdviceAccountForEdit, PaymentAdviceAttachmentKey, PaymentDocument, AccountByShipper, PaymentCurrency, PaymentDate, PaidAmountInPaytCurrency, CashDiscountAmountInPaytCrcy, PartnerBankCountry, PartnerBankSWIFTCode, CreatedByUser, CreationDate, CreationTime, LastChangeDate, LastChangeDateTime, LastChangedByUser, PaymentAdviceHeaderText, PaymentAdviceType, PaymentAdviceStatus, PaytAdvcDiffDeterminationRule, PaymentAdviceSelectionRule, OriginalReferenceDocument, ReferenceDocumentType, FeeAmountInTransactionCrcy, PaymentTransaction, BillOfExchangeFailureDate, BankReference, BusinessPartnerName, PaymentAdviceIsHeld, HasDraftEntity, DraftEntityCreationDateTime, DraftEntityLastChangeDateTime, HasActiveEntity, IsActiveEntity, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', DraftAdministrativeData, SiblingEntity, _PaymentAdviceItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET I_DraftAdministrativeData HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeUserType:
+      type: object
+      properties:
+        DraftUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Draft (Technical ID)}
+        DraftEntityType: {type: string, maxLength: 30, title: Draft Entity ID}
+        UserID: {type: string, maxLength: 12, title: Draft User Name}
+        UserDescription: {type: string, maxLength: 80, title: Draft In Process By (Description)}
+        UserAccessRole: {type: string, maxLength: 1, title: Draft User Role}
+        UserEditingState: {type: string, maxLength: 1, title: Editing State, description: Draft Editing State}
+        UserLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Change by User Timestamp, description: 'DSP: Timestamp of last change by user'}
+      title: Draft Administrative Data Draft User
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeUserType-create:
+      type: object
+      properties:
+        DraftUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Draft (Technical ID)}
+        DraftEntityType: {type: string, maxLength: 30, title: Draft Entity ID}
+        UserID: {type: string, maxLength: 12, title: Draft User Name}
+        UserDescription: {type: string, maxLength: 80, title: Draft In Process By (Description)}
+        UserAccessRole: {type: string, maxLength: 1, title: Draft User Role}
+        UserEditingState: {type: string, maxLength: 1, title: Editing State, description: Draft Editing State}
+        UserLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Change by User Timestamp, description: 'DSP: Timestamp of last change by user'}
+      required: [DraftUUID, DraftEntityType, UserID]
+      title: Draft Administrative Data Draft User (for create)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeUserType-update:
+      type: object
+      properties:
+        UserDescription: {type: string, maxLength: 80, title: Draft In Process By (Description)}
+        UserAccessRole: {type: string, maxLength: 1, title: Draft User Role}
+        UserEditingState: {type: string, maxLength: 1, title: Editing State, description: Draft Editing State}
+        UserLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Change by User Timestamp, description: 'DSP: Timestamp of last change by user'}
+      title: Draft Administrative Data Draft User (for update)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type:
+      type: object
+      properties:
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        PaymentAdviceAccountType: {type: string, maxLength: 1, title: Account Type, description: Payment Advice Account Type}
+        PaymentAdviceAccount: {type: string, maxLength: 10, title: Account, description: Account Number}
+        PaymentAdvice: {type: string, maxLength: 16, title: Payment Advice Number}
+        PaymentAdviceItem: {type: string, maxLength: 5, title: Payment Advice Item}
+        PaymentAdviceAltvAccount: {type: string, maxLength: 10, title: Alternative Account, description: Alternative Account (Payment Advice Management)}
+        AlternativeCompanyCode: {type: string, maxLength: 4, title: Alternative Company Code, description: Alternative Company Code (Payment Advice Management)}
+        AccountingDocument: {type: string, maxLength: 10, title: Journal Entry, description: Document}
+        DocumentReferenceID: {type: string, maxLength: 16, title: Reference, description: Reference Document}
+        BillingDocument: {type: string, maxLength: 10, title: Billing Document}
+        BranchAccount: {type: string, maxLength: 10, title: Branch Account No., description: Account Number of the Branch}
+        AccountingDocumentCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Journal Entry Date}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        AssignmentReference: {type: string, maxLength: 18, title: Assignment, description: Assignment Number}
+        PaytDifferenceReasonExtCode: {type: string, maxLength: 3, title: External Reason Code, description: External Reason Code for Payment Differences}
+        DocumentItemText: {type: string, maxLength: 50, title: Item Text}
+        TaxAmountInCoCodeCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+          description: Tax Amount in Local Currency
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on Sales/Purchases Code}
+        GrossAmountInPaymentCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Gross Amount
+        NetPaymentAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Payment Amount
+          description: Net Payment Amount with +/- Sign
+        CashDiscountAmountInPaytCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Cash Discount
+          description: Cash Discount Amount with +/- Sign
+        FiscalYear: {type: string, maxLength: 4, title: Fiscal Year}
+        AccountingDocumentItem: {type: string, maxLength: 3, title: Posting View Item}
+        PaymentAdviceAltvAccountType: {type: string, maxLength: 1, title: Alternative Account Type, description: Account Type}
+        CashDiscountPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -99.999
+          maximum: 99.999
+          example: 0
+          title: Cash Discount % Rate
+          description: Selected Cash Discount Percentage Rate
+        CashDiscountDays:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Cash Discount Days
+          description: Selected Cash Discount Days
+        DifferenceAmountInCoCodeCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Difference in Local Currency
+        DifferenceAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Difference in Foreign Currency
+        DiffAmtInAdditionalCurrency1:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Diff. in Second Local Currency
+          description: Amount Difference in Second Local Currency
+        DiffAmtInAdditionalCurrency2:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Diff. in Third Local Currency
+          description: Amount Difference in Third Local Currency
+        ItemIsActivated: {type: boolean, title: Items Active, description: 'Indicator: Items Activated?'}
+        CashDiscountIsActivated: {type: boolean, title: Cash Discount Activated, description: Flag whether Cash Discount is Active}
+        IsPartialPayment: {type: boolean, title: Partial Payments, description: 'Indicator: Partial Payments'}
+        PaytDiffRsdlBalIsCarriedFwd: {type: boolean, title: Carryforward for Payment Difference, description: 'Indicator: Carryforward Residual Bal. for Payt Difference?'}
+        PaymentDifferenceReason: {type: string, maxLength: 3, title: Reason Code, description: Reason Code for Payments}
+        Currency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        Reference1IDByBusinessPartner: {type: string, maxLength: 12, title: Reference Key 1, description: Business Partner Reference Key 1}
+        Reference2IDByBusinessPartner: {type: string, maxLength: 12, title: Reference Key 2, description: Business Partner Reference Key 2}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        InvoiceDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Document Date}
+        PurchasingDocReferenceByCust: {type: string, maxLength: 20, title: Customer Reference}
+        IsPostedOnAccount: {type: boolean, title: On Account, description: 'Indicator: Posting on Account'}
+        PaymentAdviceStatus: {type: string, maxLength: 1, title: Payment Advice Status}
+        DeductionAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Deduction Amount
+        PaymentReference: {type: string, maxLength: 30, title: Payment Reference}
+        PaymentAdviceSelectionField: {type: string, maxLength: 30, title: Selection Field, description: Name of Selection Field}
+        PaymentAdviceSelectionValue: {type: string, maxLength: 30, title: Value, description: Selection Value (Payment Advice Management)}
+        PaytAdvcExternalSelectionField: {type: string, maxLength: 30, title: External Selection, description: Name of External Selection Field Specified}
+        TaxCalculationProcedure: {type: string, maxLength: 6, title: Tax Procedure, description: 'Procedure (Pricing, Output Control, Acct. Det., Costing,...)'}
+        AdditionalCurrency1: {type: string, maxLength: 3, title: Additional Crcy 1, description: Additional Currency 1}
+        AdditionalCurrency2: {type: string, maxLength: 3, title: Additional Crcy 2, description: Additional Currency 2}
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        CASelectionCategory: {type: string, maxLength: 1, title: Selection Category}
+        CASelectionValue: {type: string, maxLength: 35, title: Field Value, description: Field value to be selected}
+        HasDraftEntity: {type: boolean, title: Has Draft, description: Draft - Indicator - Has draft document}
+        DraftEntityCreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Created On}
+        DraftEntityLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Last Changed On}
+        HasActiveEntity: {type: boolean, title: Has active, description: Draft - Indicator - Has active document}
+        IsActiveEntity: {type: boolean, title: Is active, description: Draft - Indicator - Is active document}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message'}
+        DraftAdministrativeData:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeDataType'}
+        SiblingEntity:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type'}
+        _PaymentAdviceTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+      title: Payment Advice Item
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type-create:
+      type: object
+      properties:
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        PaymentAdviceAccountType: {type: string, maxLength: 1, title: Account Type, description: Payment Advice Account Type}
+        PaymentAdviceAccount: {type: string, maxLength: 10, title: Account, description: Account Number}
+        PaymentAdvice: {type: string, maxLength: 16, title: Payment Advice Number}
+        PaymentAdviceItem: {type: string, maxLength: 5, title: Payment Advice Item}
+        PaymentAdviceAltvAccount: {type: string, maxLength: 10, title: Alternative Account, description: Alternative Account (Payment Advice Management)}
+        AlternativeCompanyCode: {type: string, maxLength: 4, title: Alternative Company Code, description: Alternative Company Code (Payment Advice Management)}
+        AccountingDocument: {type: string, maxLength: 10, title: Journal Entry, description: Document}
+        DocumentReferenceID: {type: string, maxLength: 16, title: Reference, description: Reference Document}
+        BillingDocument: {type: string, maxLength: 10, title: Billing Document}
+        BranchAccount: {type: string, maxLength: 10, title: Branch Account No., description: Account Number of the Branch}
+        AccountingDocumentCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Journal Entry Date}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        AssignmentReference: {type: string, maxLength: 18, title: Assignment, description: Assignment Number}
+        PaytDifferenceReasonExtCode: {type: string, maxLength: 3, title: External Reason Code, description: External Reason Code for Payment Differences}
+        DocumentItemText: {type: string, maxLength: 50, title: Item Text}
+        TaxAmountInCoCodeCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+          description: Tax Amount in Local Currency
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on Sales/Purchases Code}
+        GrossAmountInPaymentCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Gross Amount
+        NetPaymentAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Payment Amount
+          description: Net Payment Amount with +/- Sign
+        CashDiscountAmountInPaytCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Cash Discount
+          description: Cash Discount Amount with +/- Sign
+        FiscalYear: {type: string, maxLength: 4, title: Fiscal Year}
+        AccountingDocumentItem: {type: string, maxLength: 3, title: Posting View Item}
+        PaymentAdviceAltvAccountType: {type: string, maxLength: 1, title: Alternative Account Type, description: Account Type}
+        CashDiscountPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -99.999
+          maximum: 99.999
+          example: 0
+          title: Cash Discount % Rate
+          description: Selected Cash Discount Percentage Rate
+        CashDiscountDays:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Cash Discount Days
+          description: Selected Cash Discount Days
+        DifferenceAmountInCoCodeCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Difference in Local Currency
+        DifferenceAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Difference in Foreign Currency
+        DiffAmtInAdditionalCurrency1:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Diff. in Second Local Currency
+          description: Amount Difference in Second Local Currency
+        DiffAmtInAdditionalCurrency2:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Diff. in Third Local Currency
+          description: Amount Difference in Third Local Currency
+        ItemIsActivated: {type: boolean, title: Items Active, description: 'Indicator: Items Activated?'}
+        CashDiscountIsActivated: {type: boolean, title: Cash Discount Activated, description: Flag whether Cash Discount is Active}
+        IsPartialPayment: {type: boolean, title: Partial Payments, description: 'Indicator: Partial Payments'}
+        PaytDiffRsdlBalIsCarriedFwd: {type: boolean, title: Carryforward for Payment Difference, description: 'Indicator: Carryforward Residual Bal. for Payt Difference?'}
+        PaymentDifferenceReason: {type: string, maxLength: 3, title: Reason Code, description: Reason Code for Payments}
+        Currency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        Reference1IDByBusinessPartner: {type: string, maxLength: 12, title: Reference Key 1, description: Business Partner Reference Key 1}
+        Reference2IDByBusinessPartner: {type: string, maxLength: 12, title: Reference Key 2, description: Business Partner Reference Key 2}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        InvoiceDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Document Date}
+        PurchasingDocReferenceByCust: {type: string, maxLength: 20, title: Customer Reference}
+        IsPostedOnAccount: {type: boolean, title: On Account, description: 'Indicator: Posting on Account'}
+        PaymentAdviceStatus: {type: string, maxLength: 1, title: Payment Advice Status}
+        DeductionAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Deduction Amount
+        PaymentReference: {type: string, maxLength: 30, title: Payment Reference}
+        PaymentAdviceSelectionField: {type: string, maxLength: 30, title: Selection Field, description: Name of Selection Field}
+        PaymentAdviceSelectionValue: {type: string, maxLength: 30, title: Value, description: Selection Value (Payment Advice Management)}
+        PaytAdvcExternalSelectionField: {type: string, maxLength: 30, title: External Selection, description: Name of External Selection Field Specified}
+        TaxCalculationProcedure: {type: string, maxLength: 6, title: Tax Procedure, description: 'Procedure (Pricing, Output Control, Acct. Det., Costing,...)'}
+        AdditionalCurrency1: {type: string, maxLength: 3, title: Additional Crcy 1, description: Additional Currency 1}
+        AdditionalCurrency2: {type: string, maxLength: 3, title: Additional Crcy 2, description: Additional Currency 2}
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        CASelectionCategory: {type: string, maxLength: 1, title: Selection Category}
+        CASelectionValue: {type: string, maxLength: 35, title: Field Value, description: Field value to be selected}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message-create'}
+        DraftAdministrativeData:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeDataType-create'}
+        SiblingEntity:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type-create'}
+        _PaymentAdviceTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type-create'}
+      required: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, PaymentAdviceItem, NetPaymentAmountInPaytCurrency]
+      title: Payment Advice Item (for create)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type-update:
+      type: object
+      properties:
+        PaymentAdviceAltvAccount: {type: string, maxLength: 10, title: Alternative Account, description: Alternative Account (Payment Advice Management)}
+        AlternativeCompanyCode: {type: string, maxLength: 4, title: Alternative Company Code, description: Alternative Company Code (Payment Advice Management)}
+        AccountingDocument: {type: string, maxLength: 10, title: Journal Entry, description: Document}
+        DocumentReferenceID: {type: string, maxLength: 16, title: Reference, description: Reference Document}
+        BillingDocument: {type: string, maxLength: 10, title: Billing Document}
+        BranchAccount: {type: string, maxLength: 10, title: Branch Account No., description: Account Number of the Branch}
+        AccountingDocumentCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Journal Entry Date}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        AssignmentReference: {type: string, maxLength: 18, title: Assignment, description: Assignment Number}
+        PaytDifferenceReasonExtCode: {type: string, maxLength: 3, title: External Reason Code, description: External Reason Code for Payment Differences}
+        DocumentItemText: {type: string, maxLength: 50, title: Item Text}
+        TaxAmountInCoCodeCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+          description: Tax Amount in Local Currency
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on Sales/Purchases Code}
+        GrossAmountInPaymentCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Gross Amount
+        NetPaymentAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Payment Amount
+          description: Net Payment Amount with +/- Sign
+        CashDiscountAmountInPaytCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Cash Discount
+          description: Cash Discount Amount with +/- Sign
+        FiscalYear: {type: string, maxLength: 4, title: Fiscal Year}
+        AccountingDocumentItem: {type: string, maxLength: 3, title: Posting View Item}
+        PaymentAdviceAltvAccountType: {type: string, maxLength: 1, title: Alternative Account Type, description: Account Type}
+        CashDiscountPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -99.999
+          maximum: 99.999
+          example: 0
+          title: Cash Discount % Rate
+          description: Selected Cash Discount Percentage Rate
+        CashDiscountDays:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Cash Discount Days
+          description: Selected Cash Discount Days
+        DifferenceAmountInCoCodeCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Difference in Local Currency
+        DifferenceAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Difference in Foreign Currency
+        DiffAmtInAdditionalCurrency1:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Diff. in Second Local Currency
+          description: Amount Difference in Second Local Currency
+        DiffAmtInAdditionalCurrency2:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount Diff. in Third Local Currency
+          description: Amount Difference in Third Local Currency
+        ItemIsActivated: {type: boolean, title: Items Active, description: 'Indicator: Items Activated?'}
+        CashDiscountIsActivated: {type: boolean, title: Cash Discount Activated, description: Flag whether Cash Discount is Active}
+        IsPartialPayment: {type: boolean, title: Partial Payments, description: 'Indicator: Partial Payments'}
+        PaytDiffRsdlBalIsCarriedFwd: {type: boolean, title: Carryforward for Payment Difference, description: 'Indicator: Carryforward Residual Bal. for Payt Difference?'}
+        PaymentDifferenceReason: {type: string, maxLength: 3, title: Reason Code, description: Reason Code for Payments}
+        Currency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        Reference1IDByBusinessPartner: {type: string, maxLength: 12, title: Reference Key 1, description: Business Partner Reference Key 1}
+        Reference2IDByBusinessPartner: {type: string, maxLength: 12, title: Reference Key 2, description: Business Partner Reference Key 2}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        InvoiceDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Document Date}
+        PurchasingDocReferenceByCust: {type: string, maxLength: 20, title: Customer Reference}
+        IsPostedOnAccount: {type: boolean, title: On Account, description: 'Indicator: Posting on Account'}
+        PaymentAdviceStatus: {type: string, maxLength: 1, title: Payment Advice Status}
+        DeductionAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Deduction Amount
+        PaymentReference: {type: string, maxLength: 30, title: Payment Reference}
+        PaymentAdviceSelectionField: {type: string, maxLength: 30, title: Selection Field, description: Name of Selection Field}
+        PaymentAdviceSelectionValue: {type: string, maxLength: 30, title: Value, description: Selection Value (Payment Advice Management)}
+        PaytAdvcExternalSelectionField: {type: string, maxLength: 30, title: External Selection, description: Name of External Selection Field Specified}
+        TaxCalculationProcedure: {type: string, maxLength: 6, title: Tax Procedure, description: 'Procedure (Pricing, Output Control, Acct. Det., Costing,...)'}
+        AdditionalCurrency1: {type: string, maxLength: 3, title: Additional Crcy 1, description: Additional Currency 1}
+        AdditionalCurrency2: {type: string, maxLength: 3, title: Additional Crcy 2, description: Additional Currency 2}
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        CASelectionCategory: {type: string, maxLength: 1, title: Selection Category}
+        CASelectionValue: {type: string, maxLength: 35, title: Field Value, description: Field value to be selected}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message-update'}
+      title: Payment Advice Item (for update)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeDataType:
+      type: object
+      properties:
+        DraftUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Draft (Technical ID)}
+        DraftEntityType: {type: string, maxLength: 30, title: Draft Entity ID}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Created On}
+        CreatedByUser: {type: string, maxLength: 12, title: Draft Created By}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Last Changed On}
+        LastChangedByUser: {type: string, maxLength: 12, title: Draft Last Changed By}
+        DraftAccessType: {type: string, maxLength: 1, title: Draft Access Type}
+        ProcessingStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft In Process Since}
+        InProcessByUser: {type: string, maxLength: 12, title: Draft In Process By}
+        DraftIsKeptByUser: {type: boolean, title: Draft Is Kept By User}
+        EnqueueStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Locked Since}
+        DraftIsCreatedByMe: {type: boolean, title: Draft Created By Me}
+        DraftIsLastChangedByMe: {type: boolean, title: Draft Last Changed By Me}
+        DraftIsProcessedByMe: {type: boolean, title: Draft In Process By Me}
+        CreatedByUserDescription: {type: string, maxLength: 80, title: Draft Created By (Description)}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Draft Last Changed By (Description)}
+        InProcessByUserDescription: {type: string, maxLength: 80, title: Draft In Process By (Description)}
+        DraftAdministrativeUser:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeUserType'}
+      title: Draft Administration Data
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeDataType-create:
+      type: object
+      properties:
+        DraftUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Draft (Technical ID)}
+        DraftEntityType: {type: string, maxLength: 30, title: Draft Entity ID}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Created On}
+        CreatedByUser: {type: string, maxLength: 12, title: Draft Created By}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Last Changed On}
+        LastChangedByUser: {type: string, maxLength: 12, title: Draft Last Changed By}
+        DraftAccessType: {type: string, maxLength: 1, title: Draft Access Type}
+        ProcessingStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft In Process Since}
+        InProcessByUser: {type: string, maxLength: 12, title: Draft In Process By}
+        DraftIsKeptByUser: {type: boolean, title: Draft Is Kept By User}
+        EnqueueStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Locked Since}
+        DraftIsCreatedByMe: {type: boolean, title: Draft Created By Me}
+        DraftIsLastChangedByMe: {type: boolean, title: Draft Last Changed By Me}
+        DraftIsProcessedByMe: {type: boolean, title: Draft In Process By Me}
+        CreatedByUserDescription: {type: string, maxLength: 80, title: Draft Created By (Description)}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Draft Last Changed By (Description)}
+        InProcessByUserDescription: {type: string, maxLength: 80, title: Draft In Process By (Description)}
+        DraftAdministrativeUser:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeUserType-create'}
+      required: [DraftUUID, DraftEntityType]
+      title: Draft Administration Data (for create)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeDataType-update:
+      type: object
+      properties:
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Created On}
+        CreatedByUser: {type: string, maxLength: 12, title: Draft Created By}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Last Changed On}
+        LastChangedByUser: {type: string, maxLength: 12, title: Draft Last Changed By}
+        DraftAccessType: {type: string, maxLength: 1, title: Draft Access Type}
+        ProcessingStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft In Process Since}
+        InProcessByUser: {type: string, maxLength: 12, title: Draft In Process By}
+        DraftIsKeptByUser: {type: boolean, title: Draft Is Kept By User}
+        EnqueueStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Locked Since}
+        DraftIsCreatedByMe: {type: boolean, title: Draft Created By Me}
+        DraftIsLastChangedByMe: {type: boolean, title: Draft Last Changed By Me}
+        DraftIsProcessedByMe: {type: boolean, title: Draft In Process By Me}
+        CreatedByUserDescription: {type: string, maxLength: 80, title: Draft Created By (Description)}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Draft Last Changed By (Description)}
+        InProcessByUserDescription: {type: string, maxLength: 80, title: Draft In Process By (Description)}
+      title: Draft Administration Data (for update)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type:
+      type: object
+      properties:
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        PaymentAdviceAccountType: {type: string, maxLength: 1, title: Account Type, description: Payment Advice Account Type}
+        PaymentAdviceAccount: {type: string, maxLength: 10, title: Account, description: Account Number}
+        PaymentAdvice: {type: string, maxLength: 16, title: Payment Advice Number}
+        CompanyCodeForEdit: {type: string, maxLength: 4, title: Company Code}
+        PaytAdviceAccountTypeForEdit: {type: string, maxLength: 1, title: Subledger}
+        PaymentAdviceAccountForEdit: {type: string, maxLength: 10, title: Account, description: Account Number}
+        PaymentAdviceAttachmentKey: {type: string, maxLength: 90, title: Linkd SAP Obj Key, description: Linked SAP Object Key}
+        PaymentDocument: {type: string, maxLength: 10, title: Payment Document Number}
+        AccountByShipper: {type: string, maxLength: 12, title: Payee's Account at the Customer}
+        PaymentCurrency: {type: string, maxLength: 3, title: Payment Currency, description: Payment Currency Key}
+        PaymentDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Payment Date}
+        PaidAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Payment Amount
+          description: Payment Amount from the Payment Advice Header
+        CashDiscountAmountInPaytCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Cash Discount Amount
+        PartnerBankCountry: {type: string, maxLength: 3, title: Part. Bank Ctry/Rgn, description: Country/Region Key of Partner Bank}
+        PartnerBankSWIFTCode: {type: string, maxLength: 11, title: Partner SWIFT Code, description: SWIFT Code of Partner Bank}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Creation Date}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Time of Entry}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        PaymentAdviceHeaderText: {type: string, maxLength: 25, title: Payment Advice Header Text}
+        PaymentAdviceType: {type: string, maxLength: 2, title: Payment Advice Type}
+        PaymentAdviceStatus: {type: string, maxLength: 1, title: Payment Advice Status}
+        PaytAdvcDiffDeterminationRule: {type: string, maxLength: 3, title: Reason Code Conversion, description: Reason Code Conversion Version}
+        PaymentAdviceSelectionRule: {type: string, maxLength: 3, title: Selection Rule, description: Selection Rule for Payment Advices}
+        OriginalReferenceDocument: {type: string, maxLength: 20, title: Object Key}
+        ReferenceDocumentType: {type: string, maxLength: 5, title: Reference Transact., description: Reference Transaction}
+        FeeAmountInTransactionCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Fees in Account Crcy
+          description: Fees in Account Currency
+        PaymentTransaction: {type: string, maxLength: 3, title: Business Trans Code, description: Business Transaction Code}
+        BillOfExchangeFailureDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date in Japan, description: Date of Failed Bills of Exchange in Japan}
+        BankReference: {type: string, maxLength: 35, title: Payment Reference}
+        BusinessPartnerName: {type: string, maxLength: 55, title: Extracted Customer Name}
+        PaymentAdviceIsHeld: {type: boolean, title: Hold Payment Advice, description: 'Indicator: Hold Payment Advice in the System?'}
+        HasDraftEntity: {type: boolean, title: Has Draft, description: Draft - Indicator - Has draft document}
+        DraftEntityCreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Created On}
+        DraftEntityLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Draft Last Changed On}
+        HasActiveEntity: {type: boolean, title: Has active, description: Draft - Indicator - Has active document}
+        IsActiveEntity: {type: boolean, title: Is active, description: Draft - Indicator - Is active document}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message'}
+        DraftAdministrativeData:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeDataType'}
+        SiblingEntity:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type'}
+        _PaymentAdviceItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type'}
+      title: Payment Advice
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type-create:
+      type: object
+      properties:
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        PaymentAdviceAccountType: {type: string, maxLength: 1, title: Account Type, description: Payment Advice Account Type}
+        PaymentAdviceAccount: {type: string, maxLength: 10, title: Account, description: Account Number}
+        PaymentAdvice: {type: string, maxLength: 16, title: Payment Advice Number}
+        CompanyCodeForEdit: {type: string, maxLength: 4, title: Company Code}
+        PaytAdviceAccountTypeForEdit: {type: string, maxLength: 1, title: Subledger}
+        PaymentAdviceAccountForEdit: {type: string, maxLength: 10, title: Account, description: Account Number}
+        PaymentAdviceAttachmentKey: {type: string, maxLength: 90, title: Linkd SAP Obj Key, description: Linked SAP Object Key}
+        PaymentDocument: {type: string, maxLength: 10, title: Payment Document Number}
+        AccountByShipper: {type: string, maxLength: 12, title: Payee's Account at the Customer}
+        PaymentCurrency: {type: string, maxLength: 3, title: Payment Currency, description: Payment Currency Key}
+        PaymentDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Payment Date}
+        PaidAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Payment Amount
+          description: Payment Amount from the Payment Advice Header
+        CashDiscountAmountInPaytCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Cash Discount Amount
+        PartnerBankCountry: {type: string, maxLength: 3, title: Part. Bank Ctry/Rgn, description: Country/Region Key of Partner Bank}
+        PartnerBankSWIFTCode: {type: string, maxLength: 11, title: Partner SWIFT Code, description: SWIFT Code of Partner Bank}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Creation Date}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Time of Entry}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        PaymentAdviceHeaderText: {type: string, maxLength: 25, title: Payment Advice Header Text}
+        PaymentAdviceType: {type: string, maxLength: 2, title: Payment Advice Type}
+        PaymentAdviceStatus: {type: string, maxLength: 1, title: Payment Advice Status}
+        PaytAdvcDiffDeterminationRule: {type: string, maxLength: 3, title: Reason Code Conversion, description: Reason Code Conversion Version}
+        PaymentAdviceSelectionRule: {type: string, maxLength: 3, title: Selection Rule, description: Selection Rule for Payment Advices}
+        OriginalReferenceDocument: {type: string, maxLength: 20, title: Object Key}
+        ReferenceDocumentType: {type: string, maxLength: 5, title: Reference Transact., description: Reference Transaction}
+        FeeAmountInTransactionCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Fees in Account Crcy
+          description: Fees in Account Currency
+        PaymentTransaction: {type: string, maxLength: 3, title: Business Trans Code, description: Business Transaction Code}
+        BillOfExchangeFailureDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date in Japan, description: Date of Failed Bills of Exchange in Japan}
+        BankReference: {type: string, maxLength: 35, title: Payment Reference}
+        BusinessPartnerName: {type: string, maxLength: 55, title: Extracted Customer Name}
+        PaymentAdviceIsHeld: {type: boolean, title: Hold Payment Advice, description: 'Indicator: Hold Payment Advice in the System?'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message-create'}
+        DraftAdministrativeData:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.I_DraftAdministrativeDataType-create'}
+        SiblingEntity:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type-create'}
+        _PaymentAdviceItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdviceItem_Type-create'}
+      required: [CompanyCode, PaymentAdviceAccountType, PaymentAdviceAccount, PaymentAdvice, PaidAmountInPaytCurrency]
+      title: Payment Advice (for create)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.PaymentAdvice_Type-update:
+      type: object
+      properties:
+        CompanyCodeForEdit: {type: string, maxLength: 4, title: Company Code}
+        PaytAdviceAccountTypeForEdit: {type: string, maxLength: 1, title: Subledger}
+        PaymentAdviceAccountForEdit: {type: string, maxLength: 10, title: Account, description: Account Number}
+        PaymentAdviceAttachmentKey: {type: string, maxLength: 90, title: Linkd SAP Obj Key, description: Linked SAP Object Key}
+        PaymentDocument: {type: string, maxLength: 10, title: Payment Document Number}
+        AccountByShipper: {type: string, maxLength: 12, title: Payee's Account at the Customer}
+        PaymentCurrency: {type: string, maxLength: 3, title: Payment Currency, description: Payment Currency Key}
+        PaymentDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Payment Date}
+        PaidAmountInPaytCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Payment Amount
+          description: Payment Amount from the Payment Advice Header
+        CashDiscountAmountInPaytCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Cash Discount Amount
+        PartnerBankCountry: {type: string, maxLength: 3, title: Part. Bank Ctry/Rgn, description: Country/Region Key of Partner Bank}
+        PartnerBankSWIFTCode: {type: string, maxLength: 11, title: Partner SWIFT Code, description: SWIFT Code of Partner Bank}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Creation Date}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Time of Entry}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        PaymentAdviceHeaderText: {type: string, maxLength: 25, title: Payment Advice Header Text}
+        PaymentAdviceType: {type: string, maxLength: 2, title: Payment Advice Type}
+        PaymentAdviceStatus: {type: string, maxLength: 1, title: Payment Advice Status}
+        PaytAdvcDiffDeterminationRule: {type: string, maxLength: 3, title: Reason Code Conversion, description: Reason Code Conversion Version}
+        PaymentAdviceSelectionRule: {type: string, maxLength: 3, title: Selection Rule, description: Selection Rule for Payment Advices}
+        OriginalReferenceDocument: {type: string, maxLength: 20, title: Object Key}
+        ReferenceDocumentType: {type: string, maxLength: 5, title: Reference Transact., description: Reference Transaction}
+        FeeAmountInTransactionCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Fees in Account Crcy
+          description: Fees in Account Currency
+        PaymentTransaction: {type: string, maxLength: 3, title: Business Trans Code, description: Business Transaction Code}
+        BillOfExchangeFailureDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date in Japan, description: Date of Failed Bills of Exchange in Japan}
+        BankReference: {type: string, maxLength: 35, title: Payment Reference}
+        BusinessPartnerName: {type: string, maxLength: 55, title: Extracted Customer Name}
+        PaymentAdviceIsHeld: {type: boolean, title: Hold Payment Advice, description: 'Indicator: Hold Payment Advice in the System?'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message-update'}
+      title: Payment Advice (for update)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.DraftUserAccessType:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Draft User Name, description: Draft user name}
+        UserAccessRole: {type: string, maxLength: 1, title: Draft User Role, description: Draft user role}
+      title: DraftUserAccessType
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.DraftUserAccessType-create:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Draft User Name, description: Draft user name}
+        UserAccessRole: {type: string, maxLength: 1, title: Draft User Role, description: Draft user role}
+      title: DraftUserAccessType (for create)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.DraftUserAccessType-update:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Draft User Name, description: Draft user name}
+        UserAccessRole: {type: string, maxLength: 1, title: Draft User Role, description: Draft user role}
+      title: DraftUserAccessType (for update)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_paymentadvice.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {'OV4:API_PAYMENTADVICE': ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: ['OV4:API_PAYMENTADVICE']
+- BasicAuth: []

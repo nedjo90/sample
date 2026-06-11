@@ -1,0 +1,510 @@
+openapi: 3.0.0
+info: {title: Foreign Exchange Exposure, version: 1.0.0, description: This service enables you to create and process FX exposures in the FX exposure table in Treasury and Risk Management. You can enter FX exposures using the 'Manage FX Exposures' app or with this service.}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/c3/e11b2bf49f4baa8ca18650c418df4c/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create and process foreign exchange exposures (FX Exposures) in Treasury and Risk Management using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_FXEM_FXEXPOSURE, format: plain}
+- name: Business Object
+  values:
+  - {text: Foreign Exchange Exposure, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_fxem_fxexposure/srvd_a2x/sap/foreignexchangeexposure/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Manage FX Exposures}
+paths:
+  /ForeignExchangeExposure:
+    get:
+      summary: Get entities from ForeignExchangeExposure
+      tags: [Manage FX Exposures]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FXExposureUUID, FXExposureUUID desc, ForeignExchangeExposure, ForeignExchangeExposure desc, FXExposureType, FXExposureType desc, FXExposureTypeName, FXExposureTypeName desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, Portfolio, Portfolio desc, PortfolioName, PortfolioName desc, CostCenter, CostCenter desc, CostCenterName, CostCenterName desc, ProfitCenter, ProfitCenter desc, ProfitCenterName, ProfitCenterName desc, Country, Country desc, CountryName, CountryName desc, WBSElementExternalID, WBSElementExternalID desc, WBSElementName, WBSElementName desc, OnBehalfOfCompany, OnBehalfOfCompany desc, OnBehalfOfCompanyName, OnBehalfOfCompanyName desc, Segment, Segment desc, SegmentName, SegmentName desc, FXExposureValidFromDate, FXExposureValidFromDate desc, FXExposureDueDate, FXExposureDueDate desc, FXExposureAmountInRiskCurrency, FXExposureAmountInRiskCurrency desc, FXExposureRiskCurrency, FXExposureRiskCurrency desc, FXExposureRiskCurrencyName, FXExposureRiskCurrencyName desc, FXExposureTargetCurrency, FXExposureTargetCurrency desc, FXExposureDirection, FXExposureDirection desc, FXExposureDirectionName, FXExposureDirectionName desc, FXExposureExternalID, FXExposureExternalID desc, FXExposureStatus, FXExposureStatus desc, FXExposureStatusName, FXExposureStatusName desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FXExposureUUID, ForeignExchangeExposure, FXExposureType, FXExposureTypeName, CompanyCode, CompanyCodeName, Portfolio, PortfolioName, CostCenter, CostCenterName, ProfitCenter, ProfitCenterName, Country, CountryName, WBSElementExternalID, WBSElementName, OnBehalfOfCompany, OnBehalfOfCompanyName, Segment, SegmentName, FXExposureValidFromDate, FXExposureDueDate, FXExposureAmountInRiskCurrency, FXExposureRiskCurrency, FXExposureRiskCurrencyName, FXExposureTargetCurrency, FXExposureDirection, FXExposureDirectionName, FXExposureExternalID, FXExposureStatus, FXExposureStatusName, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ForeignExchangeExposure_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ForeignExchangeExposure
+      tags: [Manage FX Exposures]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ForeignExchangeExposure/{FXExposureUUID}:
+    parameters:
+    - name: FXExposureUUID
+      in: path
+      required: true
+      description: FX Exposure Technical ID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ForeignExchangeExposure by key
+      tags: [Manage FX Exposures]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FXExposureUUID, ForeignExchangeExposure, FXExposureType, FXExposureTypeName, CompanyCode, CompanyCodeName, Portfolio, PortfolioName, CostCenter, CostCenterName, ProfitCenter, ProfitCenterName, Country, CountryName, WBSElementExternalID, WBSElementName, OnBehalfOfCompany, OnBehalfOfCompanyName, Segment, SegmentName, FXExposureValidFromDate, FXExposureDueDate, FXExposureAmountInRiskCurrency, FXExposureRiskCurrency, FXExposureRiskCurrencyName, FXExposureTargetCurrency, FXExposureDirection, FXExposureDirectionName, FXExposureExternalID, FXExposureStatus, FXExposureStatusName, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ForeignExchangeExposure
+      tags: [Manage FX Exposures]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ForeignExchangeExposure/{FXExposureUUID}/SAP__self.SetStatusToCreated:
+    post:
+      summary: Invoke action SetStatusToCreated
+      tags: [Manage FX Exposures]
+      parameters:
+      - name: FXExposureUUID
+        in: path
+        required: true
+        description: FX Exposure Technical ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                FXExposureStsChgReasonText: {type: string, maxLength: 250}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ForeignExchangeExposure/{FXExposureUUID}/SAP__self.SetStatusToSubmitted:
+    post:
+      summary: Invoke action SetStatusToSubmitted
+      tags: [Manage FX Exposures]
+      parameters:
+      - name: FXExposureUUID
+        in: path
+        required: true
+        description: FX Exposure Technical ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ForeignExchangeExposure/{FXExposureUUID}/SAP__self.SetStatusFromSubmittedToCreated:
+    post:
+      summary: Invoke action SetStatusFromSubmittedToCreated
+      tags: [Manage FX Exposures]
+      parameters:
+      - name: FXExposureUUID
+        in: path
+        required: true
+        description: FX Exposure Technical ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                FXExposureStsChgReasonText: {type: string, maxLength: 250}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ForeignExchangeExposure/{FXExposureUUID}/SAP__self.SetStatusToRejected:
+    post:
+      summary: Invoke action SetStatusToRejected
+      tags: [Manage FX Exposures]
+      parameters:
+      - name: FXExposureUUID
+        in: path
+        required: true
+        description: FX Exposure Technical ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                FXExposureStsChgReasonText: {type: string, maxLength: 250}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ForeignExchangeExposure/{FXExposureUUID}/SAP__self.SetStatusToObsolete:
+    post:
+      summary: Invoke action SetStatusToObsolete
+      tags: [Manage FX Exposures]
+      parameters:
+      - name: FXExposureUUID
+        in: path
+        required: true
+        description: FX Exposure Technical ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ForeignExchangeExposure/{FXExposureUUID}/SAP__self.SetStatusToReleased:
+    post:
+      summary: Invoke action SetStatusToReleased
+      tags: [Manage FX Exposures]
+      parameters:
+      - name: FXExposureUUID
+        in: path
+        required: true
+        description: FX Exposure Technical ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ForeignExchangeExposure HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type:
+      type: object
+      x-sap-object-node-type: ForeignExchangeExposure
+      properties:
+        FXExposureUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Exposure Techn. ID, description: FX Exposure Technical ID}
+        ForeignExchangeExposure: {type: string, maxLength: 13, title: FX Exposure ID}
+        FXExposureType: {type: string, maxLength: 3, title: FX Exposure Type, description: FX Exposure Type ID}
+        FXExposureTypeName: {type: string, maxLength: 30, title: FX Exposure Ty. Name, description: Name of FX Exposure Type}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        Portfolio: {type: string, maxLength: 10, title: Portfolio, description: Portfolio for FX Exposure}
+        PortfolioName: {type: string, maxLength: 30, title: Portfolio Name, description: Name of the Portfolio}
+        CostCenter: {type: string, maxLength: 10, title: Cost Center}
+        CostCenterName: {type: string, maxLength: 20, title: Cost Center Name}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        ProfitCenterName: {type: string, maxLength: 20, title: Profit Center Name, description: Description of Profit Center}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        CountryName: {type: string, maxLength: 50, title: Country/Region Name}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        WBSElementName: {type: string, maxLength: 40, title: WBS Element Name, description: Work Breakdown Structure Element Name}
+        OnBehalfOfCompany: {type: string, maxLength: 4, title: On Behalf of CoCode, description: On Behalf of Company Code}
+        OnBehalfOfCompanyName: {type: string, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        SegmentName: {type: string, maxLength: 50, title: Segment Name}
+        FXExposureValidFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid Date From, description: FX Exposure Start Validity Date}
+        FXExposureDueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Due Date, description: FX Exposure Due Date}
+        FXExposureAmountInRiskCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 21
+          example: 0
+          title: FX Exposure Amount
+        FXExposureRiskCurrency: {type: string, maxLength: 3, title: FX Exposure Crcy, description: FX Exposure Currency}
+        FXExposureRiskCurrencyName: {type: string, maxLength: 40, title: FX Exp. Crcy Name, description: Name of FX Exposure Currency}
+        FXExposureTargetCurrency: {type: string, maxLength: 3, title: Target Currency, description: Target Currency of FX Exposure}
+        FXExposureDirection: {type: string, maxLength: 1, title: Exposure Direction, description: FX Exposure Direction}
+        FXExposureDirectionName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        FXExposureExternalID: {type: string, maxLength: 15, title: External ID, description: FX Exposure External ID}
+        FXExposureStatus: {type: string, maxLength: 1, title: Exposure Status, description: FX Exposure Status}
+        FXExposureStatusName: {type: string, maxLength: 30, title: FX Exposure Status, description: FX Exposure Status Name}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.SAP__Message'}
+      title: Manage FX Exposures
+    com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type-create:
+      type: object
+      x-sap-object-node-type: ForeignExchangeExposure
+      properties:
+        FXExposureType: {type: string, maxLength: 3, title: FX Exposure Type, description: FX Exposure Type ID}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        Portfolio: {type: string, maxLength: 10, title: Portfolio, description: Portfolio for FX Exposure}
+        CostCenter: {type: string, maxLength: 10, title: Cost Center}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        OnBehalfOfCompany: {type: string, maxLength: 4, title: On Behalf of CoCode, description: On Behalf of Company Code}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        FXExposureValidFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid Date From, description: FX Exposure Start Validity Date}
+        FXExposureDueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Due Date, description: FX Exposure Due Date}
+        FXExposureAmountInRiskCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 21
+          example: 0
+          title: FX Exposure Amount
+        FXExposureRiskCurrency: {type: string, maxLength: 3, title: FX Exposure Crcy, description: FX Exposure Currency}
+        FXExposureTargetCurrency: {type: string, maxLength: 3, title: Target Currency, description: Target Currency of FX Exposure}
+        FXExposureDirection: {type: string, maxLength: 1, title: Exposure Direction, description: FX Exposure Direction}
+        FXExposureExternalID: {type: string, maxLength: 15, title: External ID, description: FX Exposure External ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.SAP__Message-create'}
+      required: [FXExposureType, CompanyCode, FXExposureValidFromDate, FXExposureDueDate, FXExposureAmountInRiskCurrency, FXExposureRiskCurrency, FXExposureTargetCurrency, FXExposureDirection]
+      title: Manage FX Exposures (for create)
+    com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.ForeignExchangeExposure_Type-update:
+      type: object
+      x-sap-object-node-type: ForeignExchangeExposure
+      properties:
+        FXExposureType: {type: string, maxLength: 3, title: FX Exposure Type, description: FX Exposure Type ID}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        Portfolio: {type: string, maxLength: 10, title: Portfolio, description: Portfolio for FX Exposure}
+        CostCenter: {type: string, maxLength: 10, title: Cost Center}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        OnBehalfOfCompany: {type: string, maxLength: 4, title: On Behalf of CoCode, description: On Behalf of Company Code}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        FXExposureValidFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid Date From, description: FX Exposure Start Validity Date}
+        FXExposureDueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Due Date, description: FX Exposure Due Date}
+        FXExposureAmountInRiskCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 21
+          example: 0
+          title: FX Exposure Amount
+        FXExposureRiskCurrency: {type: string, maxLength: 3, title: FX Exposure Crcy, description: FX Exposure Currency}
+        FXExposureTargetCurrency: {type: string, maxLength: 3, title: Target Currency, description: Target Currency of FX Exposure}
+        FXExposureDirection: {type: string, maxLength: 1, title: Exposure Direction, description: FX Exposure Direction}
+        FXExposureExternalID: {type: string, maxLength: 15, title: External ID, description: FX Exposure External ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.SAP__Message-update'}
+      title: Manage FX Exposures (for update)
+    com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_fxem_fxexposure.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

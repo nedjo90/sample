@@ -1,0 +1,1984 @@
+openapi: 3.0.0
+info: {title: Visit List, version: 1.4.0, description: 'This service is used to receive and store visit list information that is used to plan sales routes. A visit list comprises information such as the driver, the execution date, and the customers to be visited. Visit list information can also be used to create predictive load requests for drivers and to propose products that are likely to be sold to specific customers from a van.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/20/b0d18a37414f7eafd1a908e5162528/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, update, and delete visit lists using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_LASTMILEVISITLIST, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_lastmilevisitlist/srvd_a2x/sap/lastmilevisitlist/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* LMD Visit (LE_LMD_VISIT)\r\n* LMD Visit Item (LE_LMD_VISITITEM)\r\n* LMD Visit List (LE_LMD_VISITLIST)\r\n* LMD Customer Delivery for Visits (LE_LMD_VISIT_CUSTOMER_DELIVERY)\r\n* LMD Load Proposal in Visit List (LE_LMD_VL_LOAD_PROPOSAL)\r\n* LMD Load Proposal Product (LE_LMD_VL_LOAD_PROPOSAL_PROD)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Customer Delivery}
+- {name: Load Proposal in Visit List}
+- {name: Load Proposal Product in Visit List}
+- {name: Visit}
+- {name: Visit Item}
+- {name: Visit List}
+paths:
+  /CustomerDelivery:
+    get:
+      summary: Get entities from CustomerDelivery
+      tags: [Customer Delivery]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiVisitCustomerDeliveryUUID, LstMiVisitCustomerDeliveryUUID desc, LastMileVisitUUID, LastMileVisitUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, DeliveryDocument, DeliveryDocument desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiVisitCustomerDeliveryUUID, LastMileVisitUUID, LastMileVisitListUUID, DeliveryDocument, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Visit, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CustomerDelivery_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerDelivery/{LstMiVisitCustomerDeliveryUUID}:
+    parameters:
+    - name: LstMiVisitCustomerDeliveryUUID
+      in: path
+      required: true
+      description: Customer Delivery UUID of Visit
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from CustomerDelivery by key
+      tags: [Customer Delivery]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiVisitCustomerDeliveryUUID, LastMileVisitUUID, LastMileVisitListUUID, DeliveryDocument, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Visit, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in CustomerDelivery
+      tags: [Customer Delivery]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from CustomerDelivery
+      tags: [Customer Delivery]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerDelivery/{LstMiVisitCustomerDeliveryUUID}/_Visit:
+    parameters:
+    - name: LstMiVisitCustomerDeliveryUUID
+      in: path
+      required: true
+      description: Customer Delivery UUID of Visit
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _Visit
+      tags: [Customer Delivery, Visit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitID, LastMileVisitExtUUID, Customer, LastMileVisitSequence, LastMileVisitOpeningTime, LastMileVisitClosingTime, LastMileVisitPlnStartTime, LastMileVisitPlnEndTime, LastMileVisitActStartDteTme, LastMileVisitActEndDteTme, LastMileVisitExecutionStatus, LastMileVisitIsPlannedStop, LastMileVisitProposalUnitID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CustomerDelivery, _VisitItem, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerDelivery/{LstMiVisitCustomerDeliveryUUID}/_VisitList:
+    parameters:
+    - name: LstMiVisitCustomerDeliveryUUID
+      in: path
+      required: true
+      description: Customer Delivery UUID of Visit
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _VisitList
+      tags: [Customer Delivery, Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListID, LastMileVisitListExtUUID, LastMileVisitListExternalID, LastMileVisitListType, LastMileVisitListDriverID, LastMileVisitListExecutionDate, SalesOrganization, DistributionChannel, Division, SourceLocation, LastMileVisitListDescription, LastMileVisitListStatus, LastMileVisitListLastChnDteTme, TimeZoneID, LstMiRteExecutionOrganization, LstMiVstListSchedUUID, ResourceID, LastMileDeliveryRoute, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _Visit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposal:
+    get:
+      summary: Get entities from LoadProposal
+      tags: [Load Proposal in Visit List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslUUID, LastMileLoadPrpslUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, SalesDocument, SalesDocument desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslUUID, LastMileVisitListUUID, SalesDocument, SalesOrganization, DistributionChannel, Division, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposalProduct, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LoadProposal_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposal/{LastMileLoadPrpslUUID}:
+    parameters:
+    - name: LastMileLoadPrpslUUID
+      in: path
+      required: true
+      description: UUID of Load Proposal
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from LoadProposal by key
+      tags: [Load Proposal in Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslUUID, LastMileVisitListUUID, SalesDocument, SalesOrganization, DistributionChannel, Division, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposalProduct, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in LoadProposal
+      tags: [Load Proposal in Visit List]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from LoadProposal
+      tags: [Load Proposal in Visit List]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposal/{LastMileLoadPrpslUUID}/SAP__self.CreateLoadRequest:
+    post:
+      summary: Invoke action CreateLoadRequest
+      tags: [Load Proposal in Visit List]
+      parameters:
+      - name: LastMileLoadPrpslUUID
+        in: path
+        required: true
+        description: UUID of Load Proposal
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposal/{LastMileLoadPrpslUUID}/_LoadProposalProduct:
+    parameters:
+    - name: LastMileLoadPrpslUUID
+      in: path
+      required: true
+      description: UUID of Load Proposal
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _LoadProposalProduct
+      tags: [Load Proposal in Visit List, Load Proposal Product in Visit List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslProdUUID, LastMileLoadPrpslProdUUID desc, LastMileLoadPrpslUUID, LastMileLoadPrpslUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, Product, Product desc, Quantity, Quantity desc, QuantityUnit, QuantityUnit desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslProdUUID, LastMileLoadPrpslUUID, LastMileVisitListUUID, Product, Quantity, QuantityUnit, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LoadProposalProduct_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _LoadProposalProduct
+      tags: [Load Proposal in Visit List, Load Proposal Product in Visit List]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposal/{LastMileLoadPrpslUUID}/_VisitList:
+    parameters:
+    - name: LastMileLoadPrpslUUID
+      in: path
+      required: true
+      description: UUID of Load Proposal
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _VisitList
+      tags: [Load Proposal in Visit List, Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListID, LastMileVisitListExtUUID, LastMileVisitListExternalID, LastMileVisitListType, LastMileVisitListDriverID, LastMileVisitListExecutionDate, SalesOrganization, DistributionChannel, Division, SourceLocation, LastMileVisitListDescription, LastMileVisitListStatus, LastMileVisitListLastChnDteTme, TimeZoneID, LstMiRteExecutionOrganization, LstMiVstListSchedUUID, ResourceID, LastMileDeliveryRoute, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _Visit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposalProduct:
+    get:
+      summary: Get entities from LoadProposalProduct
+      tags: [Load Proposal Product in Visit List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslProdUUID, LastMileLoadPrpslProdUUID desc, LastMileLoadPrpslUUID, LastMileLoadPrpslUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, Product, Product desc, Quantity, Quantity desc, QuantityUnit, QuantityUnit desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslProdUUID, LastMileLoadPrpslUUID, LastMileVisitListUUID, Product, Quantity, QuantityUnit, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LoadProposalProduct_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposalProduct/{LastMileLoadPrpslProdUUID}:
+    parameters:
+    - name: LastMileLoadPrpslProdUUID
+      in: path
+      required: true
+      description: UUID of Load Proposal Product
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from LoadProposalProduct by key
+      tags: [Load Proposal Product in Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslProdUUID, LastMileLoadPrpslUUID, LastMileVisitListUUID, Product, Quantity, QuantityUnit, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in LoadProposalProduct
+      tags: [Load Proposal Product in Visit List]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from LoadProposalProduct
+      tags: [Load Proposal Product in Visit List]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposalProduct/{LastMileLoadPrpslProdUUID}/_LoadProposal:
+    parameters:
+    - name: LastMileLoadPrpslProdUUID
+      in: path
+      required: true
+      description: UUID of Load Proposal Product
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _LoadProposal
+      tags: [Load Proposal Product in Visit List, Load Proposal in Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslUUID, LastMileVisitListUUID, SalesDocument, SalesOrganization, DistributionChannel, Division, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposalProduct, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LoadProposalProduct/{LastMileLoadPrpslProdUUID}/_VisitList:
+    parameters:
+    - name: LastMileLoadPrpslProdUUID
+      in: path
+      required: true
+      description: UUID of Load Proposal Product
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _VisitList
+      tags: [Load Proposal Product in Visit List, Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListID, LastMileVisitListExtUUID, LastMileVisitListExternalID, LastMileVisitListType, LastMileVisitListDriverID, LastMileVisitListExecutionDate, SalesOrganization, DistributionChannel, Division, SourceLocation, LastMileVisitListDescription, LastMileVisitListStatus, LastMileVisitListLastChnDteTme, TimeZoneID, LstMiRteExecutionOrganization, LstMiVstListSchedUUID, ResourceID, LastMileDeliveryRoute, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _Visit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Visit:
+    get:
+      summary: Get entities from Visit
+      tags: [Visit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitUUID, LastMileVisitUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, LastMileVisitID, LastMileVisitID desc, LastMileVisitExtUUID, LastMileVisitExtUUID desc, Customer, Customer desc, LastMileVisitSequence, LastMileVisitSequence desc, LastMileVisitOpeningTime, LastMileVisitOpeningTime desc, LastMileVisitClosingTime, LastMileVisitClosingTime desc, LastMileVisitPlnStartTime, LastMileVisitPlnStartTime desc, LastMileVisitPlnEndTime, LastMileVisitPlnEndTime desc, LastMileVisitActStartDteTme, LastMileVisitActStartDteTme desc, LastMileVisitActEndDteTme, LastMileVisitActEndDteTme desc, LastMileVisitExecutionStatus, LastMileVisitExecutionStatus desc, LastMileVisitIsPlannedStop, LastMileVisitIsPlannedStop desc, LastMileVisitProposalUnitID, LastMileVisitProposalUnitID desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitID, LastMileVisitExtUUID, Customer, LastMileVisitSequence, LastMileVisitOpeningTime, LastMileVisitClosingTime, LastMileVisitPlnStartTime, LastMileVisitPlnEndTime, LastMileVisitActStartDteTme, LastMileVisitActEndDteTme, LastMileVisitExecutionStatus, LastMileVisitIsPlannedStop, LastMileVisitProposalUnitID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CustomerDelivery, _VisitItem, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of VisitType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Visit/{LastMileVisitUUID}:
+    parameters:
+    - name: LastMileVisitUUID
+      in: path
+      required: true
+      description: Visit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Visit by key
+      tags: [Visit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitID, LastMileVisitExtUUID, Customer, LastMileVisitSequence, LastMileVisitOpeningTime, LastMileVisitClosingTime, LastMileVisitPlnStartTime, LastMileVisitPlnEndTime, LastMileVisitActStartDteTme, LastMileVisitActEndDteTme, LastMileVisitExecutionStatus, LastMileVisitIsPlannedStop, LastMileVisitProposalUnitID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CustomerDelivery, _VisitItem, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in Visit
+      tags: [Visit]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from Visit
+      tags: [Visit]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /Visit/{LastMileVisitUUID}/_CustomerDelivery:
+    parameters:
+    - name: LastMileVisitUUID
+      in: path
+      required: true
+      description: Visit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CustomerDelivery
+      tags: [Visit, Customer Delivery]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiVisitCustomerDeliveryUUID, LstMiVisitCustomerDeliveryUUID desc, LastMileVisitUUID, LastMileVisitUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, DeliveryDocument, DeliveryDocument desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LstMiVisitCustomerDeliveryUUID, LastMileVisitUUID, LastMileVisitListUUID, DeliveryDocument, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Visit, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CustomerDelivery_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _CustomerDelivery
+      tags: [Visit, Customer Delivery]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Visit/{LastMileVisitUUID}/_VisitItem:
+    parameters:
+    - name: LastMileVisitUUID
+      in: path
+      required: true
+      description: Visit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _VisitItem
+      tags: [Visit, Visit Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitItemUUID, LastMileVisitItemUUID desc, LastMileVisitUUID, LastMileVisitUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, LastMileVisitItemID, LastMileVisitItemID desc, LastMileVisitItemExtUUID, LastMileVisitItemExtUUID desc, LastMileVisitItemCategory, LastMileVisitItemCategory desc, LastMileVisitItemDuration, LastMileVisitItemDuration desc, LastMileVisitItemDescription, LastMileVisitItemDescription desc, LastMileVisitItemPriority, LastMileVisitItemPriority desc, LastMileVisitItemStatus, LastMileVisitItemStatus desc, LastMileVisitItemActDriverID, LastMileVisitItemActDriverID desc, LastMileVisitItemSrvcProduct, LastMileVisitItemSrvcProduct desc, LastMileVisitItemSrvcUnitID, LastMileVisitItemSrvcUnitID desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitItemUUID, LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitItemID, LastMileVisitItemExtUUID, LastMileVisitItemCategory, LastMileVisitItemDuration, LastMileVisitItemDescription, LastMileVisitItemPriority, LastMileVisitItemStatus, LastMileVisitItemActDriverID, LastMileVisitItemSrvcProduct, LastMileVisitItemSrvcUnitID, SalesOrganization, DistributionChannel, Division, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Visit, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of VisitItemType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _VisitItem
+      tags: [Visit, Visit Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Visit/{LastMileVisitUUID}/_VisitList:
+    parameters:
+    - name: LastMileVisitUUID
+      in: path
+      required: true
+      description: Visit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _VisitList
+      tags: [Visit, Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListID, LastMileVisitListExtUUID, LastMileVisitListExternalID, LastMileVisitListType, LastMileVisitListDriverID, LastMileVisitListExecutionDate, SalesOrganization, DistributionChannel, Division, SourceLocation, LastMileVisitListDescription, LastMileVisitListStatus, LastMileVisitListLastChnDteTme, TimeZoneID, LstMiRteExecutionOrganization, LstMiVstListSchedUUID, ResourceID, LastMileDeliveryRoute, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _Visit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitItem:
+    get:
+      summary: Get entities from VisitItem
+      tags: [Visit Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitItemUUID, LastMileVisitItemUUID desc, LastMileVisitUUID, LastMileVisitUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, LastMileVisitItemID, LastMileVisitItemID desc, LastMileVisitItemExtUUID, LastMileVisitItemExtUUID desc, LastMileVisitItemCategory, LastMileVisitItemCategory desc, LastMileVisitItemDuration, LastMileVisitItemDuration desc, LastMileVisitItemDescription, LastMileVisitItemDescription desc, LastMileVisitItemPriority, LastMileVisitItemPriority desc, LastMileVisitItemStatus, LastMileVisitItemStatus desc, LastMileVisitItemActDriverID, LastMileVisitItemActDriverID desc, LastMileVisitItemSrvcProduct, LastMileVisitItemSrvcProduct desc, LastMileVisitItemSrvcUnitID, LastMileVisitItemSrvcUnitID desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitItemUUID, LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitItemID, LastMileVisitItemExtUUID, LastMileVisitItemCategory, LastMileVisitItemDuration, LastMileVisitItemDescription, LastMileVisitItemPriority, LastMileVisitItemStatus, LastMileVisitItemActDriverID, LastMileVisitItemSrvcProduct, LastMileVisitItemSrvcUnitID, SalesOrganization, DistributionChannel, Division, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Visit, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of VisitItemType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitItem/{LastMileVisitItemUUID}:
+    parameters:
+    - name: LastMileVisitItemUUID
+      in: path
+      required: true
+      description: Visit Item UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from VisitItem by key
+      tags: [Visit Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitItemUUID, LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitItemID, LastMileVisitItemExtUUID, LastMileVisitItemCategory, LastMileVisitItemDuration, LastMileVisitItemDescription, LastMileVisitItemPriority, LastMileVisitItemStatus, LastMileVisitItemActDriverID, LastMileVisitItemSrvcProduct, LastMileVisitItemSrvcUnitID, SalesOrganization, DistributionChannel, Division, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Visit, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in VisitItem
+      tags: [Visit Item]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from VisitItem
+      tags: [Visit Item]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitItem/{LastMileVisitItemUUID}/_Visit:
+    parameters:
+    - name: LastMileVisitItemUUID
+      in: path
+      required: true
+      description: Visit Item UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _Visit
+      tags: [Visit Item, Visit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitID, LastMileVisitExtUUID, Customer, LastMileVisitSequence, LastMileVisitOpeningTime, LastMileVisitClosingTime, LastMileVisitPlnStartTime, LastMileVisitPlnEndTime, LastMileVisitActStartDteTme, LastMileVisitActEndDteTme, LastMileVisitExecutionStatus, LastMileVisitIsPlannedStop, LastMileVisitProposalUnitID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CustomerDelivery, _VisitItem, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitItem/{LastMileVisitItemUUID}/_VisitList:
+    parameters:
+    - name: LastMileVisitItemUUID
+      in: path
+      required: true
+      description: Visit Item UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _VisitList
+      tags: [Visit Item, Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListID, LastMileVisitListExtUUID, LastMileVisitListExternalID, LastMileVisitListType, LastMileVisitListDriverID, LastMileVisitListExecutionDate, SalesOrganization, DistributionChannel, Division, SourceLocation, LastMileVisitListDescription, LastMileVisitListStatus, LastMileVisitListLastChnDteTme, TimeZoneID, LstMiRteExecutionOrganization, LstMiVstListSchedUUID, ResourceID, LastMileDeliveryRoute, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _Visit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitList:
+    get:
+      summary: Get entities from VisitList
+      tags: [Visit List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListUUID desc, LastMileVisitListID, LastMileVisitListID desc, LastMileVisitListExtUUID, LastMileVisitListExtUUID desc, LastMileVisitListExternalID, LastMileVisitListExternalID desc, LastMileVisitListType, LastMileVisitListType desc, LastMileVisitListDriverID, LastMileVisitListDriverID desc, LastMileVisitListExecutionDate, LastMileVisitListExecutionDate desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SourceLocation, SourceLocation desc, LastMileVisitListDescription, LastMileVisitListDescription desc, LastMileVisitListStatus, LastMileVisitListStatus desc, LastMileVisitListLastChnDteTme, LastMileVisitListLastChnDteTme desc, TimeZoneID, TimeZoneID desc, LstMiRteExecutionOrganization, LstMiRteExecutionOrganization desc, LstMiVstListSchedUUID, LstMiVstListSchedUUID desc, ResourceID, ResourceID desc, LastMileDeliveryRoute, LastMileDeliveryRoute desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListID, LastMileVisitListExtUUID, LastMileVisitListExternalID, LastMileVisitListType, LastMileVisitListDriverID, LastMileVisitListExecutionDate, SalesOrganization, DistributionChannel, Division, SourceLocation, LastMileVisitListDescription, LastMileVisitListStatus, LastMileVisitListLastChnDteTme, TimeZoneID, LstMiRteExecutionOrganization, LstMiVstListSchedUUID, ResourceID, LastMileDeliveryRoute, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _Visit]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of VisitListType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to VisitList
+      tags: [Visit List]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitList/{LastMileVisitListUUID}:
+    parameters:
+    - name: LastMileVisitListUUID
+      in: path
+      required: true
+      description: Visit List UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from VisitList by key
+      tags: [Visit List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitListUUID, LastMileVisitListID, LastMileVisitListExtUUID, LastMileVisitListExternalID, LastMileVisitListType, LastMileVisitListDriverID, LastMileVisitListExecutionDate, SalesOrganization, DistributionChannel, Division, SourceLocation, LastMileVisitListDescription, LastMileVisitListStatus, LastMileVisitListLastChnDteTme, TimeZoneID, LstMiRteExecutionOrganization, LstMiVstListSchedUUID, ResourceID, LastMileDeliveryRoute, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposal, _Visit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in VisitList
+      tags: [Visit List]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from VisitList
+      tags: [Visit List]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitList/{LastMileVisitListUUID}/_LoadProposal:
+    parameters:
+    - name: LastMileVisitListUUID
+      in: path
+      required: true
+      description: Visit List UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _LoadProposal
+      tags: [Visit List, Load Proposal in Visit List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslUUID, LastMileLoadPrpslUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, SalesDocument, SalesDocument desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileLoadPrpslUUID, LastMileVisitListUUID, SalesDocument, SalesOrganization, DistributionChannel, Division, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _LoadProposalProduct, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of LoadProposal_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _LoadProposal
+      tags: [Visit List, Load Proposal in Visit List]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /VisitList/{LastMileVisitListUUID}/_Visit:
+    parameters:
+    - name: LastMileVisitListUUID
+      in: path
+      required: true
+      description: Visit List UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _Visit
+      tags: [Visit List, Visit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitUUID, LastMileVisitUUID desc, LastMileVisitListUUID, LastMileVisitListUUID desc, LastMileVisitID, LastMileVisitID desc, LastMileVisitExtUUID, LastMileVisitExtUUID desc, Customer, Customer desc, LastMileVisitSequence, LastMileVisitSequence desc, LastMileVisitOpeningTime, LastMileVisitOpeningTime desc, LastMileVisitClosingTime, LastMileVisitClosingTime desc, LastMileVisitPlnStartTime, LastMileVisitPlnStartTime desc, LastMileVisitPlnEndTime, LastMileVisitPlnEndTime desc, LastMileVisitActStartDteTme, LastMileVisitActStartDteTme desc, LastMileVisitActEndDteTme, LastMileVisitActEndDteTme desc, LastMileVisitExecutionStatus, LastMileVisitExecutionStatus desc, LastMileVisitIsPlannedStop, LastMileVisitIsPlannedStop desc, LastMileVisitProposalUnitID, LastMileVisitProposalUnitID desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LastMileVisitUUID, LastMileVisitListUUID, LastMileVisitID, LastMileVisitExtUUID, Customer, LastMileVisitSequence, LastMileVisitOpeningTime, LastMileVisitClosingTime, LastMileVisitPlnStartTime, LastMileVisitPlnEndTime, LastMileVisitActStartDteTme, LastMileVisitActEndDteTme, LastMileVisitExecutionStatus, LastMileVisitIsPlannedStop, LastMileVisitProposalUnitID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CustomerDelivery, _VisitItem, _VisitList]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of VisitType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _Visit
+      tags: [Visit List, Visit]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET CustomerDelivery HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType:
+      type: object
+      properties:
+        LastMileVisitUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit UUID}
+        LastMileVisitListUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List UUID}
+        LastMileVisitID: {type: string, maxLength: 10, title: Visit ID}
+        LastMileVisitExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit External UUID}
+        Customer: {type: string, maxLength: 10, title: Customer, description: Customer ID}
+        LastMileVisitSequence: {type: string, maxLength: 10, title: Visit Sequence, description: Sequence of Customers in Visit List}
+        LastMileVisitOpeningTime: {type: string, format: time, example: '15:51:04', title: Opening Time}
+        LastMileVisitClosingTime: {type: string, format: time, example: '15:51:04', title: Closing Time}
+        LastMileVisitPlnStartTime: {type: string, format: time, example: '15:51:04', title: Planned Start Time of Visit}
+        LastMileVisitPlnEndTime: {type: string, format: time, example: '15:51:04', title: Planned End Time of Visit}
+        LastMileVisitActStartDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Actual Start of Visit}
+        LastMileVisitActEndDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Actual End of Visit}
+        LastMileVisitExecutionStatus: {type: string, maxLength: 1, title: Visit Status}
+        LastMileVisitIsPlannedStop: {type: boolean, title: Planned Visit, description: Is Planned Visit}
+        LastMileVisitProposalUnitID: {type: string, maxLength: 20, title: Prod. Prop. Unit ID, description: Product Proposal Unit ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message'}
+        _CustomerDelivery:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type'}
+        _VisitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+      title: Visit
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType-create:
+      type: object
+      properties:
+        LastMileVisitExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit External UUID}
+        Customer: {type: string, maxLength: 10, title: Customer, description: Customer ID}
+        LastMileVisitSequence: {type: string, maxLength: 10, title: Visit Sequence, description: Sequence of Customers in Visit List}
+        LastMileVisitOpeningTime: {type: string, format: time, example: '15:51:04', title: Opening Time}
+        LastMileVisitClosingTime: {type: string, format: time, example: '15:51:04', title: Closing Time}
+        LastMileVisitPlnStartTime: {type: string, format: time, example: '15:51:04', title: Planned Start Time of Visit}
+        LastMileVisitPlnEndTime: {type: string, format: time, example: '15:51:04', title: Planned End Time of Visit}
+        LastMileVisitActStartDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Actual Start of Visit}
+        LastMileVisitActEndDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Actual End of Visit}
+        LastMileVisitExecutionStatus: {type: string, maxLength: 1, title: Visit Status}
+        LastMileVisitProposalUnitID: {type: string, maxLength: 20, title: Prod. Prop. Unit ID, description: Product Proposal Unit ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-create'}
+        _CustomerDelivery:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type-create'}
+        _VisitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType-create'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-create'}
+      required: [Customer]
+      title: Visit (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType-update:
+      type: object
+      properties:
+        LastMileVisitExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit External UUID}
+        Customer: {type: string, maxLength: 10, title: Customer, description: Customer ID}
+        LastMileVisitSequence: {type: string, maxLength: 10, title: Visit Sequence, description: Sequence of Customers in Visit List}
+        LastMileVisitOpeningTime: {type: string, format: time, example: '15:51:04', title: Opening Time}
+        LastMileVisitClosingTime: {type: string, format: time, example: '15:51:04', title: Closing Time}
+        LastMileVisitPlnStartTime: {type: string, format: time, example: '15:51:04', title: Planned Start Time of Visit}
+        LastMileVisitPlnEndTime: {type: string, format: time, example: '15:51:04', title: Planned End Time of Visit}
+        LastMileVisitActStartDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Actual Start of Visit}
+        LastMileVisitActEndDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Actual End of Visit}
+        LastMileVisitExecutionStatus: {type: string, maxLength: 1, title: Visit Status}
+        LastMileVisitProposalUnitID: {type: string, maxLength: 20, title: Prod. Prop. Unit ID, description: Product Proposal Unit ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-update'}
+      title: Visit (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type:
+      type: object
+      properties:
+        LastMileLoadPrpslUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Load Proposal UUID, description: UUID of Load Proposal}
+        LastMileVisitListUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List UUID}
+        SalesDocument: {type: string, maxLength: 10, title: Sales Document}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message'}
+        _LoadProposalProduct:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+      title: Load Proposal in Visit List
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type-create:
+      type: object
+      properties:
+        SalesDocument: {type: string, maxLength: 10, title: Sales Document}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-create'}
+        _LoadProposalProduct:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type-create'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-create'}
+      required: [SalesOrganization, DistributionChannel, Division]
+      title: Load Proposal in Visit List (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type-update:
+      type: object
+      properties:
+        SalesDocument: {type: string, maxLength: 10, title: Sales Document}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-update'}
+      title: Load Proposal in Visit List (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type:
+      type: object
+      properties:
+        LstMiVisitCustomerDeliveryUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Cust. Delivery UUID, description: Customer Delivery UUID of Visit}
+        LastMileVisitUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit UUID}
+        LastMileVisitListUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List UUID}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message'}
+        _Visit: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+      title: Customer Delivery
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type-create:
+      type: object
+      properties:
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-create'}
+        _Visit: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType-create'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-create'}
+      title: Customer Delivery (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.CustomerDelivery_Type-update:
+      type: object
+      properties:
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-update'}
+      title: Customer Delivery (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type:
+      type: object
+      properties:
+        LastMileLoadPrpslProdUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Load Proposal Prod., description: UUID of Load Proposal Product}
+        LastMileLoadPrpslUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Load Proposal UUID, description: UUID of Load Proposal}
+        LastMileVisitListUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List UUID}
+        Product: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Quantity
+          description: Quantity field, 15 characters
+        QuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message'}
+        _LoadProposal: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+      title: Load Proposal Product in Visit List
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type-create:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Quantity
+          description: Quantity field, 15 characters
+        QuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-create'}
+        _LoadProposal: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type-create'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-create'}
+      required: [Quantity, QuantityUnit]
+      title: Load Proposal Product in Visit List (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposalProduct_Type-update:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Quantity
+          description: Quantity field, 15 characters
+        QuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-update'}
+      title: Load Proposal Product in Visit List (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType:
+      type: object
+      properties:
+        LastMileVisitListUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List UUID}
+        LastMileVisitListID: {type: string, maxLength: 10, title: Visit List ID}
+        LastMileVisitListExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List Ext. UUID, description: Visit List External UUID}
+        LastMileVisitListExternalID: {type: string, maxLength: 20, title: Visit List External ID}
+        LastMileVisitListType: {type: string, maxLength: 3, title: Visit List Type}
+        LastMileVisitListDriverID: {type: string, maxLength: 10, title: Driver}
+        LastMileVisitListExecutionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Execution Date, description: Execution Date - Visit List API}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SourceLocation: {type: string, maxLength: 20, title: Source Location}
+        LastMileVisitListDescription: {type: string, maxLength: 80, title: Description, description: Description - Visit List API}
+        LastMileVisitListStatus: {type: string, maxLength: 1, title: Execution Status, description: Visit List Execution Status}
+        LastMileVisitListLastChnDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Timestamp}
+        TimeZoneID: {type: string, maxLength: 6, title: Time Zone}
+        LstMiRteExecutionOrganization: {type: string, maxLength: 20, title: Exec. Organization, description: Execution Organization}
+        LstMiVstListSchedUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: VLS UUID, description: Visit List Schedule UUID}
+        ResourceID: {type: string, maxLength: 40, title: Vehicle ID}
+        LastMileDeliveryRoute: {type: string, maxLength: 6, title: Standard Route, description: Standard Route to Deliver Goods and Services to a Customer}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message'}
+        _LoadProposal:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type'}
+        _Visit:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+      title: Visit List
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-create:
+      type: object
+      properties:
+        LastMileVisitListExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List Ext. UUID, description: Visit List External UUID}
+        LastMileVisitListExternalID: {type: string, maxLength: 20, title: Visit List External ID}
+        LastMileVisitListType: {type: string, maxLength: 3, title: Visit List Type}
+        LastMileVisitListDriverID: {type: string, maxLength: 10, title: Driver}
+        LastMileVisitListExecutionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Execution Date, description: Execution Date - Visit List API}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SourceLocation: {type: string, maxLength: 20, title: Source Location}
+        LastMileVisitListDescription: {type: string, maxLength: 80, title: Description, description: Description - Visit List API}
+        LastMileVisitListStatus: {type: string, maxLength: 1, title: Execution Status, description: Visit List Execution Status}
+        TimeZoneID: {type: string, maxLength: 6, title: Time Zone}
+        LstMiRteExecutionOrganization: {type: string, maxLength: 20, title: Exec. Organization, description: Execution Organization}
+        LstMiVstListSchedUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: VLS UUID, description: Visit List Schedule UUID}
+        ResourceID: {type: string, maxLength: 40, title: Vehicle ID}
+        LastMileDeliveryRoute: {type: string, maxLength: 6, title: Standard Route, description: Standard Route to Deliver Goods and Services to a Customer}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-create'}
+        _LoadProposal:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.LoadProposal_Type-create'}
+        _Visit:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType-create'}
+      title: Visit List (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-update:
+      type: object
+      properties:
+        LastMileVisitListExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List Ext. UUID, description: Visit List External UUID}
+        LastMileVisitListExternalID: {type: string, maxLength: 20, title: Visit List External ID}
+        LastMileVisitListType: {type: string, maxLength: 3, title: Visit List Type}
+        LastMileVisitListDriverID: {type: string, maxLength: 10, title: Driver}
+        LastMileVisitListExecutionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Execution Date, description: Execution Date - Visit List API}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SourceLocation: {type: string, maxLength: 20, title: Source Location}
+        LastMileVisitListDescription: {type: string, maxLength: 80, title: Description, description: Description - Visit List API}
+        LastMileVisitListStatus: {type: string, maxLength: 1, title: Execution Status, description: Visit List Execution Status}
+        TimeZoneID: {type: string, maxLength: 6, title: Time Zone}
+        LstMiRteExecutionOrganization: {type: string, maxLength: 20, title: Exec. Organization, description: Execution Organization}
+        LstMiVstListSchedUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: VLS UUID, description: Visit List Schedule UUID}
+        ResourceID: {type: string, maxLength: 40, title: Vehicle ID}
+        LastMileDeliveryRoute: {type: string, maxLength: 6, title: Standard Route, description: Standard Route to Deliver Goods and Services to a Customer}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-update'}
+      title: Visit List (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType:
+      type: object
+      properties:
+        LastMileVisitItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit Item UUID}
+        LastMileVisitUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit UUID}
+        LastMileVisitListUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit List UUID}
+        LastMileVisitItemID: {type: string, maxLength: 10, title: Visit Item ID}
+        LastMileVisitItemExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit Item Ext. UUID, description: Visit Item External UUID}
+        LastMileVisitItemCategory: {type: string, maxLength: 3, title: Item Category, description: Visit Item Category}
+        LastMileVisitItemDuration:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -9.9999999999E8
+          maximum: 9.9999999999E8
+          example: 0
+          title: Visit Duration
+          description: Duration
+        LastMileVisitItemDescription: {type: string, maxLength: 80, title: Description, description: Description - Visit List API}
+        LastMileVisitItemPriority: {type: string, maxLength: 1, title: Priority, description: Visit Item Priority}
+        LastMileVisitItemStatus: {type: string, maxLength: 1, title: Visit Item Status}
+        LastMileVisitItemActDriverID: {type: string, maxLength: 10, title: Driver}
+        LastMileVisitItemSrvcProduct: {type: string, maxLength: 40, title: Service Product}
+        LastMileVisitItemSrvcUnitID: {type: string, maxLength: 20, title: Service Unit ID}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message'}
+        _Visit: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType'}
+      title: Visit Item
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType-create:
+      type: object
+      properties:
+        LastMileVisitItemExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit Item Ext. UUID, description: Visit Item External UUID}
+        LastMileVisitItemCategory: {type: string, maxLength: 3, title: Item Category, description: Visit Item Category}
+        LastMileVisitItemDuration:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -9.9999999999E8
+          maximum: 9.9999999999E8
+          example: 0
+          title: Visit Duration
+          description: Duration
+        LastMileVisitItemDescription: {type: string, maxLength: 80, title: Description, description: Description - Visit List API}
+        LastMileVisitItemPriority: {type: string, maxLength: 1, title: Priority, description: Visit Item Priority}
+        LastMileVisitItemStatus: {type: string, maxLength: 1, title: Visit Item Status}
+        LastMileVisitItemActDriverID: {type: string, maxLength: 10, title: Driver}
+        LastMileVisitItemSrvcProduct: {type: string, maxLength: 40, title: Service Product}
+        LastMileVisitItemSrvcUnitID: {type: string, maxLength: 20, title: Service Unit ID}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-create'}
+        _Visit: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitType-create'}
+        _VisitList: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitListType-create'}
+      required: [LastMileVisitItemCategory]
+      title: Visit Item (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.VisitItemType-update:
+      type: object
+      properties:
+        LastMileVisitItemExtUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Visit Item Ext. UUID, description: Visit Item External UUID}
+        LastMileVisitItemCategory: {type: string, maxLength: 3, title: Item Category, description: Visit Item Category}
+        LastMileVisitItemDuration:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -9.9999999999E8
+          maximum: 9.9999999999E8
+          example: 0
+          title: Visit Duration
+          description: Duration
+        LastMileVisitItemDescription: {type: string, maxLength: 80, title: Description, description: Description - Visit List API}
+        LastMileVisitItemPriority: {type: string, maxLength: 1, title: Priority, description: Visit Item Priority}
+        LastMileVisitItemStatus: {type: string, maxLength: 1, title: Visit Item Status}
+        LastMileVisitItemActDriverID: {type: string, maxLength: 10, title: Driver}
+        LastMileVisitItemSrvcProduct: {type: string, maxLength: 40, title: Service Product}
+        LastMileVisitItemSrvcUnitID: {type: string, maxLength: 20, title: Service Unit ID}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, maxLength: 2, title: Division}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-update'}
+      title: Visit Item (for update)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_lastmilevisitlist.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

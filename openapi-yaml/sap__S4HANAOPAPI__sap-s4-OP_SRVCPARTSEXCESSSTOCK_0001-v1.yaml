@@ -1,0 +1,576 @@
+openapi: 3.0.0
+info: {title: Manage Excess Stock, version: 1.0.0, description: 'This service enables you to manage customer location products, excess stock, calculation date, stock in transit, unrestricted warehouse stock, replenishment indicator and other details. Run the custom logic if BAdI /SAPAPO/EXCESS_STOCK is implemented. On each API call, you can retrieve a list of all customer location products with excess stock and other details or you can get a specific customer location product, if you enter a specific product and location. You can also run the custom logic if BAdI /SAPAPO/EXCESS_STOCK is implemented.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/de/6f739c1ad34ab59a32c5d3d9adb590/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Manage excess stock for customer location products using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SRVCPARTSEXCESSSTOCK, format: plain}
+- name: Business Object
+  values:
+  - {text: eSPP Excess Stock, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_srvcpartsexcessstock/srvd_a2x/sap/srvcpartsexcessstock/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Manage Excess Stock}
+paths:
+  /SrvcPartsExcessStock:
+    get:
+      summary: Get entities from SrvcPartsExcessStock
+      tags: [Manage Excess Stock]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Product, Product desc, Location, Location desc, ProductName, ProductName desc, LocationDescription, LocationDescription desc, InventBalanceExcessQuantity, InventBalanceExcessQuantity desc, CalculateExcessDateTime, CalculateExcessDateTime desc, ReplenishmentStatusCode, ReplenishmentStatusCode desc, ReplenishmentStatusCodeText, ReplenishmentStatusCodeText desc, ChangeOfRepIndDateTime, ChangeOfRepIndDateTime desc, SrvcPartsEconomicOrderQty, SrvcPartsEconomicOrderQty desc, SrvcPartsNrOfDaysEOQPlngDurn, SrvcPartsNrOfDaysEOQPlngDurn desc, SafetyStockQuantity, SafetyStockQuantity desc, MaximumStockQuantity, MaximumStockQuantity desc, ReorderThresholdQuantity, ReorderThresholdQuantity desc, SrvcPartsDRPPlngMode, SrvcPartsDRPPlngMode desc, SrvcPartsDRPPlngModeName, SrvcPartsDRPPlngModeName desc, BaseUnit, BaseUnit desc, StockInfoSendDateTime, StockInfoSendDateTime desc, SrvcPartsInventoryPlanner, SrvcPartsInventoryPlanner desc, BusinessPartner, BusinessPartner desc, AuthorizationGroup, AuthorizationGroup desc, PurposeCompleteFlag, PurposeCompleteFlag desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Product, Location, ProductName, LocationDescription, InventBalanceExcessQuantity, CalculateExcessDateTime, ReplenishmentStatusCode, ReplenishmentStatusCodeText, ChangeOfRepIndDateTime, SrvcPartsEconomicOrderQty, SrvcPartsNrOfDaysEOQPlngDurn, SafetyStockQuantity, MaximumStockQuantity, ReorderThresholdQuantity, SrvcPartsDRPPlngMode, SrvcPartsDRPPlngModeName, BaseUnit, StockInTransitQuantity, UnrestrictedWarehouseStockQty, StockInfoSendDateTime, SrvcPartsInventoryPlanner, BusinessPartner, AuthorizationGroup, PurposeCompleteFlag, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcPartsExcessStock_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SrvcPartsExcessStock_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPartsExcessStock/{Product}/{Location}:
+    parameters:
+    - name: Product
+      in: path
+      required: true
+      description: Product Number
+      schema: {type: string, maxLength: 40}
+    - name: Location
+      in: path
+      required: true
+      description: Location
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from SrvcPartsExcessStock by key
+      tags: [Manage Excess Stock]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Product, Location, ProductName, LocationDescription, InventBalanceExcessQuantity, CalculateExcessDateTime, ReplenishmentStatusCode, ReplenishmentStatusCodeText, ChangeOfRepIndDateTime, SrvcPartsEconomicOrderQty, SrvcPartsNrOfDaysEOQPlngDurn, SafetyStockQuantity, MaximumStockQuantity, ReorderThresholdQuantity, SrvcPartsDRPPlngMode, SrvcPartsDRPPlngModeName, BaseUnit, StockInTransitQuantity, UnrestrictedWarehouseStockQty, StockInfoSendDateTime, SrvcPartsInventoryPlanner, BusinessPartner, AuthorizationGroup, PurposeCompleteFlag, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SrvcPartsExcessStock_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPartsExcessStock/{Product}/{Location}/SAP__self.RunCustomAction:
+    post:
+      summary: Invoke action RunCustomAction
+      tags: [Manage Excess Stock]
+      parameters:
+      - name: Product
+        in: path
+        required: true
+        description: Product Number
+        schema: {type: string, maxLength: 40}
+      - name: Location
+        in: path
+        required: true
+        description: Location
+        schema: {type: string, maxLength: 20}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcPartsExcessStock_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SrvcPartsExcessStock_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SrvcPartsExcessStock HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SrvcPartsExcessStock_Type:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Product, description: Product Number}
+        Location: {type: string, maxLength: 20, title: Location}
+        ProductName: {type: string, maxLength: 40, title: Product Description}
+        LocationDescription: {type: string, maxLength: 40, title: Loc. Description, description: Location Description}
+        InventBalanceExcessQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: OEM-mang. inv-excess
+          description: OEM-managed inventory - excess quantity
+        CalculateExcessDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: OEM-mg inv-exc.tstmp, description: OEM-managed inventory - excess quantity calc. timestamp}
+        ReplenishmentStatusCode: {type: string, maxLength: 2, title: Replenishment Ind., description: Replenishment Indicator}
+        ReplenishmentStatusCodeText: {type: string, maxLength: 40, title: Description, description: 'Replenishment Indicator: Description'}
+        ChangeOfRepIndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Set Date Rpl. Ind., description: Set Date for Replenishment Indicator}
+        SrvcPartsEconomicOrderQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Economic Order Qty
+          description: Economic Order Quantity
+        SrvcPartsNrOfDaysEOQPlngDurn:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: EOQ Period Days
+          description: EOQ Period (Days)
+        SafetyStockQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safety Stock
+        MaximumStockQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Stock Level
+        ReorderThresholdQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Reorder Point
+        SrvcPartsDRPPlngMode: {type: string, maxLength: 1, title: Planning Mode, description: DRP Planning Mode}
+        SrvcPartsDRPPlngModeName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        StockInTransitQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Quantity
+        UnrestrictedWarehouseStockQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Quantity
+        StockInfoSendDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Stock Update, description: Lastest Stock Update}
+        SrvcPartsInventoryPlanner: {type: string, maxLength: 3, title: Inventory Planner}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        AuthorizationGroup: {type: string, maxLength: 4, title: Authorization Group}
+        PurposeCompleteFlag: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SAP__Message'}
+      title: Manage Excess Stock
+    com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SrvcPartsExcessStock_Type-create:
+      type: object
+      properties:
+        InventBalanceExcessQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: OEM-mang. inv-excess
+          description: OEM-managed inventory - excess quantity
+        CalculateExcessDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: OEM-mg inv-exc.tstmp, description: OEM-managed inventory - excess quantity calc. timestamp}
+        ReplenishmentStatusCode: {type: string, maxLength: 2, title: Replenishment Ind., description: Replenishment Indicator}
+        ChangeOfRepIndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Set Date Rpl. Ind., description: Set Date for Replenishment Indicator}
+        SrvcPartsEconomicOrderQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Economic Order Qty
+          description: Economic Order Quantity
+        SrvcPartsNrOfDaysEOQPlngDurn:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: EOQ Period Days
+          description: EOQ Period (Days)
+        SafetyStockQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safety Stock
+        MaximumStockQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Stock Level
+        ReorderThresholdQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Reorder Point
+        SrvcPartsDRPPlngMode: {type: string, maxLength: 1, title: Planning Mode, description: DRP Planning Mode}
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SrvcPartsInventoryPlanner: {type: string, maxLength: 3, title: Inventory Planner}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        AuthorizationGroup: {type: string, maxLength: 4, title: Authorization Group}
+        PurposeCompleteFlag: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SAP__Message-create'}
+      title: Manage Excess Stock (for create)
+    com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SrvcPartsExcessStock_Type-update:
+      type: object
+      properties:
+        InventBalanceExcessQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: OEM-mang. inv-excess
+          description: OEM-managed inventory - excess quantity
+        CalculateExcessDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: OEM-mg inv-exc.tstmp, description: OEM-managed inventory - excess quantity calc. timestamp}
+        ReplenishmentStatusCode: {type: string, maxLength: 2, title: Replenishment Ind., description: Replenishment Indicator}
+        ChangeOfRepIndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Set Date Rpl. Ind., description: Set Date for Replenishment Indicator}
+        SrvcPartsEconomicOrderQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Economic Order Qty
+          description: Economic Order Quantity
+        SrvcPartsNrOfDaysEOQPlngDurn:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: EOQ Period Days
+          description: EOQ Period (Days)
+        SafetyStockQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safety Stock
+        MaximumStockQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Stock Level
+        ReorderThresholdQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Reorder Point
+        SrvcPartsDRPPlngMode: {type: string, maxLength: 1, title: Planning Mode, description: DRP Planning Mode}
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SrvcPartsInventoryPlanner: {type: string, maxLength: 3, title: Inventory Planner}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        AuthorizationGroup: {type: string, maxLength: 4, title: Authorization Group}
+        PurposeCompleteFlag: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SAP__Message-update'}
+      title: Manage Excess Stock (for update)
+    com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_srvcpartsexcessstock.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

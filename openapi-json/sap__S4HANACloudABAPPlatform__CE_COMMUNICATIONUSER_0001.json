@@ -1,0 +1,2507 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Communication User - Read",
+    "version": "1.0.1",
+    "description": "The service provides communication user details. Moreover, you can read assigned certificates, communication systems and communication arrangements."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/37/5d9a7b57484e95982f5f7dfe716787/frameset.htm"
+  },
+  "x-sap-api-type": "ODATAV4",
+  "x-sap-shortText": "Read communication user using this synchronous inbound service",
+  "x-sap-software-min-version": "2602",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Communication User Read Integration (SAP_COM_0A05)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Service Group Name",
+      "values": [
+        {
+          "text": "APS_COM_API_CUSR_READ",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata4/sap/aps_com_api_cusr_read/srvd_a2x/sap/communicationuser/0001",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    },
+    {
+      "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/aps_com_api_cusr_read/srvd_a2x/sap/communicationuser/0001"
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Certificates"
+    },
+    {
+      "name": "Communication Users"
+    },
+    {
+      "name": "Change Documents"
+    },
+    {
+      "name": "Communication Arrangements"
+    },
+    {
+      "name": "Communication Systems"
+    }
+  ],
+  "paths": {
+    "/CommunicationUserCertificates": {
+      "get": {
+        "summary": "Get entities from CommunicationUserCertificates",
+        "tags": [
+          "Certificates"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "SubjectHash",
+                  "SubjectHash desc",
+                  "IssuerHash",
+                  "IssuerHash desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "SubjectHash",
+                  "IssuerHash",
+                  "Subject",
+                  "Issuer"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommunicationUserCertificatesType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationUserCertificates/{UserID}/{SubjectHash}/{IssuerHash}": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        },
+        {
+          "name": "SubjectHash",
+          "in": "path",
+          "required": true,
+          "description": "Subject Hash",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "IssuerHash",
+          "in": "path",
+          "required": true,
+          "description": "Issuer Hash",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommunicationUserCertificates by key",
+        "tags": [
+          "Certificates"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "SubjectHash",
+                  "IssuerHash",
+                  "Subject",
+                  "Issuer"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationUsers": {
+      "get": {
+        "summary": "Get entities from CommunicationUsers",
+        "tags": [
+          "Communication Users"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "UserName",
+                  "UserName desc",
+                  "Description",
+                  "Description desc",
+                  "LastLogonDateTime",
+                  "LastLogonDateTime desc",
+                  "LockStatus",
+                  "LockStatus desc",
+                  "CreationDateTime",
+                  "CreationDateTime desc",
+                  "CreationByUserID",
+                  "CreationByUserID desc",
+                  "CreationByUserName",
+                  "CreationByUserName desc",
+                  "CreationByUserDescription",
+                  "CreationByUserDescription desc",
+                  "CreationByEMailAddress",
+                  "CreationByEMailAddress desc",
+                  "CreationByGlobalUserID",
+                  "CreationByGlobalUserID desc",
+                  "LastChangedDateTime",
+                  "LastChangedDateTime desc",
+                  "LastChangedByUserID",
+                  "LastChangedByUserID desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "LastChangedByUserDescription",
+                  "LastChangedByUserDescription desc",
+                  "LastChangedByEMailAddress",
+                  "LastChangedByEMailAddress desc",
+                  "LastChangedByGlobalUserID",
+                  "LastChangedByGlobalUserID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserName",
+                  "Description",
+                  "LastLogonDateTime",
+                  "LockStatus",
+                  "PasswordStatus",
+                  "CreationDateTime",
+                  "CreationByUserID",
+                  "CreationByUserName",
+                  "CreationByUserDescription",
+                  "CreationByEMailAddress",
+                  "CreationByGlobalUserID",
+                  "LastChangedDateTime",
+                  "LastChangedByUserID",
+                  "LastChangedByUserName",
+                  "LastChangedByUserDescription",
+                  "LastChangedByEMailAddress",
+                  "LastChangedByGlobalUserID"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "Certificates",
+                  "CommunicationArrangements",
+                  "CommunicationSystems"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommunicationUsersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUsersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationUsers/{UserID}": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommunicationUsers by key",
+        "tags": [
+          "Communication Users"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserName",
+                  "Description",
+                  "LastLogonDateTime",
+                  "LockStatus",
+                  "PasswordStatus",
+                  "CreationDateTime",
+                  "CreationByUserID",
+                  "CreationByUserName",
+                  "CreationByUserDescription",
+                  "CreationByEMailAddress",
+                  "CreationByGlobalUserID",
+                  "LastChangedDateTime",
+                  "LastChangedByUserID",
+                  "LastChangedByUserName",
+                  "LastChangedByUserDescription",
+                  "LastChangedByEMailAddress",
+                  "LastChangedByGlobalUserID"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "Certificates",
+                  "CommunicationArrangements",
+                  "CommunicationSystems"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUsersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationUsers/{UserID}/Certificates": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related Certificates",
+        "tags": [
+          "Communication Users",
+          "Certificates"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "SubjectHash",
+                  "SubjectHash desc",
+                  "IssuerHash",
+                  "IssuerHash desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "SubjectHash",
+                  "IssuerHash",
+                  "Subject",
+                  "Issuer"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommunicationUserCertificatesType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationUsers/{UserID}/CommunicationArrangements": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related CommunicationArrangements",
+        "tags": [
+          "Communication Users",
+          "Communication Arrangements"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "CommunicationArrangementName",
+                  "CommunicationArrangementName desc",
+                  "CommunicationSystemID",
+                  "CommunicationSystemID desc",
+                  "CommunicationScenarioID",
+                  "CommunicationScenarioID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementName",
+                  "CommunicationSystemID",
+                  "CommunicationScenarioID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommUserCommArrangementsType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationUsers/{UserID}/CommunicationSystems": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related CommunicationSystems",
+        "tags": [
+          "Communication Users",
+          "Communication Systems"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "CommunicationSystemID",
+                  "CommunicationSystemID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "CommunicationSystemID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommUserCommSystemsType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommUserChangeDocuments": {
+      "get": {
+        "summary": "Get entities from CommUserChangeDocuments",
+        "tags": [
+          "Change Documents"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "AttributeObject",
+                  "AttributeObject desc",
+                  "ChangedDate",
+                  "ChangedDate desc",
+                  "ChangedTime",
+                  "ChangedTime desc",
+                  "ChangedByUserUserID",
+                  "ChangedByUserUserID desc",
+                  "ChangedFrom",
+                  "ChangedFrom desc",
+                  "ChangedTo",
+                  "ChangedTo desc",
+                  "ChangedFromText",
+                  "ChangedFromText desc",
+                  "ChangedToText",
+                  "ChangedToText desc",
+                  "ChangeCategory",
+                  "ChangeCategory desc",
+                  "ChangeCategoryText",
+                  "ChangeCategoryText desc",
+                  "AttributeObjectText",
+                  "AttributeObjectText desc",
+                  "Action",
+                  "Action desc",
+                  "ChangedDateTime",
+                  "ChangedDateTime desc",
+                  "ChangedByUserName",
+                  "ChangedByUserName desc",
+                  "ChangedByUserDescription",
+                  "ChangedByUserDescription desc",
+                  "ChangedByEMailAddress",
+                  "ChangedByEMailAddress desc",
+                  "ChangedByGlobalUserID",
+                  "ChangedByGlobalUserID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "AttributeObject",
+                  "ChangedDate",
+                  "ChangedTime",
+                  "ChangedByUserUserID",
+                  "ChangedFrom",
+                  "ChangedTo",
+                  "ChangedFromText",
+                  "ChangedToText",
+                  "ChangeCategory",
+                  "ChangeCategoryText",
+                  "AttributeObjectText",
+                  "Action",
+                  "ChangedDateTime",
+                  "ChangedByUserName",
+                  "ChangedByUserDescription",
+                  "ChangedByEMailAddress",
+                  "ChangedByGlobalUserID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommUserChangeDocumentsType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserChangeDocumentsType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommUserChangeDocuments/{UserID}/{AttributeObject}/{ChangedDate}/{ChangedTime}/{ChangedByUserUserID}/{ChangedFrom}/{ChangedTo}": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        },
+        {
+          "name": "AttributeObject",
+          "in": "path",
+          "required": true,
+          "description": "Attribute/Object",
+          "schema": {
+            "type": "string",
+            "maxLength": 61
+          }
+        },
+        {
+          "name": "ChangedDate",
+          "in": "path",
+          "required": true,
+          "description": "Changed On",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        },
+        {
+          "name": "ChangedTime",
+          "in": "path",
+          "required": true,
+          "description": "Changed At Time",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "int64",
+            "example": "42"
+          }
+        },
+        {
+          "name": "ChangedByUserUserID",
+          "in": "path",
+          "required": true,
+          "description": "Changed by User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        },
+        {
+          "name": "ChangedFrom",
+          "in": "path",
+          "required": true,
+          "description": "Value Changed From",
+          "schema": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        {
+          "name": "ChangedTo",
+          "in": "path",
+          "required": true,
+          "description": "Value Changed To",
+          "schema": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommUserChangeDocuments by key",
+        "tags": [
+          "Change Documents"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "AttributeObject",
+                  "ChangedDate",
+                  "ChangedTime",
+                  "ChangedByUserUserID",
+                  "ChangedFrom",
+                  "ChangedTo",
+                  "ChangedFromText",
+                  "ChangedToText",
+                  "ChangeCategory",
+                  "ChangeCategoryText",
+                  "AttributeObjectText",
+                  "Action",
+                  "ChangedDateTime",
+                  "ChangedByUserName",
+                  "ChangedByUserDescription",
+                  "ChangedByEMailAddress",
+                  "ChangedByGlobalUserID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserChangeDocumentsType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommUserCommArrangements": {
+      "get": {
+        "summary": "Get entities from CommUserCommArrangements",
+        "tags": [
+          "Communication Arrangements"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "CommunicationArrangementName",
+                  "CommunicationArrangementName desc",
+                  "CommunicationSystemID",
+                  "CommunicationSystemID desc",
+                  "CommunicationScenarioID",
+                  "CommunicationScenarioID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementName",
+                  "CommunicationSystemID",
+                  "CommunicationScenarioID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommUserCommArrangementsType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommUserCommArrangements/{UserID}/{CommunicationArrangementUUID}": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        },
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommUserCommArrangements by key",
+        "tags": [
+          "Communication Arrangements"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementName",
+                  "CommunicationSystemID",
+                  "CommunicationScenarioID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommUserCommSystems": {
+      "get": {
+        "summary": "Get entities from CommUserCommSystems",
+        "tags": [
+          "Communication Systems"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "UserID desc",
+                  "CommunicationSystemID",
+                  "CommunicationSystemID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "CommunicationSystemID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommUserCommSystemsType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommUserCommSystems/{UserID}/{CommunicationSystemID}": {
+      "parameters": [
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        },
+        {
+          "name": "CommunicationSystemID",
+          "in": "path",
+          "required": true,
+          "description": "Communication System ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 60
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommUserCommSystems by key",
+        "tags": [
+          "Communication Systems"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UserID",
+                  "CommunicationSystemID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET CommunicationUserCertificates HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          }
+        },
+        "title": "Communication Systems"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType-create": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          }
+        },
+        "required": [
+          "UserID",
+          "CommunicationSystemID"
+        ],
+        "title": "Communication Systems (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType-update": {
+        "type": "object",
+        "title": "Communication Systems (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "CommunicationArrangementName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Arrangement Name",
+            "description": "Communication Arrangement Name"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          },
+          "CommunicationScenarioID": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Communication Scenario ID",
+            "description": "Communication Scenario ID"
+          }
+        },
+        "title": "Communication Arrangements"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType-create": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "CommunicationArrangementName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Arrangement Name",
+            "description": "Communication Arrangement Name"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          },
+          "CommunicationScenarioID": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Communication Scenario ID",
+            "description": "Communication Scenario ID"
+          }
+        },
+        "required": [
+          "UserID",
+          "CommunicationArrangementUUID"
+        ],
+        "title": "Communication Arrangements (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType-update": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Arrangement Name",
+            "description": "Communication Arrangement Name"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          },
+          "CommunicationScenarioID": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Communication Scenario ID",
+            "description": "Communication Scenario ID"
+          }
+        },
+        "title": "Communication Arrangements (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "SubjectHash": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Subject Hash",
+            "description": "Subject Hash"
+          },
+          "IssuerHash": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Issuer Hash",
+            "description": "Issuer Hash"
+          },
+          "Subject": {
+            "type": "string",
+            "title": "Subject",
+            "description": "Subject"
+          },
+          "Issuer": {
+            "type": "string",
+            "title": "Issuer",
+            "description": "Issuer"
+          }
+        },
+        "title": "Certificates"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType-create": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "SubjectHash": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Subject Hash",
+            "description": "Subject Hash"
+          },
+          "IssuerHash": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Issuer Hash",
+            "description": "Issuer Hash"
+          },
+          "Subject": {
+            "type": "string",
+            "title": "Subject",
+            "description": "Subject"
+          },
+          "Issuer": {
+            "type": "string",
+            "title": "Issuer",
+            "description": "Issuer"
+          }
+        },
+        "required": [
+          "UserID",
+          "SubjectHash",
+          "IssuerHash"
+        ],
+        "title": "Certificates (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType-update": {
+        "type": "object",
+        "properties": {
+          "Subject": {
+            "type": "string",
+            "title": "Subject",
+            "description": "Subject"
+          },
+          "Issuer": {
+            "type": "string",
+            "title": "Issuer",
+            "description": "Issuer"
+          }
+        },
+        "title": "Certificates (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserChangeDocumentsType": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "AttributeObject": {
+            "type": "string",
+            "maxLength": 61,
+            "title": "Attribute/Object",
+            "description": "Attribute/Object"
+          },
+          "ChangedDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Changed On",
+            "description": "Changed On"
+          },
+          "ChangedTime": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "int64",
+            "example": "42",
+            "title": "Changed At Time",
+            "description": "Changed At Time"
+          },
+          "ChangedByUserUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By User ID",
+            "description": "Changed by User ID"
+          },
+          "ChangedFrom": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Value Changed From",
+            "description": "Value Changed From"
+          },
+          "ChangedTo": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Value Changed To",
+            "description": "Value Changed To"
+          },
+          "ChangedFromText": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "ChangedToText": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "ChangeCategory": {
+            "type": "string",
+            "maxLength": 2
+          },
+          "ChangeCategoryText": {
+            "type": "string",
+            "maxLength": 73,
+            "title": "Message Text"
+          },
+          "AttributeObjectText": {
+            "type": "string",
+            "maxLength": 90
+          },
+          "Action": {
+            "type": "string",
+            "maxLength": 73,
+            "title": "Message Text"
+          },
+          "ChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Changed DateTime",
+            "description": "Changed DateTime"
+          },
+          "ChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Changed By User Name",
+            "description": "Changed by User Name"
+          },
+          "ChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Changed by User Description",
+            "description": "Changed by User Description"
+          },
+          "ChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Changed By EMail",
+            "description": "Changed by EMail Address"
+          },
+          "ChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Changed By GlobalUserID",
+            "description": "Changed by GlobalUserID"
+          }
+        },
+        "title": "Change Documents"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserChangeDocumentsType-create": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "AttributeObject": {
+            "type": "string",
+            "maxLength": 61,
+            "title": "Attribute/Object",
+            "description": "Attribute/Object"
+          },
+          "ChangedDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Changed On",
+            "description": "Changed On"
+          },
+          "ChangedTime": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "int64",
+            "example": "42",
+            "title": "Changed At Time",
+            "description": "Changed At Time"
+          },
+          "ChangedByUserUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By User ID",
+            "description": "Changed by User ID"
+          },
+          "ChangedFrom": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Value Changed From",
+            "description": "Value Changed From"
+          },
+          "ChangedTo": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Value Changed To",
+            "description": "Value Changed To"
+          },
+          "ChangedFromText": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "ChangedToText": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "ChangeCategory": {
+            "type": "string",
+            "maxLength": 2
+          },
+          "ChangeCategoryText": {
+            "type": "string",
+            "maxLength": 73,
+            "title": "Message Text"
+          },
+          "AttributeObjectText": {
+            "type": "string",
+            "maxLength": 90
+          },
+          "Action": {
+            "type": "string",
+            "maxLength": 73,
+            "title": "Message Text"
+          },
+          "ChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Changed DateTime",
+            "description": "Changed DateTime"
+          },
+          "ChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Changed By User Name",
+            "description": "Changed by User Name"
+          },
+          "ChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Changed by User Description",
+            "description": "Changed by User Description"
+          },
+          "ChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Changed By EMail",
+            "description": "Changed by EMail Address"
+          },
+          "ChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Changed By GlobalUserID",
+            "description": "Changed by GlobalUserID"
+          }
+        },
+        "required": [
+          "UserID",
+          "AttributeObject",
+          "ChangedDate",
+          "ChangedTime",
+          "ChangedByUserUserID",
+          "ChangedFrom",
+          "ChangedTo"
+        ],
+        "title": "Change Documents (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserChangeDocumentsType-update": {
+        "type": "object",
+        "properties": {
+          "ChangedFromText": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "ChangedToText": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "ChangeCategory": {
+            "type": "string",
+            "maxLength": 2
+          },
+          "ChangeCategoryText": {
+            "type": "string",
+            "maxLength": 73,
+            "title": "Message Text"
+          },
+          "AttributeObjectText": {
+            "type": "string",
+            "maxLength": 90
+          },
+          "Action": {
+            "type": "string",
+            "maxLength": 73,
+            "title": "Message Text"
+          },
+          "ChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Changed DateTime",
+            "description": "Changed DateTime"
+          },
+          "ChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Changed By User Name",
+            "description": "Changed by User Name"
+          },
+          "ChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Changed by User Description",
+            "description": "Changed by User Description"
+          },
+          "ChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Changed By EMail",
+            "description": "Changed by EMail Address"
+          },
+          "ChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Changed By GlobalUserID",
+            "description": "Changed by GlobalUserID"
+          }
+        },
+        "title": "Change Documents (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUsersType": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "Description": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication User Description",
+            "description": "Communication User Description"
+          },
+          "LastLogonDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Logon DateTime",
+            "description": "Last Logon DateTime"
+          },
+          "LockStatus": {
+            "type": "boolean",
+            "title": "Lock Status",
+            "description": "Lock Status"
+          },
+          "PasswordStatus": {
+            "type": "boolean",
+            "title": "Password Status",
+            "description": "Password Status"
+          },
+          "CreationDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Creation DateTime",
+            "description": "Creation DateTime"
+          },
+          "CreationByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Creation By User ID",
+            "description": "Creation by User ID"
+          },
+          "CreationByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Creation By User Name",
+            "description": "Creation by User Name"
+          },
+          "CreationByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Creation By User Description",
+            "description": "Creation by User Description"
+          },
+          "CreationByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Creation By EMail",
+            "description": "Creation by EMail Address"
+          },
+          "CreationByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Creation By GlobalUserID",
+            "description": "Creation by GlobalUserID"
+          },
+          "LastChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Changed DateTime",
+            "description": "Last Changed DateTime"
+          },
+          "LastChangedByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Last Changed By User ID",
+            "description": "Last Changed by User ID"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Last Changed By User Name",
+            "description": "Last Changed by User Name"
+          },
+          "LastChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Last Changed By User Description",
+            "description": "Last Changed by User Description"
+          },
+          "LastChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Last Changed By EMail",
+            "description": "Last Changed by EMail Address"
+          },
+          "LastChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Last Changed By GlobalUserID",
+            "description": "Last Changed by GlobalUserID"
+          },
+          "Certificates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType"
+            }
+          },
+          "CommunicationArrangements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType"
+            }
+          },
+          "CommunicationSystems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType"
+            }
+          }
+        },
+        "title": "Communication Users"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUsersType-create": {
+        "type": "object",
+        "properties": {
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "Description": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication User Description",
+            "description": "Communication User Description"
+          },
+          "LastLogonDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Logon DateTime",
+            "description": "Last Logon DateTime"
+          },
+          "LockStatus": {
+            "type": "boolean",
+            "title": "Lock Status",
+            "description": "Lock Status"
+          },
+          "PasswordStatus": {
+            "type": "boolean",
+            "title": "Password Status",
+            "description": "Password Status"
+          },
+          "CreationDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Creation DateTime",
+            "description": "Creation DateTime"
+          },
+          "CreationByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Creation By User ID",
+            "description": "Creation by User ID"
+          },
+          "CreationByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Creation By User Name",
+            "description": "Creation by User Name"
+          },
+          "CreationByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Creation By User Description",
+            "description": "Creation by User Description"
+          },
+          "CreationByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Creation By EMail",
+            "description": "Creation by EMail Address"
+          },
+          "CreationByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Creation By GlobalUserID",
+            "description": "Creation by GlobalUserID"
+          },
+          "LastChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Changed DateTime",
+            "description": "Last Changed DateTime"
+          },
+          "LastChangedByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Last Changed By User ID",
+            "description": "Last Changed by User ID"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Last Changed By User Name",
+            "description": "Last Changed by User Name"
+          },
+          "LastChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Last Changed By User Description",
+            "description": "Last Changed by User Description"
+          },
+          "LastChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Last Changed By EMail",
+            "description": "Last Changed by EMail Address"
+          },
+          "LastChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Last Changed By GlobalUserID",
+            "description": "Last Changed by GlobalUserID"
+          },
+          "Certificates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUserCertificatesType-create"
+            }
+          },
+          "CommunicationArrangements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommArrangementsType-create"
+            }
+          },
+          "CommunicationSystems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommUserCommSystemsType-create"
+            }
+          }
+        },
+        "required": [
+          "UserID"
+        ],
+        "title": "Communication Users (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_cusr_read.v0001.CommunicationUsersType-update": {
+        "type": "object",
+        "properties": {
+          "UserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "Description": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication User Description",
+            "description": "Communication User Description"
+          },
+          "LastLogonDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Logon DateTime",
+            "description": "Last Logon DateTime"
+          },
+          "LockStatus": {
+            "type": "boolean",
+            "title": "Lock Status",
+            "description": "Lock Status"
+          },
+          "PasswordStatus": {
+            "type": "boolean",
+            "title": "Password Status",
+            "description": "Password Status"
+          },
+          "CreationDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Creation DateTime",
+            "description": "Creation DateTime"
+          },
+          "CreationByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Creation By User ID",
+            "description": "Creation by User ID"
+          },
+          "CreationByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Creation By User Name",
+            "description": "Creation by User Name"
+          },
+          "CreationByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Creation By User Description",
+            "description": "Creation by User Description"
+          },
+          "CreationByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Creation By EMail",
+            "description": "Creation by EMail Address"
+          },
+          "CreationByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Creation By GlobalUserID",
+            "description": "Creation by GlobalUserID"
+          },
+          "LastChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Changed DateTime",
+            "description": "Last Changed DateTime"
+          },
+          "LastChangedByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Last Changed By User ID",
+            "description": "Last Changed by User ID"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Last Changed By User Name",
+            "description": "Last Changed by User Name"
+          },
+          "LastChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Last Changed By User Description",
+            "description": "Last Changed by User Description"
+          },
+          "LastChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Last Changed By EMail",
+            "description": "Last Changed by EMail Address"
+          },
+          "LastChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Last Changed By GlobalUserID",
+            "description": "Last Changed by GlobalUserID"
+          }
+        },
+        "title": "Communication Users (for update)"
+      },
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "BasicAuth": []
+    }
+  ]
+}

@@ -1,0 +1,2014 @@
+openapi: 3.0.0
+info: {title: 'Marketing: External Recommendations', version: 1.0.0, description: 'This service enables external applications to create, read, and update Recommendations in the SAP Marketing Cloud.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Supply recommendations to the SAP Marketing Cloud using this inbound service
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - External Recommendations Integration (SAP_COM_0300), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Offer Recommendation (1SW)](https://me.sap.com/processnavigator/SolP/1SW " Link To BP ")', format: markdown}
+  - {text: '[Product Recommendation (JC3)](https://me.sap.com/processnavigator/SolP/JC3 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing External Recommendation, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_EXTERNAL_RECMDN_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: 'Marketing: Contact to Recommendation Cluster Assignment'}
+- {name: 'Marketing: External Recommendation Version'}
+- {name: 'Marketing: External Recommendation'}
+- {name: 'Marketing: Recommendation Cluster for Leading Item'}
+- {name: 'Marketing: Recommendation Cluster Result Item Assignment'}
+- {name: 'Marketing: Recommendation Cluster'}
+paths:
+  /ContactToRecmdnClstrAssgmts:
+    get:
+      summary: Get entities from ContactToRecmdnClstrAssgmts
+      tags: ['Marketing: Contact to Recommendation Cluster Assignment']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CntctToRecmdnClstrAssgmtUUID, CntctToRecmdnClstrAssgmtUUID desc, RecommendationClusterUUID, RecommendationClusterUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, RecmdnInteractionContactType, RecmdnInteractionContactType desc, InteractionContactUUID, InteractionContactUUID desc, InteractionContactId, InteractionContactId desc, InteractionContactOrigin, InteractionContactOrigin desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CntctToRecmdnClstrAssgmtUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecmdnInteractionContactType, InteractionContactUUID, InteractionContactId, InteractionContactOrigin, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContactToRecmdnClstrAssgmtsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ContactToRecmdnClstrAssgmts
+      tags: ['Marketing: Contact to Recommendation Cluster Assignment']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ContactToRecmdnClstrAssgmtsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactToRecmdnClstrAssgmts(guid'{CntctToRecmdnClstrAssgmtUUID}'):
+    parameters:
+    - name: CntctToRecmdnClstrAssgmtUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster to Contact Relationship UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ContactToRecmdnClstrAssgmts by key
+      tags: ['Marketing: Contact to Recommendation Cluster Assignment']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CntctToRecmdnClstrAssgmtUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecmdnInteractionContactType, InteractionContactUUID, InteractionContactId, InteractionContactOrigin, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ContactToRecmdnClstrAssgmtsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ContactToRecmdnClstrAssgmts
+      tags: ['Marketing: Contact to Recommendation Cluster Assignment']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactToRecmdnClstrAssgmts(guid'{CntctToRecmdnClstrAssgmtUUID}')/to_ExternalRecommendation:
+    parameters:
+    - name: CntctToRecmdnClstrAssgmtUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster to Contact Relationship UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_ExternalRecommendation
+      tags: ['Marketing: Contact to Recommendation Cluster Assignment', 'Marketing: External Recommendation']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendation, ExternalRecommendationName, ExternalRecommendationType, RecommendationResultItemType, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_ExternalRecmdnVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecommendationsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactToRecmdnClstrAssgmts(guid'{CntctToRecmdnClstrAssgmtUUID}')/to_RecommendationCluster:
+    parameters:
+    - name: CntctToRecmdnClstrAssgmtUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster to Contact Relationship UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_RecommendationCluster
+      tags: ['Marketing: Contact to Recommendation Cluster Assignment', 'Marketing: Recommendation Cluster']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, ExtRecommendationVersionUUID, ExternalRecommendationUUID, RecommendationCluster, IsFallbackRecmdnCluster, to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: RecommendationClustersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ExternalRecmdnVersions:
+    get:
+      summary: Get entities from ExternalRecmdnVersions
+      tags: ['Marketing: External Recommendation Version']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExtRecommendationVersionUUID, ExtRecommendationVersionUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, ExternalRecommendation, ExternalRecommendation desc, ExtRecmdnExternalVersion, ExtRecmdnExternalVersion desc, ValidityStartDateTime, ValidityStartDateTime desc, IsDeleted, IsDeleted desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, CreatedByUserName, CreatedByUserName desc, LastChangedByUserName, LastChangedByUserName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExtRecommendationVersionUUID, ExternalRecommendationUUID, ExternalRecommendation, ExtRecmdnExternalVersion, ValidityStartDateTime, IsDeleted, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_RecommendationCluster, to_ExternalRecommendation]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_RecommendationCluster, to_ExternalRecommendation]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ExternalRecmdnVersionsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ExternalRecmdnVersions
+      tags: ['Marketing: External Recommendation Version']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecmdnVersionsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ExternalRecmdnVersions(guid'{ExtRecommendationVersionUUID}'):
+    parameters:
+    - name: ExtRecommendationVersionUUID
+      in: path
+      required: true
+      description: 'External Data Set: Version UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ExternalRecmdnVersions by key
+      tags: ['Marketing: External Recommendation Version']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExtRecommendationVersionUUID, ExternalRecommendationUUID, ExternalRecommendation, ExtRecmdnExternalVersion, ValidityStartDateTime, IsDeleted, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_RecommendationCluster, to_ExternalRecommendation]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_RecommendationCluster, to_ExternalRecommendation]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecmdnVersionsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ExternalRecmdnVersions
+      tags: ['Marketing: External Recommendation Version']
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified ExternalRecmdnVersionsType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ExternalRecmdnVersions
+      tags: ['Marketing: External Recommendation Version']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ExternalRecmdnVersions(guid'{ExtRecommendationVersionUUID}')/to_RecommendationCluster:
+    parameters:
+    - name: ExtRecommendationVersionUUID
+      in: path
+      required: true
+      description: 'External Data Set: Version UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_RecommendationCluster
+      tags: ['Marketing: External Recommendation Version', 'Marketing: Recommendation Cluster']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, RecommendationClusterUUID desc, ExtRecommendationVersionUUID, ExtRecommendationVersionUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, IsFallbackRecmdnCluster, IsFallbackRecmdnCluster desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, ExtRecommendationVersionUUID, ExternalRecommendationUUID, RecommendationCluster, IsFallbackRecmdnCluster, to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of RecommendationClustersType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related to_RecommendationCluster
+      tags: ['Marketing: External Recommendation Version', 'Marketing: Recommendation Cluster']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: RecommendationClustersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ExternalRecmdnVersions(guid'{ExtRecommendationVersionUUID}')/to_ExternalRecommendation:
+    parameters:
+    - name: ExtRecommendationVersionUUID
+      in: path
+      required: true
+      description: 'External Data Set: Version UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_ExternalRecommendation
+      tags: ['Marketing: External Recommendation Version', 'Marketing: External Recommendation']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendation, ExternalRecommendationName, ExternalRecommendationType, RecommendationResultItemType, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_ExternalRecmdnVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecommendationsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ExternalRecommendations:
+    get:
+      summary: Get entities from ExternalRecommendations
+      tags: ['Marketing: External Recommendation']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendationUUID desc, ExternalRecommendation, ExternalRecommendation desc, ExternalRecommendationName, ExternalRecommendationName desc, ExternalRecommendationType, ExternalRecommendationType desc, RecommendationResultItemType, RecommendationResultItemType desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, CreatedByUserName, CreatedByUserName desc, LastChangedByUserName, LastChangedByUserName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendation, ExternalRecommendationName, ExternalRecommendationType, RecommendationResultItemType, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_ExternalRecmdnVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ExternalRecommendationsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ExternalRecommendations
+      tags: ['Marketing: External Recommendation']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecommendationsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ExternalRecommendations(guid'{ExternalRecommendationUUID}'):
+    parameters:
+    - name: ExternalRecommendationUUID
+      in: path
+      required: true
+      description: 'External Data Set: UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ExternalRecommendations by key
+      tags: ['Marketing: External Recommendation']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendation, ExternalRecommendationName, ExternalRecommendationType, RecommendationResultItemType, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_ExternalRecmdnVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecommendationsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ExternalRecommendations
+      tags: ['Marketing: External Recommendation']
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified ExternalRecommendationsType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ExternalRecommendations
+      tags: ['Marketing: External Recommendation']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ExternalRecommendations(guid'{ExternalRecommendationUUID}')/to_ExternalRecmdnVersion:
+    parameters:
+    - name: ExternalRecommendationUUID
+      in: path
+      required: true
+      description: 'External Data Set: UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_ExternalRecmdnVersion
+      tags: ['Marketing: External Recommendation', 'Marketing: External Recommendation Version']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExtRecommendationVersionUUID, ExtRecommendationVersionUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, ExternalRecommendation, ExternalRecommendation desc, ExtRecmdnExternalVersion, ExtRecmdnExternalVersion desc, ValidityStartDateTime, ValidityStartDateTime desc, IsDeleted, IsDeleted desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, CreatedByUserName, CreatedByUserName desc, LastChangedByUserName, LastChangedByUserName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExtRecommendationVersionUUID, ExternalRecommendationUUID, ExternalRecommendation, ExtRecmdnExternalVersion, ValidityStartDateTime, IsDeleted, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_RecommendationCluster, to_ExternalRecommendation]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_RecommendationCluster, to_ExternalRecommendation]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ExternalRecmdnVersionsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related to_ExternalRecmdnVersion
+      tags: ['Marketing: External Recommendation', 'Marketing: External Recommendation Version']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecmdnVersionsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterForLeadingItems:
+    get:
+      summary: Get entities from RecmdnClusterForLeadingItems
+      tags: ['Marketing: Recommendation Cluster for Leading Item']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationItemUUID desc, RecommendationClusterUUID, RecommendationClusterUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, RecommendationLeadingItemType, RecommendationLeadingItemType desc, RecommendationLeadingItemUUID, RecommendationLeadingItemUUID desc, RecommendationLeadingItem, RecommendationLeadingItem desc, RecommendationLeadingItemOrign, RecommendationLeadingItemOrign desc, RecommendationResultItemType, RecommendationResultItemType desc, RecommendationResultItemUUID, RecommendationResultItemUUID desc, RecommendationResultItem, RecommendationResultItem desc, RecommendationResultItemOrigin, RecommendationResultItemOrigin desc, RecommendationItemScore, RecommendationItemScore desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecommendationLeadingItemType, RecommendationLeadingItemUUID, RecommendationLeadingItem, RecommendationLeadingItemOrign, RecommendationResultItemType, RecommendationResultItemUUID, RecommendationResultItem, RecommendationResultItemOrigin, RecommendationItemScore, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of RecmdnClusterForLeadingItemsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to RecmdnClusterForLeadingItems
+      tags: ['Marketing: Recommendation Cluster for Leading Item']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: RecmdnClusterForLeadingItemsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterForLeadingItems(guid'{RecommendationItemUUID}'):
+    parameters:
+    - name: RecommendationItemUUID
+      in: path
+      required: true
+      description: 'External Data Set: Item UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from RecmdnClusterForLeadingItems by key
+      tags: ['Marketing: Recommendation Cluster for Leading Item']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecommendationLeadingItemType, RecommendationLeadingItemUUID, RecommendationLeadingItem, RecommendationLeadingItemOrign, RecommendationResultItemType, RecommendationResultItemUUID, RecommendationResultItem, RecommendationResultItemOrigin, RecommendationItemScore, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: RecmdnClusterForLeadingItemsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from RecmdnClusterForLeadingItems
+      tags: ['Marketing: Recommendation Cluster for Leading Item']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterForLeadingItems(guid'{RecommendationItemUUID}')/to_ExternalRecommendation:
+    parameters:
+    - name: RecommendationItemUUID
+      in: path
+      required: true
+      description: 'External Data Set: Item UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_ExternalRecommendation
+      tags: ['Marketing: Recommendation Cluster for Leading Item', 'Marketing: External Recommendation']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendation, ExternalRecommendationName, ExternalRecommendationType, RecommendationResultItemType, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_ExternalRecmdnVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecommendationsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterForLeadingItems(guid'{RecommendationItemUUID}')/to_RecommendationCluster:
+    parameters:
+    - name: RecommendationItemUUID
+      in: path
+      required: true
+      description: 'External Data Set: Item UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_RecommendationCluster
+      tags: ['Marketing: Recommendation Cluster for Leading Item', 'Marketing: Recommendation Cluster']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, ExtRecommendationVersionUUID, ExternalRecommendationUUID, RecommendationCluster, IsFallbackRecmdnCluster, to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: RecommendationClustersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterItemAssignments:
+    get:
+      summary: Get entities from RecmdnClusterItemAssignments
+      tags: ['Marketing: Recommendation Cluster Result Item Assignment']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationItemUUID desc, RecommendationClusterUUID, RecommendationClusterUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, RecommendationResultItemType, RecommendationResultItemType desc, RecommendationResultItemUUID, RecommendationResultItemUUID desc, RecommendationResultItem, RecommendationResultItem desc, RecommendationResultItemOrigin, RecommendationResultItemOrigin desc, RecommendationItemScore, RecommendationItemScore desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecommendationResultItemType, RecommendationResultItemUUID, RecommendationResultItem, RecommendationResultItemOrigin, RecommendationItemScore, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of RecmdnClusterItemAssignmentsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to RecmdnClusterItemAssignments
+      tags: ['Marketing: Recommendation Cluster Result Item Assignment']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: RecmdnClusterItemAssignmentsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterItemAssignments(guid'{RecommendationItemUUID}'):
+    parameters:
+    - name: RecommendationItemUUID
+      in: path
+      required: true
+      description: 'External Data Set: Item UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from RecmdnClusterItemAssignments by key
+      tags: ['Marketing: Recommendation Cluster Result Item Assignment']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecommendationResultItemType, RecommendationResultItemUUID, RecommendationResultItem, RecommendationResultItemOrigin, RecommendationItemScore, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: RecmdnClusterItemAssignmentsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from RecmdnClusterItemAssignments
+      tags: ['Marketing: Recommendation Cluster Result Item Assignment']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterItemAssignments(guid'{RecommendationItemUUID}')/to_ExternalRecommendation:
+    parameters:
+    - name: RecommendationItemUUID
+      in: path
+      required: true
+      description: 'External Data Set: Item UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_ExternalRecommendation
+      tags: ['Marketing: Recommendation Cluster Result Item Assignment', 'Marketing: External Recommendation']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendation, ExternalRecommendationName, ExternalRecommendationType, RecommendationResultItemType, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_ExternalRecmdnVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecommendationsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecmdnClusterItemAssignments(guid'{RecommendationItemUUID}')/to_RecommendationCluster:
+    parameters:
+    - name: RecommendationItemUUID
+      in: path
+      required: true
+      description: 'External Data Set: Item UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_RecommendationCluster
+      tags: ['Marketing: Recommendation Cluster Result Item Assignment', 'Marketing: Recommendation Cluster']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, ExtRecommendationVersionUUID, ExternalRecommendationUUID, RecommendationCluster, IsFallbackRecmdnCluster, to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: RecommendationClustersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecommendationClusters:
+    get:
+      summary: Get entities from RecommendationClusters
+      tags: ['Marketing: Recommendation Cluster']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, RecommendationClusterUUID desc, ExtRecommendationVersionUUID, ExtRecommendationVersionUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, IsFallbackRecmdnCluster, IsFallbackRecmdnCluster desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, ExtRecommendationVersionUUID, ExternalRecommendationUUID, RecommendationCluster, IsFallbackRecmdnCluster, to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of RecommendationClustersType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to RecommendationClusters
+      tags: ['Marketing: Recommendation Cluster']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: RecommendationClustersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecommendationClusters(guid'{RecommendationClusterUUID}'):
+    parameters:
+    - name: RecommendationClusterUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from RecommendationClusters by key
+      tags: ['Marketing: Recommendation Cluster']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationClusterUUID, ExtRecommendationVersionUUID, ExternalRecommendationUUID, RecommendationCluster, IsFallbackRecmdnCluster, to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion, to_CntctToRecmdnClstrAssgmt, to_ExternalRecommendation, to_RecmdnClstrItemAssgmt, to_RecmdnClstrLeadingItm]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: RecommendationClustersType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in RecommendationClusters
+      tags: ['Marketing: Recommendation Cluster']
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified RecommendationClustersType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from RecommendationClusters
+      tags: ['Marketing: Recommendation Cluster']
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecommendationClusters(guid'{RecommendationClusterUUID}')/to_ExternalRecmdnVersion:
+    parameters:
+    - name: RecommendationClusterUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_ExternalRecmdnVersion
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: External Recommendation Version']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExtRecommendationVersionUUID, ExternalRecommendationUUID, ExternalRecommendation, ExtRecmdnExternalVersion, ValidityStartDateTime, IsDeleted, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_RecommendationCluster, to_ExternalRecommendation]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_RecommendationCluster, to_ExternalRecommendation]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecmdnVersionsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecommendationClusters(guid'{RecommendationClusterUUID}')/to_CntctToRecmdnClstrAssgmt:
+    parameters:
+    - name: RecommendationClusterUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_CntctToRecmdnClstrAssgmt
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: Contact to Recommendation Cluster Assignment']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CntctToRecmdnClstrAssgmtUUID, CntctToRecmdnClstrAssgmtUUID desc, RecommendationClusterUUID, RecommendationClusterUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, RecmdnInteractionContactType, RecmdnInteractionContactType desc, InteractionContactUUID, InteractionContactUUID desc, InteractionContactId, InteractionContactId desc, InteractionContactOrigin, InteractionContactOrigin desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CntctToRecmdnClstrAssgmtUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecmdnInteractionContactType, InteractionContactUUID, InteractionContactId, InteractionContactOrigin, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContactToRecmdnClstrAssgmtsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related to_CntctToRecmdnClstrAssgmt
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: Contact to Recommendation Cluster Assignment']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ContactToRecmdnClstrAssgmtsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecommendationClusters(guid'{RecommendationClusterUUID}')/to_ExternalRecommendation:
+    parameters:
+    - name: RecommendationClusterUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related to_ExternalRecommendation
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: External Recommendation']
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ExternalRecommendationUUID, ExternalRecommendation, ExternalRecommendationName, ExternalRecommendationType, RecommendationResultItemType, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, CreatedByUserName, LastChangedByUserName, to_ExternalRecmdnVersion]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecmdnVersion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ExternalRecommendationsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecommendationClusters(guid'{RecommendationClusterUUID}')/to_RecmdnClstrItemAssgmt:
+    parameters:
+    - name: RecommendationClusterUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_RecmdnClstrItemAssgmt
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: Recommendation Cluster Result Item Assignment']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationItemUUID desc, RecommendationClusterUUID, RecommendationClusterUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, RecommendationResultItemType, RecommendationResultItemType desc, RecommendationResultItemUUID, RecommendationResultItemUUID desc, RecommendationResultItem, RecommendationResultItem desc, RecommendationResultItemOrigin, RecommendationResultItemOrigin desc, RecommendationItemScore, RecommendationItemScore desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecommendationResultItemType, RecommendationResultItemUUID, RecommendationResultItem, RecommendationResultItemOrigin, RecommendationItemScore, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of RecmdnClusterItemAssignmentsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related to_RecmdnClstrItemAssgmt
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: Recommendation Cluster Result Item Assignment']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: RecmdnClusterItemAssignmentsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RecommendationClusters(guid'{RecommendationClusterUUID}')/to_RecmdnClstrLeadingItm:
+    parameters:
+    - name: RecommendationClusterUUID
+      in: path
+      required: true
+      description: 'External Data Set: Cluster UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_RecmdnClstrLeadingItm
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: Recommendation Cluster for Leading Item']
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationItemUUID desc, RecommendationClusterUUID, RecommendationClusterUUID desc, ExternalRecommendationUUID, ExternalRecommendationUUID desc, RecommendationCluster, RecommendationCluster desc, RecommendationLeadingItemType, RecommendationLeadingItemType desc, RecommendationLeadingItemUUID, RecommendationLeadingItemUUID desc, RecommendationLeadingItem, RecommendationLeadingItem desc, RecommendationLeadingItemOrign, RecommendationLeadingItemOrign desc, RecommendationResultItemType, RecommendationResultItemType desc, RecommendationResultItemUUID, RecommendationResultItemUUID desc, RecommendationResultItem, RecommendationResultItem desc, RecommendationResultItemOrigin, RecommendationResultItemOrigin desc, RecommendationItemScore, RecommendationItemScore desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RecommendationItemUUID, RecommendationClusterUUID, ExternalRecommendationUUID, RecommendationCluster, RecommendationLeadingItemType, RecommendationLeadingItemUUID, RecommendationLeadingItem, RecommendationLeadingItemOrign, RecommendationResultItemType, RecommendationResultItemUUID, RecommendationResultItem, RecommendationResultItemOrigin, RecommendationItemScore, to_ExternalRecommendation, to_RecommendationCluster]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ExternalRecommendation, to_RecommendationCluster]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of RecmdnClusterForLeadingItemsType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related to_RecmdnClstrLeadingItm
+      tags: ['Marketing: Recommendation Cluster', 'Marketing: Recommendation Cluster for Leading Item']
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: RecmdnClusterForLeadingItemsType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ContactToRecmdnClstrAssgmts HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType:
+      type: object
+      properties:
+        CntctToRecmdnClstrAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Cluster to Contact Relationship UUID, description: 'External Data Set: Cluster to Contact Relationship UUID'}
+        RecommendationClusterUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Cluster UUID, description: 'External Data Set: Cluster UUID'}
+        ExternalRecommendationUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: External Data Set UUID, description: 'External Data Set: UUID'}
+        RecommendationCluster: {type: string, nullable: true, maxLength: 32, title: Cluster, description: 'External Data Set: Cluster'}
+        RecmdnInteractionContactType: {type: string, nullable: true, maxLength: 2, title: Recommendation Contact Type, description: 'External Recommendation: Interaction Contact Type'}
+        InteractionContactUUID: {type: string, nullable: true, maxLength: 50, title: Interaction Contact UUID, description: 'External Recommendation: Interaction Contact UUID'}
+        InteractionContactId: {type: string, nullable: true, maxLength: 255, title: External Contact ID, description: External ID of Interaction Contact Data}
+        InteractionContactOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact, description: Origin of Interaction Contact Data}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        to_RecommendationCluster: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+      title: 'Marketing: Contact to Recommendation Cluster Assignment'
+    API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType-create:
+      type: object
+      properties:
+        InteractionContactId: {type: string, nullable: true, maxLength: 255, title: External Contact ID, description: External ID of Interaction Contact Data}
+        InteractionContactOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact, description: Origin of Interaction Contact Data}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-create'}
+        to_RecommendationCluster: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-create'}
+      required: [InteractionContactId, InteractionContactOrigin]
+      title: 'Marketing: Contact to Recommendation Cluster Assignment (for create)'
+    API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType-update:
+      type: object
+      properties:
+        InteractionContactId: {type: string, nullable: true, maxLength: 255, title: External Contact ID, description: External ID of Interaction Contact Data}
+        InteractionContactOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact, description: Origin of Interaction Contact Data}
+      title: 'Marketing: Contact to Recommendation Cluster Assignment (for update)'
+    API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType:
+      type: object
+      properties:
+        ExtRecommendationVersionUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Version UUID of External Data Set, description: 'External Data Set: Version UUID'}
+        ExternalRecommendationUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: External Data Set UUID, description: 'External Data Set: UUID'}
+        ExternalRecommendation: {type: string, nullable: true, maxLength: 32, title: External Data Set}
+        ExtRecmdnExternalVersion: {type: string, nullable: true, maxLength: 32, title: External Version, description: 'External Data Set: External Version'}
+        ValidityStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid From, description: 'External Data Set: Valid From Timestamp'}
+        IsDeleted: {type: boolean, nullable: true, title: Cluster Data Is Deleted, description: 'External Recommendation: Indicator for Deleted Cluster Data'}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By User, description: Created By User for API-Service}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Creation Date Time, description: Creation Date Time for API-Service}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Change Date Time, description: Last Change Date Time for API-Service}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 12, title: Last Changed By User, description: Last Changed By User for API-Service}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 80, title: Created By Username, description: Created By User Name for API-Service}
+        LastChangedByUserName: {type: string, nullable: true, maxLength: 80, title: Last Changed By Username, description: Last Changed By User Name for API-Service}
+        to_RecommendationCluster:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+      title: 'Marketing: External Recommendation Version'
+    API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType-create:
+      type: object
+      properties:
+        ExtRecmdnExternalVersion: {type: string, nullable: true, maxLength: 32, title: External Version, description: 'External Data Set: External Version'}
+        ValidityStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid From, description: 'External Data Set: Valid From Timestamp'}
+        to_RecommendationCluster:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-create'}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-create'}
+      required: [ExtRecmdnExternalVersion, ValidityStartDateTime]
+      title: 'Marketing: External Recommendation Version (for create)'
+    API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType-update:
+      type: object
+      properties:
+        ExtRecmdnExternalVersion: {type: string, nullable: true, maxLength: 32, title: External Version, description: 'External Data Set: External Version'}
+        ValidityStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid From, description: 'External Data Set: Valid From Timestamp'}
+      title: 'Marketing: External Recommendation Version (for update)'
+    API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType:
+      type: object
+      properties:
+        ExternalRecommendationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: External Data Set UUID, description: 'External Data Set: UUID'}
+        ExternalRecommendation: {type: string, nullable: true, maxLength: 32, title: External Data Set}
+        ExternalRecommendationName: {type: string, nullable: true, maxLength: 120, title: External Data Set Name, description: 'External Data Set: Name'}
+        ExternalRecommendationType: {type: string, nullable: true, maxLength: 2, title: External Data Set Type, description: 'External Data Set: Type'}
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By User, description: Created By User for API-Service}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Creation Date Time, description: Creation Date Time for API-Service}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Change Date Time, description: Last Change Date Time for API-Service}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 12, title: Last Changed By User, description: Last Changed By User for API-Service}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 80, title: Created By Username, description: Created By User Name for API-Service}
+        LastChangedByUserName: {type: string, nullable: true, maxLength: 80, title: Last Changed By Username, description: Last Changed By User Name for API-Service}
+        to_ExternalRecmdnVersion:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+      title: 'Marketing: External Recommendation'
+    API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-create:
+      type: object
+      properties:
+        ExternalRecommendation: {type: string, nullable: true, maxLength: 32, title: External Data Set}
+        ExternalRecommendationName: {type: string, nullable: true, maxLength: 120, title: External Data Set Name, description: 'External Data Set: Name'}
+        ExternalRecommendationType: {type: string, nullable: true, maxLength: 2, title: External Data Set Type, description: 'External Data Set: Type'}
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        to_ExternalRecmdnVersion:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType-create'}
+      required: [ExternalRecommendation, ExternalRecommendationType, RecommendationResultItemType]
+      title: 'Marketing: External Recommendation (for create)'
+    API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-update:
+      type: object
+      properties:
+        ExternalRecommendation: {type: string, nullable: true, maxLength: 32, title: External Data Set}
+        ExternalRecommendationName: {type: string, nullable: true, maxLength: 120, title: External Data Set Name, description: 'External Data Set: Name'}
+        ExternalRecommendationType: {type: string, nullable: true, maxLength: 2, title: External Data Set Type, description: 'External Data Set: Type'}
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+      title: 'Marketing: External Recommendation (for update)'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType:
+      type: object
+      properties:
+        RecommendationItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Recommendation Item UUID, description: 'External Data Set: Item UUID'}
+        RecommendationClusterUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Cluster UUID, description: 'External Data Set: Cluster UUID'}
+        ExternalRecommendationUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: External Data Set UUID, description: 'External Data Set: UUID'}
+        RecommendationCluster: {type: string, nullable: true, maxLength: 32, title: Cluster, description: 'External Data Set: Cluster'}
+        RecommendationLeadingItemType: {type: string, nullable: true, maxLength: 2, title: Leading Item Type, description: 'External Recommendation: Leading Item Type'}
+        RecommendationLeadingItemUUID: {type: string, nullable: true, maxLength: 50, title: Leading Item UUID, description: 'External Recommendation: Leading Item UUID'}
+        RecommendationLeadingItem: {type: string, nullable: true, maxLength: 50, title: Leading Item ID, description: 'External Recommendation: Leading Item ID'}
+        RecommendationLeadingItemOrign: {type: string, nullable: true, maxLength: 50, title: Leading Item Origin, description: 'External Data Set: Leading Item Origin'}
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        RecommendationResultItemUUID: {type: string, nullable: true, maxLength: 50, title: Result Item UUID, description: 'External Recommendation: Result Item UUID'}
+        RecommendationResultItem: {type: string, nullable: true, maxLength: 50, title: Result Item ID, description: 'External Recommendation: Result Item ID'}
+        RecommendationResultItemOrigin: {type: string, nullable: true, maxLength: 50, title: Result Item Origin, description: 'External Data Set: Result Item Origin'}
+        RecommendationItemScore: {type: integer, nullable: true, format: int32, title: Score, description: Recommendation Score}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        to_RecommendationCluster: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+      title: 'Marketing: Recommendation Cluster for Leading Item'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType-create:
+      type: object
+      properties:
+        RecommendationLeadingItemType: {type: string, nullable: true, maxLength: 2, title: Leading Item Type, description: 'External Recommendation: Leading Item Type'}
+        RecommendationLeadingItemUUID: {type: string, nullable: true, maxLength: 50, title: Leading Item UUID, description: 'External Recommendation: Leading Item UUID'}
+        RecommendationLeadingItem: {type: string, nullable: true, maxLength: 50, title: Leading Item ID, description: 'External Recommendation: Leading Item ID'}
+        RecommendationLeadingItemOrign: {type: string, nullable: true, maxLength: 50, title: Leading Item Origin, description: 'External Data Set: Leading Item Origin'}
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        RecommendationResultItemUUID: {type: string, nullable: true, maxLength: 50, title: Result Item UUID, description: 'External Recommendation: Result Item UUID'}
+        RecommendationResultItem: {type: string, nullable: true, maxLength: 50, title: Result Item ID, description: 'External Recommendation: Result Item ID'}
+        RecommendationResultItemOrigin: {type: string, nullable: true, maxLength: 50, title: Result Item Origin, description: 'External Data Set: Result Item Origin'}
+        RecommendationItemScore: {type: integer, nullable: true, format: int32, title: Score, description: Recommendation Score}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-create'}
+        to_RecommendationCluster: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-create'}
+      required: [RecommendationLeadingItemType]
+      title: 'Marketing: Recommendation Cluster for Leading Item (for create)'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType-update:
+      type: object
+      properties:
+        RecommendationLeadingItemType: {type: string, nullable: true, maxLength: 2, title: Leading Item Type, description: 'External Recommendation: Leading Item Type'}
+        RecommendationLeadingItemUUID: {type: string, nullable: true, maxLength: 50, title: Leading Item UUID, description: 'External Recommendation: Leading Item UUID'}
+        RecommendationLeadingItem: {type: string, nullable: true, maxLength: 50, title: Leading Item ID, description: 'External Recommendation: Leading Item ID'}
+        RecommendationLeadingItemOrign: {type: string, nullable: true, maxLength: 50, title: Leading Item Origin, description: 'External Data Set: Leading Item Origin'}
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        RecommendationResultItemUUID: {type: string, nullable: true, maxLength: 50, title: Result Item UUID, description: 'External Recommendation: Result Item UUID'}
+        RecommendationResultItem: {type: string, nullable: true, maxLength: 50, title: Result Item ID, description: 'External Recommendation: Result Item ID'}
+        RecommendationResultItemOrigin: {type: string, nullable: true, maxLength: 50, title: Result Item Origin, description: 'External Data Set: Result Item Origin'}
+        RecommendationItemScore: {type: integer, nullable: true, format: int32, title: Score, description: Recommendation Score}
+      title: 'Marketing: Recommendation Cluster for Leading Item (for update)'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType:
+      type: object
+      properties:
+        RecommendationItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Recommendation Item UUID, description: 'External Data Set: Item UUID'}
+        RecommendationClusterUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Cluster UUID, description: 'External Data Set: Cluster UUID'}
+        ExternalRecommendationUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: External Data Set UUID, description: 'External Data Set: UUID'}
+        RecommendationCluster: {type: string, nullable: true, maxLength: 32, title: Cluster, description: 'External Data Set: Cluster'}
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        RecommendationResultItemUUID: {type: string, nullable: true, maxLength: 50, title: Result Item UUID, description: 'External Recommendation: Result Item UUID'}
+        RecommendationResultItem: {type: string, nullable: true, maxLength: 50, title: Result Item ID, description: 'External Recommendation: Result Item ID'}
+        RecommendationResultItemOrigin: {type: string, nullable: true, maxLength: 50, title: Result Item Origin, description: 'External Data Set: Result Item Origin'}
+        RecommendationItemScore: {type: integer, nullable: true, format: int32, title: Score, description: Recommendation Score}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        to_RecommendationCluster: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType'}
+      title: 'Marketing: Recommendation Cluster Result Item Assignment'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType-create:
+      type: object
+      properties:
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        RecommendationResultItemUUID: {type: string, nullable: true, maxLength: 50, title: Result Item UUID, description: 'External Recommendation: Result Item UUID'}
+        RecommendationResultItem: {type: string, nullable: true, maxLength: 50, title: Result Item ID, description: 'External Recommendation: Result Item ID'}
+        RecommendationResultItemOrigin: {type: string, nullable: true, maxLength: 50, title: Result Item Origin, description: 'External Data Set: Result Item Origin'}
+        RecommendationItemScore: {type: integer, nullable: true, format: int32, title: Score, description: Recommendation Score}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-create'}
+        to_RecommendationCluster: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-create'}
+      title: 'Marketing: Recommendation Cluster Result Item Assignment (for create)'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType-update:
+      type: object
+      properties:
+        RecommendationResultItemType: {type: string, nullable: true, maxLength: 2, title: Result Item Type, description: 'External Recommendation: Result Item Type'}
+        RecommendationResultItemUUID: {type: string, nullable: true, maxLength: 50, title: Result Item UUID, description: 'External Recommendation: Result Item UUID'}
+        RecommendationResultItem: {type: string, nullable: true, maxLength: 50, title: Result Item ID, description: 'External Recommendation: Result Item ID'}
+        RecommendationResultItemOrigin: {type: string, nullable: true, maxLength: 50, title: Result Item Origin, description: 'External Data Set: Result Item Origin'}
+        RecommendationItemScore: {type: integer, nullable: true, format: int32, title: Score, description: Recommendation Score}
+      title: 'Marketing: Recommendation Cluster Result Item Assignment (for update)'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType:
+      type: object
+      properties:
+        RecommendationClusterUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Cluster UUID, description: 'External Data Set: Cluster UUID'}
+        ExtRecommendationVersionUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Version UUID of External Data Set, description: 'External Data Set: Version UUID'}
+        ExternalRecommendationUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: External Data Set UUID, description: 'External Data Set: UUID'}
+        RecommendationCluster: {type: string, nullable: true, maxLength: 32, title: Cluster, description: 'External Data Set: Cluster'}
+        IsFallbackRecmdnCluster: {type: boolean, nullable: true, title: Is Fallback Cluster, description: 'External Recommendation: Indicator for Fallback Cluster'}
+        to_ExternalRecmdnVersion: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType'}
+        to_CntctToRecmdnClstrAssgmt:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType'}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType'}
+        to_RecmdnClstrItemAssgmt:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType'}
+        to_RecmdnClstrLeadingItm:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType'}
+      title: 'Marketing: Recommendation Cluster'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-create:
+      type: object
+      properties:
+        RecommendationCluster: {type: string, nullable: true, maxLength: 32, title: Cluster, description: 'External Data Set: Cluster'}
+        IsFallbackRecmdnCluster: {type: boolean, nullable: true, title: Is Fallback Cluster, description: 'External Recommendation: Indicator for Fallback Cluster'}
+        to_ExternalRecmdnVersion: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecmdnVersionsType-create'}
+        to_CntctToRecmdnClstrAssgmt:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ContactToRecmdnClstrAssgmtsType-create'}
+        to_ExternalRecommendation: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.ExternalRecommendationsType-create'}
+        to_RecmdnClstrItemAssgmt:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterItemAssignmentsType-create'}
+        to_RecmdnClstrLeadingItm:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_EXTERNAL_RECMDN_SRV.RecmdnClusterForLeadingItemsType-create'}
+      title: 'Marketing: Recommendation Cluster (for create)'
+    API_MKT_EXTERNAL_RECMDN_SRV.RecommendationClustersType-update:
+      type: object
+      properties:
+        RecommendationCluster: {type: string, nullable: true, maxLength: 32, title: Cluster, description: 'External Data Set: Cluster'}
+        IsFallbackRecmdnCluster: {type: boolean, nullable: true, title: Is Fallback Cluster, description: 'External Recommendation: Indicator for Fallback Cluster'}
+      title: 'Marketing: Recommendation Cluster (for update)'
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_EXTERNAL_RECMDN_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_EXTERNAL_RECMDN_SRV_0001]
+- BasicAuth: []

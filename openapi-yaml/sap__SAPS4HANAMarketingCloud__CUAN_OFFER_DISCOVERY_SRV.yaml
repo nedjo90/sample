@@ -1,0 +1,1769 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Offer Discovery Service', version: 1.0.0, description: 'This service can be used to retrieve and display the most relevant offer content to consumers for specific contexts, such as a banner in an SAP Commerce web shop. Various context parameters can be passed to the service to return the best offer, such as language or marketing location.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Find suitable offers for a consumer using this synchronous inbound service
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Offer Discovery Integration (SAP_COM_0021), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Offer and Coupon Management in Marketing (1HQ)](https://me.sap.com/processnavigator/SolP/1HQ " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Offer, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/CUAN_OFFER_DISCOVERY_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Coupon Code (MKT_COUPON_CODE)\r\n* Marketing: Marketing Location (MKT_LOCATION)\r\n* Marketing: Offer Header Data (MKT_OFFER)\r\n* Marketing: Offer Content Data (MKT_OFFER_CONTENT)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: ItemValueHelps}
+- {name: Results}
+- {name: Recommendations}
+- {name: OfferContents}
+- {name: Coupons}
+- {name: CouponCodes}
+- {name: GetCouponCodes}
+- {name: CouponCodeForContacts}
+- {name: CommunicationMediums}
+- {name: Languages}
+- {name: ContentTypes}
+- {name: ContentPositions}
+- {name: OfferRecommendationScenarios}
+- {name: ContentTypeFields}
+- {name: ItemSourceTypes}
+- {name: LeadingObjects}
+- {name: BasketObjects}
+- {name: ContextParams}
+- {name: MarketingLocations}
+- {name: CustomerOrigins}
+paths:
+  /ItemValueHelps:
+    get:
+      summary: Get entities from ItemValueHelps
+      tags: [ItemValueHelps]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Search, Search desc, ValueHelpParameterId, ValueHelpParameterId desc, ValueHelpId, ValueHelpId desc, ValueHelpDescription, ValueHelpDescription desc, ValueHelpImageUrl, ValueHelpImageUrl desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Search, ValueHelpParameterId, ValueHelpId, ValueHelpDescription, ValueHelpImageUrl]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ItemValueHelp
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ItemValueHelp'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ItemValueHelps(ValueHelpParameterId='{ValueHelpParameterId}',ValueHelpId='{ValueHelpId}'):
+    parameters:
+    - name: ValueHelpParameterId
+      in: path
+      required: true
+      description: Pre-Filter Param. ID
+      schema: {type: string, maxLength: 32}
+    - name: ValueHelpId
+      in: path
+      required: true
+      description: Prd. Rec. Sel. Value
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from ItemValueHelps by key
+      tags: [ItemValueHelps]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Search, ValueHelpParameterId, ValueHelpId, ValueHelpDescription, ValueHelpImageUrl]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ItemValueHelp
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ItemValueHelp'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /Results(OfferId='{OfferId}',ContentId='{ContentId}',CommunicationMediumId='{CommunicationMediumId}',LanguageId='{LanguageId}')/AssignedCoupon
+  : parameters:
+    - name: OfferId
+      in: path
+      required: true
+      description: Offer ID
+      schema: {type: string, maxLength: 10}
+    - name: ContentId
+      in: path
+      required: true
+      description: Content ID
+      schema: {type: string, maxLength: 5}
+    - name: CommunicationMediumId
+      in: path
+      required: true
+      description: Communication Medium ID
+      schema: {type: string, maxLength: 20}
+    - name: LanguageId
+      in: path
+      required: true
+      description: Language ID
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related AssignedCoupon
+      tags: [Results, Coupons]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Coupon, CouponType, CouponName, CouponDescription]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: CouponEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CouponEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Recommendations:
+    post:
+      summary: Add new entity to Recommendations
+      tags: [Recommendations]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.Recommendation-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: Recommendation
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.Recommendation'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /Recommendations(UserId='{UserId}',UserOriginId='{UserOriginId}',RecommendationScenarioId='{RecommendationScenarioId}')/Results
+  : parameters:
+    - name: UserId
+      in: path
+      required: true
+      description: User ID
+      schema: {type: string, maxLength: 255}
+    - name: UserOriginId
+      in: path
+      required: true
+      description: Origin of User ID
+      schema: {type: string, maxLength: 20}
+    - name: RecommendationScenarioId
+      in: path
+      required: true
+      description: Recommendation Scenario ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related Results
+      tags: [Recommendations, Results]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferId, Offer, InboundOriginIdExt, InboundOriginId, ContentId, CommunicationMediumId, CommunicationMedium, LanguageId, Language, Position, ContentMediumTypeId, ContentMediumType, ContentDescription, ContentSource, TargetDescription, TargetLink, FC_ContentPosition, FC_ContentMediumTypeId, FC_ContentDescription, FC_ContentSource, FC_TargetDescription, FC_TargetLink, Score, AssignedCoupon]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssignedCoupon]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Result
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.Result'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /Recommendations(UserId='{UserId}',UserOriginId='{UserOriginId}',RecommendationScenarioId='{RecommendationScenarioId}')/LeadingObjects
+  : parameters:
+    - name: UserId
+      in: path
+      required: true
+      description: User ID
+      schema: {type: string, maxLength: 255}
+    - name: UserOriginId
+      in: path
+      required: true
+      description: Origin of User ID
+      schema: {type: string, maxLength: 20}
+    - name: RecommendationScenarioId
+      in: path
+      required: true
+      description: Recommendation Scenario ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related LeadingObjects
+      tags: [Recommendations, LeadingObjects]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LeadingObjectType, LeadingObjectId]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LeadingObject
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.LeadingObject'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /Recommendations(UserId='{UserId}',UserOriginId='{UserOriginId}',RecommendationScenarioId='{RecommendationScenarioId}')/ContextParams
+  : parameters:
+    - name: UserId
+      in: path
+      required: true
+      description: User ID
+      schema: {type: string, maxLength: 255}
+    - name: UserOriginId
+      in: path
+      required: true
+      description: Origin of User ID
+      schema: {type: string, maxLength: 20}
+    - name: RecommendationScenarioId
+      in: path
+      required: true
+      description: Recommendation Scenario ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related ContextParams
+      tags: [Recommendations, ContextParams]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContextId, Value, Name]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContextParam
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContextParam'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /Recommendations(UserId='{UserId}',UserOriginId='{UserOriginId}',RecommendationScenarioId='{RecommendationScenarioId}')/BasketObjects
+  : parameters:
+    - name: UserId
+      in: path
+      required: true
+      description: User ID
+      schema: {type: string, maxLength: 255}
+    - name: UserOriginId
+      in: path
+      required: true
+      description: Origin of User ID
+      schema: {type: string, maxLength: 20}
+    - name: RecommendationScenarioId
+      in: path
+      required: true
+      description: Recommendation Scenario ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related BasketObjects
+      tags: [Recommendations, BasketObjects]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BasketObjectType, BasketObjectId]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of BasketObject
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.BasketObject'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferContents:
+    get:
+      summary: Get entities from OfferContents
+      tags: [OfferContents]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Search, Search desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Search, OfferId, Offer, CustomerId, ContentId, CommunicationMediumId, CommunicationMedium, LanguageId, Language, Position, ContentMediumTypeId, ContentMediumType, ContentDescription, ContentSource, TargetDescription, TargetLink, FC_ContentPosition, FC_ContentMediumTypeId, FC_ContentDescription, FC_ContentSource, FC_TargetDescription, FC_TargetLink]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferContent
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.OfferContent'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /OfferContents(OfferId='{OfferId}',ContentId='{ContentId}',CommunicationMediumId='{CommunicationMediumId}',LanguageId='{LanguageId}')
+  : parameters:
+    - name: OfferId
+      in: path
+      required: true
+      description: Offer ID
+      schema: {type: string, maxLength: 10}
+    - name: ContentId
+      in: path
+      required: true
+      description: Content ID
+      schema: {type: string, maxLength: 5}
+    - name: CommunicationMediumId
+      in: path
+      required: true
+      description: Communication Medium ID
+      schema: {type: string, maxLength: 20}
+    - name: LanguageId
+      in: path
+      required: true
+      description: Language ID
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from OfferContents by key
+      tags: [OfferContents]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Search, OfferId, Offer, CustomerId, ContentId, CommunicationMediumId, CommunicationMedium, LanguageId, Language, Position, ContentMediumTypeId, ContentMediumType, ContentDescription, ContentSource, TargetDescription, TargetLink, FC_ContentPosition, FC_ContentMediumTypeId, FC_ContentDescription, FC_ContentSource, FC_TargetDescription, FC_TargetLink]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferContent
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.OfferContent'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CommunicationMediums:
+    get:
+      summary: Get entities from CommunicationMediums
+      tags: [CommunicationMediums]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CommunicationMediumId, CommunicationMediumId desc, CommunicationMediumName, CommunicationMediumName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CommunicationMediumId, CommunicationMediumName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of CommunicationMedium
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CommunicationMedium'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CommunicationMediums('{CommunicationMediumId}'):
+    parameters:
+    - name: CommunicationMediumId
+      in: path
+      required: true
+      description: Communication Medium
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from CommunicationMediums by key
+      tags: [CommunicationMediums]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CommunicationMediumId, CommunicationMediumName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: CommunicationMedium
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CommunicationMedium'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Languages:
+    get:
+      summary: Get entities from Languages
+      tags: [Languages]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LanguageId, LanguageId desc, LanguageName, LanguageName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LanguageId, LanguageName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Language
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.Language'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Languages('{LanguageId}'):
+    parameters:
+    - name: LanguageId
+      in: path
+      required: true
+      description: Language Code
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from Languages by key
+      tags: [Languages]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LanguageId, LanguageName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Language
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.Language'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContentTypes:
+    get:
+      summary: Get entities from ContentTypes
+      tags: [ContentTypes]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentTypeId, ContentTypeId desc, CommunicationMediumId, CommunicationMediumId desc, ContentTypeName, ContentTypeName desc, CommunicationMediumName, CommunicationMediumName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentTypeId, CommunicationMediumId, ContentTypeName, CommunicationMediumName, AvailableFields]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AvailableFields]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContentType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContentTypes(ContentTypeId='{ContentTypeId}',CommunicationMediumId='{CommunicationMediumId}'):
+    parameters:
+    - name: ContentTypeId
+      in: path
+      required: true
+      description: Content Type ID
+      schema: {type: string, maxLength: 2}
+    - name: CommunicationMediumId
+      in: path
+      required: true
+      description: Communication Medium
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from ContentTypes by key
+      tags: [ContentTypes]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentTypeId, CommunicationMediumId, ContentTypeName, CommunicationMediumName, AvailableFields]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AvailableFields]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ContentType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContentTypes(ContentTypeId='{ContentTypeId}',CommunicationMediumId='{CommunicationMediumId}')/AvailableFields:
+    parameters:
+    - name: ContentTypeId
+      in: path
+      required: true
+      description: Content Type ID
+      schema: {type: string, maxLength: 2}
+    - name: CommunicationMediumId
+      in: path
+      required: true
+      description: Communication Medium
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entities from related AvailableFields
+      tags: [ContentTypes, ContentTypeFields]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentTypeId, ContentTypeId desc, CommunicationMediumId, CommunicationMediumId desc, PropertyName, PropertyName desc, EntityTypeName, EntityTypeName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentTypeId, CommunicationMediumId, PropertyName, EntityTypeName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContentTypeField
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContentTypeField'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContentPositions:
+    get:
+      summary: Get entities from ContentPositions
+      tags: [ContentPositions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentPositionId, ContentPositionId desc, CommunicationMediumId, CommunicationMediumId desc, CommunicationMediumName, CommunicationMediumName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentPositionId, CommunicationMediumId, CommunicationMediumName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContentPosition
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContentPosition'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContentPositions(ContentPositionId='{ContentPositionId}',CommunicationMediumId='{CommunicationMediumId}'):
+    parameters:
+    - name: ContentPositionId
+      in: path
+      required: true
+      description: Position
+      schema: {type: string, maxLength: 40}
+    - name: CommunicationMediumId
+      in: path
+      required: true
+      description: Communication Medium
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from ContentPositions by key
+      tags: [ContentPositions]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentPositionId, CommunicationMediumId, CommunicationMediumName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ContentPosition
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContentPosition'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferRecommendationScenarios:
+    get:
+      summary: Get entities from OfferRecommendationScenarios
+      tags: [OfferRecommendationScenarios]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferRecommendationScenarioId, OfferRecommendationScenarioId desc, OfferRecommendationScenarioName, OfferRecommendationScenarioName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferRecommendationScenarioId, OfferRecommendationScenarioName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferRecommendationScenario
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.OfferRecommendationScenario'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferRecommendationScenarios('{OfferRecommendationScenarioId}'):
+    parameters:
+    - name: OfferRecommendationScenarioId
+      in: path
+      required: true
+      description: Scenario ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from OfferRecommendationScenarios by key
+      tags: [OfferRecommendationScenarios]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferRecommendationScenarioId, OfferRecommendationScenarioName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferRecommendationScenario
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.OfferRecommendationScenario'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ItemSourceTypes:
+    get:
+      summary: Get entities from ItemSourceTypes
+      tags: [ItemSourceTypes]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemSourceTypeId, ItemSourceTypeId desc, ItemSourceTypeDescription, ItemSourceTypeDescription desc, ItemSourceObjectType, ItemSourceObjectType desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemSourceTypeId, ItemSourceTypeDescription, ItemSourceObjectType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ItemSourceType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ItemSourceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ItemSourceTypes('{ItemSourceTypeId}'):
+    parameters:
+    - name: ItemSourceTypeId
+      in: path
+      required: true
+      description: Data Source Type
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from ItemSourceTypes by key
+      tags: [ItemSourceTypes]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemSourceTypeId, ItemSourceTypeDescription, ItemSourceObjectType]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ItemSourceType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ItemSourceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingLocations:
+    get:
+      summary: Get entities from MarketingLocations
+      tags: [MarketingLocations]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Key, Key desc, Name, Name desc, TypeDescription, TypeDescription desc, MarketingAreaDescription, MarketingAreaDescription desc, RegionDescription, RegionDescription desc, CountryDescription, CountryDescription desc, City, City desc, PostalCode, PostalCode desc, CompanyName, CompanyName desc, ValidFromDate, ValidFromDate desc, ValidToDate, ValidToDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Key, Name, TypeDescription, MarketingAreaDescription, RegionDescription, CountryDescription, City, PostalCode, CompanyName, ValidFromDate, ValidToDate]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingLocation
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.MarketingLocation'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingLocations('{Key}'):
+    parameters:
+    - name: Key
+      in: path
+      required: true
+      description: GUID 16
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entity from MarketingLocations by key
+      tags: [MarketingLocations]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Key, Name, TypeDescription, MarketingAreaDescription, RegionDescription, CountryDescription, City, PostalCode, CompanyName, ValidFromDate, ValidToDate]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MarketingLocation
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.MarketingLocation'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerOrigins:
+    get:
+      summary: Get entities from CustomerOrigins
+      tags: [CustomerOrigins]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CustomerOriginId, CustomerOriginId desc, CustomerOriginName, CustomerOriginName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CustomerOriginId, CustomerOriginName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of CustomerOrigin
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CustomerOrigin'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerOrigins('{CustomerOriginId}'):
+    parameters:
+    - name: CustomerOriginId
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from CustomerOrigins by key
+      tags: [CustomerOrigins]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CustomerOriginId, CustomerOriginName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: CustomerOrigin
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CustomerOrigin'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GetCouponCode:
+    get:
+      summary: Invoke function GetCouponCode
+      tags: [CouponCodes]
+      parameters:
+      - name: UserOriginId
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 22, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: UserId
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: Coupon
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: CouponCodeEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CouponCodeEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ItemValueHelps HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    CUAN_OFFER_DISCOVERY_SRV.CommunicationMedium:
+      type: object
+      properties:
+        CommunicationMediumId: {type: string, maxLength: 20, title: Communication Medium}
+        CommunicationMediumName: {type: string, maxLength: 40, title: Communication Medium}
+      title: CommunicationMedium
+    CUAN_OFFER_DISCOVERY_SRV.CommunicationMedium-create: {type: object, title: CommunicationMedium (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.CommunicationMedium-update: {type: object, title: CommunicationMedium (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.Language:
+      type: object
+      properties:
+        LanguageId: {type: string, maxLength: 2, title: Language Code}
+        LanguageName: {type: string, maxLength: 16, title: Language}
+      title: Language
+    CUAN_OFFER_DISCOVERY_SRV.Language-create: {type: object, title: Language (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.Language-update: {type: object, title: Language (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.ContentType:
+      type: object
+      properties:
+        ContentTypeId: {type: string, maxLength: 2, title: Content Type ID}
+        CommunicationMediumId: {type: string, maxLength: 20, title: Communication Medium}
+        ContentTypeName: {type: string, maxLength: 60, title: Content Type}
+        CommunicationMediumName: {type: string, maxLength: 40, title: Communication Medium}
+        AvailableFields:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContentTypeField'}
+      title: ContentType
+    CUAN_OFFER_DISCOVERY_SRV.ContentType-create:
+      type: object
+      properties:
+        AvailableFields:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContentTypeField-create'}
+      title: ContentType (for create)
+    CUAN_OFFER_DISCOVERY_SRV.ContentType-update: {type: object, title: ContentType (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.ContentPosition:
+      type: object
+      properties:
+        ContentPositionId: {type: string, maxLength: 40, title: Position}
+        CommunicationMediumId: {type: string, maxLength: 20, title: Communication Medium}
+        CommunicationMediumName: {type: string, maxLength: 40, title: Communication Medium}
+      title: ContentPosition
+    CUAN_OFFER_DISCOVERY_SRV.ContentPosition-create: {type: object, title: ContentPosition (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.ContentPosition-update: {type: object, title: ContentPosition (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.OfferRecommendationScenario:
+      type: object
+      properties:
+        OfferRecommendationScenarioId: {type: string, maxLength: 50, title: Scenario ID}
+        OfferRecommendationScenarioName: {type: string, maxLength: 255, title: Scenario Description}
+      title: OfferRecommendationScenario
+    CUAN_OFFER_DISCOVERY_SRV.OfferRecommendationScenario-create: {type: object, title: OfferRecommendationScenario (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.OfferRecommendationScenario-update: {type: object, title: OfferRecommendationScenario (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.ContentTypeField:
+      type: object
+      properties:
+        ContentTypeId: {type: string, maxLength: 2, title: Content Type ID}
+        CommunicationMediumId: {type: string, maxLength: 20, title: Communication Medium}
+        PropertyName: {type: string, maxLength: 40, title: Property Name}
+        EntityTypeName: {type: string, maxLength: 40, title: Entity Type Name}
+      title: ContentTypeField
+    CUAN_OFFER_DISCOVERY_SRV.ContentTypeField-create: {type: object, title: ContentTypeField (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.ContentTypeField-update: {type: object, title: ContentTypeField (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.ItemSourceType:
+      type: object
+      properties:
+        ItemSourceTypeId: {type: string, maxLength: 2, title: Data Source Type}
+        ItemSourceTypeDescription: {type: string, maxLength: 255, title: Description}
+        ItemSourceObjectType: {type: string, maxLength: 30, title: Data Source Object Type}
+      title: ItemSourceType
+    CUAN_OFFER_DISCOVERY_SRV.ItemSourceType-create: {type: object, title: ItemSourceType (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.ItemSourceType-update: {type: object, title: ItemSourceType (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.LeadingObject:
+      type: object
+      properties:
+        LeadingObjectType: {type: string, maxLength: 30, title: Leading Object Type}
+        LeadingObjectId: {type: string, maxLength: 50, title: Leading Object ID}
+      title: LeadingObject
+    CUAN_OFFER_DISCOVERY_SRV.LeadingObject-create: {type: object, title: LeadingObject (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.LeadingObject-update: {type: object, title: LeadingObject (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.BasketObject:
+      type: object
+      properties:
+        BasketObjectType: {type: string, maxLength: 30, title: Cart Object Type}
+        BasketObjectId: {type: string, maxLength: 50, title: Cart Object ID}
+      title: BasketObject
+    CUAN_OFFER_DISCOVERY_SRV.BasketObject-create: {type: object, title: BasketObject (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.BasketObject-update: {type: object, title: BasketObject (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.ContextParam:
+      type: object
+      properties:
+        ContextId: {type: integer, format: int32, title: INT4}
+        Value: {type: string, maxLength: 100, title: Parameter Value}
+        Name: {type: string, maxLength: 32, title: Parameter Name}
+      title: ContextParam
+    CUAN_OFFER_DISCOVERY_SRV.ContextParam-create: {type: object, title: ContextParam (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.ContextParam-update: {type: object, title: ContextParam (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.MarketingLocation:
+      type: object
+      properties:
+        Key: {type: string, maxLength: 32, title: GUID 16}
+        Name: {type: string, maxLength: 80, title: Location Name}
+        TypeDescription: {type: string, maxLength: 100, title: Location Type}
+        MarketingAreaDescription: {type: string, maxLength: 120, title: Marketing Area}
+        RegionDescription: {type: string, maxLength: 20, title: Region}
+        CountryDescription: {type: string, maxLength: 15, title: Country/Region}
+        City: {type: string, maxLength: 40, title: City}
+        PostalCode: {type: string, maxLength: 10, title: Postal Code}
+        CompanyName: {type: string, maxLength: 40, title: Company Name}
+        ValidFromDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid-From Date}
+        ValidToDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid-To Date}
+      title: MarketingLocation
+    CUAN_OFFER_DISCOVERY_SRV.MarketingLocation-create: {type: object, title: MarketingLocation (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.MarketingLocation-update: {type: object, title: MarketingLocation (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.CustomerOrigin:
+      type: object
+      properties:
+        CustomerOriginId: {type: string, maxLength: 20, title: Origin of Contact}
+        CustomerOriginName: {type: string, maxLength: 40, title: Description}
+      title: CustomerOrigin
+    CUAN_OFFER_DISCOVERY_SRV.CustomerOrigin-create: {type: object, title: CustomerOrigin (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.CustomerOrigin-update: {type: object, title: CustomerOrigin (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.ItemValueHelp:
+      type: object
+      properties:
+        Search: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ItemValueHelpSearch'}
+        ValueHelpParameterId: {type: string, maxLength: 32, title: Pre-Filter Param. ID}
+        ValueHelpId: {type: string, maxLength: 50, title: Prd. Rec. Sel. Value}
+        ValueHelpDescription: {type: string, maxLength: 60, title: Value Help Desc.}
+        ValueHelpImageUrl: {type: string, maxLength: 1333, title: Image URI}
+      title: ItemValueHelp
+    CUAN_OFFER_DISCOVERY_SRV.ItemValueHelp-create:
+      type: object
+      properties:
+        Search: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ItemValueHelpSearch-create'}
+      title: ItemValueHelp (for create)
+    CUAN_OFFER_DISCOVERY_SRV.ItemValueHelp-update:
+      type: object
+      properties:
+        Search: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ItemValueHelpSearch-update'}
+      title: ItemValueHelp (for update)
+    CUAN_OFFER_DISCOVERY_SRV.Result:
+      type: object
+      properties:
+        OfferId: {type: string, maxLength: 10, title: Offer ID}
+        Offer: {type: string, maxLength: 40, title: Offer}
+        InboundOriginIdExt: {type: string, maxLength: 60, title: External Offer ID}
+        InboundOriginId: {type: string, maxLength: 30, title: External Offer Origin ID}
+        ContentId: {type: string, maxLength: 5, title: Content ID}
+        CommunicationMediumId: {type: string, maxLength: 20, title: Communication Medium ID}
+        CommunicationMedium: {type: string, maxLength: 40, title: Communication Medium}
+        LanguageId: {type: string, maxLength: 2, title: Language ID}
+        Language: {type: string, maxLength: 16, title: Language}
+        Position: {type: string, maxLength: 40, title: Content Position}
+        ContentMediumTypeId: {type: string, maxLength: 2, title: Content Type ID}
+        ContentMediumType: {type: string, maxLength: 60, title: Content Type}
+        ContentDescription: {type: string, maxLength: 60, title: Content Description}
+        ContentSource: {type: string, title: Content Source}
+        TargetDescription: {type: string, maxLength: 60, title: Target Description}
+        TargetLink: {type: string, title: Target Link}
+        FC_ContentPosition: {type: integer, format: uint8, title: Field Control}
+        FC_ContentMediumTypeId: {type: integer, format: uint8, title: Field Control}
+        FC_ContentDescription: {type: integer, format: uint8, title: Field Control}
+        FC_ContentSource: {type: integer, format: uint8, title: Field Control}
+        FC_TargetDescription: {type: integer, format: uint8, title: Field Control}
+        FC_TargetLink: {type: integer, format: uint8, title: Field Control}
+        Score: {type: string, format: decimal, x-sap-precision: 10, x-sap-scale: 5, multipleOf: 1.0E-5, minimum: -99999.99999, maximum: 99999.99999, example: '0', title: Recommendation Score}
+        AssignedCoupon:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CouponEntityType'}
+      title: Result
+    CUAN_OFFER_DISCOVERY_SRV.Result-create:
+      type: object
+      properties:
+        AssignedCoupon:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CouponEntityType-create'}
+      title: Result (for create)
+    CUAN_OFFER_DISCOVERY_SRV.Result-update: {type: object, title: Result (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.Recommendation:
+      type: object
+      properties:
+        UserId: {type: string, maxLength: 255, title: User ID}
+        UserOriginId: {type: string, maxLength: 20, title: Origin of User ID}
+        RecommendationScenarioId: {type: string, maxLength: 50, title: Recommendation Scenario ID}
+        Results:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.Result'}
+        LeadingObjects:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.LeadingObject'}
+        ContextParams:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContextParam'}
+        BasketObjects:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.BasketObject'}
+      title: Recommendation
+    CUAN_OFFER_DISCOVERY_SRV.Recommendation-create:
+      type: object
+      properties:
+        Results:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.Result-create'}
+        LeadingObjects:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.LeadingObject-create'}
+        ContextParams:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.ContextParam-create'}
+        BasketObjects:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.BasketObject-create'}
+      title: Recommendation (for create)
+    CUAN_OFFER_DISCOVERY_SRV.Recommendation-update: {type: object, title: Recommendation (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.OfferContent:
+      type: object
+      properties:
+        Search: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.OfferContentSearch'}
+        OfferId: {type: string, maxLength: 10, title: Offer ID}
+        Offer: {type: string, maxLength: 40, title: Offer}
+        CustomerId: {type: string, maxLength: 255, title: Customer ID}
+        ContentId: {type: string, maxLength: 5, title: Content ID}
+        CommunicationMediumId: {type: string, maxLength: 20, title: Communication Medium ID}
+        CommunicationMedium: {type: string, maxLength: 40, title: Communication Medium}
+        LanguageId: {type: string, maxLength: 2, title: Language ID}
+        Language: {type: string, maxLength: 16, title: Language}
+        Position: {type: string, maxLength: 40, title: Content Position}
+        ContentMediumTypeId: {type: string, maxLength: 2, title: Content Type ID}
+        ContentMediumType: {type: string, maxLength: 60, title: Content Type}
+        ContentDescription: {type: string, maxLength: 60, title: Content Description}
+        ContentSource: {type: string, title: Content Source}
+        TargetDescription: {type: string, maxLength: 60, title: Target Description}
+        TargetLink: {type: string, title: Target Link}
+        FC_ContentPosition: {type: integer, format: uint8, title: Field Control}
+        FC_ContentMediumTypeId: {type: integer, format: uint8, title: Field Control}
+        FC_ContentDescription: {type: integer, format: uint8, title: Field Control}
+        FC_ContentSource: {type: integer, format: uint8, title: Field Control}
+        FC_TargetDescription: {type: integer, format: uint8, title: Field Control}
+        FC_TargetLink: {type: integer, format: uint8, title: Field Control}
+      title: OfferContent
+    CUAN_OFFER_DISCOVERY_SRV.OfferContent-create:
+      type: object
+      properties:
+        Search: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.OfferContentSearch-create'}
+      title: OfferContent (for create)
+    CUAN_OFFER_DISCOVERY_SRV.OfferContent-update:
+      type: object
+      properties:
+        Search: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.OfferContentSearch-update'}
+      title: OfferContent (for update)
+    CUAN_OFFER_DISCOVERY_SRV.CouponEntityType:
+      type: object
+      properties:
+        Coupon: {type: string, maxLength: 32, title: Coupon}
+        CouponType: {type: string, maxLength: 10, title: Coupon Type}
+        CouponName: {type: string, maxLength: 120, title: Coupon Name}
+        CouponDescription: {type: string, maxLength: 512, title: Coupon Description}
+      title: CouponEntityType
+    CUAN_OFFER_DISCOVERY_SRV.CouponEntityType-create: {type: object, title: CouponEntityType (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.CouponEntityType-update: {type: object, title: CouponEntityType (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.CouponCodeEntityType:
+      type: object
+      properties:
+        CouponCode: {type: string, maxLength: 128, title: Coupon Code}
+        EANCodeImageUrl: {type: string, maxLength: 1333, title: Barcode Image URL}
+        QRCodeImageURL: {type: string, maxLength: 1333, title: QR Code Image URL}
+        ValidityStartDateTime: {type: string, example: /Date(1492098664000)/, title: Validity Start}
+        ValidityEndDateTime: {type: string, example: /Date(1492098664000)/, title: Validity End}
+        CouponCodeSerialNumber: {type: string, maxLength: 128, title: Serial Number}
+      title: CouponCodeEntityType
+    CUAN_OFFER_DISCOVERY_SRV.CouponCodeEntityType-create: {type: object, title: CouponCodeEntityType (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.CouponCodeEntityType-update: {type: object, title: CouponCodeEntityType (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.GetCouponCodeEntityType:
+      type: object
+      properties:
+        Coupon: {type: string, maxLength: 32, title: Coupon}
+        to_CouponCodeContacts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CouponCodeForContact'}
+      title: GetCouponCodeEntityType
+    CUAN_OFFER_DISCOVERY_SRV.GetCouponCodeEntityType-create:
+      type: object
+      properties:
+        to_CouponCodeContacts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CUAN_OFFER_DISCOVERY_SRV.CouponCodeForContact-create'}
+      title: GetCouponCodeEntityType (for create)
+    CUAN_OFFER_DISCOVERY_SRV.GetCouponCodeEntityType-update: {type: object, title: GetCouponCodeEntityType (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.CouponCodeForContact:
+      type: object
+      properties:
+        Coupon: {type: string, maxLength: 32, title: Coupon}
+        CouponCodeSerialNumber: {type: string, maxLength: 128, title: Serial Number}
+        ValidityEndDateTime: {type: string, example: /Date(1492098664000)/, title: Validity End}
+        ValidityStartDateTime: {type: string, example: /Date(1492098664000)/, title: Validity Start}
+        QRCodeImageURL: {type: string, maxLength: 1333, title: QR Code Image URL}
+        EANCodeImageUrl: {type: string, maxLength: 1333, title: Barcode Image URL}
+        CouponCode: {type: string, maxLength: 128, title: Coupon Code}
+        UserOriginId: {type: string, maxLength: 20, title: Origin Of User ID}
+        UserId: {type: string, maxLength: 255, title: User ID}
+      title: CouponCodeForContact
+    CUAN_OFFER_DISCOVERY_SRV.CouponCodeForContact-create:
+      type: object
+      properties:
+        UserOriginId: {type: string, maxLength: 20, title: Origin Of User ID}
+        UserId: {type: string, maxLength: 255, title: User ID}
+      required: [UserOriginId, UserId]
+      title: CouponCodeForContact (for create)
+    CUAN_OFFER_DISCOVERY_SRV.CouponCodeForContact-update: {type: object, title: CouponCodeForContact (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.ItemValueHelpSearch:
+      type: object
+      properties:
+        SearchTerm: {type: string, title: Search Term}
+      title: ItemValueHelpSearch
+    CUAN_OFFER_DISCOVERY_SRV.ItemValueHelpSearch-create: {type: object, title: ItemValueHelpSearch (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.ItemValueHelpSearch-update: {type: object, title: ItemValueHelpSearch (for update)}
+    CUAN_OFFER_DISCOVERY_SRV.OfferContentSearch:
+      type: object
+      properties:
+        CustomerId: {type: string, maxLength: 255, title: Customer ID}
+        CustomerOriginId: {type: string, maxLength: 20, title: Customer Origin ID}
+        CommunicationMediumId: {type: string, maxLength: 20, title: Communication Medium ID}
+        ContentMediumTypeId: {type: string, maxLength: 2, title: Content Type ID}
+        LanguageId: {type: string, maxLength: 2, title: Language ID}
+        RecommendationScenarioId: {type: string, maxLength: 50, title: Scenario ID}
+        Position: {type: string, maxLength: 40, title: Position}
+        MarketingLocationKey: {type: string, maxLength: 32, title: Marketing Location Key}
+      title: OfferContentSearch
+    CUAN_OFFER_DISCOVERY_SRV.OfferContentSearch-create: {type: object, title: OfferContentSearch (for create)}
+    CUAN_OFFER_DISCOVERY_SRV.OfferContentSearch-update: {type: object, title: OfferContentSearch (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+    search:
+      name: search
+      in: query
+      description: Search items by search phrases, see [Searching](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0#SAPAnnotationsforODataVersion2.0-Query_Option_searchQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

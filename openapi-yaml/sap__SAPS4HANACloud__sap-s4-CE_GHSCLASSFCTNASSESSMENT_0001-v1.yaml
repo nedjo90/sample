@@ -1,0 +1,3457 @@
+openapi: 3.0.0
+info: {title: GHS Classification Assessment, version: 1.1.0, description: 'The information on the Globally Harmonized System (GHS) for Hazard Classification of Chemicals is part of a safety data sheet. For example, the classification of a product is used in section 2 of the safety data sheet for the EU, and the classification of its contained hazardous ingredients is used in section 3, if applicable. The requirements are based on the UN Purple Book and differ between countries and regions. This service can read or create and release new versions of GHS classification assessments for unpackaged products, raw materials, and substances, and provide them for further use by external systems.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/2c/927328fda6422f8fab0ae53f9712fa/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read or create and release a new version of assessments based on the Globally Harmonized System (GHS) for Hazard Classification of Chemicals for unpackaged products, raw materials, and substances with this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Product Compliance - Integration (SAP_COM_0797), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Assess Marketability of a Product (31H)](https://me.sap.com/processnavigator/SolP/31H " Link To BP ")', format: markdown}
+  - {text: '[Chemical Compliance Approval for Purchased Material and Supplier (31G)](https://me.sap.com/processnavigator/SolP/31G " Link To BP ")', format: markdown}
+  - {text: '[Product Compliance Document Authoring (7DO)](https://me.sap.com/processnavigator/SolP/7DO " Link To BP ")', format: markdown}
+  - {text: '[Assess Dangerous Goods for a Product (3FC)](https://me.sap.com/processnavigator/SolP/3FC " Link To BP ")', format: markdown}
+  - {text: '[Substance Volume Tracking (4OL)](https://me.sap.com/processnavigator/SolP/4OL " Link To BP ")', format: markdown}
+  - {text: '[Manage Safety Data Sheets for Products (3VR)](https://me.sap.com/processnavigator/SolP/3VR " Link To BP ")', format: markdown}
+  - {text: '[Request Regulatory Documentation from Service Provider (6AV)](https://me.sap.com/processnavigator/SolP/6AV " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_GHSCLASSFCTNASSESSMENT, format: plain}
+- name: Business Object
+  values:
+  - {text: GHSClassificationAssessment, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_ghsclassfctnassessment/srvd_a2x/sap/ghsclassificationassessment/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_ghsclassfctnassessment/srvd_a2x/sap/ghsclassificationassessment/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: GHS Classification Assessment}
+- {name: Regulatory Additional Information}
+- {name: Additional Statement}
+- {name: Acute Toxicity Estimate (ATE)}
+- {name: Regulatory Additional Information for Concentration Limit}
+- {name: Specific Concentration Limit}
+- {name: Concentration Limit for Hazard Statement Target Organs}
+- {name: Additional Statement for Concentration Limit}
+- {name: GHS Classification}
+- {name: Reason for No Data}
+- {name: Target Organ Assignment for Hazard Statement}
+paths:
+  /GHSClassificationAssessment:
+    get:
+      summary: Get entities from GHSClassificationAssessment
+      tags: [GHS Classification Assessment]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqRsltUUID desc, CmplRqVersUUID, CmplRqVersUUID desc, ChmlCmplncInfoUUID, ChmlCmplncInfoUUID desc, SubstanceUUID, SubstanceUUID desc, CompanySubstance, CompanySubstance desc, CmplRqVers, CmplRqVers desc, ChemicalComplianceInfo, ChemicalComplianceInfo desc, ComplianceRequirement, ComplianceRequirement desc, CmplRqRsltProcessingStatus, CmplRqRsltProcessingStatus desc, ValidityStartDateTime, ValidityStartDateTime desc, ValidityEndDateTime, ValidityEndDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClassificationAssessment_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClassificationAssessment/SAP__self.CreateAndReleaseVersion:
+    post:
+      summary: Invoke action CreateAndReleaseVersion
+      tags: [GHS Classification Assessment]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChemicalComplianceInfo: {type: string, maxLength: 12}
+                CompanySubstance: {type: string, maxLength: 12}
+                CmplRqVers: {type: string, maxLength: 40}
+                CmplRqRsltStatusRemark: {type: string, maxLength: 999999}
+                _CmplRqRsltGHSClfn:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnP'}
+                _CmplRqRsltGHSClfnRsnNoData: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnRsnNoDataP'}
+                _CmplRqRsltGHSConcnAcuteEst: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAcuteEstP'}
+                _CmplRqRsltGHSConcnLmt:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnLmtP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClassificationAssessment/{CmplRqRsltUUID}:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClassificationAssessment by key
+      tags: [GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClassificationAssessment/{CmplRqRsltUUID}/_CmplRqRsltGHSClfn:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSClfn
+      tags: [GHS Classification Assessment, GHS Classification]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, GHSClassificationUUID desc, CmplRqRsltUUID, CmplRqRsltUUID desc, GHSClfnHazardClassPhrs, GHSClfnHazardClassPhrs desc, GHSClfnHazardCategoryPhrs, GHSClfnHazardCategoryPhrs desc, GHSClfnRouteOfExposurePhrs, GHSClfnRouteOfExposurePhrs desc, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement1Phrs desc, GHSClfnHazardStatement2Phrs, GHSClfnHazardStatement2Phrs desc, GHSClfnClassfctnProcedPhrs, GHSClfnClassfctnProcedPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, CmplRqRsltUUID, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs, GHSClfnClassfctnProcedPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAddlInfo, _CmplRqRsltGHSClfnAddlStmnt, _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSClfnTgtOrgan]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtDetail_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClassificationAssessment/{CmplRqRsltUUID}/_CmplRqRsltGHSClfnRsnNoData:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnRsnNoData
+      tags: [GHS Classification Assessment, Reason for No Data]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnRsnForNoDataAssgmtUUID, CmplRqRsltUUID, GHSClfnRsnForNoDataPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClassificationAssessment/{CmplRqRsltUUID}/_CmplRqRsltGHSConcnAcuteEst:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSConcnAcuteEst
+      tags: [GHS Classification Assessment, Acute Toxicity Estimate (ATE)]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAcuteToxtyEstUUID, CmplRqRsltUUID, GHSClfnOralToxtyLowrQtyOptr, GHSClfnOralToxtyLowrQty, GHSClfnOralToxtyLowrQtyTxt, GHSClfnOralToxtyUprQtyOptr, GHSClfnOralToxtyUprQty, GHSClfnOralToxtyUprQtyTxt, GHSClfnOralToxtyQtySAPUnit, GHSClfnOralToxtyQtyISOUnit, GHSClfnOralToxtyMethPhrs, GHSClfnSubstOralMethPhrs, GHSClfnInhltnToxtyLowrQtyOptr, GHSClfnInhltnToxtyLowrQty, GHSClfnInhltnToxtyLowrQtyTxt, GHSClfnInhltnToxtyUprQtyOptr, GHSClfnInhltnToxtyUprQty, GHSClfnInhltnToxtyUprQtyTxt, GHSClfnInhltnToxtyQtySAPUnit, GHSClfnInhltnToxtyQtyISOUnit, GHSClfnInhltnToxtyMethPhrs, GHSClfnSubstInhltnMethPhrs, GHSClfnInhltnToxtyAtmsphPhrs, GHSClfnDermalToxtyLowrQtyOptr, GHSClfnDermalToxtyLowrQty, GHSClfnDermalToxtyLowrQtyTxt, GHSClfnDermalToxtyUprQtyOptr, GHSClfnDermalToxtyUprQty, GHSClfnDermalToxtyUprQtyTxt, GHSClfnDermalToxtyQtySAPUnit, GHSClfnDermalToxtyQtyISOUnit, GHSClfnDermalToxtyMethPhrs, GHSClfnSubstDermalMethPhrs, GHSClfnMFctrAcuteAqtcToxtyFctr, GHSClfnMFctrChrncAqtcToxtyFctr, GHSClfnMFctrAddlInfo1Phrs, GHSClfnMFctrAddlInfo2Phrs, GHSClfnMFctrAddlInfo3Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClassificationAssessment/{CmplRqRsltUUID}/_CmplRqRsltGHSConcnLmt:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSConcnLmt
+      tags: [GHS Classification Assessment, Specific Concentration Limit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, CmplRqRsltUUID, CmplRqRsltUUID desc, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQtyOptr desc, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQty desc, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtLowrQtyTxt desc, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQtyOptr desc, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQty desc, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtUprQtyTxt desc, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtySAPUnit desc, GHSClfnConcnLmtQtyISOUnit, GHSClfnConcnLmtQtyISOUnit desc, GHSClfnHazardClassPhrs, GHSClfnHazardClassPhrs desc, GHSClfnHazardCategoryPhrs, GHSClfnHazardCategoryPhrs desc, GHSClfnRouteOfExposurePhrs, GHSClfnRouteOfExposurePhrs desc, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement1Phrs desc, GHSClfnHazardStatement2Phrs, GHSClfnHazardStatement2Phrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, CmplRqRsltUUID, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtyISOUnit, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnAddlInfo, _CmplRqRsltGHSConcnOrgan, _CmplRqRsltGHSConcnStmnt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnLmt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlInfo:
+    get:
+      summary: Get entities from GHSClfnAssmtAddlInfo
+      tags: [Regulatory Additional Information]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClfnAddlInfoAssgmtUUID desc, GHSClassificationUUID, GHSClassificationUUID desc, GHSClfnAddlInfoPhrs, GHSClfnAddlInfoPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClassificationUUID, GHSClfnAddlInfoPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtAddlInfo_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlInfo/{GHSClfnAddlInfoAssgmtUUID}:
+    parameters:
+    - name: GHSClfnAddlInfoAssgmtUUID
+      in: path
+      required: true
+      description: Regulatory Additonal Information Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtAddlInfo by key
+      tags: [Regulatory Additional Information]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClassificationUUID, GHSClfnAddlInfoPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlInfo/{GHSClfnAddlInfoAssgmtUUID}/_CmplRqRsltGHSClfn:
+    parameters:
+    - name: GHSClfnAddlInfoAssgmtUUID
+      in: path
+      required: true
+      description: Regulatory Additonal Information Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfn
+      tags: [Regulatory Additional Information, GHS Classification]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, CmplRqRsltUUID, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs, GHSClfnClassfctnProcedPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAddlInfo, _CmplRqRsltGHSClfnAddlStmnt, _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSClfnTgtOrgan]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlInfo/{GHSClfnAddlInfoAssgmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnAddlInfoAssgmtUUID
+      in: path
+      required: true
+      description: Regulatory Additonal Information Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Regulatory Additional Information, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlStmnt:
+    get:
+      summary: Get entities from GHSClfnAssmtAddlStmnt
+      tags: [Additional Statement]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClfnAddlStmntAssgmtUUID desc, GHSClassificationUUID, GHSClassificationUUID desc, GHSClfnAddlStmntPhrs, GHSClfnAddlStmntPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClassificationUUID, GHSClfnAddlStmntPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtAddlStmnt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlStmnt/{GHSClfnAddlStmntAssgmtUUID}:
+    parameters:
+    - name: GHSClfnAddlStmntAssgmtUUID
+      in: path
+      required: true
+      description: Additional Statement Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtAddlStmnt by key
+      tags: [Additional Statement]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClassificationUUID, GHSClfnAddlStmntPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlStmnt/{GHSClfnAddlStmntAssgmtUUID}/_CmplRqRsltGHSClfn:
+    parameters:
+    - name: GHSClfnAddlStmntAssgmtUUID
+      in: path
+      required: true
+      description: Additional Statement Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfn
+      tags: [Additional Statement, GHS Classification]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, CmplRqRsltUUID, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs, GHSClfnClassfctnProcedPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAddlInfo, _CmplRqRsltGHSClfnAddlStmnt, _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSClfnTgtOrgan]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtAddlStmnt/{GHSClfnAddlStmntAssgmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnAddlStmntAssgmtUUID
+      in: path
+      required: true
+      description: Additional Statement Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Additional Statement, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnAcuteEst:
+    get:
+      summary: Get entities from GHSClfnAssmtConcnAcuteEst
+      tags: [Acute Toxicity Estimate (ATE)]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAcuteToxtyEstUUID, GHSClfnAcuteToxtyEstUUID desc, CmplRqRsltUUID, CmplRqRsltUUID desc, GHSClfnOralToxtyLowrQtyOptr, GHSClfnOralToxtyLowrQtyOptr desc, GHSClfnOralToxtyLowrQty, GHSClfnOralToxtyLowrQty desc, GHSClfnOralToxtyLowrQtyTxt, GHSClfnOralToxtyLowrQtyTxt desc, GHSClfnOralToxtyUprQtyOptr, GHSClfnOralToxtyUprQtyOptr desc, GHSClfnOralToxtyUprQty, GHSClfnOralToxtyUprQty desc, GHSClfnOralToxtyUprQtyTxt, GHSClfnOralToxtyUprQtyTxt desc, GHSClfnOralToxtyQtySAPUnit, GHSClfnOralToxtyQtySAPUnit desc, GHSClfnOralToxtyQtyISOUnit, GHSClfnOralToxtyQtyISOUnit desc, GHSClfnOralToxtyMethPhrs, GHSClfnOralToxtyMethPhrs desc, GHSClfnSubstOralMethPhrs, GHSClfnSubstOralMethPhrs desc, GHSClfnInhltnToxtyLowrQtyOptr, GHSClfnInhltnToxtyLowrQtyOptr desc, GHSClfnInhltnToxtyLowrQty, GHSClfnInhltnToxtyLowrQty desc, GHSClfnInhltnToxtyLowrQtyTxt, GHSClfnInhltnToxtyLowrQtyTxt desc, GHSClfnInhltnToxtyUprQtyOptr, GHSClfnInhltnToxtyUprQtyOptr desc, GHSClfnInhltnToxtyUprQty, GHSClfnInhltnToxtyUprQty desc, GHSClfnInhltnToxtyUprQtyTxt, GHSClfnInhltnToxtyUprQtyTxt desc, GHSClfnInhltnToxtyQtySAPUnit, GHSClfnInhltnToxtyQtySAPUnit desc, GHSClfnInhltnToxtyQtyISOUnit, GHSClfnInhltnToxtyQtyISOUnit desc, GHSClfnInhltnToxtyMethPhrs, GHSClfnInhltnToxtyMethPhrs desc, GHSClfnSubstInhltnMethPhrs, GHSClfnSubstInhltnMethPhrs desc, GHSClfnInhltnToxtyAtmsphPhrs, GHSClfnInhltnToxtyAtmsphPhrs desc, GHSClfnDermalToxtyLowrQtyOptr, GHSClfnDermalToxtyLowrQtyOptr desc, GHSClfnDermalToxtyLowrQty, GHSClfnDermalToxtyLowrQty desc, GHSClfnDermalToxtyLowrQtyTxt, GHSClfnDermalToxtyLowrQtyTxt desc, GHSClfnDermalToxtyUprQtyOptr, GHSClfnDermalToxtyUprQtyOptr desc, GHSClfnDermalToxtyUprQty, GHSClfnDermalToxtyUprQty desc, GHSClfnDermalToxtyUprQtyTxt, GHSClfnDermalToxtyUprQtyTxt desc, GHSClfnDermalToxtyQtySAPUnit, GHSClfnDermalToxtyQtySAPUnit desc, GHSClfnDermalToxtyQtyISOUnit, GHSClfnDermalToxtyQtyISOUnit desc, GHSClfnDermalToxtyMethPhrs, GHSClfnDermalToxtyMethPhrs desc, GHSClfnSubstDermalMethPhrs, GHSClfnSubstDermalMethPhrs desc, GHSClfnMFctrAcuteAqtcToxtyFctr, GHSClfnMFctrAcuteAqtcToxtyFctr desc, GHSClfnMFctrChrncAqtcToxtyFctr, GHSClfnMFctrChrncAqtcToxtyFctr desc, GHSClfnMFctrAddlInfo1Phrs, GHSClfnMFctrAddlInfo1Phrs desc, GHSClfnMFctrAddlInfo2Phrs, GHSClfnMFctrAddlInfo2Phrs desc, GHSClfnMFctrAddlInfo3Phrs, GHSClfnMFctrAddlInfo3Phrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAcuteToxtyEstUUID, CmplRqRsltUUID, GHSClfnOralToxtyLowrQtyOptr, GHSClfnOralToxtyLowrQty, GHSClfnOralToxtyLowrQtyTxt, GHSClfnOralToxtyUprQtyOptr, GHSClfnOralToxtyUprQty, GHSClfnOralToxtyUprQtyTxt, GHSClfnOralToxtyQtySAPUnit, GHSClfnOralToxtyQtyISOUnit, GHSClfnOralToxtyMethPhrs, GHSClfnSubstOralMethPhrs, GHSClfnInhltnToxtyLowrQtyOptr, GHSClfnInhltnToxtyLowrQty, GHSClfnInhltnToxtyLowrQtyTxt, GHSClfnInhltnToxtyUprQtyOptr, GHSClfnInhltnToxtyUprQty, GHSClfnInhltnToxtyUprQtyTxt, GHSClfnInhltnToxtyQtySAPUnit, GHSClfnInhltnToxtyQtyISOUnit, GHSClfnInhltnToxtyMethPhrs, GHSClfnSubstInhltnMethPhrs, GHSClfnInhltnToxtyAtmsphPhrs, GHSClfnDermalToxtyLowrQtyOptr, GHSClfnDermalToxtyLowrQty, GHSClfnDermalToxtyLowrQtyTxt, GHSClfnDermalToxtyUprQtyOptr, GHSClfnDermalToxtyUprQty, GHSClfnDermalToxtyUprQtyTxt, GHSClfnDermalToxtyQtySAPUnit, GHSClfnDermalToxtyQtyISOUnit, GHSClfnDermalToxtyMethPhrs, GHSClfnSubstDermalMethPhrs, GHSClfnMFctrAcuteAqtcToxtyFctr, GHSClfnMFctrChrncAqtcToxtyFctr, GHSClfnMFctrAddlInfo1Phrs, GHSClfnMFctrAddlInfo2Phrs, GHSClfnMFctrAddlInfo3Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnAcuteEst_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnAcuteEst/{GHSClfnAcuteToxtyEstUUID}:
+    parameters:
+    - name: GHSClfnAcuteToxtyEstUUID
+      in: path
+      required: true
+      description: Acute Toxicity Estimation UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtConcnAcuteEst by key
+      tags: [Acute Toxicity Estimate (ATE)]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAcuteToxtyEstUUID, CmplRqRsltUUID, GHSClfnOralToxtyLowrQtyOptr, GHSClfnOralToxtyLowrQty, GHSClfnOralToxtyLowrQtyTxt, GHSClfnOralToxtyUprQtyOptr, GHSClfnOralToxtyUprQty, GHSClfnOralToxtyUprQtyTxt, GHSClfnOralToxtyQtySAPUnit, GHSClfnOralToxtyQtyISOUnit, GHSClfnOralToxtyMethPhrs, GHSClfnSubstOralMethPhrs, GHSClfnInhltnToxtyLowrQtyOptr, GHSClfnInhltnToxtyLowrQty, GHSClfnInhltnToxtyLowrQtyTxt, GHSClfnInhltnToxtyUprQtyOptr, GHSClfnInhltnToxtyUprQty, GHSClfnInhltnToxtyUprQtyTxt, GHSClfnInhltnToxtyQtySAPUnit, GHSClfnInhltnToxtyQtyISOUnit, GHSClfnInhltnToxtyMethPhrs, GHSClfnSubstInhltnMethPhrs, GHSClfnInhltnToxtyAtmsphPhrs, GHSClfnDermalToxtyLowrQtyOptr, GHSClfnDermalToxtyLowrQty, GHSClfnDermalToxtyLowrQtyTxt, GHSClfnDermalToxtyUprQtyOptr, GHSClfnDermalToxtyUprQty, GHSClfnDermalToxtyUprQtyTxt, GHSClfnDermalToxtyQtySAPUnit, GHSClfnDermalToxtyQtyISOUnit, GHSClfnDermalToxtyMethPhrs, GHSClfnSubstDermalMethPhrs, GHSClfnMFctrAcuteAqtcToxtyFctr, GHSClfnMFctrChrncAqtcToxtyFctr, GHSClfnMFctrAddlInfo1Phrs, GHSClfnMFctrAddlInfo2Phrs, GHSClfnMFctrAddlInfo3Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnAcuteEst/{GHSClfnAcuteToxtyEstUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnAcuteToxtyEstUUID
+      in: path
+      required: true
+      description: Acute Toxicity Estimation UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Acute Toxicity Estimate (ATE), GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnAddlInfo:
+    get:
+      summary: Get entities from GHSClfnAssmtConcnAddlInfo
+      tags: [Regulatory Additional Information for Concentration Limit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClfnAddlInfoAssgmtUUID desc, GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, GHSClfnAddlInfoPhrs, GHSClfnAddlInfoPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnAddlInfoPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnAddlInfo_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnAddlInfo/{GHSClfnAddlInfoAssgmtUUID}:
+    parameters:
+    - name: GHSClfnAddlInfoAssgmtUUID
+      in: path
+      required: true
+      description: Regulatory Additonal Information Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtConcnAddlInfo by key
+      tags: [Regulatory Additional Information for Concentration Limit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnAddlInfoPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnAddlInfo/{GHSClfnAddlInfoAssgmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnAddlInfoAssgmtUUID
+      in: path
+      required: true
+      description: Regulatory Additonal Information Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Regulatory Additional Information for Concentration Limit, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnAddlInfo/{GHSClfnAddlInfoAssgmtUUID}/_CmplRqRsltGHSConcnLmt:
+    parameters:
+    - name: GHSClfnAddlInfoAssgmtUUID
+      in: path
+      required: true
+      description: Regulatory Additonal Information Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSConcnLmt
+      tags: [Regulatory Additional Information for Concentration Limit, Specific Concentration Limit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, CmplRqRsltUUID, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtyISOUnit, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnAddlInfo, _CmplRqRsltGHSConcnOrgan, _CmplRqRsltGHSConcnStmnt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnLmt:
+    get:
+      summary: Get entities from GHSClfnAssmtConcnLmt
+      tags: [Specific Concentration Limit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, CmplRqRsltUUID, CmplRqRsltUUID desc, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQtyOptr desc, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQty desc, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtLowrQtyTxt desc, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQtyOptr desc, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQty desc, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtUprQtyTxt desc, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtySAPUnit desc, GHSClfnConcnLmtQtyISOUnit, GHSClfnConcnLmtQtyISOUnit desc, GHSClfnHazardClassPhrs, GHSClfnHazardClassPhrs desc, GHSClfnHazardCategoryPhrs, GHSClfnHazardCategoryPhrs desc, GHSClfnRouteOfExposurePhrs, GHSClfnRouteOfExposurePhrs desc, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement1Phrs desc, GHSClfnHazardStatement2Phrs, GHSClfnHazardStatement2Phrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, CmplRqRsltUUID, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtyISOUnit, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnAddlInfo, _CmplRqRsltGHSConcnOrgan, _CmplRqRsltGHSConcnStmnt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnLmt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnLmt/{GHSClfnConcnLmtUUID}:
+    parameters:
+    - name: GHSClfnConcnLmtUUID
+      in: path
+      required: true
+      description: Specific Concentration Limit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtConcnLmt by key
+      tags: [Specific Concentration Limit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, CmplRqRsltUUID, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtyISOUnit, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnAddlInfo, _CmplRqRsltGHSConcnOrgan, _CmplRqRsltGHSConcnStmnt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnLmt/{GHSClfnConcnLmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnConcnLmtUUID
+      in: path
+      required: true
+      description: Specific Concentration Limit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Specific Concentration Limit, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnLmt/{GHSClfnConcnLmtUUID}/_CmplRqRsltGHSConcnAddlInfo:
+    parameters:
+    - name: GHSClfnConcnLmtUUID
+      in: path
+      required: true
+      description: Specific Concentration Limit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSConcnAddlInfo
+      tags: [Specific Concentration Limit, Regulatory Additional Information for Concentration Limit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClfnAddlInfoAssgmtUUID desc, GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, GHSClfnAddlInfoPhrs, GHSClfnAddlInfoPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnAddlInfoPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnAddlInfo_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnLmt/{GHSClfnConcnLmtUUID}/_CmplRqRsltGHSConcnOrgan:
+    parameters:
+    - name: GHSClfnConcnLmtUUID
+      in: path
+      required: true
+      description: Specific Concentration Limit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSConcnOrgan
+      tags: [Specific Concentration Limit, Concentration Limit for Hazard Statement Target Organs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClfnTargetOrganAssgmtUUID desc, GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, GHSClfnTargetOrganPhrs, GHSClfnTargetOrganPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnTargetOrganPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnOrgan1_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnLmt/{GHSClfnConcnLmtUUID}/_CmplRqRsltGHSConcnStmnt:
+    parameters:
+    - name: GHSClfnConcnLmtUUID
+      in: path
+      required: true
+      description: Specific Concentration Limit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSConcnStmnt
+      tags: [Specific Concentration Limit, Additional Statement for Concentration Limit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClfnAddlStmntAssgmtUUID desc, GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, GHSClfnAddlStmntPhrs, GHSClfnAddlStmntPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnAddlStmntPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnStmnt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnOrgan1:
+    get:
+      summary: Get entities from GHSClfnAssmtConcnOrgan1
+      tags: [Concentration Limit for Hazard Statement Target Organs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClfnTargetOrganAssgmtUUID desc, GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, GHSClfnTargetOrganPhrs, GHSClfnTargetOrganPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnTargetOrganPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnOrgan1_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnOrgan1/{GHSClfnTargetOrganAssgmtUUID}:
+    parameters:
+    - name: GHSClfnTargetOrganAssgmtUUID
+      in: path
+      required: true
+      description: Target Organ Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtConcnOrgan1 by key
+      tags: [Concentration Limit for Hazard Statement Target Organs]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnTargetOrganPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnOrgan1/{GHSClfnTargetOrganAssgmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnTargetOrganAssgmtUUID
+      in: path
+      required: true
+      description: Target Organ Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Concentration Limit for Hazard Statement Target Organs, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnOrgan1/{GHSClfnTargetOrganAssgmtUUID}/_CmplRqRsltGHSConcnLmt:
+    parameters:
+    - name: GHSClfnTargetOrganAssgmtUUID
+      in: path
+      required: true
+      description: Target Organ Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSConcnLmt
+      tags: [Concentration Limit for Hazard Statement Target Organs, Specific Concentration Limit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, CmplRqRsltUUID, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtyISOUnit, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnAddlInfo, _CmplRqRsltGHSConcnOrgan, _CmplRqRsltGHSConcnStmnt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnStmnt:
+    get:
+      summary: Get entities from GHSClfnAssmtConcnStmnt
+      tags: [Additional Statement for Concentration Limit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClfnAddlStmntAssgmtUUID desc, GHSClfnConcnLmtUUID, GHSClfnConcnLmtUUID desc, GHSClfnAddlStmntPhrs, GHSClfnAddlStmntPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnAddlStmntPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtConcnStmnt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnStmnt/{GHSClfnAddlStmntAssgmtUUID}:
+    parameters:
+    - name: GHSClfnAddlStmntAssgmtUUID
+      in: path
+      required: true
+      description: Additional Statement Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtConcnStmnt by key
+      tags: [Additional Statement for Concentration Limit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClfnConcnLmtUUID, GHSClfnAddlStmntPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnStmnt/{GHSClfnAddlStmntAssgmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnAddlStmntAssgmtUUID
+      in: path
+      required: true
+      description: Additional Statement Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Additional Statement for Concentration Limit, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtConcnStmnt/{GHSClfnAddlStmntAssgmtUUID}/_CmplRqRsltGHSConcnLmt:
+    parameters:
+    - name: GHSClfnAddlStmntAssgmtUUID
+      in: path
+      required: true
+      description: Additional Statement Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSConcnLmt
+      tags: [Additional Statement for Concentration Limit, Specific Concentration Limit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnConcnLmtUUID, CmplRqRsltUUID, GHSClfnConcnLmtLowrQtyOptr, GHSClfnConcnLmtLowrQty, GHSClfnConcnLmtLowrQtyTxt, GHSClfnConcnLmtUprQtyOptr, GHSClfnConcnLmtUprQty, GHSClfnConcnLmtUprQtyTxt, GHSClfnConcnLmtQtySAPUnit, GHSClfnConcnLmtQtyISOUnit, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSConcnAddlInfo, _CmplRqRsltGHSConcnOrgan, _CmplRqRsltGHSConcnStmnt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtDetail:
+    get:
+      summary: Get entities from GHSClfnAssmtDetail
+      tags: [GHS Classification]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, GHSClassificationUUID desc, CmplRqRsltUUID, CmplRqRsltUUID desc, GHSClfnHazardClassPhrs, GHSClfnHazardClassPhrs desc, GHSClfnHazardCategoryPhrs, GHSClfnHazardCategoryPhrs desc, GHSClfnRouteOfExposurePhrs, GHSClfnRouteOfExposurePhrs desc, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement1Phrs desc, GHSClfnHazardStatement2Phrs, GHSClfnHazardStatement2Phrs desc, GHSClfnClassfctnProcedPhrs, GHSClfnClassfctnProcedPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, CmplRqRsltUUID, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs, GHSClfnClassfctnProcedPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAddlInfo, _CmplRqRsltGHSClfnAddlStmnt, _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSClfnTgtOrgan]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtDetail_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtDetail/{GHSClassificationUUID}:
+    parameters:
+    - name: GHSClassificationUUID
+      in: path
+      required: true
+      description: GHS Classification
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtDetail by key
+      tags: [GHS Classification]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, CmplRqRsltUUID, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs, GHSClfnClassfctnProcedPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAddlInfo, _CmplRqRsltGHSClfnAddlStmnt, _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSClfnTgtOrgan]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtDetail/{GHSClassificationUUID}/_CmplRqRsltGHSClfnAddlInfo:
+    parameters:
+    - name: GHSClassificationUUID
+      in: path
+      required: true
+      description: GHS Classification
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSClfnAddlInfo
+      tags: [GHS Classification, Regulatory Additional Information]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClfnAddlInfoAssgmtUUID desc, GHSClassificationUUID, GHSClassificationUUID desc, GHSClfnAddlInfoPhrs, GHSClfnAddlInfoPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlInfoAssgmtUUID, GHSClassificationUUID, GHSClfnAddlInfoPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtAddlInfo_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtDetail/{GHSClassificationUUID}/_CmplRqRsltGHSClfnAddlStmnt:
+    parameters:
+    - name: GHSClassificationUUID
+      in: path
+      required: true
+      description: GHS Classification
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSClfnAddlStmnt
+      tags: [GHS Classification, Additional Statement]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClfnAddlStmntAssgmtUUID desc, GHSClassificationUUID, GHSClassificationUUID desc, GHSClfnAddlStmntPhrs, GHSClfnAddlStmntPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnAddlStmntAssgmtUUID, GHSClassificationUUID, GHSClfnAddlStmntPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtAddlStmnt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtDetail/{GHSClassificationUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClassificationUUID
+      in: path
+      required: true
+      description: GHS Classification
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [GHS Classification, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtDetail/{GHSClassificationUUID}/_CmplRqRsltGHSClfnTgtOrgan:
+    parameters:
+    - name: GHSClassificationUUID
+      in: path
+      required: true
+      description: GHS Classification
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _CmplRqRsltGHSClfnTgtOrgan
+      tags: [GHS Classification, Target Organ Assignment for Hazard Statement]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClfnTargetOrganAssgmtUUID desc, GHSClassificationUUID, GHSClassificationUUID desc, GHSClfnTargetOrganPhrs, GHSClfnTargetOrganPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClassificationUUID, GHSClfnTargetOrganPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtTgtOrgan1_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtRsnNoData:
+    get:
+      summary: Get entities from GHSClfnAssmtRsnNoData
+      tags: [Reason for No Data]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnRsnForNoDataAssgmtUUID, GHSClfnRsnForNoDataAssgmtUUID desc, CmplRqRsltUUID, CmplRqRsltUUID desc, GHSClfnRsnForNoDataPhrs, GHSClfnRsnForNoDataPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnRsnForNoDataAssgmtUUID, CmplRqRsltUUID, GHSClfnRsnForNoDataPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtRsnNoData_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtRsnNoData/{GHSClfnRsnForNoDataAssgmtUUID}:
+    parameters:
+    - name: GHSClfnRsnForNoDataAssgmtUUID
+      in: path
+      required: true
+      description: Reason for no data assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtRsnNoData by key
+      tags: [Reason for No Data]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnRsnForNoDataAssgmtUUID, CmplRqRsltUUID, GHSClfnRsnForNoDataPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtRsnNoData/{GHSClfnRsnForNoDataAssgmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnRsnForNoDataAssgmtUUID
+      in: path
+      required: true
+      description: Reason for no data assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Reason for No Data, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtTgtOrgan1:
+    get:
+      summary: Get entities from GHSClfnAssmtTgtOrgan1
+      tags: [Target Organ Assignment for Hazard Statement]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClfnTargetOrganAssgmtUUID desc, GHSClassificationUUID, GHSClassificationUUID desc, GHSClfnTargetOrganPhrs, GHSClfnTargetOrganPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClassificationUUID, GHSClfnTargetOrganPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of GHSClfnAssmtTgtOrgan1_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtTgtOrgan1/{GHSClfnTargetOrganAssgmtUUID}:
+    parameters:
+    - name: GHSClfnTargetOrganAssgmtUUID
+      in: path
+      required: true
+      description: Target Organ Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from GHSClfnAssmtTgtOrgan1 by key
+      tags: [Target Organ Assignment for Hazard Statement]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClfnTargetOrganAssgmtUUID, GHSClassificationUUID, GHSClfnTargetOrganPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnAssmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtTgtOrgan1/{GHSClfnTargetOrganAssgmtUUID}/_CmplRqRsltGHSClfn:
+    parameters:
+    - name: GHSClfnTargetOrganAssgmtUUID
+      in: path
+      required: true
+      description: Target Organ Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfn
+      tags: [Target Organ Assignment for Hazard Statement, GHS Classification]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GHSClassificationUUID, CmplRqRsltUUID, GHSClfnHazardClassPhrs, GHSClfnHazardCategoryPhrs, GHSClfnRouteOfExposurePhrs, GHSClfnHazardStatement1Phrs, GHSClfnHazardStatement2Phrs, GHSClfnClassfctnProcedPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfnAddlInfo, _CmplRqRsltGHSClfnAddlStmnt, _CmplRqRsltGHSClfnAssmt, _CmplRqRsltGHSClfnTgtOrgan]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GHSClfnAssmtTgtOrgan1/{GHSClfnTargetOrganAssgmtUUID}/_CmplRqRsltGHSClfnAssmt:
+    parameters:
+    - name: GHSClfnTargetOrganAssgmtUUID
+      in: path
+      required: true
+      description: Target Organ Assignment
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltGHSClfnAssmt
+      tags: [Target Organ Assignment for Hazard Statement, GHS Classification Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqVersUUID, ChmlCmplncInfoUUID, SubstanceUUID, CompanySubstance, CmplRqVers, ChemicalComplianceInfo, ComplianceRequirement, CmplRqRsltProcessingStatus, ValidityStartDateTime, ValidityEndDateTime, CmplRqRsltStatusRemark, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltGHSClfn, _CmplRqRsltGHSClfnRsnNoData, _CmplRqRsltGHSConcnAcuteEst, _CmplRqRsltGHSConcnLmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET GHSClassificationAssessment HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type:
+      type: object
+      properties:
+        GHSClfnAddlStmntAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Additional Statement Assignment}
+        GHSClfnConcnLmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Specific Concentration Limit UUID}
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Specific Concentration Additional Stmnt, description: Specific Concentration Limit Additional Statement}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        _CmplRqRsltGHSConcnLmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+      title: Additional Statement for Concentration Limit
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+        _CmplRqRsltGHSConcnLmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type-create'}
+      title: Additional Statement for Concentration Limit (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type-update: {type: object, title: Additional Statement for Concentration Limit (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type:
+      type: object
+      properties:
+        GHSClfnAddlInfoAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Regulatory Additonal Information Assignm, description: Regulatory Additonal Information Assignment}
+        GHSClfnConcnLmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Specific Concentration Limit UUID}
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Concentration Additional Information, description: Concentration Additional Regulatory Information}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        _CmplRqRsltGHSConcnLmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+      title: Regulatory Additional Information for Concentration Limit
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+        _CmplRqRsltGHSConcnLmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type-create'}
+      title: Regulatory Additional Information for Concentration Limit (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type-update: {type: object, title: Regulatory Additional Information for Concentration Limit (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type:
+      type: object
+      properties:
+        GHSClfnRsnForNoDataAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Reason for no data assignment}
+        CmplRqRsltUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compliance Assessment UUID}
+        GHSClfnRsnForNoDataPhrs: {type: string, maxLength: 30, title: Reason for No Data}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+      title: Reason for No Data
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+      title: Reason for No Data (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type-update: {type: object, title: Reason for No Data (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type:
+      type: object
+      properties:
+        GHSClfnAcuteToxtyEstUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Acute Toxicity Estimation UUID}
+        CmplRqRsltUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compliance Assessment UUID}
+        GHSClfnOralToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnOralToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Oral Toxicity Lower Limit Qty
+          description: ATE Acute Oral Toxicity Lower Limit Quantity
+        GHSClfnOralToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Lower Limit Text}
+        GHSClfnOralToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnOralToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Oral Toxicity Upper Limit Qty
+          description: ATE Acute Oral Toxicity Upper Limit Quantity
+        GHSClfnOralToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Upper Limit Text}
+        GHSClfnOralToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (SAP)', description: 'ATE Acute Oral Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnOralToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (ISO)', description: 'ATE Acute Oral Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnOralToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstOralMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnInhltnToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Inhalation Toxity Lowr Lmt Qty
+          description: ATE Acute Inhalation Toxicity Lower Limit Quantity
+        GHSClfnInhltnToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Lower Lmt Txt, description: ATE Acute Inhalation Toxicity Lower Limit Text}
+        GHSClfnInhltnToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnInhltnToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Inhalation Toxty Upper Lmt Qty
+          description: ATE Acute Inhalation Toxicity Upper Limit Quantity
+        GHSClfnInhltnToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Upper Lmt Txt, description: ATE Acute Inhalation Toxicity Upper Limit Text}
+        GHSClfnInhltnToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (SAP)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnInhltnToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (ISO)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnInhltnToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstInhltnMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyAtmsphPhrs: {type: string, maxLength: 30, title: ATE Acute Inhalation Toxicity Atmosphere}
+        GHSClfnDermalToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnDermalToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Dermal Toxicity Lower Lmt Qty
+          description: ATE Acute Dermal Toxicity Lower Limit Quantity
+        GHSClfnDermalToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Lower Lmt Txt, description: ATE Acute Dermal Toxicity Lower Limit Text}
+        GHSClfnDermalToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnDermalToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Dermal Toxicity Upper Lmt Qty
+          description: ATE Acute Dermal Toxicity Upper Limit Quantity
+        GHSClfnDermalToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Upper Lmt Txt, description: ATE Acute Dermal Toxicity Upper Limit Text}
+        GHSClfnDermalToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (SAP)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnDermalToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (ISO)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnDermalToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstDermalMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnMFctrAcuteAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Acute Aquatic Toxicity), description: M-Factor Acute Aquatic Toxicity}
+        GHSClfnMFctrChrncAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Chronic Aquatic Toxicity), description: M-Factor Chronic Aquatic Toxicity}
+        GHSClfnMFctrAddlInfo1Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo2Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo3Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+      title: Acute Toxicity Estimate (ATE)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type-create:
+      type: object
+      properties:
+        GHSClfnOralToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnOralToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Oral Toxicity Lower Limit Qty
+          description: ATE Acute Oral Toxicity Lower Limit Quantity
+        GHSClfnOralToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Lower Limit Text}
+        GHSClfnOralToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnOralToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Oral Toxicity Upper Limit Qty
+          description: ATE Acute Oral Toxicity Upper Limit Quantity
+        GHSClfnOralToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Upper Limit Text}
+        GHSClfnOralToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (SAP)', description: 'ATE Acute Oral Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnOralToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (ISO)', description: 'ATE Acute Oral Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnInhltnToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnInhltnToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Inhalation Toxity Lowr Lmt Qty
+          description: ATE Acute Inhalation Toxicity Lower Limit Quantity
+        GHSClfnInhltnToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Lower Lmt Txt, description: ATE Acute Inhalation Toxicity Lower Limit Text}
+        GHSClfnInhltnToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnInhltnToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Inhalation Toxty Upper Lmt Qty
+          description: ATE Acute Inhalation Toxicity Upper Limit Quantity
+        GHSClfnInhltnToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Upper Lmt Txt, description: ATE Acute Inhalation Toxicity Upper Limit Text}
+        GHSClfnInhltnToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (SAP)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnInhltnToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (ISO)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnDermalToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnDermalToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Dermal Toxicity Lower Lmt Qty
+          description: ATE Acute Dermal Toxicity Lower Limit Quantity
+        GHSClfnDermalToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Lower Lmt Txt, description: ATE Acute Dermal Toxicity Lower Limit Text}
+        GHSClfnDermalToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnDermalToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Dermal Toxicity Upper Lmt Qty
+          description: ATE Acute Dermal Toxicity Upper Limit Quantity
+        GHSClfnDermalToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Upper Lmt Txt, description: ATE Acute Dermal Toxicity Upper Limit Text}
+        GHSClfnDermalToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (SAP)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnDermalToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (ISO)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnMFctrAcuteAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Acute Aquatic Toxicity), description: M-Factor Acute Aquatic Toxicity}
+        GHSClfnMFctrChrncAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Chronic Aquatic Toxicity), description: M-Factor Chronic Aquatic Toxicity}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+      title: Acute Toxicity Estimate (ATE) (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type-update:
+      type: object
+      properties:
+        GHSClfnOralToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnOralToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Oral Toxicity Lower Limit Qty
+          description: ATE Acute Oral Toxicity Lower Limit Quantity
+        GHSClfnOralToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Lower Limit Text}
+        GHSClfnOralToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnOralToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Oral Toxicity Upper Limit Qty
+          description: ATE Acute Oral Toxicity Upper Limit Quantity
+        GHSClfnOralToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Upper Limit Text}
+        GHSClfnOralToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (SAP)', description: 'ATE Acute Oral Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnOralToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (ISO)', description: 'ATE Acute Oral Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnInhltnToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnInhltnToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Inhalation Toxity Lowr Lmt Qty
+          description: ATE Acute Inhalation Toxicity Lower Limit Quantity
+        GHSClfnInhltnToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Lower Lmt Txt, description: ATE Acute Inhalation Toxicity Lower Limit Text}
+        GHSClfnInhltnToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnInhltnToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Inhalation Toxty Upper Lmt Qty
+          description: ATE Acute Inhalation Toxicity Upper Limit Quantity
+        GHSClfnInhltnToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Upper Lmt Txt, description: ATE Acute Inhalation Toxicity Upper Limit Text}
+        GHSClfnInhltnToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (SAP)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnInhltnToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (ISO)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnDermalToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnDermalToxtyLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Dermal Toxicity Lower Lmt Qty
+          description: ATE Acute Dermal Toxicity Lower Limit Quantity
+        GHSClfnDermalToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Lower Lmt Txt, description: ATE Acute Dermal Toxicity Lower Limit Text}
+        GHSClfnDermalToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnDermalToxtyUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: ATE Acute Dermal Toxicity Upper Lmt Qty
+          description: ATE Acute Dermal Toxicity Upper Limit Quantity
+        GHSClfnDermalToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Upper Lmt Txt, description: ATE Acute Dermal Toxicity Upper Limit Text}
+        GHSClfnDermalToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (SAP)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnDermalToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (ISO)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnMFctrAcuteAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Acute Aquatic Toxicity), description: M-Factor Acute Aquatic Toxicity}
+        GHSClfnMFctrChrncAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Chronic Aquatic Toxicity), description: M-Factor Chronic Aquatic Toxicity}
+      title: Acute Toxicity Estimate (ATE) (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type:
+      type: object
+      properties:
+        GHSClfnTargetOrganAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Target Organ Assignment}
+        GHSClassificationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GHS Classification}
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+        _CmplRqRsltGHSClfn: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+      title: Target Organ Assignment for Hazard Statement
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfn: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type-create'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+      title: Target Organ Assignment for Hazard Statement (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type-update: {type: object, title: Target Organ Assignment for Hazard Statement (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type:
+      type: object
+      properties:
+        GHSClassificationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GHS Classification}
+        CmplRqRsltUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compliance Assessment UUID}
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnClassfctnProcedPhrs: {type: string, maxLength: 30, title: Classification Procedure}
+        _CmplRqRsltGHSClfnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type'}
+        _CmplRqRsltGHSClfnAddlStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        _CmplRqRsltGHSClfnTgtOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type'}
+      title: GHS Classification
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type-create'}
+        _CmplRqRsltGHSClfnAddlStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type-create'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+        _CmplRqRsltGHSClfnTgtOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtTgtOrgan1_Type-create'}
+      title: GHS Classification (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type-update: {type: object, title: GHS Classification (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type:
+      type: object
+      properties:
+        GHSClfnConcnLmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Specific Concentration Limit UUID}
+        CmplRqRsltUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compliance Assessment UUID}
+        GHSClfnConcnLmtLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnConcnLmtLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: Specific Concentration Lower Limit Qty
+          description: Specific Concentration Lower Limit Quantity
+        GHSClfnConcnLmtLowrQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Lower Limit Text}
+        GHSClfnConcnLmtUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnConcnLmtUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: Specific Concentration Upper Limit Qty
+          description: Specific Concentration Upper Limit Quantity
+        GHSClfnConcnLmtUprQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Upper Limit Text}
+        GHSClfnConcnLmtQtySAPUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (SAP Code)'}
+        GHSClfnConcnLmtQtyISOUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (ISO Code)'}
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        _CmplRqRsltGHSConcnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type'}
+        _CmplRqRsltGHSConcnOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type'}
+        _CmplRqRsltGHSConcnStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type'}
+      title: Specific Concentration Limit
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type-create:
+      type: object
+      properties:
+        GHSClfnConcnLmtLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnConcnLmtLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: Specific Concentration Lower Limit Qty
+          description: Specific Concentration Lower Limit Quantity
+        GHSClfnConcnLmtLowrQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Lower Limit Text}
+        GHSClfnConcnLmtUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnConcnLmtUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: Specific Concentration Upper Limit Qty
+          description: Specific Concentration Upper Limit Quantity
+        GHSClfnConcnLmtUprQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Upper Limit Text}
+        GHSClfnConcnLmtQtySAPUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (SAP Code)'}
+        GHSClfnConcnLmtQtyISOUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (ISO Code)'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+        _CmplRqRsltGHSConcnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAddlInfo_Type-create'}
+        _CmplRqRsltGHSConcnOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type-create'}
+        _CmplRqRsltGHSConcnStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnStmnt_Type-create'}
+      title: Specific Concentration Limit (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type-update:
+      type: object
+      properties:
+        GHSClfnConcnLmtLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnConcnLmtLowrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: Specific Concentration Lower Limit Qty
+          description: Specific Concentration Lower Limit Quantity
+        GHSClfnConcnLmtLowrQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Lower Limit Text}
+        GHSClfnConcnLmtUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnConcnLmtUprQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -9999999.999999
+          maximum: 9999999.999999
+          example: 0
+          title: Specific Concentration Upper Limit Qty
+          description: Specific Concentration Upper Limit Quantity
+        GHSClfnConcnLmtUprQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Upper Limit Text}
+        GHSClfnConcnLmtQtySAPUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (SAP Code)'}
+        GHSClfnConcnLmtQtyISOUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (ISO Code)'}
+      title: Specific Concentration Limit (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type:
+      type: object
+      properties:
+        GHSClfnAddlInfoAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Regulatory Additonal Information Assignm, description: Regulatory Additonal Information Assignment}
+        GHSClassificationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GHS Classification}
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Additional Regulatory Information}
+        _CmplRqRsltGHSClfn: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+      title: Regulatory Additional Information
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfn: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type-create'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+      title: Regulatory Additional Information (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlInfo_Type-update: {type: object, title: Regulatory Additional Information (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type:
+      type: object
+      x-sap-object-node-type: GHSClassificationAssessment
+      properties:
+        CmplRqRsltUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compliance Assessment UUID}
+        CmplRqVersUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compl Req UUID, description: Compliance Requirement UUID}
+        ChmlCmplncInfoUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Chemical Compliance Information}
+        SubstanceUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Substance}
+        CompanySubstance: {type: string, maxLength: 12, title: Substance, description: Company Substance}
+        CmplRqVers: {type: string, maxLength: 40, title: Compliance Requirement Version ID}
+        ChemicalComplianceInfo: {type: string, maxLength: 12, title: Chemical Compliance Info, description: Chemical Compliance Information}
+        ComplianceRequirement: {type: string, maxLength: 30, title: Compliance Requirement}
+        CmplRqRsltProcessingStatus: {type: string, maxLength: 2, title: Processing Status}
+        ValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From, description: Valid-From Date Time Stamp}
+        ValidityEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: Valid-To Date Time Stamp}
+        CmplRqRsltStatusRemark: {type: string, maxLength: 999999, title: Remarks, description: Remarks on Status of Compliance Requirement}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.SAP__Message'}
+        _CmplRqRsltGHSClfn:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        _CmplRqRsltGHSClfnRsnNoData:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type'}
+        _CmplRqRsltGHSConcnAcuteEst:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type'}
+        _CmplRqRsltGHSConcnLmt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+      title: GHS Classification Assessment
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create:
+      type: object
+      x-sap-object-node-type: GHSClassificationAssessment
+      properties:
+        CmplRqVersUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compl Req UUID, description: Compliance Requirement UUID}
+        SubstanceUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Substance}
+        ComplianceRequirement: {type: string, maxLength: 30, title: Compliance Requirement}
+        CmplRqRsltProcessingStatus: {type: string, maxLength: 2, title: Processing Status}
+        ValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From, description: Valid-From Date Time Stamp}
+        ValidityEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: Valid-To Date Time Stamp}
+        CmplRqRsltStatusRemark: {type: string, maxLength: 999999, title: Remarks, description: Remarks on Status of Compliance Requirement}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.SAP__Message-create'}
+        _CmplRqRsltGHSClfn:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type-create'}
+        _CmplRqRsltGHSClfnRsnNoData:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtRsnNoData_Type-create'}
+        _CmplRqRsltGHSConcnAcuteEst:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnAcuteEst_Type-create'}
+        _CmplRqRsltGHSConcnLmt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type-create'}
+      title: GHS Classification Assessment (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-update:
+      type: object
+      x-sap-object-node-type: GHSClassificationAssessment
+      properties:
+        CmplRqVersUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compl Req UUID, description: Compliance Requirement UUID}
+        SubstanceUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Substance}
+        ComplianceRequirement: {type: string, maxLength: 30, title: Compliance Requirement}
+        CmplRqRsltProcessingStatus: {type: string, maxLength: 2, title: Processing Status}
+        ValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From, description: Valid-From Date Time Stamp}
+        ValidityEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: Valid-To Date Time Stamp}
+        CmplRqRsltStatusRemark: {type: string, maxLength: 999999, title: Remarks, description: Remarks on Status of Compliance Requirement}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.SAP__Message-update'}
+      title: GHS Classification Assessment (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type:
+      type: object
+      properties:
+        GHSClfnTargetOrganAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Target Organ Assignment}
+        GHSClfnConcnLmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Specific Concentration Limit UUID}
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+        _CmplRqRsltGHSConcnLmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type'}
+      title: Concentration Limit for Hazard Statement Target Organs
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+        _CmplRqRsltGHSConcnLmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnLmt_Type-create'}
+      title: Concentration Limit for Hazard Statement Target Organs (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtConcnOrgan1_Type-update: {type: object, title: Concentration Limit for Hazard Statement Target Organs (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type:
+      type: object
+      properties:
+        GHSClfnAddlStmntAssgmtUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Additional Statement Assignment}
+        GHSClassificationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GHS Classification}
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Additional Statement}
+        _CmplRqRsltGHSClfn: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type'}
+      title: Additional Statement
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltGHSClfn: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtDetail_Type-create'}
+        _CmplRqRsltGHSClfnAssmt: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClassificationAssessment_Type-create'}
+      title: Additional Statement (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.GHSClfnAssmtAddlStmnt_Type-update: {type: object, title: Additional Statement (for update)}
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnStmntP:
+      type: object
+      properties:
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Additional Statement}
+      title: D_CmplRqRsltGHSConcnStmntP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnStmntP-create:
+      type: object
+      properties:
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Additional Statement}
+      title: D_CmplRqRsltGHSConcnStmntP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnStmntP-update:
+      type: object
+      properties:
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Additional Statement}
+      title: D_CmplRqRsltGHSConcnStmntP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlStmntP:
+      type: object
+      properties:
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Additional Statement}
+      title: D_CmplRqRsltGHSClfnAddlStmntP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlStmntP-create:
+      type: object
+      properties:
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Additional Statement}
+      title: D_CmplRqRsltGHSClfnAddlStmntP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlStmntP-update:
+      type: object
+      properties:
+        GHSClfnAddlStmntPhrs: {type: string, maxLength: 30, title: Additional Statement}
+      title: D_CmplRqRsltGHSClfnAddlStmntP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnOrgan1P:
+      type: object
+      properties:
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+      title: D_CmplRqRsltGHSConcnOrgan1P
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnOrgan1P-create:
+      type: object
+      properties:
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+      title: D_CmplRqRsltGHSConcnOrgan1P (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnOrgan1P-update:
+      type: object
+      properties:
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+      title: D_CmplRqRsltGHSConcnOrgan1P (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnLmtP:
+      type: object
+      properties:
+        GHSClfnConcnLmtQtySAPUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (SAP Code)'}
+        GHSClfnConcnLmtQtyISOUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (ISO Code)'}
+        GHSClfnConcnLmtLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnConcnLmtLowrQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Lower Limit Text}
+        GHSClfnConcnLmtUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnConcnLmtUprQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Upper Limit Text}
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        _CmplRqRsltGHSConcnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAddlInfoP'}
+        _CmplRqRsltGHSConcnOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnOrgan1P'}
+        _CmplRqRsltGHSConcnStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnStmntP'}
+      title: D_CmplRqRsltGHSConcnLmtP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnLmtP-create:
+      type: object
+      properties:
+        GHSClfnConcnLmtQtySAPUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (SAP Code)'}
+        GHSClfnConcnLmtQtyISOUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (ISO Code)'}
+        GHSClfnConcnLmtLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnConcnLmtLowrQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Lower Limit Text}
+        GHSClfnConcnLmtUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnConcnLmtUprQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Upper Limit Text}
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        _CmplRqRsltGHSConcnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAddlInfoP-create'}
+        _CmplRqRsltGHSConcnOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnOrgan1P-create'}
+        _CmplRqRsltGHSConcnStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnStmntP-create'}
+      title: D_CmplRqRsltGHSConcnLmtP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnLmtP-update:
+      type: object
+      properties:
+        GHSClfnConcnLmtQtySAPUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (SAP Code)'}
+        GHSClfnConcnLmtQtyISOUnit: {type: string, maxLength: 3, title: 'Spec. Concentration Lmt: Qty. Unit (ISO)', description: 'Specific Concentration Limit: Quantity Unit (ISO Code)'}
+        GHSClfnConcnLmtLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnConcnLmtLowrQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Lower Limit Text}
+        GHSClfnConcnLmtUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnConcnLmtUprQtyTxt: {type: string, maxLength: 80, title: Specific Concentration Upper Limit Text}
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        _CmplRqRsltGHSConcnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAddlInfoP-update'}
+        _CmplRqRsltGHSConcnOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnOrgan1P-update'}
+        _CmplRqRsltGHSConcnStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnStmntP-update'}
+      title: D_CmplRqRsltGHSConcnLmtP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAcuteEstP:
+      type: object
+      properties:
+        GHSClfnOralToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnOralToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Lower Limit Text}
+        GHSClfnOralToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnOralToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Upper Limit Text}
+        GHSClfnOralToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (SAP)', description: 'ATE Acute Oral Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnOralToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (ISO)', description: 'ATE Acute Oral Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnOralToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstOralMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnInhltnToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Lower Lmt Txt, description: ATE Acute Inhalation Toxicity Lower Limit Text}
+        GHSClfnInhltnToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnInhltnToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Upper Lmt Txt, description: ATE Acute Inhalation Toxicity Upper Limit Text}
+        GHSClfnInhltnToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (SAP)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnInhltnToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (ISO)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnInhltnToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstInhltnMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyAtmsphPhrs: {type: string, maxLength: 30, title: ATE Acute Inhalation Toxicity Atmosphere}
+        GHSClfnDermalToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnDermalToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Lower Lmt Txt, description: ATE Acute Dermal Toxicity Lower Limit Text}
+        GHSClfnDermalToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnDermalToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Upper Lmt Txt, description: ATE Acute Dermal Toxicity Upper Limit Text}
+        GHSClfnDermalToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (SAP)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnDermalToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (ISO)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnDermalToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstDermalMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnMFctrAcuteAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Acute Aquatic Toxicity), description: M-Factor Acute Aquatic Toxicity}
+        GHSClfnMFctrChrncAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Chronic Aquatic Toxicity), description: M-Factor Chronic Aquatic Toxicity}
+        GHSClfnMFctrAddlInfo1Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo2Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo3Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+      title: D_CmplRqRsltGHSConcnAcuteEstP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAcuteEstP-create:
+      type: object
+      properties:
+        GHSClfnOralToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnOralToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Lower Limit Text}
+        GHSClfnOralToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnOralToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Upper Limit Text}
+        GHSClfnOralToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (SAP)', description: 'ATE Acute Oral Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnOralToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (ISO)', description: 'ATE Acute Oral Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnOralToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstOralMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnInhltnToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Lower Lmt Txt, description: ATE Acute Inhalation Toxicity Lower Limit Text}
+        GHSClfnInhltnToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnInhltnToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Upper Lmt Txt, description: ATE Acute Inhalation Toxicity Upper Limit Text}
+        GHSClfnInhltnToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (SAP)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnInhltnToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (ISO)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnInhltnToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstInhltnMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyAtmsphPhrs: {type: string, maxLength: 30, title: ATE Acute Inhalation Toxicity Atmosphere}
+        GHSClfnDermalToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnDermalToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Lower Lmt Txt, description: ATE Acute Dermal Toxicity Lower Limit Text}
+        GHSClfnDermalToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnDermalToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Upper Lmt Txt, description: ATE Acute Dermal Toxicity Upper Limit Text}
+        GHSClfnDermalToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (SAP)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnDermalToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (ISO)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnDermalToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstDermalMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnMFctrAcuteAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Acute Aquatic Toxicity), description: M-Factor Acute Aquatic Toxicity}
+        GHSClfnMFctrChrncAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Chronic Aquatic Toxicity), description: M-Factor Chronic Aquatic Toxicity}
+        GHSClfnMFctrAddlInfo1Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo2Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo3Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+      title: D_CmplRqRsltGHSConcnAcuteEstP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAcuteEstP-update:
+      type: object
+      properties:
+        GHSClfnOralToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnOralToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Lower Limit Text}
+        GHSClfnOralToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnOralToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Oral Toxicity Upper Limit Text}
+        GHSClfnOralToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (SAP)', description: 'ATE Acute Oral Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnOralToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Oral Tox.: Qty. Unit (ISO)', description: 'ATE Acute Oral Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnOralToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstOralMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnInhltnToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Lower Lmt Txt, description: ATE Acute Inhalation Toxicity Lower Limit Text}
+        GHSClfnInhltnToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnInhltnToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Inhalation Toxty Upper Lmt Txt, description: ATE Acute Inhalation Toxicity Upper Limit Text}
+        GHSClfnInhltnToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (SAP)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnInhltnToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Inhalation Tox.: Qty. (ISO)', description: 'ATE Acute Inhalation Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnInhltnToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstInhltnMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnInhltnToxtyAtmsphPhrs: {type: string, maxLength: 30, title: ATE Acute Inhalation Toxicity Atmosphere}
+        GHSClfnDermalToxtyLowrQtyOptr: {type: string, maxLength: 2, title: Operator of Lower Limit}
+        GHSClfnDermalToxtyLowrQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Lower Lmt Txt, description: ATE Acute Dermal Toxicity Lower Limit Text}
+        GHSClfnDermalToxtyUprQtyOptr: {type: string, maxLength: 2, title: Operator of Upper Limit}
+        GHSClfnDermalToxtyUprQtyTxt: {type: string, maxLength: 80, title: ATE Acute Dermal Toxicity Upper Lmt Txt, description: ATE Acute Dermal Toxicity Upper Limit Text}
+        GHSClfnDermalToxtyQtySAPUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (SAP)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (SAP Code)'}
+        GHSClfnDermalToxtyQtyISOUnit: {type: string, maxLength: 3, title: 'ATE Acute Dermal Tox.: Qty. Unit (ISO)', description: 'ATE Acute Dermal Toxicity: Quantity Unit (ISO Code)'}
+        GHSClfnDermalToxtyMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnSubstDermalMethPhrs: {type: string, maxLength: 30, title: Acute Toxicity Estimate Method}
+        GHSClfnMFctrAcuteAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Acute Aquatic Toxicity), description: M-Factor Acute Aquatic Toxicity}
+        GHSClfnMFctrChrncAqtcToxtyFctr: {type: integer, format: int32, title: M-Factor (Chronic Aquatic Toxicity), description: M-Factor Chronic Aquatic Toxicity}
+        GHSClfnMFctrAddlInfo1Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo2Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+        GHSClfnMFctrAddlInfo3Phrs: {type: string, maxLength: 30, title: Mfactor Additional Information, description: Mfactor Additional Regulatory Information}
+      title: D_CmplRqRsltGHSConcnAcuteEstP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnTgtOrgan1P:
+      type: object
+      properties:
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+      title: D_CmplRqRsltGHSClfnTgtOrgan1P
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnTgtOrgan1P-create:
+      type: object
+      properties:
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+      title: D_CmplRqRsltGHSClfnTgtOrgan1P (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnTgtOrgan1P-update:
+      type: object
+      properties:
+        GHSClfnTargetOrganPhrs: {type: string, maxLength: 30, title: Target Organ}
+      title: D_CmplRqRsltGHSClfnTgtOrgan1P (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlInfoP:
+      type: object
+      properties:
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Additional Regulatory Information}
+      title: D_CmplRqRsltGHSClfnAddlInfoP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlInfoP-create:
+      type: object
+      properties:
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Additional Regulatory Information}
+      title: D_CmplRqRsltGHSClfnAddlInfoP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlInfoP-update:
+      type: object
+      properties:
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Additional Regulatory Information}
+      title: D_CmplRqRsltGHSClfnAddlInfoP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnP:
+      type: object
+      properties:
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnClassfctnProcedPhrs: {type: string, maxLength: 30, title: Classification Procedure}
+        _CmplRqRsltGHSClfnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlInfoP'}
+        _CmplRqRsltGHSClfnAddlStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlStmntP'}
+        _CmplRqRsltGHSClfnTgtOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnTgtOrgan1P'}
+      title: D_CmplRqRsltGHSClfnP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnP-create:
+      type: object
+      properties:
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnClassfctnProcedPhrs: {type: string, maxLength: 30, title: Classification Procedure}
+        _CmplRqRsltGHSClfnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlInfoP-create'}
+        _CmplRqRsltGHSClfnAddlStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlStmntP-create'}
+        _CmplRqRsltGHSClfnTgtOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnTgtOrgan1P-create'}
+      title: D_CmplRqRsltGHSClfnP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnP-update:
+      type: object
+      properties:
+        GHSClfnHazardClassPhrs: {type: string, maxLength: 30, title: Hazard Class}
+        GHSClfnHazardCategoryPhrs: {type: string, maxLength: 30, title: Hazard Category}
+        GHSClfnRouteOfExposurePhrs: {type: string, maxLength: 30, title: Route of Exposure}
+        GHSClfnHazardStatement1Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnHazardStatement2Phrs: {type: string, maxLength: 30, title: Hazard Statement}
+        GHSClfnClassfctnProcedPhrs: {type: string, maxLength: 30, title: Classification Procedure}
+        _CmplRqRsltGHSClfnAddlInfo:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlInfoP-update'}
+        _CmplRqRsltGHSClfnAddlStmnt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnAddlStmntP-update'}
+        _CmplRqRsltGHSClfnTgtOrgan:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnTgtOrgan1P-update'}
+      title: D_CmplRqRsltGHSClfnP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAddlInfoP:
+      type: object
+      properties:
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Additional Regulatory Information}
+      title: D_CmplRqRsltGHSConcnAddlInfoP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAddlInfoP-create:
+      type: object
+      properties:
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Additional Regulatory Information}
+      title: D_CmplRqRsltGHSConcnAddlInfoP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSConcnAddlInfoP-update:
+      type: object
+      properties:
+        GHSClfnAddlInfoPhrs: {type: string, maxLength: 30, title: Additional Regulatory Information}
+      title: D_CmplRqRsltGHSConcnAddlInfoP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnRsnNoDataP:
+      type: object
+      properties:
+        GHSClfnRsnForNoDataPhrs: {type: string, maxLength: 30, title: Reason for No Data}
+      title: D_CmplRqRsltGHSClfnRsnNoDataP
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnRsnNoDataP-create:
+      type: object
+      properties:
+        GHSClfnRsnForNoDataPhrs: {type: string, maxLength: 30, title: Reason for No Data}
+      title: D_CmplRqRsltGHSClfnRsnNoDataP (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.D_CmplRqRsltGHSClfnRsnNoDataP-update:
+      type: object
+      properties:
+        GHSClfnRsnForNoDataPhrs: {type: string, maxLength: 30, title: Reason for No Data}
+      title: D_CmplRqRsltGHSClfnRsnNoDataP (for update)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_ghsclassfctnassessment.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {'OV4:API_GHSCLASSFCTNASSESSMENT': ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: ['OV4:API_GHSCLASSFCTNASSESSMENT']
+- BasicAuth: []

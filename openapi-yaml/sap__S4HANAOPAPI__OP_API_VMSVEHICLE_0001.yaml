@@ -1,0 +1,1696 @@
+openapi: 3.0.0
+info:
+  title: Vehicle Management System for Vehicle - Read
+  version: 1.0.0
+  description: "This service enables you to read vehicle details of an individual vehicle of vehicle management system. It can be accessed from outside SAP S/4HANA system. You can read the following:\r\n•\tVehicle details including vehicle identification number, status, batch number etc\r\n•\tVehicle configuration\r\n•\tVehicle history\r\n•\tSales order(s) associated with the vehicle\r\n•\tPurchase order(s) associated with the vehicle\r\n•\tVehicle incoming invoice\r\n•\tVehicle outgoing invoice"
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/b0/b82a20067a41e786126f475c2b55f3/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read vehicle details using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: VMS Vehicle, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_VMSVEHICLE
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Vehicle Details}
+- {name: Vehicle History}
+- {name: Vehicle Incoming Invoice}
+- {name: Vehicle Outgoing Invoice}
+- {name: Vehicle Purchase Order}
+- {name: Vehicle Sales Order}
+- {name: Vehicle to Equipment Mapping}
+paths:
+  /A_VMSVehicle:
+    get:
+      summary: Get entities from A_VMSVehicle
+      tags: [Vehicle Details]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, Material, Material desc, VMSDigitalVehicleHubModel, VMSDigitalVehicleHubModel desc, VMSVehicleInternalID, VMSVehicleInternalID desc, ReferenceVendor, ReferenceVendor desc, VMSVehicleBatch, VMSVehicleBatch desc, Equipment, Equipment desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, Plant, Plant desc, PlantName, PlantName desc, StorageLocation, StorageLocation desc, StorageLocationName, StorageLocationName desc, ValuationType, ValuationType desc, ConfigurationNumber, ConfigurationNumber desc, VMSVehiclePrimActionControl, VMSVehiclePrimActionControl desc, VMSVehiclePrimaryStatus, VMSVehiclePrimaryStatus desc, VMSVehiclePrimaryStatus_Text, VMSVehiclePrimaryStatus_Text desc, VMSVehiclePrimStatusDateTime, VMSVehiclePrimStatusDateTime desc, VMSVehicleSecdryActionControl, VMSVehicleSecdryActionControl desc, VMSVehicleSecondaryStatus, VMSVehicleSecondaryStatus desc, VMSVehicleSecondaryStatus_Text, VMSVehicleSecondaryStatus_Text desc, VMSVehicleSecdryStatusDateTime, VMSVehicleSecdryStatusDateTime desc, VMSVehicleConfdDelivDateTime, VMSVehicleConfdDelivDateTime desc, VMSVehicleProductionDateTime, VMSVehicleProductionDateTime desc, VMSVehiclePlndDelivDateTime, VMSVehiclePlndDelivDateTime desc, VMSVehicleIsArchived, VMSVehicleIsArchived desc, VehicleIdentificationNumber, VehicleIdentificationNumber desc, VMSVehicleExternalID, VMSVehicleExternalID desc, VMSVehicleAvailabilityStatus, VMSVehicleAvailabilityStatus desc, VMSVehicleAvailabilityStatus_Text, VMSVehicleAvailabilityStatus_Text desc, VMSVehicleIsVisible, VMSVehicleIsVisible desc, VMSVehicleLocation, VMSVehicleLocation desc, VMSVehicleLocation_Text, VMSVehicleLocation_Text desc, VMSVehicleCustomer, VMSVehicleCustomer desc, VMSVehicleEndCustomer, VMSVehicleEndCustomer desc, CreatedByUserName, CreatedByUserName desc, VMSVehicleUsageStatus, VMSVehicleUsageStatus desc, VMSVehicleUsageStatus_Text, VMSVehicleUsageStatus_Text desc, VMSVehicleSalesCampaign, VMSVehicleSalesCampaign desc, VMSVehicleSalesCampaign_Text, VMSVehicleSalesCampaign_Text desc, VMSVehicleMileageQuantity, VMSVehicleMileageQuantity desc, VMSVehicleMileageUsageUnit, VMSVehicleMileageUsageUnit desc, VMSVehicleRegistrationDate, VMSVehicleRegistrationDate desc, VMSVehicleSearchArea, VMSVehicleSearchArea desc, VMSVehicleSearchArea_Text, VMSVehicleSearchArea_Text desc, VMSVehicleOrderingParty, VMSVehicleOrderingParty desc, VMSVehGrossPrcAmtInVehPrcCrcy, VMSVehGrossPrcAmtInVehPrcCrcy desc, VMSVehiclePriceCrcy, VMSVehiclePriceCrcy desc, VMSVehicleSharingLevel, VMSVehicleSharingLevel desc, VMSVehicleSharingLevel_Text, VMSVehicleSharingLevel_Text desc, VMSVehicleIsUsed, VMSVehicleIsUsed desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, Material, VMSDigitalVehicleHubModel, VMSVehicleInternalID, ReferenceVendor, VMSVehicleBatch, Equipment, VMSVehicleActionDocType, Plant, PlantName, StorageLocation, StorageLocationName, ValuationType, ConfigurationNumber, VMSVehiclePrimActionControl, VMSVehiclePrimaryStatus, VMSVehiclePrimaryStatus_Text, VMSVehiclePrimStatusDateTime, VMSVehicleSecdryActionControl, VMSVehicleSecondaryStatus, VMSVehicleSecondaryStatus_Text, VMSVehicleSecdryStatusDateTime, VMSVehicleConfdDelivDateTime, VMSVehicleProductionDateTime, VMSVehiclePlndDelivDateTime, VMSVehicleIsArchived, VehicleIdentificationNumber, VMSVehicleExternalID, VMSVehicleAvailabilityStatus, VMSVehicleAvailabilityStatus_Text, VMSVehicleIsVisible, VMSVehicleLocation, VMSVehicleLocation_Text, VMSVehicleCustomer, VMSVehicleEndCustomer, CreatedByUserName, VMSVehicleUsageStatus, VMSVehicleUsageStatus_Text, VMSVehicleSalesCampaign, VMSVehicleSalesCampaign_Text, VMSVehicleMileageQuantity, VMSVehicleMileageUsageUnit, VMSVehicleRegistrationDate, VMSVehicleSearchArea, VMSVehicleSearchArea_Text, VMSVehicleOrderingParty, VMSVehGrossPrcAmtInVehPrcCrcy, VMSVehiclePriceCrcy, VMSVehicleSharingLevel, VMSVehicleSharingLevel_Text, VMSVehicleIsUsed, LogicalSystem, to_VMSVehicleHistory, to_VMSVehicleIncomingInvoice, to_VMSVehicleInvoice, to_VMSVehiclePurchaseOrder, to_VMSVehicleSalesOrder, to_VMSVehicleToEquipment]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_VMSVehicleHistory, to_VMSVehicleIncomingInvoice, to_VMSVehicleInvoice, to_VMSVehiclePurchaseOrder, to_VMSVehicleSalesOrder, to_VMSVehicleToEquipment]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicle(guid'{VMSVehicleUUID}'):
+    parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from A_VMSVehicle by key
+      tags: [Vehicle Details]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, Material, VMSDigitalVehicleHubModel, VMSVehicleInternalID, ReferenceVendor, VMSVehicleBatch, Equipment, VMSVehicleActionDocType, Plant, PlantName, StorageLocation, StorageLocationName, ValuationType, ConfigurationNumber, VMSVehiclePrimActionControl, VMSVehiclePrimaryStatus, VMSVehiclePrimaryStatus_Text, VMSVehiclePrimStatusDateTime, VMSVehicleSecdryActionControl, VMSVehicleSecondaryStatus, VMSVehicleSecondaryStatus_Text, VMSVehicleSecdryStatusDateTime, VMSVehicleConfdDelivDateTime, VMSVehicleProductionDateTime, VMSVehiclePlndDelivDateTime, VMSVehicleIsArchived, VehicleIdentificationNumber, VMSVehicleExternalID, VMSVehicleAvailabilityStatus, VMSVehicleAvailabilityStatus_Text, VMSVehicleIsVisible, VMSVehicleLocation, VMSVehicleLocation_Text, VMSVehicleCustomer, VMSVehicleEndCustomer, CreatedByUserName, VMSVehicleUsageStatus, VMSVehicleUsageStatus_Text, VMSVehicleSalesCampaign, VMSVehicleSalesCampaign_Text, VMSVehicleMileageQuantity, VMSVehicleMileageUsageUnit, VMSVehicleRegistrationDate, VMSVehicleSearchArea, VMSVehicleSearchArea_Text, VMSVehicleOrderingParty, VMSVehGrossPrcAmtInVehPrcCrcy, VMSVehiclePriceCrcy, VMSVehicleSharingLevel, VMSVehicleSharingLevel_Text, VMSVehicleIsUsed, LogicalSystem, to_VMSVehicleHistory, to_VMSVehicleIncomingInvoice, to_VMSVehicleInvoice, to_VMSVehiclePurchaseOrder, to_VMSVehicleSalesOrder, to_VMSVehicleToEquipment]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_VMSVehicleHistory, to_VMSVehicleIncomingInvoice, to_VMSVehicleInvoice, to_VMSVehiclePurchaseOrder, to_VMSVehicleSalesOrder, to_VMSVehicleToEquipment]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehicleType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicle(guid'{VMSVehicleUUID}')/to_VMSVehicleHistory:
+    parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_VMSVehicleHistory
+      tags: [Vehicle Details, Vehicle History]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, ConfigurationNumber, ConfigurationNumber desc, VMSVehicleInterLinkingAction, VMSVehicleInterLinkingAction desc, VMSVehicleInterLinkingAction_Text, VMSVehicleInterLinkingAction_Text desc, VMSVehicleAction, VMSVehicleAction desc, VMSVehicleAction_Text, VMSVehicleAction_Text desc, VMSVehiclePrimActionControl, VMSVehiclePrimActionControl desc, VMSVehicleOldPrimaryStatus, VMSVehicleOldPrimaryStatus desc, VMSVehicleOldPrimaryStatus_Text, VMSVehicleOldPrimaryStatus_Text desc, VMSVehicleNewPrimaryStatus, VMSVehicleNewPrimaryStatus desc, VMSVehicleNewPrimaryStatus_Text, VMSVehicleNewPrimaryStatus_Text desc, VMSVehicleSecdryActionControl, VMSVehicleSecdryActionControl desc, VMSVehicleOldSecondaryStatus, VMSVehicleOldSecondaryStatus desc, VMSVehicleOldSecondaryStatus_Text, VMSVehicleOldSecondaryStatus_Text desc, VMSVehicleNewSecondaryStatus, VMSVehicleNewSecondaryStatus desc, VMSVehicleNewSecondaryStatus_Text, VMSVehicleNewSecondaryStatus_Text desc, VMSVehicleLocation, VMSVehicleLocation desc, VMSVehicleLocation_Text, VMSVehicleLocation_Text desc, VMSVehicleCustomer, VMSVehicleCustomer desc, CreatedByUserName, CreatedByUserName desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, ConfigurationNumber, VMSVehicleInterLinkingAction, VMSVehicleInterLinkingAction_Text, VMSVehicleAction, VMSVehicleAction_Text, VMSVehiclePrimActionControl, VMSVehicleOldPrimaryStatus, VMSVehicleOldPrimaryStatus_Text, VMSVehicleNewPrimaryStatus, VMSVehicleNewPrimaryStatus_Text, VMSVehicleSecdryActionControl, VMSVehicleOldSecondaryStatus, VMSVehicleOldSecondaryStatus_Text, VMSVehicleNewSecondaryStatus, VMSVehicleNewSecondaryStatus_Text, VMSVehicleLocation, VMSVehicleLocation_Text, VMSVehicleCustomer, CreatedByUserName, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleHistoryType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleHistoryType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicle(guid'{VMSVehicleUUID}')/to_VMSVehicleIncomingInvoice:
+    parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_VMSVehicleIncomingInvoice
+      tags: [Vehicle Details, Vehicle Incoming Invoice]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, RefAccountingDocument, RefAccountingDocument desc, DocumentReferenceID, DocumentReferenceID desc, InputFiscalYear, InputFiscalYear desc, SupplierInvoiceItem, SupplierInvoiceItem desc, SuplrInvcExtCreatedByUser, SuplrInvcExtCreatedByUser desc, VehActionDocTypeIsReversed, VehActionDocTypeIsReversed desc, DocumentDate, DocumentDate desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, SupplierInvoiceIsCancelled, SupplierInvoiceIsCancelled desc, ReverseDocument, ReverseDocument desc, PostingDate, PostingDate desc, DocumentCurrency, DocumentCurrency desc, SupplierInvoiceItemAmount, SupplierInvoiceItemAmount desc, InvoicingParty, InvoicingParty desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, RefAccountingDocument, DocumentReferenceID, InputFiscalYear, SupplierInvoiceItem, SuplrInvcExtCreatedByUser, VehActionDocTypeIsReversed, DocumentDate, CompanyCode, CompanyCodeName, SupplierInvoiceIsCancelled, ReverseDocument, PostingDate, DocumentCurrency, SupplierInvoiceItemAmount, InvoicingParty, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleIncomingInvoiceType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicle(guid'{VMSVehicleUUID}')/to_VMSVehicleInvoice:
+    parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_VMSVehicleInvoice
+      tags: [Vehicle Details, Vehicle Outgoing Invoice]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, BillingDocument, BillingDocument desc, VMSVehicleActnDocTypeIsRvsd, VMSVehicleActnDocTypeIsRvsd desc, CreatedByUser, CreatedByUser desc, SalesOrganization, SalesOrganization desc, SalesOrganization_Text, SalesOrganization_Text desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, BillingDocumentDate, BillingDocumentDate desc, CreationDate, CreationDate desc, SoldToParty, SoldToParty desc, BillingDocumentIsCancelled, BillingDocumentIsCancelled desc, CancelledBillingDocument, CancelledBillingDocument desc, DocumentReferenceID, DocumentReferenceID desc, VMSBillingDocumentIsCancelled, VMSBillingDocumentIsCancelled desc, BillingDocumentItem, BillingDocumentItem desc, NetAmount, NetAmount desc, TransactionCurrency, TransactionCurrency desc, PlantName, PlantName desc, Plant, Plant desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, BillingDocument, VMSVehicleActnDocTypeIsRvsd, CreatedByUser, SalesOrganization, SalesOrganization_Text, CompanyCode, CompanyCodeName, BillingDocumentDate, CreationDate, SoldToParty, BillingDocumentIsCancelled, CancelledBillingDocument, DocumentReferenceID, VMSBillingDocumentIsCancelled, BillingDocumentItem, NetAmount, TransactionCurrency, PlantName, Plant, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleInvoiceType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleInvoiceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicle(guid'{VMSVehicleUUID}')/to_VMSVehiclePurchaseOrder:
+    parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_VMSVehiclePurchaseOrder
+      tags: [Vehicle Details, Vehicle Purchase Order]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, ConfigurationNumber, ConfigurationNumber desc, VMSVehicleGdsReceiptIsComplete, VMSVehicleGdsReceiptIsComplete desc, VMSVehicleInvcRcptIsComplete, VMSVehicleInvcRcptIsComplete desc, CreatedByUserName, CreatedByUserName desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, Supplier, Supplier desc, PurchasingOrganization, PurchasingOrganization desc, PurchasingOrganizationName, PurchasingOrganizationName desc, PurchasingGroup, PurchasingGroup desc, PurchasingGroupName, PurchasingGroupName desc, CostCenter, CostCenter desc, CostCenter_Text, CostCenter_Text desc, Plant, Plant desc, PlantName, PlantName desc, PurchaseOrderDate, PurchaseOrderDate desc, NetPriceAmount, NetPriceAmount desc, DocumentCurrency, DocumentCurrency desc, PurchasingProcessingStatus, PurchasingProcessingStatus desc, PurchasingProcessingStatusName, PurchasingProcessingStatusName desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, PurchaseOrder, PurchaseOrderItem, ConfigurationNumber, VMSVehicleGdsReceiptIsComplete, VMSVehicleInvcRcptIsComplete, CreatedByUserName, CompanyCode, CompanyCodeName, Supplier, PurchasingOrganization, PurchasingOrganizationName, PurchasingGroup, PurchasingGroupName, CostCenter, CostCenter_Text, Plant, PlantName, PurchaseOrderDate, NetPriceAmount, DocumentCurrency, PurchasingProcessingStatus, PurchasingProcessingStatusName, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehiclePurchaseOrderType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicle(guid'{VMSVehicleUUID}')/to_VMSVehicleSalesOrder:
+    parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_VMSVehicleSalesOrder
+      tags: [Vehicle Details, Vehicle Sales Order]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, SalesOrder, SalesOrder desc, SalesOrderItem, SalesOrderItem desc, CreatedByUserName, CreatedByUserName desc, PurchasingDocReferenceByCust, PurchasingDocReferenceByCust desc, SoldToParty, SoldToParty desc, CostCenter, CostCenter desc, CostCenter_Text, CostCenter_Text desc, SalesOrganization, SalesOrganization desc, SalesOrganization_Text, SalesOrganization_Text desc, SalesOrderDate, SalesOrderDate desc, OverallSDProcessStatus, OverallSDProcessStatus desc, OverallSDProcessStatus_Text, OverallSDProcessStatus_Text desc, DistributionChannel, DistributionChannel desc, DistributionChannel_Text, DistributionChannel_Text desc, Plant, Plant desc, PlantName, PlantName desc, OrganizationDivision, OrganizationDivision desc, OrganizationDivision_Text, OrganizationDivision_Text desc, NetAmount, NetAmount desc, SalesDocumentCurrency, SalesDocumentCurrency desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, SalesOrder, SalesOrderItem, CreatedByUserName, PurchasingDocReferenceByCust, SoldToParty, CostCenter, CostCenter_Text, SalesOrganization, SalesOrganization_Text, SalesOrderDate, OverallSDProcessStatus, OverallSDProcessStatus_Text, DistributionChannel, DistributionChannel_Text, Plant, PlantName, OrganizationDivision, OrganizationDivision_Text, NetAmount, SalesDocumentCurrency, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleSalesOrderType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleSalesOrderType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicle(guid'{VMSVehicleUUID}')/to_VMSVehicleToEquipment:
+    parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related to_VMSVehicleToEquipment
+      tags: [Vehicle Details, Vehicle to Equipment Mapping]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleEquipmentTemplate, VMSVehicleEquipmentTemplate desc, VMSVehicleAttributeGroup, VMSVehicleAttributeGroup desc, VMSVehicleAttribute, VMSVehicleAttribute desc, InstalledBaseComponent, InstalledBaseComponent desc, ClfnObjectID, ClfnObjectID desc, Characteristic, Characteristic desc, CharcFromNumericValue, CharcFromNumericValue desc, CharcValue, CharcValue desc, Currency, Currency desc, CharcDecimals, CharcDecimals desc, CharcDataType, CharcDataType desc, CharcLength, CharcLength desc, CharcValueUnit, CharcValueUnit desc, Class, Class desc, ClassType, ClassType desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleEquipmentTemplate, VMSVehicleAttributeGroup, VMSVehicleAttribute, InstalledBaseComponent, ClfnObjectID, Characteristic, CharcFromNumericValue, CharcValue, Currency, CharcDecimals, CharcDataType, CharcLength, CharcValueUnit, Class, ClassType, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleToEquipmentType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleToEquipmentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleIncomingInvoice:
+    get:
+      summary: Get entities from A_VMSVehicleIncomingInvoice
+      tags: [Vehicle Incoming Invoice]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, RefAccountingDocument, RefAccountingDocument desc, DocumentReferenceID, DocumentReferenceID desc, InputFiscalYear, InputFiscalYear desc, SupplierInvoiceItem, SupplierInvoiceItem desc, SuplrInvcExtCreatedByUser, SuplrInvcExtCreatedByUser desc, VehActionDocTypeIsReversed, VehActionDocTypeIsReversed desc, DocumentDate, DocumentDate desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, SupplierInvoiceIsCancelled, SupplierInvoiceIsCancelled desc, ReverseDocument, ReverseDocument desc, PostingDate, PostingDate desc, DocumentCurrency, DocumentCurrency desc, SupplierInvoiceItemAmount, SupplierInvoiceItemAmount desc, InvoicingParty, InvoicingParty desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, RefAccountingDocument, DocumentReferenceID, InputFiscalYear, SupplierInvoiceItem, SuplrInvcExtCreatedByUser, VehActionDocTypeIsReversed, DocumentDate, CompanyCode, CompanyCodeName, SupplierInvoiceIsCancelled, ReverseDocument, PostingDate, DocumentCurrency, SupplierInvoiceItemAmount, InvoicingParty, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleIncomingInvoiceType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /A_VMSVehicleIncomingInvoice(VMSVehicleUUID=guid'{VMSVehicleUUID}',VMSVehicleActionDateTime=datetimeoffset'{VMSVehicleActionDateTime}')
+  : parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: VMSVehicleActionDateTime
+      in: path
+      required: true
+      description: Long Time Stamp
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?$', example: '2017-04-13T23:59'}
+    get:
+      summary: Get entity from A_VMSVehicleIncomingInvoice by key
+      tags: [Vehicle Incoming Invoice]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, RefAccountingDocument, DocumentReferenceID, InputFiscalYear, SupplierInvoiceItem, SuplrInvcExtCreatedByUser, VehActionDocTypeIsReversed, DocumentDate, CompanyCode, CompanyCodeName, SupplierInvoiceIsCancelled, ReverseDocument, PostingDate, DocumentCurrency, SupplierInvoiceItemAmount, InvoicingParty, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehicleIncomingInvoiceType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleInvoice:
+    get:
+      summary: Get entities from A_VMSVehicleInvoice
+      tags: [Vehicle Outgoing Invoice]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, BillingDocument, BillingDocument desc, VMSVehicleActnDocTypeIsRvsd, VMSVehicleActnDocTypeIsRvsd desc, CreatedByUser, CreatedByUser desc, SalesOrganization, SalesOrganization desc, SalesOrganization_Text, SalesOrganization_Text desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, BillingDocumentDate, BillingDocumentDate desc, CreationDate, CreationDate desc, SoldToParty, SoldToParty desc, BillingDocumentIsCancelled, BillingDocumentIsCancelled desc, CancelledBillingDocument, CancelledBillingDocument desc, DocumentReferenceID, DocumentReferenceID desc, VMSBillingDocumentIsCancelled, VMSBillingDocumentIsCancelled desc, BillingDocumentItem, BillingDocumentItem desc, NetAmount, NetAmount desc, TransactionCurrency, TransactionCurrency desc, PlantName, PlantName desc, Plant, Plant desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, BillingDocument, VMSVehicleActnDocTypeIsRvsd, CreatedByUser, SalesOrganization, SalesOrganization_Text, CompanyCode, CompanyCodeName, BillingDocumentDate, CreationDate, SoldToParty, BillingDocumentIsCancelled, CancelledBillingDocument, DocumentReferenceID, VMSBillingDocumentIsCancelled, BillingDocumentItem, NetAmount, TransactionCurrency, PlantName, Plant, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleInvoiceType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleInvoiceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /A_VMSVehicleInvoice(VMSVehicleUUID=guid'{VMSVehicleUUID}',VMSVehicleActionDateTime=datetimeoffset'{VMSVehicleActionDateTime}')
+  : parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: VMSVehicleActionDateTime
+      in: path
+      required: true
+      description: Long Time Stamp
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?$', example: '2017-04-13T23:59'}
+    get:
+      summary: Get entity from A_VMSVehicleInvoice by key
+      tags: [Vehicle Outgoing Invoice]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, BillingDocument, VMSVehicleActnDocTypeIsRvsd, CreatedByUser, SalesOrganization, SalesOrganization_Text, CompanyCode, CompanyCodeName, BillingDocumentDate, CreationDate, SoldToParty, BillingDocumentIsCancelled, CancelledBillingDocument, DocumentReferenceID, VMSBillingDocumentIsCancelled, BillingDocumentItem, NetAmount, TransactionCurrency, PlantName, Plant, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehicleInvoiceType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleInvoiceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehiclePurchaseOrder:
+    get:
+      summary: Get entities from A_VMSVehiclePurchaseOrder
+      tags: [Vehicle Purchase Order]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, ConfigurationNumber, ConfigurationNumber desc, VMSVehicleGdsReceiptIsComplete, VMSVehicleGdsReceiptIsComplete desc, VMSVehicleInvcRcptIsComplete, VMSVehicleInvcRcptIsComplete desc, CreatedByUserName, CreatedByUserName desc, CompanyCode, CompanyCode desc, CompanyCodeName, CompanyCodeName desc, Supplier, Supplier desc, PurchasingOrganization, PurchasingOrganization desc, PurchasingOrganizationName, PurchasingOrganizationName desc, PurchasingGroup, PurchasingGroup desc, PurchasingGroupName, PurchasingGroupName desc, CostCenter, CostCenter desc, CostCenter_Text, CostCenter_Text desc, Plant, Plant desc, PlantName, PlantName desc, PurchaseOrderDate, PurchaseOrderDate desc, NetPriceAmount, NetPriceAmount desc, DocumentCurrency, DocumentCurrency desc, PurchasingProcessingStatus, PurchasingProcessingStatus desc, PurchasingProcessingStatusName, PurchasingProcessingStatusName desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, PurchaseOrder, PurchaseOrderItem, ConfigurationNumber, VMSVehicleGdsReceiptIsComplete, VMSVehicleInvcRcptIsComplete, CreatedByUserName, CompanyCode, CompanyCodeName, Supplier, PurchasingOrganization, PurchasingOrganizationName, PurchasingGroup, PurchasingGroupName, CostCenter, CostCenter_Text, Plant, PlantName, PurchaseOrderDate, NetPriceAmount, DocumentCurrency, PurchasingProcessingStatus, PurchasingProcessingStatusName, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehiclePurchaseOrderType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /A_VMSVehiclePurchaseOrder(VMSVehicleUUID=guid'{VMSVehicleUUID}',VMSVehicleActionDateTime=datetimeoffset'{VMSVehicleActionDateTime}')
+  : parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: VMSVehicleActionDateTime
+      in: path
+      required: true
+      description: Long Time Stamp
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?$', example: '2017-04-13T23:59'}
+    get:
+      summary: Get entity from A_VMSVehiclePurchaseOrder by key
+      tags: [Vehicle Purchase Order]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, PurchaseOrder, PurchaseOrderItem, ConfigurationNumber, VMSVehicleGdsReceiptIsComplete, VMSVehicleInvcRcptIsComplete, CreatedByUserName, CompanyCode, CompanyCodeName, Supplier, PurchasingOrganization, PurchasingOrganizationName, PurchasingGroup, PurchasingGroupName, CostCenter, CostCenter_Text, Plant, PlantName, PurchaseOrderDate, NetPriceAmount, DocumentCurrency, PurchasingProcessingStatus, PurchasingProcessingStatusName, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehiclePurchaseOrderType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleSalesOrder:
+    get:
+      summary: Get entities from A_VMSVehicleSalesOrder
+      tags: [Vehicle Sales Order]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleUUID desc, VMSVehicleActionDateTime, VMSVehicleActionDateTime desc, VMSVehicleActionDocType, VMSVehicleActionDocType desc, SalesOrder, SalesOrder desc, SalesOrderItem, SalesOrderItem desc, CreatedByUserName, CreatedByUserName desc, PurchasingDocReferenceByCust, PurchasingDocReferenceByCust desc, SoldToParty, SoldToParty desc, CostCenter, CostCenter desc, CostCenter_Text, CostCenter_Text desc, SalesOrganization, SalesOrganization desc, SalesOrganization_Text, SalesOrganization_Text desc, SalesOrderDate, SalesOrderDate desc, OverallSDProcessStatus, OverallSDProcessStatus desc, OverallSDProcessStatus_Text, OverallSDProcessStatus_Text desc, DistributionChannel, DistributionChannel desc, DistributionChannel_Text, DistributionChannel_Text desc, Plant, Plant desc, PlantName, PlantName desc, OrganizationDivision, OrganizationDivision desc, OrganizationDivision_Text, OrganizationDivision_Text desc, NetAmount, NetAmount desc, SalesDocumentCurrency, SalesDocumentCurrency desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, SalesOrder, SalesOrderItem, CreatedByUserName, PurchasingDocReferenceByCust, SoldToParty, CostCenter, CostCenter_Text, SalesOrganization, SalesOrganization_Text, SalesOrderDate, OverallSDProcessStatus, OverallSDProcessStatus_Text, DistributionChannel, DistributionChannel_Text, Plant, PlantName, OrganizationDivision, OrganizationDivision_Text, NetAmount, SalesDocumentCurrency, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleSalesOrderType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleSalesOrderType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /A_VMSVehicleSalesOrder(VMSVehicleUUID=guid'{VMSVehicleUUID}',VMSVehicleActionDateTime=datetimeoffset'{VMSVehicleActionDateTime}')
+  : parameters:
+    - name: VMSVehicleUUID
+      in: path
+      required: true
+      description: Vehicle GUID (Globally Unique IDentifier)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: VMSVehicleActionDateTime
+      in: path
+      required: true
+      description: Long Time Stamp
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?$', example: '2017-04-13T23:59'}
+    get:
+      summary: Get entity from A_VMSVehicleSalesOrder by key
+      tags: [Vehicle Sales Order]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUUID, VMSVehicleActionDateTime, VMSVehicleActionDocType, SalesOrder, SalesOrderItem, CreatedByUserName, PurchasingDocReferenceByCust, SoldToParty, CostCenter, CostCenter_Text, SalesOrganization, SalesOrganization_Text, SalesOrderDate, OverallSDProcessStatus, OverallSDProcessStatus_Text, DistributionChannel, DistributionChannel_Text, Plant, PlantName, OrganizationDivision, OrganizationDivision_Text, NetAmount, SalesDocumentCurrency, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehicleSalesOrderType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleSalesOrderType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleToEquipment:
+    get:
+      summary: Get entities from A_VMSVehicleToEquipment
+      tags: [Vehicle to Equipment Mapping]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleEquipmentTemplate, VMSVehicleEquipmentTemplate desc, VMSVehicleAttributeGroup, VMSVehicleAttributeGroup desc, VMSVehicleAttribute, VMSVehicleAttribute desc, InstalledBaseComponent, InstalledBaseComponent desc, ClfnObjectID, ClfnObjectID desc, Characteristic, Characteristic desc, CharcFromNumericValue, CharcFromNumericValue desc, CharcValue, CharcValue desc, Currency, Currency desc, CharcDecimals, CharcDecimals desc, CharcDataType, CharcDataType desc, CharcLength, CharcLength desc, CharcValueUnit, CharcValueUnit desc, Class, Class desc, ClassType, ClassType desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleEquipmentTemplate, VMSVehicleAttributeGroup, VMSVehicleAttribute, InstalledBaseComponent, ClfnObjectID, Characteristic, CharcFromNumericValue, CharcValue, Currency, CharcDecimals, CharcDataType, CharcLength, CharcValueUnit, Class, ClassType, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleToEquipmentType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleToEquipmentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /A_VMSVehicleToEquipment(VMSVehicleEquipmentTemplate='{VMSVehicleEquipmentTemplate}',VMSVehicleAttributeGroup='{VMSVehicleAttributeGroup}',VMSVehicleAttribute='{VMSVehicleAttribute}',InstalledBaseComponent='{InstalledBaseComponent}',ClfnObjectID='{ClfnObjectID}',Characteristic='{Characteristic}')
+  : parameters:
+    - name: VMSVehicleEquipmentTemplate
+      in: path
+      required: true
+      description: Target Template
+      schema: {type: string, maxLength: 40}
+    - name: VMSVehicleAttributeGroup
+      in: path
+      required: true
+      description: Target Attribute Group
+      schema: {type: string, maxLength: 40}
+    - name: VMSVehicleAttribute
+      in: path
+      required: true
+      description: Target Attribute
+      schema: {type: string, maxLength: 40}
+    - name: InstalledBaseComponent
+      in: path
+      required: true
+      description: 'IB: Component (instance)'
+      schema: {type: string, maxLength: 18}
+    - name: ClfnObjectID
+      in: path
+      required: true
+      description: 'key: ClfnObjectID'
+      schema: {type: string, maxLength: 40}
+    - name: Characteristic
+      in: path
+      required: true
+      description: Characteristic Name
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entity from A_VMSVehicleToEquipment by key
+      tags: [Vehicle to Equipment Mapping]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleEquipmentTemplate, VMSVehicleAttributeGroup, VMSVehicleAttribute, InstalledBaseComponent, ClfnObjectID, Characteristic, CharcFromNumericValue, CharcValue, Currency, CharcDecimals, CharcDataType, CharcLength, CharcValueUnit, Class, ClassType, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehicleToEquipmentType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleToEquipmentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET A_VMSVehicle HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_vmsvehicle.A_VMSVehicleType:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        Material: {type: string, nullable: true, maxLength: 40, title: Vehicle Model}
+        VMSDigitalVehicleHubModel: {type: string, nullable: true, maxLength: 60, title: DVH Model}
+        VMSVehicleInternalID: {type: string, nullable: true, maxLength: 10, title: Int. Veh. No., description: Internal Vehicle Number}
+        ReferenceVendor: {type: string, nullable: true, maxLength: 10, title: Vendor}
+        VMSVehicleBatch: {type: string, nullable: true, maxLength: 10, title: Batch, description: Batch Number}
+        Equipment: {type: string, nullable: true, maxLength: 18, title: Equipment, description: Equipment Number}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        StorageLocation: {type: string, nullable: true, maxLength: 4, title: Storage Location}
+        StorageLocationName: {type: string, nullable: true, maxLength: 16, title: Storage Loc. Name, description: Storage Location Name}
+        ValuationType: {type: string, nullable: true, maxLength: 10, title: Valuation Type}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehiclePrimActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehiclePrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehiclePrimaryStatus_Text: {type: string, nullable: true, maxLength: 40, title: Vehicle Status, description: Description of Vehicle Status}
+        VMSVehiclePrimStatusDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleSecdryActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Secondary Status}
+        VMSVehicleSecondaryStatus_Text: {type: string, nullable: true, maxLength: 40, title: Vehicle Status, description: Description of Vehicle Status}
+        VMSVehicleSecdryStatusDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleConfdDelivDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Confirmed Date, description: Time Stamp for Confirmed Delivery Date}
+        VMSVehicleProductionDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time of production, description: Time Stamp for Production Time}
+        VMSVehiclePlndDelivDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Plnd Delivery Time, description: Time Stamp for Planned Delivery Time}
+        VMSVehicleIsArchived: {type: boolean, nullable: true, title: Archiving}
+        VehicleIdentificationNumber: {type: string, nullable: true, maxLength: 35, title: VIN, description: Vehicle Identification Number (Vehicle Identification No.)}
+        VMSVehicleExternalID: {type: string, nullable: true, maxLength: 35, title: Ext.Veh.Number, description: External Vehicle Number}
+        VMSVehicleAvailabilityStatus: {type: string, nullable: true, maxLength: 2, title: Availability, description: Availability Status}
+        VMSVehicleAvailabilityStatus_Text: {type: string, nullable: true, maxLength: 40, title: Avail. Description, description: Description of Availability Status}
+        VMSVehicleIsVisible: {type: string, nullable: true, maxLength: 1, title: Visibility}
+        VMSVehicleLocation: {type: string, nullable: true, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehicleLocation_Text: {type: string, nullable: true, maxLength: 30, title: Descript.Vehicle Loc, description: Description of VMS Vehicle Location}
+        VMSVehicleCustomer: {type: string, nullable: true, maxLength: 10, title: Customer}
+        VMSVehicleEndCustomer: {type: string, nullable: true, maxLength: 10, title: End Customer, description: End Customer (Central Business Partner)}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        VMSVehicleUsageStatus: {type: string, nullable: true, maxLength: 2, title: Vehicle Usage}
+        VMSVehicleUsageStatus_Text: {type: string, nullable: true, maxLength: 40, title: Vehicle Usage Descr., description: Description of Vehicle Usage}
+        VMSVehicleSalesCampaign: {type: string, nullable: true, maxLength: 10, title: Sales Campaign}
+        VMSVehicleSalesCampaign_Text: {type: string, nullable: true, maxLength: 40, title: Sales Campaign, description: Description of Sales Campaign}
+        VMSVehicleMileageQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 7, x-sap-scale: 0, multipleOf: 1, minimum: -9999999, maximum: 9999999, example: '0', title: Counter reading, description: Counter Reading}
+        VMSVehicleMileageUsageUnit: {type: string, nullable: true, maxLength: 3, title: Counter unit, description: Fleet counter unit}
+        VMSVehicleRegistrationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Initial Registn.Date, description: Initial Registration Date}
+        VMSVehicleSearchArea: {type: string, nullable: true, maxLength: 10, title: Vehicle Search Area}
+        VMSVehicleSearchArea_Text: {type: string, nullable: true, maxLength: 30, title: Vehicle Search Area, description: Vehicle Search Area Description}
+        VMSVehicleOrderingParty: {type: string, nullable: true, maxLength: 10, title: Orig. Ord. Pty, description: Original Ordering Party of Vehicle}
+        VMSVehGrossPrcAmtInVehPrcCrcy: {type: string, nullable: true, format: decimal, x-sap-precision: 17, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Gross List Price, description: Gross List Price of Vehicle}
+        VMSVehiclePriceCrcy: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency of Vehicle Price}
+        VMSVehicleSharingLevel: {type: string, nullable: true, maxLength: 2, title: Sharing Levels, description: Sharing Levels for Vehicle Search}
+        VMSVehicleSharingLevel_Text: {type: string, nullable: true, maxLength: 60, title: Access Authorization, description: Access Authorization Description During Vehicle Search}
+        VMSVehicleIsUsed: {type: boolean, nullable: true, title: Used Vehicle Flag, description: Flag That Indicates That the Vehicle Is a Used Vehicle}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+        to_VMSVehicleHistory:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleHistoryType'}
+        to_VMSVehicleIncomingInvoice:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType'}
+        to_VMSVehicleInvoice:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleInvoiceType'}
+        to_VMSVehiclePurchaseOrder:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType'}
+        to_VMSVehicleSalesOrder:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleSalesOrderType'}
+        to_VMSVehicleToEquipment:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleToEquipmentType'}
+      title: Vehicle Details
+    cds_api_vmsvehicle.A_VMSVehicleType-create:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        Material: {type: string, nullable: true, maxLength: 40, title: Vehicle Model}
+        VMSDigitalVehicleHubModel: {type: string, nullable: true, maxLength: 60, title: DVH Model}
+        VMSVehicleInternalID: {type: string, nullable: true, maxLength: 10, title: Int. Veh. No., description: Internal Vehicle Number}
+        ReferenceVendor: {type: string, nullable: true, maxLength: 10, title: Vendor}
+        VMSVehicleBatch: {type: string, nullable: true, maxLength: 10, title: Batch, description: Batch Number}
+        Equipment: {type: string, nullable: true, maxLength: 18, title: Equipment, description: Equipment Number}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        StorageLocation: {type: string, nullable: true, maxLength: 4, title: Storage Location}
+        StorageLocationName: {type: string, nullable: true, maxLength: 16, title: Storage Loc. Name, description: Storage Location Name}
+        ValuationType: {type: string, nullable: true, maxLength: 10, title: Valuation Type}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehiclePrimActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehiclePrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehiclePrimStatusDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleSecdryActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Secondary Status}
+        VMSVehicleSecdryStatusDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleConfdDelivDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Confirmed Date, description: Time Stamp for Confirmed Delivery Date}
+        VMSVehicleProductionDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time of production, description: Time Stamp for Production Time}
+        VMSVehiclePlndDelivDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Plnd Delivery Time, description: Time Stamp for Planned Delivery Time}
+        VMSVehicleIsArchived: {type: boolean, nullable: true, title: Archiving}
+        VehicleIdentificationNumber: {type: string, nullable: true, maxLength: 35, title: VIN, description: Vehicle Identification Number (Vehicle Identification No.)}
+        VMSVehicleExternalID: {type: string, nullable: true, maxLength: 35, title: Ext.Veh.Number, description: External Vehicle Number}
+        VMSVehicleAvailabilityStatus: {type: string, nullable: true, maxLength: 2, title: Availability, description: Availability Status}
+        VMSVehicleIsVisible: {type: string, nullable: true, maxLength: 1, title: Visibility}
+        VMSVehicleLocation: {type: string, nullable: true, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehicleCustomer: {type: string, nullable: true, maxLength: 10, title: Customer}
+        VMSVehicleEndCustomer: {type: string, nullable: true, maxLength: 10, title: End Customer, description: End Customer (Central Business Partner)}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        VMSVehicleUsageStatus: {type: string, nullable: true, maxLength: 2, title: Vehicle Usage}
+        VMSVehicleSalesCampaign: {type: string, nullable: true, maxLength: 10, title: Sales Campaign}
+        VMSVehicleMileageQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 7, x-sap-scale: 0, multipleOf: 1, minimum: -9999999, maximum: 9999999, example: '0', title: Counter reading, description: Counter Reading}
+        VMSVehicleMileageUsageUnit: {type: string, nullable: true, maxLength: 3, title: Counter unit, description: Fleet counter unit}
+        VMSVehicleRegistrationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Initial Registn.Date, description: Initial Registration Date}
+        VMSVehicleSearchArea: {type: string, nullable: true, maxLength: 10, title: Vehicle Search Area}
+        VMSVehicleOrderingParty: {type: string, nullable: true, maxLength: 10, title: Orig. Ord. Pty, description: Original Ordering Party of Vehicle}
+        VMSVehGrossPrcAmtInVehPrcCrcy: {type: string, nullable: true, format: decimal, x-sap-precision: 17, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Gross List Price, description: Gross List Price of Vehicle}
+        VMSVehiclePriceCrcy: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency of Vehicle Price}
+        VMSVehicleSharingLevel: {type: string, nullable: true, maxLength: 2, title: Sharing Levels, description: Sharing Levels for Vehicle Search}
+        VMSVehicleIsUsed: {type: boolean, nullable: true, title: Used Vehicle Flag, description: Flag That Indicates That the Vehicle Is a Used Vehicle}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+        to_VMSVehicleHistory:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleHistoryType-create'}
+        to_VMSVehicleIncomingInvoice:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType-create'}
+        to_VMSVehicleInvoice:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleInvoiceType-create'}
+        to_VMSVehiclePurchaseOrder:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType-create'}
+        to_VMSVehicleSalesOrder:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleSalesOrderType-create'}
+        to_VMSVehicleToEquipment:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_vmsvehicle.A_VMSVehicleToEquipmentType-create'}
+      required: [VMSVehicleUUID]
+      title: Vehicle Details (for create)
+    cds_api_vmsvehicle.A_VMSVehicleType-update:
+      type: object
+      properties:
+        Material: {type: string, nullable: true, maxLength: 40, title: Vehicle Model}
+        VMSDigitalVehicleHubModel: {type: string, nullable: true, maxLength: 60, title: DVH Model}
+        VMSVehicleInternalID: {type: string, nullable: true, maxLength: 10, title: Int. Veh. No., description: Internal Vehicle Number}
+        ReferenceVendor: {type: string, nullable: true, maxLength: 10, title: Vendor}
+        VMSVehicleBatch: {type: string, nullable: true, maxLength: 10, title: Batch, description: Batch Number}
+        Equipment: {type: string, nullable: true, maxLength: 18, title: Equipment, description: Equipment Number}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        StorageLocation: {type: string, nullable: true, maxLength: 4, title: Storage Location}
+        StorageLocationName: {type: string, nullable: true, maxLength: 16, title: Storage Loc. Name, description: Storage Location Name}
+        ValuationType: {type: string, nullable: true, maxLength: 10, title: Valuation Type}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehiclePrimActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehiclePrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehiclePrimStatusDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleSecdryActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Secondary Status}
+        VMSVehicleSecdryStatusDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleConfdDelivDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Confirmed Date, description: Time Stamp for Confirmed Delivery Date}
+        VMSVehicleProductionDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time of production, description: Time Stamp for Production Time}
+        VMSVehiclePlndDelivDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Plnd Delivery Time, description: Time Stamp for Planned Delivery Time}
+        VMSVehicleIsArchived: {type: boolean, nullable: true, title: Archiving}
+        VehicleIdentificationNumber: {type: string, nullable: true, maxLength: 35, title: VIN, description: Vehicle Identification Number (Vehicle Identification No.)}
+        VMSVehicleExternalID: {type: string, nullable: true, maxLength: 35, title: Ext.Veh.Number, description: External Vehicle Number}
+        VMSVehicleAvailabilityStatus: {type: string, nullable: true, maxLength: 2, title: Availability, description: Availability Status}
+        VMSVehicleIsVisible: {type: string, nullable: true, maxLength: 1, title: Visibility}
+        VMSVehicleLocation: {type: string, nullable: true, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehicleCustomer: {type: string, nullable: true, maxLength: 10, title: Customer}
+        VMSVehicleEndCustomer: {type: string, nullable: true, maxLength: 10, title: End Customer, description: End Customer (Central Business Partner)}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        VMSVehicleUsageStatus: {type: string, nullable: true, maxLength: 2, title: Vehicle Usage}
+        VMSVehicleSalesCampaign: {type: string, nullable: true, maxLength: 10, title: Sales Campaign}
+        VMSVehicleMileageQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 7, x-sap-scale: 0, multipleOf: 1, minimum: -9999999, maximum: 9999999, example: '0', title: Counter reading, description: Counter Reading}
+        VMSVehicleMileageUsageUnit: {type: string, nullable: true, maxLength: 3, title: Counter unit, description: Fleet counter unit}
+        VMSVehicleRegistrationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Initial Registn.Date, description: Initial Registration Date}
+        VMSVehicleSearchArea: {type: string, nullable: true, maxLength: 10, title: Vehicle Search Area}
+        VMSVehicleOrderingParty: {type: string, nullable: true, maxLength: 10, title: Orig. Ord. Pty, description: Original Ordering Party of Vehicle}
+        VMSVehGrossPrcAmtInVehPrcCrcy: {type: string, nullable: true, format: decimal, x-sap-precision: 17, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Gross List Price, description: Gross List Price of Vehicle}
+        VMSVehiclePriceCrcy: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency of Vehicle Price}
+        VMSVehicleSharingLevel: {type: string, nullable: true, maxLength: 2, title: Sharing Levels, description: Sharing Levels for Vehicle Search}
+        VMSVehicleIsUsed: {type: boolean, nullable: true, title: Used Vehicle Flag, description: Flag That Indicates That the Vehicle Is a Used Vehicle}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Details (for update)
+    cds_api_vmsvehicle.A_VMSVehicleHistoryType:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehicleInterLinkingAction: {type: string, nullable: true, maxLength: 4, title: Interlink. Actn, description: Interlinking Action}
+        VMSVehicleInterLinkingAction_Text: {type: string, nullable: true, maxLength: 40, title: Action Description, description: Description of Action}
+        VMSVehicleAction: {type: string, nullable: true, maxLength: 4, title: Action}
+        VMSVehicleAction_Text: {type: string, nullable: true, maxLength: 40, title: Action Description, description: Description of Action}
+        VMSVehiclePrimActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleOldPrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleOldPrimaryStatus_Text: {type: string, nullable: true, maxLength: 40, title: Vehicle Status, description: Description of Vehicle Status}
+        VMSVehicleNewPrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleNewPrimaryStatus_Text: {type: string, nullable: true, maxLength: 40, title: Vehicle Status, description: Description of Vehicle Status}
+        VMSVehicleSecdryActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleOldSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleOldSecondaryStatus_Text: {type: string, nullable: true, maxLength: 40, title: Vehicle Status, description: Description of Vehicle Status}
+        VMSVehicleNewSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleNewSecondaryStatus_Text: {type: string, nullable: true, maxLength: 40, title: Vehicle Status, description: Description of Vehicle Status}
+        VMSVehicleLocation: {type: string, nullable: true, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehicleLocation_Text: {type: string, nullable: true, maxLength: 30, title: Descript.Vehicle Loc, description: Description of VMS Vehicle Location}
+        VMSVehicleCustomer: {type: string, nullable: true, maxLength: 10, title: Customer}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle History
+    cds_api_vmsvehicle.A_VMSVehicleHistoryType-create:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehicleInterLinkingAction: {type: string, nullable: true, maxLength: 4, title: Interlink. Actn, description: Interlinking Action}
+        VMSVehicleAction: {type: string, nullable: true, maxLength: 4, title: Action}
+        VMSVehiclePrimActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleOldPrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleNewPrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleSecdryActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleOldSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleNewSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleLocation: {type: string, nullable: true, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehicleCustomer: {type: string, nullable: true, maxLength: 10, title: Customer}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      required: [VMSVehicleUUID, VMSVehicleActionDateTime]
+      title: Vehicle History (for create)
+    cds_api_vmsvehicle.A_VMSVehicleHistoryType-update:
+      type: object
+      properties:
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehicleInterLinkingAction: {type: string, nullable: true, maxLength: 4, title: Interlink. Actn, description: Interlinking Action}
+        VMSVehicleAction: {type: string, nullable: true, maxLength: 4, title: Action}
+        VMSVehiclePrimActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleOldPrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleNewPrimaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleSecdryActionControl: {type: string, nullable: true, maxLength: 4, title: Action Control}
+        VMSVehicleOldSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleNewSecondaryStatus: {type: string, nullable: true, maxLength: 4, title: Primary Status}
+        VMSVehicleLocation: {type: string, nullable: true, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehicleCustomer: {type: string, nullable: true, maxLength: 10, title: Customer}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle History (for update)
+    cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        RefAccountingDocument: {type: string, nullable: true, maxLength: 10, title: Document Number, description: Document Number of an Accounting Document}
+        DocumentReferenceID: {type: string, nullable: true, maxLength: 16, title: Reference, description: Reference Document Number}
+        InputFiscalYear: {type: string, nullable: true, maxLength: 4, title: Fiscal Year}
+        SupplierInvoiceItem: {type: string, nullable: true, maxLength: 6, title: Invoice Item, description: Document Item in Invoice Document}
+        SuplrInvcExtCreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        VehActionDocTypeIsReversed: {type: boolean, nullable: true, title: Indicator, description: General Flag}
+        DocumentDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Invoice Date, description: Invoice Date in Document}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        SupplierInvoiceIsCancelled: {type: string, nullable: true, maxLength: 1}
+        ReverseDocument: {type: string, nullable: true, maxLength: 10, title: Reversed by, description: Reversal document number}
+        PostingDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Posting Date, description: Posting Date in the Document}
+        DocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        SupplierInvoiceItemAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Amount, description: Amount in Document Currency}
+        InvoicingParty: {type: string, nullable: true, maxLength: 10, title: Invoicing Party, description: Different Invoicing Party}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Incoming Invoice
+    cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType-create:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        RefAccountingDocument: {type: string, nullable: true, maxLength: 10, title: Document Number, description: Document Number of an Accounting Document}
+        DocumentReferenceID: {type: string, nullable: true, maxLength: 16, title: Reference, description: Reference Document Number}
+        InputFiscalYear: {type: string, nullable: true, maxLength: 4, title: Fiscal Year}
+        SupplierInvoiceItem: {type: string, nullable: true, maxLength: 6, title: Invoice Item, description: Document Item in Invoice Document}
+        SuplrInvcExtCreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        VehActionDocTypeIsReversed: {type: boolean, nullable: true, title: Indicator, description: General Flag}
+        DocumentDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Invoice Date, description: Invoice Date in Document}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        SupplierInvoiceIsCancelled: {type: string, nullable: true, maxLength: 1}
+        ReverseDocument: {type: string, nullable: true, maxLength: 10, title: Reversed by, description: Reversal document number}
+        PostingDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Posting Date, description: Posting Date in the Document}
+        DocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        SupplierInvoiceItemAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Amount, description: Amount in Document Currency}
+        InvoicingParty: {type: string, nullable: true, maxLength: 10, title: Invoicing Party, description: Different Invoicing Party}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      required: [VMSVehicleUUID, VMSVehicleActionDateTime]
+      title: Vehicle Incoming Invoice (for create)
+    cds_api_vmsvehicle.A_VMSVehicleIncomingInvoiceType-update:
+      type: object
+      properties:
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        RefAccountingDocument: {type: string, nullable: true, maxLength: 10, title: Document Number, description: Document Number of an Accounting Document}
+        DocumentReferenceID: {type: string, nullable: true, maxLength: 16, title: Reference, description: Reference Document Number}
+        InputFiscalYear: {type: string, nullable: true, maxLength: 4, title: Fiscal Year}
+        SupplierInvoiceItem: {type: string, nullable: true, maxLength: 6, title: Invoice Item, description: Document Item in Invoice Document}
+        SuplrInvcExtCreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        VehActionDocTypeIsReversed: {type: boolean, nullable: true, title: Indicator, description: General Flag}
+        DocumentDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Invoice Date, description: Invoice Date in Document}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        SupplierInvoiceIsCancelled: {type: string, nullable: true, maxLength: 1}
+        ReverseDocument: {type: string, nullable: true, maxLength: 10, title: Reversed by, description: Reversal document number}
+        PostingDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Posting Date, description: Posting Date in the Document}
+        DocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        SupplierInvoiceItemAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Amount, description: Amount in Document Currency}
+        InvoicingParty: {type: string, nullable: true, maxLength: 10, title: Invoicing Party, description: Different Invoicing Party}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Incoming Invoice (for update)
+    cds_api_vmsvehicle.A_VMSVehicleInvoiceType:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        BillingDocument: {type: string, nullable: true, maxLength: 10, title: Billing Document}
+        VMSVehicleActnDocTypeIsRvsd: {type: boolean, nullable: true, title: Indicator, description: General Flag}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        SalesOrganization_Text: {type: string, nullable: true, maxLength: 20, title: Sales Organization Description}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        BillingDocumentDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Billing Date}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On, description: Record Created On}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        BillingDocumentIsCancelled: {type: string, nullable: true, maxLength: 1}
+        CancelledBillingDocument: {type: string, nullable: true, maxLength: 10, title: Canceled Bill. Doc., description: Number of canceled billing document}
+        DocumentReferenceID: {type: string, nullable: true, maxLength: 16}
+        VMSBillingDocumentIsCancelled: {type: boolean, nullable: true, title: Canceled, description: Billing document is canceled}
+        BillingDocumentItem: {type: string, nullable: true, maxLength: 6, title: Item, description: Billing Item}
+        NetAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 15, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.99999999999999E11, maximum: 9.99999999999999E11, example: '0', title: Net Value, description: Net Value of Billing item in Document Currency}
+        TransactionCurrency: {type: string, nullable: true, maxLength: 5, title: Document Currency, description: SD Document Currency}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Outgoing Invoice
+    cds_api_vmsvehicle.A_VMSVehicleInvoiceType-create:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        BillingDocument: {type: string, nullable: true, maxLength: 10, title: Billing Document}
+        VMSVehicleActnDocTypeIsRvsd: {type: boolean, nullable: true, title: Indicator, description: General Flag}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        BillingDocumentDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Billing Date}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On, description: Record Created On}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        BillingDocumentIsCancelled: {type: string, nullable: true, maxLength: 1}
+        CancelledBillingDocument: {type: string, nullable: true, maxLength: 10, title: Canceled Bill. Doc., description: Number of canceled billing document}
+        DocumentReferenceID: {type: string, nullable: true, maxLength: 16}
+        VMSBillingDocumentIsCancelled: {type: boolean, nullable: true, title: Canceled, description: Billing document is canceled}
+        BillingDocumentItem: {type: string, nullable: true, maxLength: 6, title: Item, description: Billing Item}
+        NetAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 15, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.99999999999999E11, maximum: 9.99999999999999E11, example: '0', title: Net Value, description: Net Value of Billing item in Document Currency}
+        TransactionCurrency: {type: string, nullable: true, maxLength: 5, title: Document Currency, description: SD Document Currency}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      required: [VMSVehicleUUID, VMSVehicleActionDateTime]
+      title: Vehicle Outgoing Invoice (for create)
+    cds_api_vmsvehicle.A_VMSVehicleInvoiceType-update:
+      type: object
+      properties:
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        BillingDocument: {type: string, nullable: true, maxLength: 10, title: Billing Document}
+        VMSVehicleActnDocTypeIsRvsd: {type: boolean, nullable: true, title: Indicator, description: General Flag}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        BillingDocumentDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Billing Date}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On, description: Record Created On}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        BillingDocumentIsCancelled: {type: string, nullable: true, maxLength: 1}
+        CancelledBillingDocument: {type: string, nullable: true, maxLength: 10, title: Canceled Bill. Doc., description: Number of canceled billing document}
+        DocumentReferenceID: {type: string, nullable: true, maxLength: 16}
+        VMSBillingDocumentIsCancelled: {type: boolean, nullable: true, title: Canceled, description: Billing document is canceled}
+        BillingDocumentItem: {type: string, nullable: true, maxLength: 6, title: Item, description: Billing Item}
+        NetAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 15, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.99999999999999E11, maximum: 9.99999999999999E11, example: '0', title: Net Value, description: Net Value of Billing item in Document Currency}
+        TransactionCurrency: {type: string, nullable: true, maxLength: 5, title: Document Currency, description: SD Document Currency}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Outgoing Invoice (for update)
+    cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        PurchaseOrder: {type: string, nullable: true, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        PurchaseOrderItem: {type: string, nullable: true, maxLength: 5, title: Item, description: Item Number of Purchasing Document}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehicleGdsReceiptIsComplete: {type: boolean, nullable: true, title: GR for PO Complete, description: Goods Receipt for Purchase Order is Complete}
+        VMSVehicleInvcRcptIsComplete: {type: boolean, nullable: true, title: IR for PO Complete, description: Invoice Receipt for Purchase Order Complete}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        Supplier: {type: string, nullable: true, maxLength: 10, title: Supplier}
+        PurchasingOrganization: {type: string, nullable: true, maxLength: 4, title: Purch. Organization, description: Purchasing Organization}
+        PurchasingOrganizationName: {type: string, nullable: true, maxLength: 20, title: Purch. Org. Name, description: Purchasing Organization Name}
+        PurchasingGroup: {type: string, nullable: true, maxLength: 3, title: Purchasing Group}
+        PurchasingGroupName: {type: string, nullable: true, maxLength: 18, title: Purchasing Grp. Name, description: Purchasing Group Name}
+        CostCenter: {type: string, nullable: true, maxLength: 10, title: Cost Center}
+        CostCenter_Text: {type: string, nullable: true, maxLength: 20, title: Cost Center Name}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        PurchaseOrderDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Purchase Order Date}
+        NetPriceAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 11, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.9999999999E7, maximum: 9.9999999999E7, example: '0', title: Net Order Price, description: Net Price in Purchasing Document (in Document Currency)}
+        DocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        PurchasingProcessingStatus: {type: string, nullable: true, maxLength: 2, title: Proc. State, description: Purchasing Document Processing State}
+        PurchasingProcessingStatusName: {type: string, nullable: true, maxLength: 60, title: Purch. Processing Status Name}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Purchase Order
+    cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType-create:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        PurchaseOrder: {type: string, nullable: true, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        PurchaseOrderItem: {type: string, nullable: true, maxLength: 5, title: Item, description: Item Number of Purchasing Document}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehicleGdsReceiptIsComplete: {type: boolean, nullable: true, title: GR for PO Complete, description: Goods Receipt for Purchase Order is Complete}
+        VMSVehicleInvcRcptIsComplete: {type: boolean, nullable: true, title: IR for PO Complete, description: Invoice Receipt for Purchase Order Complete}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        Supplier: {type: string, nullable: true, maxLength: 10, title: Supplier}
+        PurchasingOrganization: {type: string, nullable: true, maxLength: 4, title: Purch. Organization, description: Purchasing Organization}
+        PurchasingOrganizationName: {type: string, nullable: true, maxLength: 20, title: Purch. Org. Name, description: Purchasing Organization Name}
+        PurchasingGroup: {type: string, nullable: true, maxLength: 3, title: Purchasing Group}
+        PurchasingGroupName: {type: string, nullable: true, maxLength: 18, title: Purchasing Grp. Name, description: Purchasing Group Name}
+        CostCenter: {type: string, nullable: true, maxLength: 10, title: Cost Center}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        PurchaseOrderDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Purchase Order Date}
+        NetPriceAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 11, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.9999999999E7, maximum: 9.9999999999E7, example: '0', title: Net Order Price, description: Net Price in Purchasing Document (in Document Currency)}
+        DocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        PurchasingProcessingStatus: {type: string, nullable: true, maxLength: 2, title: Proc. State, description: Purchasing Document Processing State}
+        PurchasingProcessingStatusName: {type: string, nullable: true, maxLength: 60, title: Purch. Processing Status Name}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      required: [VMSVehicleUUID, VMSVehicleActionDateTime]
+      title: Vehicle Purchase Order (for create)
+    cds_api_vmsvehicle.A_VMSVehiclePurchaseOrderType-update:
+      type: object
+      properties:
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        PurchaseOrder: {type: string, nullable: true, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        PurchaseOrderItem: {type: string, nullable: true, maxLength: 5, title: Item, description: Item Number of Purchasing Document}
+        ConfigurationNumber: {type: string, nullable: true, maxLength: 18, title: Internal Object No., description: Internal Object Number}
+        VMSVehicleGdsReceiptIsComplete: {type: boolean, nullable: true, title: GR for PO Complete, description: Goods Receipt for Purchase Order is Complete}
+        VMSVehicleInvcRcptIsComplete: {type: boolean, nullable: true, title: IR for PO Complete, description: Invoice Receipt for Purchase Order Complete}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        CompanyCodeName: {type: string, nullable: true, maxLength: 25, title: Company Name, description: Name of Company Code or Company}
+        Supplier: {type: string, nullable: true, maxLength: 10, title: Supplier}
+        PurchasingOrganization: {type: string, nullable: true, maxLength: 4, title: Purch. Organization, description: Purchasing Organization}
+        PurchasingOrganizationName: {type: string, nullable: true, maxLength: 20, title: Purch. Org. Name, description: Purchasing Organization Name}
+        PurchasingGroup: {type: string, nullable: true, maxLength: 3, title: Purchasing Group}
+        PurchasingGroupName: {type: string, nullable: true, maxLength: 18, title: Purchasing Grp. Name, description: Purchasing Group Name}
+        CostCenter: {type: string, nullable: true, maxLength: 10, title: Cost Center}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        PurchaseOrderDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Purchase Order Date}
+        NetPriceAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 11, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.9999999999E7, maximum: 9.9999999999E7, example: '0', title: Net Order Price, description: Net Price in Purchasing Document (in Document Currency)}
+        DocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        PurchasingProcessingStatus: {type: string, nullable: true, maxLength: 2, title: Proc. State, description: Purchasing Document Processing State}
+        PurchasingProcessingStatusName: {type: string, nullable: true, maxLength: 60, title: Purch. Processing Status Name}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Purchase Order (for update)
+    cds_api_vmsvehicle.A_VMSVehicleSalesOrderType:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        SalesOrder: {type: string, nullable: true, maxLength: 10, title: Sales Document}
+        SalesOrderItem: {type: string, nullable: true, maxLength: 6, title: Sales Document Item}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        PurchasingDocReferenceByCust: {type: string, nullable: true, maxLength: 20, title: Customer Reference}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        CostCenter: {type: string, nullable: true, maxLength: 10, title: Cost Center}
+        CostCenter_Text: {type: string, nullable: true, maxLength: 20, title: Cost Center Name}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        SalesOrganization_Text: {type: string, nullable: true, maxLength: 20, title: Sales Organization Description}
+        SalesOrderDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Document Date, description: Document Date (Date Received/Sent)}
+        OverallSDProcessStatus: {type: string, nullable: true, maxLength: 1, title: Overall Status, description: Overall Processing Status (Header/All Items)}
+        OverallSDProcessStatus_Text: {type: string, nullable: true, maxLength: 20, title: Description, description: Status Description}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        DistributionChannel_Text: {type: string, nullable: true, maxLength: 20, title: Distribution Channel Description}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant, description: Plant (Own or External)}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        OrganizationDivision: {type: string, nullable: true, maxLength: 2, title: Division}
+        OrganizationDivision_Text: {type: string, nullable: true, maxLength: 20, title: Division Description}
+        NetAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 15, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.99999999999999E11, maximum: 9.99999999999999E11, example: '0', title: Net Value, description: Net Value of the Document Item in Document Currency}
+        SalesDocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Document Currency, description: SD Document Currency}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Sales Order
+    cds_api_vmsvehicle.A_VMSVehicleSalesOrderType-create:
+      type: object
+      properties:
+        VMSVehicleUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Vehicle GUID, description: Vehicle GUID (Globally Unique IDentifier)}
+        VMSVehicleActionDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp, description: Long Time Stamp}
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        SalesOrder: {type: string, nullable: true, maxLength: 10, title: Sales Document}
+        SalesOrderItem: {type: string, nullable: true, maxLength: 6, title: Sales Document Item}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        PurchasingDocReferenceByCust: {type: string, nullable: true, maxLength: 20, title: Customer Reference}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        CostCenter: {type: string, nullable: true, maxLength: 10, title: Cost Center}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        SalesOrderDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Document Date, description: Document Date (Date Received/Sent)}
+        OverallSDProcessStatus: {type: string, nullable: true, maxLength: 1, title: Overall Status, description: Overall Processing Status (Header/All Items)}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant, description: Plant (Own or External)}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        OrganizationDivision: {type: string, nullable: true, maxLength: 2, title: Division}
+        NetAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 15, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.99999999999999E11, maximum: 9.99999999999999E11, example: '0', title: Net Value, description: Net Value of the Document Item in Document Currency}
+        SalesDocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Document Currency, description: SD Document Currency}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      required: [VMSVehicleUUID, VMSVehicleActionDateTime]
+      title: Vehicle Sales Order (for create)
+    cds_api_vmsvehicle.A_VMSVehicleSalesOrderType-update:
+      type: object
+      properties:
+        VMSVehicleActionDocType: {type: string, nullable: true, maxLength: 4, title: Action Document Type, description: Type of Document for Action}
+        SalesOrder: {type: string, nullable: true, maxLength: 10, title: Sales Document}
+        SalesOrderItem: {type: string, nullable: true, maxLength: 6, title: Sales Document Item}
+        CreatedByUserName: {type: string, nullable: true, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        PurchasingDocReferenceByCust: {type: string, nullable: true, maxLength: 20, title: Customer Reference}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        CostCenter: {type: string, nullable: true, maxLength: 10, title: Cost Center}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        SalesOrderDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Document Date, description: Document Date (Date Received/Sent)}
+        OverallSDProcessStatus: {type: string, nullable: true, maxLength: 1, title: Overall Status, description: Overall Processing Status (Header/All Items)}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant, description: Plant (Own or External)}
+        PlantName: {type: string, nullable: true, maxLength: 30, title: Plant Name}
+        OrganizationDivision: {type: string, nullable: true, maxLength: 2, title: Division}
+        NetAmount: {type: string, nullable: true, format: decimal, x-sap-precision: 15, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.99999999999999E11, maximum: 9.99999999999999E11, example: '0', title: Net Value, description: Net Value of the Document Item in Document Currency}
+        SalesDocumentCurrency: {type: string, nullable: true, maxLength: 5, title: Document Currency, description: SD Document Currency}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Sales Order (for update)
+    cds_api_vmsvehicle.A_VMSVehicleToEquipmentType:
+      type: object
+      properties:
+        VMSVehicleEquipmentTemplate: {type: string, maxLength: 40, title: Target Template}
+        VMSVehicleAttributeGroup: {type: string, maxLength: 40, title: Target Attribute Grp, description: Target Attribute Group}
+        VMSVehicleAttribute: {type: string, maxLength: 40, title: Target Attribute}
+        InstalledBaseComponent: {type: string, maxLength: 18, title: IBase component, description: 'IB: Component (instance)'}
+        ClfnObjectID: {type: string, maxLength: 40}
+        Characteristic: {type: string, maxLength: 30, title: Characteristic Name}
+        CharcFromNumericValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          nullable: true
+          format: double
+          example: 3.14
+          title: Value from
+          description: Internal floating point from
+        CharcValue: {type: string, nullable: true, maxLength: 70, title: Characteristic Value}
+        Currency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        CharcDecimals: {type: integer, nullable: true, format: int16, title: Decimal Places, description: Number of Decimal Places}
+        CharcDataType: {type: string, nullable: true, maxLength: 4, title: Format, description: Data type of characteristic}
+        CharcLength: {type: integer, nullable: true, format: int16, title: Number of Characters}
+        CharcValueUnit: {type: string, nullable: true, maxLength: 3, title: Internal UoM, description: Unit of Measurement}
+        Class: {type: string, nullable: true, maxLength: 18, title: Class, description: Class number}
+        ClassType: {type: string, nullable: true, maxLength: 3, title: Class Type}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle to Equipment Mapping
+    cds_api_vmsvehicle.A_VMSVehicleToEquipmentType-create:
+      type: object
+      properties:
+        VMSVehicleEquipmentTemplate: {type: string, maxLength: 40, title: Target Template}
+        VMSVehicleAttributeGroup: {type: string, maxLength: 40, title: Target Attribute Grp, description: Target Attribute Group}
+        VMSVehicleAttribute: {type: string, maxLength: 40, title: Target Attribute}
+        InstalledBaseComponent: {type: string, maxLength: 18, title: IBase component, description: 'IB: Component (instance)'}
+        ClfnObjectID: {type: string, maxLength: 40}
+        Characteristic: {type: string, maxLength: 30, title: Characteristic Name}
+        CharcFromNumericValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          nullable: true
+          format: double
+          example: 3.14
+          title: Value from
+          description: Internal floating point from
+        CharcValue: {type: string, nullable: true, maxLength: 70, title: Characteristic Value}
+        Currency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        CharcDecimals: {type: integer, nullable: true, format: int16, title: Decimal Places, description: Number of Decimal Places}
+        CharcDataType: {type: string, nullable: true, maxLength: 4, title: Format, description: Data type of characteristic}
+        CharcLength: {type: integer, nullable: true, format: int16, title: Number of Characters}
+        CharcValueUnit: {type: string, nullable: true, maxLength: 3, title: Internal UoM, description: Unit of Measurement}
+        Class: {type: string, nullable: true, maxLength: 18, title: Class, description: Class number}
+        ClassType: {type: string, nullable: true, maxLength: 3, title: Class Type}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      required: [VMSVehicleEquipmentTemplate, VMSVehicleAttributeGroup, VMSVehicleAttribute, InstalledBaseComponent, ClfnObjectID, Characteristic]
+      title: Vehicle to Equipment Mapping (for create)
+    cds_api_vmsvehicle.A_VMSVehicleToEquipmentType-update:
+      type: object
+      properties:
+        CharcFromNumericValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          nullable: true
+          format: double
+          example: 3.14
+          title: Value from
+          description: Internal floating point from
+        CharcValue: {type: string, nullable: true, maxLength: 70, title: Characteristic Value}
+        Currency: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        CharcDecimals: {type: integer, nullable: true, format: int16, title: Decimal Places, description: Number of Decimal Places}
+        CharcDataType: {type: string, nullable: true, maxLength: 4, title: Format, description: Data type of characteristic}
+        CharcLength: {type: integer, nullable: true, format: int16, title: Number of Characters}
+        CharcValueUnit: {type: string, nullable: true, maxLength: 3, title: Internal UoM, description: Unit of Measurement}
+        Class: {type: string, nullable: true, maxLength: 18, title: Class, description: Class number}
+        ClassType: {type: string, nullable: true, maxLength: 3, title: Class Type}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle to Equipment Mapping (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

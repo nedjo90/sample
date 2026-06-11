@@ -1,0 +1,253 @@
+openapi: 3.0.0
+info: {title: Read Access Log Integration, version: 1.0.0, description: You can use the Read Access Log data to integrate them into your Security Information and Event Management solution (SIEM) to detect security-relevant event situations.}
+x-sap-api-type: ODATAV4
+x-sap-shortText: This service enables you to retrieve the raw Read Access Logging data
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Read Access Log Integration (SAP_COM_0915), format: plain}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: SRAL_API_RAW_LOG_04, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/sral_api_raw_log_04/srvd_a2x/sap/sral_api_raw_log/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/sral_api_raw_log_04/srvd_a2x/sap/sral_api_raw_log/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: RAL Raw logs via oData API}
+paths:
+  /ReadAccessLogRAW:
+    get:
+      summary: Get entities from ReadAccessLogRAW
+      tags: [RAL Raw logs via oData API]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LogID, LogID desc, LogTimestamp, LogTimestamp desc, UserID, UserID desc, UserEmail, UserEmail desc, UserAlias, UserAlias desc, UserDescription, UserDescription desc, ChannelID, ChannelID desc, Direction, Direction desc, Purpose, Purpose desc, LogDomainName, LogDomainName desc, FieldType, FieldType desc, FieldValue, FieldValue desc, EPPID, EPPID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LogID, LogTimestamp, UserID, UserEmail, UserAlias, UserDescription, ChannelID, Direction, Purpose, LogDomainName, FieldType, FieldName, FieldValue, EPPID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReadAccessLogRAWType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.sral_api_raw_log.v0001.ReadAccessLogRAWType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReadAccessLogRAW/{LogID}:
+    parameters:
+    - name: LogID
+      in: path
+      required: true
+      description: 'Read Access Logging: Log ID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReadAccessLogRAW by key
+      tags: [RAL Raw logs via oData API]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LogID, LogTimestamp, UserID, UserEmail, UserAlias, UserDescription, ChannelID, Direction, Purpose, LogDomainName, FieldType, FieldName, FieldValue, EPPID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.sral_api_raw_log.v0001.ReadAccessLogRAWType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ReadAccessLogRAW HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.sral_api_raw_log.v0001.ReadAccessLogRAWType:
+      type: object
+      properties:
+        LogID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Log ID, description: 'Read Access Logging: Log ID'}
+        LogTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created At, description: 'Read Access Logging: Created at timestamp'}
+        UserID: {type: string, maxLength: 12, title: User Name}
+        UserEmail: {type: string, maxLength: 241, title: Email Address}
+        UserAlias: {type: string, maxLength: 40, title: Alias, description: Internet user alias}
+        UserDescription: {type: string, maxLength: 80, title: Description, description: User Description}
+        ChannelID: {type: string, maxLength: 120, title: Description, description: 'RAL: Description'}
+        Direction: {type: string, maxLength: 25, title: Field, description: User field for cluster PC (national)}
+        Purpose: {type: string, maxLength: 30, title: Logging Purpose, description: 'RAL: Log Purpose Name'}
+        LogDomainName: {type: string, maxLength: 255, title: Character 255, description: SRAL Character 255}
+        FieldType: {type: string, maxLength: 25, title: Field, description: User field for cluster PC (national)}
+        FieldName: {type: string, title: Log Field, description: 'Read Access Logging: Data Field Name'}
+        FieldValue: {type: string, maxLength: 255, title: Character 255, description: SRAL Character 255}
+        EPPID: {type: string, maxLength: 6, title: Field Name, description: 'Read Access Logging: Access Environment Field Name'}
+      title: RAL Raw logs via oData API
+    com.sap.gateway.srvd_a2x.sral_api_raw_log.v0001.ReadAccessLogRAWType-create:
+      type: object
+      properties:
+        LogID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Log ID, description: 'Read Access Logging: Log ID'}
+        LogTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created At, description: 'Read Access Logging: Created at timestamp'}
+        UserID: {type: string, maxLength: 12, title: User Name}
+        UserEmail: {type: string, maxLength: 241, title: Email Address}
+        UserAlias: {type: string, maxLength: 40, title: Alias, description: Internet user alias}
+        UserDescription: {type: string, maxLength: 80, title: Description, description: User Description}
+        ChannelID: {type: string, maxLength: 120, title: Description, description: 'RAL: Description'}
+        Direction: {type: string, maxLength: 25, title: Field, description: User field for cluster PC (national)}
+        Purpose: {type: string, maxLength: 30, title: Logging Purpose, description: 'RAL: Log Purpose Name'}
+        LogDomainName: {type: string, maxLength: 255, title: Character 255, description: SRAL Character 255}
+        FieldType: {type: string, maxLength: 25, title: Field, description: User field for cluster PC (national)}
+        FieldName: {type: string, title: Log Field, description: 'Read Access Logging: Data Field Name'}
+        FieldValue: {type: string, maxLength: 255, title: Character 255, description: SRAL Character 255}
+        EPPID: {type: string, maxLength: 6, title: Field Name, description: 'Read Access Logging: Access Environment Field Name'}
+      required: [LogID]
+      title: RAL Raw logs via oData API (for create)
+    com.sap.gateway.srvd_a2x.sral_api_raw_log.v0001.ReadAccessLogRAWType-update:
+      type: object
+      properties:
+        LogTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created At, description: 'Read Access Logging: Created at timestamp'}
+        UserID: {type: string, maxLength: 12, title: User Name}
+        UserEmail: {type: string, maxLength: 241, title: Email Address}
+        UserAlias: {type: string, maxLength: 40, title: Alias, description: Internet user alias}
+        UserDescription: {type: string, maxLength: 80, title: Description, description: User Description}
+        ChannelID: {type: string, maxLength: 120, title: Description, description: 'RAL: Description'}
+        Direction: {type: string, maxLength: 25, title: Field, description: User field for cluster PC (national)}
+        Purpose: {type: string, maxLength: 30, title: Logging Purpose, description: 'RAL: Log Purpose Name'}
+        LogDomainName: {type: string, maxLength: 255, title: Character 255, description: SRAL Character 255}
+        FieldType: {type: string, maxLength: 25, title: Field, description: User field for cluster PC (national)}
+        FieldName: {type: string, title: Log Field, description: 'Read Access Logging: Data Field Name'}
+        FieldValue: {type: string, maxLength: 255, title: Character 255, description: SRAL Character 255}
+        EPPID: {type: string, maxLength: 6, title: Field Name, description: 'Read Access Logging: Access Environment Field Name'}
+      title: RAL Raw logs via oData API (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

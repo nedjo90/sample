@@ -1,0 +1,450 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "version": "1.0.0",
+        "title": "Verification of payee",
+        "description": "This is a Simple REST based API that can be used for the verification of payees (VoP). \n The key features included in this API are as follows: \n - Enable interoperability among scheme participants for verifying payment account numbers and the corresponding account holder names of payment counterparties prior to initiating an account-based payment within SEPA. \n - Enable participants to receive a verification request and forward it to the intended counterparty participant in compliance with the VoP scheme requirements."
+    },
+    "externalDocs": {
+        "description": "SAP S/4HANA Banking for payment centralization",
+        "url": "https://help.sap.com/docs/SAP_S4HANA_BANKING_FOR_PAYMENT_CENTRALIZATION/d38a93482a2b492694c2acaac3372566/42080800101f4bbda2291dfa6da8f1e0.html"
+    },
+    "servers": [
+        {
+            "url": "https://ldcifib.wdf.sap.corp:44300/vop/v1/payee-verifications",
+            "variables": {
+                "host": {
+                    "default": "ldcifib.wdf.sap.corp:44300",
+                    "description": "Your host where Verification of payee service has been deployed"
+                },
+                "environment": {
+                    "default": "sap",
+                    "description": "Your host where Verification of payee service has been deployed."
+                },
+                "domain": {
+                    "default": "/vop/v1/payee-verifications"
+                }
+            }
+        }
+    ],
+    "security": [
+        {
+            "basicAuthentication": []
+        }
+    ],
+    "x-sap-shortText": "SAP S/4HANA Banking for Payment Centralization",
+    "x-sap-stateInfo": {
+        "state": "Active"
+    },
+    "paths": {
+        "/vop/v1/payee-verifications": {
+            "post": {
+                "tags": [
+                    "payee-verifications"
+                ],
+                "summary": "Verification of payee request",
+                "description": "Verification of payee(VoP) request.",
+                "parameters": [
+                    {
+                        "name": "X-Request-ID",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Requesting PSP’s reference number of the VOP request",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Request-Timestamp",
+                        "in": "header",
+                        "required": true,
+                        "description": "Time Stamp of the VOP request.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "VOP request for a Natural/Legal Person (Name + IBAN)",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "$ref": "#/components/schemas/VOPNameIBAN"
+                                    },
+                                    {
+                                        "$ref": "#/components/schemas/VOPIdIBAN"
+                                    }
+                                ]
+                            },
+                            "examples": {
+                                "Example of a VOP request for a Natural/Legal Person (Name + IBAN)": {
+                                    "description": "Example of a VOP request for a Natural/Legal Person (Name + IBAN)",
+                                    "value": {
+                                        "Document": {
+                                            "party": {
+                                                "name": "Dupont Jean"
+                                            },
+                                            "partyAccount": {
+                                                "iban": "BE12345678901234"
+                                            },
+                                            "partyAgent": {
+                                                "financialInstitutionId": {
+                                                    "bicfi": "ABCDBEBBXXX"
+                                                }
+                                            },
+                                            "requestingAgent": {
+                                                "financialInstitutionId": {
+                                                    "bicfi": "ABCDBEB0XXX"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "Example of a VOP request for a Legal Person (Id + IBAN)": {
+                                    "description": "Example of a VOP request for a Legal Person (Id + IBAN)",
+                                    "value": {
+                                        "Document": {
+                                            "party": {
+                                                "identification": {
+                                                    "organisationId": {
+                                                        "others": [
+                                                            {
+                                                                "identification": "ABC1234",
+                                                                "schemeNameCode": "XXXX"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "partyAccount": {
+                                                    "iban": "BE12345678901234"
+                                                },
+                                                "partyAgent": {
+                                                    "financialInstitutionId": {
+                                                        "bicfi": "ABCDBEBBXXX"
+                                                    }
+                                                },
+                                                "requestingAgent": {
+                                                    "financialInstitutionId": {
+                                                        "bicfi": "ABCDBEB0XXX"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "The request has succeeded.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "$ref": "#/components/schemas/ResponseNameIBAN"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/ResponseIdIBAN"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. Validation error occurred.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VOPError"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized operation. The Requesting’s PSP is not correctly authorized to perform the request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VOPError"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error. The server encountered an unexpected condition which prevented it from fulfilling the request.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/VOPError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "VOPNameIBAN": {
+                "type": "object",
+                "properties": {
+                    "party": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "name"
+                        ]
+                    },
+                    "partyAccount": {
+                        "type": "object",
+                        "properties": {
+                            "iban": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "iban"
+                        ]
+                    },
+                    "partyAgent": {
+                        "type": "object",
+                        "properties": {
+                            "financialInstitutionId": {
+                                "type": "object",
+                                "properties": {
+                                    "bicfi": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "bicfi"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "financialInstitutionId"
+                        ]
+                    },
+                    "requestingAgent": {
+                        "type": "object",
+                        "properties": {
+                            "financialInstitutionId": {
+                                "type": "object",
+                                "properties": {
+                                    "bicfi": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "bicfi"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "financialInstitutionId"
+                        ]
+                    }
+                },
+                "required": [
+                    "party",
+                    "partyAccount",
+                    "partyAgent",
+                    "requestingAgent"
+                ]
+            },
+            "ResponseNameIBAN": {
+                "type": "object",
+                "properties": {
+                    "partyNameMatch": {
+                        "type": "string"
+                    },
+                    "matchedName": {
+                        "type": "string"
+                    }
+                }
+            },
+            "VOPIdIBAN": {
+                "type": "object",
+                "properties": {
+                    "party": {
+                        "type": "object",
+                        "properties": {
+                            "identification": {
+                                "type": "object",
+                                "properties": {
+                                    "organisationId": {
+                                        "type": "object",
+                                        "properties": {
+                                            "others": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "identification": {
+                                                            "type": "string"
+                                                        },
+                                                        "schemeNameCode": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "identification",
+                                                        "schemeNameCode"
+                                                    ]
+                                                }
+                                            }
+                                        },
+                                        "required": [
+                                            "others"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "organisationId"
+                                ]
+                            },
+                            "partyAccount": {
+                                "type": "object",
+                                "properties": {
+                                    "iban": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "iban"
+                                ]
+                            },
+                            "partyAgent": {
+                                "type": "object",
+                                "properties": {
+                                    "financialInstitutionId": {
+                                        "type": "object",
+                                        "properties": {
+                                            "bicfi": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "bicfi"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "financialInstitutionId"
+                                ]
+                            },
+                            "requestingAgent": {
+                                "type": "object",
+                                "properties": {
+                                    "financialInstitutionId": {
+                                        "type": "object",
+                                        "properties": {
+                                            "bicfi": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "bicfi"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "financialInstitutionId"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "identification",
+                            "partyAccount",
+                            "partyAgent",
+                            "requestingAgent"
+                        ]
+                    }
+                },
+                "required": [
+                    "party"
+                ]
+            },
+            "ResponseIdIBAN": {
+                "type": "object",
+                "properties": {
+                    "partyIdMatch": {
+                        "type": "string"
+                    }
+                }
+            },
+            "VOPError": {
+                "type": "object",
+                "properties": {
+                    "Document": {
+                        "type": "object",
+                        "properties": {
+                            "VrfctnErr": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string"
+                                    },
+                                    "code": {
+                                        "type": "string",
+                                        "enum": [
+                                            "FORMAT_ERROR",
+                                            "CLIENT_INVALID",
+                                            "CLIENT_INCONSISTENT",
+                                            "TIMESTAMP_INVALID"
+                                        ]
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "status": {
+                                        "type": "integer",
+                                        "enum": [
+                                            400,
+                                            401,
+                                            500
+                                        ]
+                                    },
+                                    "detail": {
+                                        "type": "string"
+                                    },
+                                    "instance": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "type",
+                                    "code"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "VrfctnErr"
+                        ]
+                    }
+                },
+                "required": [
+                    "Document"
+                ]
+            }
+        },
+        "securitySchemes": {
+            "basicAuthentication": {
+                "type": "http",
+                "scheme": "basic"
+            }
+        }
+    }
+}

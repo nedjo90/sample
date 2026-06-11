@@ -1,0 +1,1269 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Import of Business Partners, Relationships, and Marketing Attribute Assignments",
+    "version": "1.0.0",
+    "description": "It is used in marketing-driven and sales-driven processes to replicate data from SAP ERP, SAP S/4HANA Cloud or SAP S/4HANA On Premise to SAP Marketing Cloud interaction contacts.\r\n\r\n#"
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "You use this generic interface to import business partners from various source systems (such as SAP ERP, SAP S/4HANA Cloud, SAP S/4HANA On Premise)",
+  "x-sap-software-min-version": "2408",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Marketing - Presales/Sales Integration (SAP_COM_0017)",
+          "format": "plain"
+        },
+        {
+          "text": "SAP Order Management Integration (SAP_COM_0060)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Scope Items",
+      "values": [
+        {
+          "text": "[SAP Marketing Cloud Integration with SAP Cloud for Customer (1J9)](https://me.sap.com/processnavigator/SolP/1J9 \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[SAP CRM Integration with SAP Marketing Cloud (1NP)](https://me.sap.com/processnavigator/SolP/1NP \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[Marketing-Driven Sales Enablement (1SY)](https://me.sap.com/processnavigator/SolP/1SY \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[Marketing Lead Management (JC0)](https://me.sap.com/processnavigator/SolP/JC0 \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[SAP ERP Integration with SAP Marketing Cloud (1KW)](https://me.sap.com/processnavigator/SolP/1KW \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[SAP S/4HANA Cloud Integration with SAP Marketing Cloud - retired (1UG)](https://me.sap.com/processnavigator/SolP/1UG \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[SAP S/4HANA Integration with SAP Marketing Cloud (23L)](https://me.sap.com/processnavigator/SolP/23L \" Link To BP \")",
+          "format": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Marketing Contact",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/CUAN_BUSINESS_PARTNER_IMPORT_SRV",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "manual",
+    "description": "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Marketing Attributes for Contacts (MKT_ATTRIBUTES_PERSON)\r\n* Marketing: Corporate Account (MKT_COMPANY)\r\n* Marketing: Contact and Corporate Account (MKT_INTERACTION_CONTACT)\r\n* Marketing: Contact (MKT_PERSON)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+  },
+  "tags": [
+    {
+      "name": "InteractionContacts"
+    },
+    {
+      "name": "MarketingAttributes"
+    },
+    {
+      "name": "MarketingAreas"
+    }
+  ],
+  "paths": {
+    "/InteractionContacts(Id='{Id}',IdOrigin='{IdOrigin}')/MarketingAttributes": {
+      "parameters": [
+        {
+          "name": "Id",
+          "in": "path",
+          "required": true,
+          "description": "ID of Interaction Contact",
+          "schema": {
+            "type": "string",
+            "maxLength": 255
+          }
+        },
+        {
+          "name": "IdOrigin",
+          "in": "path",
+          "required": true,
+          "description": "Origin of Interaction Contact",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related MarketingAttributes",
+        "tags": [
+          "InteractionContacts",
+          "MarketingAttributes"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CategoryId",
+                  "Value"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of MarketingAttribute",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingAttribute"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/InteractionContacts(Id='{Id}',IdOrigin='{IdOrigin}')/MarketingAreas": {
+      "parameters": [
+        {
+          "name": "Id",
+          "in": "path",
+          "required": true,
+          "description": "ID of Interaction Contact",
+          "schema": {
+            "type": "string",
+            "maxLength": 255
+          }
+        },
+        {
+          "name": "IdOrigin",
+          "in": "path",
+          "required": true,
+          "description": "Origin of Interaction Contact",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related MarketingAreas",
+        "tags": [
+          "InteractionContacts",
+          "MarketingAreas"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Id",
+                  "IdOrigin",
+                  "MarketingAreaId"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of MarketingArea",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingArea"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/DeleteMarketingAttributes": {
+      "post": {
+        "summary": "Invoke action DeleteMarketingAttributes",
+        "tags": [
+          "InteractionContacts"
+        ],
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "query",
+            "required": true,
+            "description": "Value needs to be enclosed in single quotes",
+            "schema": {
+              "type": "string",
+              "maxLength": 257,
+              "pattern": "^'[^']*(''[^']*)*'$"
+            }
+          },
+          {
+            "name": "IdOrigin",
+            "in": "query",
+            "required": true,
+            "description": "Value needs to be enclosed in single quotes",
+            "schema": {
+              "type": "string",
+              "maxLength": 22,
+              "pattern": "^'[^']*(''[^']*)*'$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "InteractionContact",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/CUAN_BUSINESS_PARTNER_IMPORT_SRV.InteractionContact"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET InteractionContacts HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.InteractionContact": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "ID of Interaction Contact"
+          },
+          "IsEndOfPurposeBlocked": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "End of Purpose Reached"
+          },
+          "IdOrigin": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Origin of Interaction Contact"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 80,
+            "title": "Full Name"
+          },
+          "FirstName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "First Name"
+          },
+          "LastName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Last Name"
+          },
+          "TitleCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Title Code"
+          },
+          "CountryCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Country/Region Code"
+          },
+          "RegionCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region Code"
+          },
+          "City": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "City"
+          },
+          "PostalCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Postal Code"
+          },
+          "Street": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 60,
+            "title": "Street"
+          },
+          "HouseNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "House Number"
+          },
+          "LanguageCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Language Code"
+          },
+          "GenderCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Gender Code"
+          },
+          "MaritalStatusCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Marital Status Code"
+          },
+          "IndustryCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Industry Code"
+          },
+          "DepartmentCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Department Code"
+          },
+          "FunctionCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Function Code"
+          },
+          "EmailAddress": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 241,
+            "title": "E-Mail Address"
+          },
+          "PhoneNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Phone Number"
+          },
+          "MobilePhoneNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Mobile Phone Number"
+          },
+          "FaxNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Fax Number"
+          },
+          "DateOfBirth": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Date of Birth"
+          },
+          "IsContact": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Contact"
+          },
+          "IsMainContact": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Main Contact"
+          },
+          "IsConsumer": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Consumer"
+          },
+          "Obsolete": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Obsolete"
+          },
+          "WebUri": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000,
+            "title": "Web Site"
+          },
+          "Latitude": {
+            "type": "string",
+            "nullable": true,
+            "format": "decimal",
+            "x-sap-precision": 20,
+            "x-sap-scale": 10,
+            "multipleOf": 1.0e-10,
+            "example": "0",
+            "title": "Latitude"
+          },
+          "Longitude": {
+            "type": "string",
+            "nullable": true,
+            "format": "decimal",
+            "x-sap-precision": 20,
+            "x-sap-scale": 10,
+            "multipleOf": 1.0e-10,
+            "example": "0",
+            "title": "Longitude"
+          },
+          "IcType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Interaction Contact Type"
+          },
+          "CompanyId": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "title": "ID of Company"
+          },
+          "CompanyIdOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Origin of Company"
+          },
+          "MatchId": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "title": "ID of Matched Entity"
+          },
+          "MatchIdOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Origin of Matched Entity"
+          },
+          "MarketingAttributes": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingAttribute"
+                }
+              }
+            }
+          },
+          "MarketingAreas": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingArea"
+                }
+              }
+            }
+          }
+        },
+        "title": "InteractionContact"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.InteractionContact-create": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "ID of Interaction Contact"
+          },
+          "IsEndOfPurposeBlocked": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "End of Purpose Reached"
+          },
+          "IdOrigin": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Origin of Interaction Contact"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 80,
+            "title": "Full Name"
+          },
+          "FirstName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "First Name"
+          },
+          "LastName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Last Name"
+          },
+          "TitleCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Title Code"
+          },
+          "CountryCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Country/Region Code"
+          },
+          "RegionCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region Code"
+          },
+          "City": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "City"
+          },
+          "PostalCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Postal Code"
+          },
+          "Street": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 60,
+            "title": "Street"
+          },
+          "HouseNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "House Number"
+          },
+          "LanguageCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Language Code"
+          },
+          "GenderCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Gender Code"
+          },
+          "MaritalStatusCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Marital Status Code"
+          },
+          "IndustryCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Industry Code"
+          },
+          "DepartmentCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Department Code"
+          },
+          "FunctionCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Function Code"
+          },
+          "EmailAddress": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 241,
+            "title": "E-Mail Address"
+          },
+          "PhoneNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Phone Number"
+          },
+          "MobilePhoneNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Mobile Phone Number"
+          },
+          "FaxNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Fax Number"
+          },
+          "DateOfBirth": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Date of Birth"
+          },
+          "IsContact": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Contact"
+          },
+          "IsMainContact": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Main Contact"
+          },
+          "IsConsumer": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Consumer"
+          },
+          "Obsolete": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Obsolete"
+          },
+          "WebUri": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000,
+            "title": "Web Site"
+          },
+          "Latitude": {
+            "type": "string",
+            "nullable": true,
+            "format": "decimal",
+            "x-sap-precision": 20,
+            "x-sap-scale": 10,
+            "multipleOf": 1.0e-10,
+            "example": "0",
+            "title": "Latitude"
+          },
+          "Longitude": {
+            "type": "string",
+            "nullable": true,
+            "format": "decimal",
+            "x-sap-precision": 20,
+            "x-sap-scale": 10,
+            "multipleOf": 1.0e-10,
+            "example": "0",
+            "title": "Longitude"
+          },
+          "IcType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Interaction Contact Type"
+          },
+          "CompanyId": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "title": "ID of Company"
+          },
+          "CompanyIdOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Origin of Company"
+          },
+          "MatchId": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "title": "ID of Matched Entity"
+          },
+          "MatchIdOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Origin of Matched Entity"
+          },
+          "MarketingAttributes": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingAttribute-create"
+                }
+              }
+            }
+          },
+          "MarketingAreas": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingArea-create"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "Id",
+          "IdOrigin"
+        ],
+        "title": "InteractionContact (for create)"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.InteractionContact-update": {
+        "type": "object",
+        "properties": {
+          "IsEndOfPurposeBlocked": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "End of Purpose Reached"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 80,
+            "title": "Full Name"
+          },
+          "FirstName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "First Name"
+          },
+          "LastName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Last Name"
+          },
+          "TitleCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Title Code"
+          },
+          "CountryCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Country/Region Code"
+          },
+          "RegionCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region Code"
+          },
+          "City": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "City"
+          },
+          "PostalCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Postal Code"
+          },
+          "Street": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 60,
+            "title": "Street"
+          },
+          "HouseNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "House Number"
+          },
+          "LanguageCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Language Code"
+          },
+          "GenderCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Gender Code"
+          },
+          "MaritalStatusCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Marital Status Code"
+          },
+          "IndustryCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Industry Code"
+          },
+          "DepartmentCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Department Code"
+          },
+          "FunctionCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Function Code"
+          },
+          "EmailAddress": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 241,
+            "title": "E-Mail Address"
+          },
+          "PhoneNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Phone Number"
+          },
+          "MobilePhoneNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Mobile Phone Number"
+          },
+          "FaxNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Fax Number"
+          },
+          "DateOfBirth": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Date of Birth"
+          },
+          "IsContact": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Contact"
+          },
+          "IsMainContact": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Main Contact"
+          },
+          "IsConsumer": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Is Consumer"
+          },
+          "Obsolete": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Obsolete"
+          },
+          "WebUri": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000,
+            "title": "Web Site"
+          },
+          "Latitude": {
+            "type": "string",
+            "nullable": true,
+            "format": "decimal",
+            "x-sap-precision": 20,
+            "x-sap-scale": 10,
+            "multipleOf": 1.0e-10,
+            "example": "0",
+            "title": "Latitude"
+          },
+          "Longitude": {
+            "type": "string",
+            "nullable": true,
+            "format": "decimal",
+            "x-sap-precision": 20,
+            "x-sap-scale": 10,
+            "multipleOf": 1.0e-10,
+            "example": "0",
+            "title": "Longitude"
+          },
+          "IcType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Interaction Contact Type"
+          },
+          "CompanyId": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "title": "ID of Company"
+          },
+          "CompanyIdOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Origin of Company"
+          },
+          "MatchId": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "title": "ID of Matched Entity"
+          },
+          "MatchIdOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Origin of Matched Entity"
+          }
+        },
+        "title": "InteractionContact (for update)"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingAttribute": {
+        "type": "object",
+        "properties": {
+          "CategoryId": {
+            "type": "string",
+            "maxLength": 75,
+            "title": "Mkt. Category"
+          },
+          "Value": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Mkt. Value"
+          }
+        },
+        "title": "MarketingAttribute"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingAttribute-create": {
+        "type": "object",
+        "properties": {
+          "CategoryId": {
+            "type": "string",
+            "maxLength": 75,
+            "title": "Mkt. Category"
+          },
+          "Value": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Mkt. Value"
+          }
+        },
+        "required": [
+          "CategoryId",
+          "Value"
+        ],
+        "title": "MarketingAttribute (for create)"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingAttribute-update": {
+        "type": "object",
+        "title": "MarketingAttribute (for update)"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingArea": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "ID of Interaction Contact"
+          },
+          "IdOrigin": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Origin of Interaction Contact"
+          },
+          "MarketingAreaId": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Marketing Area ID"
+          }
+        },
+        "title": "MarketingArea"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingArea-create": {
+        "type": "object",
+        "title": "MarketingArea (for create)"
+      },
+      "CUAN_BUSINESS_PARTNER_IMPORT_SRV.MarketingArea-update": {
+        "type": "object",
+        "title": "MarketingArea (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "BasicAuth": []
+    }
+  ]
+}

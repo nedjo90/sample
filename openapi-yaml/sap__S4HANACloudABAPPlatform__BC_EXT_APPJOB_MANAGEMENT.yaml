@@ -1,0 +1,3438 @@
+openapi: 3.0.0
+info: {title: External Scheduler Integration, version: 2.0.0, description: 'This service enables you to schedule application jobs for a specified business user, to read the status and other data of an application job, and to cancel an application job.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Integrate external applications into the SAP S/4HANA Cloud ‘Application Jobs’ app using this inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: External Scheduler - Application Job Scheduling Integration (Deprecated) (SAP_COM_0064), format: plain}
+  - {text: External Scheduler - Application Job Administration Integration (SAP_COM_0326), format: plain}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/BC_EXT_APPJOB_MANAGEMENT;v=0002
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/BC_EXT_APPJOB_MANAGEMENT;v=0002'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Job Info}
+- {name: Job List}
+- {name: Job Template}
+- {name: Job Status}
+- {name: Function Return Code}
+- {name: JobParamValuesStructSet}
+- {name: JobTemplateParameterSet}
+- {name: JobLogMessageSet}
+- {name: JobTemplateParamValueDataSet}
+- {name: ApplicationLogMeassageSet}
+- {name: JobTemplateParamGroupSet}
+- {name: Job Status Info}
+- {name: JobStepSet}
+- {name: JobStepLogInfoSet}
+- {name: ApplicationLogHeaderSet}
+- {name: JobTemplateParamSectionSet}
+- {name: JobTemplateSequenceSet}
+- {name: JobLogSet}
+- {name: JobHeaderSet}
+- {name: JobScheduleCheckCollection}
+- {name: Job Template Values}
+- {name: JobParamValuesSet}
+paths:
+  /JobTemplateSet:
+    get:
+      summary: Get entities from JobTemplateSet
+      tags: [Job Template]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobReportName, JobReportName desc, JobTemplateName, JobTemplateName desc, JobTemplateVersion, JobTemplateVersion desc, JobUserName, JobUserName desc, JobCatalogEntryName, JobCatalogEntryName desc, SupportsTestMode, SupportsTestMode desc, JobTemplateText, JobTemplateText desc, CreationDateTime, CreationDateTime desc, CreationUserName, CreationUserName desc, LastChangeDateTime, LastChangeDateTime desc, LastChangeUserName, LastChangeUserName desc, JobPeriodicGranularity, JobPeriodicGranularity desc, JobPeriodicValue, JobPeriodicValue desc, JobTemplateLayerC, JobTemplateLayerC desc, JobTemplateHiddenInd, JobTemplateHiddenInd desc, JobCatalogEntryTypeC, JobCatalogEntryTypeC desc, JobTemplateStepCount, JobTemplateStepCount desc, JobTemplateSequence, JobTemplateSequence desc, JobTemplateValues, JobTemplateValues desc, Text, Text desc, TextEn, TextEn desc, JobCatalogEntryText, JobCatalogEntryText desc, CreationFormattedName, CreationFormattedName desc, LastChangeFormattedName, LastChangeFormattedName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobReportName, JobTemplateName, JobTemplateVersion, JobUserName, JobCatalogEntryName, SupportsTestMode, JobTemplateText, CreationDateTime, CreationUserName, LastChangeDateTime, LastChangeUserName, JobPeriodicGranularity, JobPeriodicValue, JobTemplateLayerC, JobTemplateHiddenInd, JobCatalogEntryTypeC, JobTemplateStepCount, JobTemplateSequence, JobTemplateValues, Text, TextEn, JobCatalogEntryText, CreationFormattedName, LastChangeFormattedName, JobTemplateParamSectionSet, JobTemplateParamGroupSet, JobTemplateParameterSet, JobTemplateSequenceSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamSectionSet, JobTemplateParamGroupSet, JobTemplateParameterSet, JobTemplateSequenceSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplate
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplate'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}'):
+    parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    get:
+      summary: Get entity from JobTemplateSet by key
+      tags: [Job Template]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobReportName, JobTemplateName, JobTemplateVersion, JobUserName, JobCatalogEntryName, SupportsTestMode, JobTemplateText, CreationDateTime, CreationUserName, LastChangeDateTime, LastChangeUserName, JobPeriodicGranularity, JobPeriodicValue, JobTemplateLayerC, JobTemplateHiddenInd, JobCatalogEntryTypeC, JobTemplateStepCount, JobTemplateSequence, JobTemplateValues, Text, TextEn, JobCatalogEntryText, CreationFormattedName, LastChangeFormattedName, JobTemplateParamSectionSet, JobTemplateParamGroupSet, JobTemplateParameterSet, JobTemplateSequenceSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamSectionSet, JobTemplateParamGroupSet, JobTemplateParameterSet, JobTemplateSequenceSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobTemplate
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplate'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}')/JobTemplateParamSectionSet:
+    parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    get:
+      summary: Get entities from related JobTemplateParamSectionSet
+      tags: [Job Template, JobTemplateParamSectionSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JobSequenceName, JobParameterSectionName, JobParameterSectionPosition, JobParameterSectionText, BasicJobCatalogEntryName, JobTemplateParamGroupSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamGroupSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParamSection
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}')/JobTemplateParamGroupSet:
+    parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    get:
+      summary: Get entities from related JobTemplateParamGroupSet
+      tags: [Job Template, JobTemplateParamGroupSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobSequenceName, JobTemplateName, JobTemplateVersion, JobTemplateParamGroupName, JobTemplateParamGroupText, JobParameterSectionName, BasicJobCatalogEntryName, BasicJobTemplateGroupName, JobTemplateParameterSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParamGroup
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}')/JobTemplateParameterSet:
+    parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    get:
+      summary: Get entities from related JobTemplateParameterSet
+      tags: [Job Template, JobTemplateParameterSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BasicJobCatalogEntryName, JobTempParamHasVhInd, JobTemplateName, JobTempParamReadOnlyInd, JobTemplateParamGroupName, JobSequenceName, JobTemplateVersion, JobTemplateParameterName, JobTempParamHiddenInd, JobTempParamMandatoryInd, JobTemplateParameterValueDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterValueDataSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParameter
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}')/JobTemplateSequenceSet:
+    parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    get:
+      summary: Get entities from related JobTemplateSequenceSet
+      tags: [Job Template, JobTemplateSequenceSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JceText, JobSequenceName, JobSequencePosition, JobSequenceText, BasicJobCatalogEntryName, JobTemplateParamSectionSet, JobTemplateParameterSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamSectionSet, JobTemplateParameterSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateSequence
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateParameterSet:
+    get:
+      summary: Get entities from JobTemplateParameterSet
+      tags: [JobTemplateParameterSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BasicJobCatalogEntryName, JobTempParamHasVhInd, JobTemplateName, JobTempParamReadOnlyInd, JobTemplateParamGroupName, JobSequenceName, JobTemplateVersion, JobTemplateParameterName, JobTempParamHiddenInd, JobTempParamMandatoryInd, JobTemplateParameterValueDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterValueDataSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParameter
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateParameterSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobTemplateParameterName='{JobTemplateParameterName}')
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobTemplateParameterName
+      in: path
+      required: true
+      description: Parameter
+      schema: {type: string, maxLength: 38}
+    get:
+      summary: Get entity from JobTemplateParameterSet by key
+      tags: [JobTemplateParameterSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BasicJobCatalogEntryName, JobTempParamHasVhInd, JobTemplateName, JobTempParamReadOnlyInd, JobTemplateParamGroupName, JobSequenceName, JobTemplateVersion, JobTemplateParameterName, JobTempParamHiddenInd, JobTempParamMandatoryInd, JobTemplateParameterValueDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterValueDataSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobTemplateParameter
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateParameterSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobTemplateParameterName='{JobTemplateParameterName}')/JobTemplateParameterValueDataSet
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobTemplateParameterName
+      in: path
+      required: true
+      description: Parameter
+      schema: {type: string, maxLength: 38}
+    get:
+      summary: Get entities from related JobTemplateParameterValueDataSet
+      tags: [JobTemplateParameterSet, Job Template Values]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JobTemplateParameterName, Uuid, Sign, Opt, Low, High]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParameterValueData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateParamValueDataSet:
+    get:
+      summary: Get entities from JobTemplateParamValueDataSet
+      tags: [JobTemplateParamValueDataSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TemplateData]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParamValueData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamValueData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateParamValueDataSet('{TemplateData}'):
+    parameters:
+    - name: TemplateData
+      in: path
+      required: true
+      description: TEMPLATE_DATA
+      schema: {type: string}
+    get:
+      summary: Get entity from JobTemplateParamValueDataSet by key
+      tags: [JobTemplateParamValueDataSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TemplateData]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobTemplateParamValueData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamValueData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateParamGroupSet:
+    get:
+      summary: Get entities from JobTemplateParamGroupSet
+      tags: [JobTemplateParamGroupSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobSequenceName, JobTemplateName, JobTemplateVersion, JobTemplateParamGroupName, JobTemplateParamGroupText, JobParameterSectionName, BasicJobCatalogEntryName, BasicJobTemplateGroupName, JobTemplateParameterSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParamGroup
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateParamGroupSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobTemplateParamGroupName='{JobTemplateParamGroupName}')
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobTemplateParamGroupName
+      in: path
+      required: true
+      description: Parameter Group
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from JobTemplateParamGroupSet by key
+      tags: [JobTemplateParamGroupSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobSequenceName, JobTemplateName, JobTemplateVersion, JobTemplateParamGroupName, JobTemplateParamGroupText, JobParameterSectionName, BasicJobCatalogEntryName, BasicJobTemplateGroupName, JobTemplateParameterSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobTemplateParamGroup
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateParamGroupSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobTemplateParamGroupName='{JobTemplateParamGroupName}')/JobTemplateParameterSet
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobTemplateParamGroupName
+      in: path
+      required: true
+      description: Parameter Group
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related JobTemplateParameterSet
+      tags: [JobTemplateParamGroupSet, JobTemplateParameterSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BasicJobCatalogEntryName, JobTempParamHasVhInd, JobTemplateName, JobTempParamReadOnlyInd, JobTemplateParamGroupName, JobSequenceName, JobTemplateVersion, JobTemplateParameterName, JobTempParamHiddenInd, JobTempParamMandatoryInd, JobTemplateParameterValueDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterValueDataSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParameter
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobStepSet:
+    get:
+      summary: Get entities from JobStepSet
+      tags: [JobStepSet]
+      parameters:
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobName desc, JobRunCount, JobRunCount desc, StepNumber, StepNumber desc, JobCatalogEntryName, JobCatalogEntryName desc, JobCatalogEntryText, JobCatalogEntryText desc, StepStartDateTime, StepStartDateTime desc, StepStatus, StepStatus desc, StepAppRC, StepAppRC desc, StepHasResults, StepHasResults desc, NrOfLogs, NrOfLogs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, StepNumber, JobCatalogEntryName, JobCatalogEntryText, StepStartDateTime, StepStatus, StepAppRC, StepHasResults, NrOfLogs, JobStepLogInfoSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobStepLogInfoSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobStep
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStep'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobStepSet(JobName='{JobName}',JobRunCount='{JobRunCount}',StepNumber={StepNumber}):
+    parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job Name
+      schema: {type: string, maxLength: 32}
+    - name: JobRunCount
+      in: path
+      required: true
+      description: Job No.
+      schema: {type: string, maxLength: 8}
+    - name: StepNumber
+      in: path
+      required: true
+      description: 'key: StepNumber'
+      schema: {type: integer, format: int32}
+    get:
+      summary: Get entity from JobStepSet by key
+      tags: [JobStepSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, StepNumber, JobCatalogEntryName, JobCatalogEntryText, StepStartDateTime, StepStatus, StepAppRC, StepHasResults, NrOfLogs, JobStepLogInfoSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobStepLogInfoSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobStep
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStep'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobStepSet(JobName='{JobName}',JobRunCount='{JobRunCount}',StepNumber={StepNumber})/JobStepLogInfoSet:
+    parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job Name
+      schema: {type: string, maxLength: 32}
+    - name: JobRunCount
+      in: path
+      required: true
+      description: Job No.
+      schema: {type: string, maxLength: 8}
+    - name: StepNumber
+      in: path
+      required: true
+      description: 'key: StepNumber'
+      schema: {type: integer, format: int32}
+    get:
+      summary: Get entities from related JobStepLogInfoSet
+      tags: [JobStepSet, JobStepLogInfoSet]
+      parameters:
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobName desc, JobRunCount, JobRunCount desc, StepNumber, StepNumber desc, LogHandle, LogHandle desc, LogNumber, LogNumber desc, MsgCntAll, MsgCntAll desc, MsgCntA, MsgCntA desc, MsgCntE, MsgCntE desc, MsgCntW, MsgCntW desc, MsgCntI, MsgCntI desc, MsgCntS, MsgCntS desc, CreaDateTime, CreaDateTime desc, CreaUser, CreaUser desc, CreaUserLong, CreaUserLong desc, Severity, Severity desc, SeverityText, SeverityText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, StepNumber, LogHandle, LogNumber, MsgCntAll, MsgCntA, MsgCntE, MsgCntW, MsgCntI, MsgCntS, CreaDateTime, CreaUser, CreaUserLong, Severity, SeverityText, JobLogMessageSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobLogMessageSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobStepLogInfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobStepLogInfoSet:
+    get:
+      summary: Get entities from JobStepLogInfoSet
+      tags: [JobStepLogInfoSet]
+      parameters:
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobName desc, JobRunCount, JobRunCount desc, StepNumber, StepNumber desc, LogHandle, LogHandle desc, LogNumber, LogNumber desc, MsgCntAll, MsgCntAll desc, MsgCntA, MsgCntA desc, MsgCntE, MsgCntE desc, MsgCntW, MsgCntW desc, MsgCntI, MsgCntI desc, MsgCntS, MsgCntS desc, CreaDateTime, CreaDateTime desc, CreaUser, CreaUser desc, CreaUserLong, CreaUserLong desc, Severity, Severity desc, SeverityText, SeverityText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, StepNumber, LogHandle, LogNumber, MsgCntAll, MsgCntA, MsgCntE, MsgCntW, MsgCntI, MsgCntS, CreaDateTime, CreaUser, CreaUserLong, Severity, SeverityText, JobLogMessageSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobLogMessageSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobStepLogInfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobStepLogInfoSet(JobName='{JobName}',JobRunCount='{JobRunCount}',StepNumber={StepNumber},LogHandle='{LogHandle}'):
+    parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job Name
+      schema: {type: string, maxLength: 32}
+    - name: JobRunCount
+      in: path
+      required: true
+      description: Job No.
+      schema: {type: string, maxLength: 8}
+    - name: StepNumber
+      in: path
+      required: true
+      description: 'key: StepNumber'
+      schema: {type: integer, format: int32}
+    - name: LogHandle
+      in: path
+      required: true
+      description: Handle
+      schema: {type: string, maxLength: 22}
+    get:
+      summary: Get entity from JobStepLogInfoSet by key
+      tags: [JobStepLogInfoSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, StepNumber, LogHandle, LogNumber, MsgCntAll, MsgCntA, MsgCntE, MsgCntW, MsgCntI, MsgCntS, CreaDateTime, CreaUser, CreaUserLong, Severity, SeverityText, JobLogMessageSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobLogMessageSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobStepLogInfo
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobStepLogInfoSet(JobName='{JobName}',JobRunCount='{JobRunCount}',StepNumber={StepNumber},LogHandle='{LogHandle}')/JobLogMessageSet
+  : parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job Name
+      schema: {type: string, maxLength: 32}
+    - name: JobRunCount
+      in: path
+      required: true
+      description: Job No.
+      schema: {type: string, maxLength: 8}
+    - name: StepNumber
+      in: path
+      required: true
+      description: 'key: StepNumber'
+      schema: {type: integer, format: int32}
+    - name: LogHandle
+      in: path
+      required: true
+      description: Handle
+      schema: {type: string, maxLength: 22}
+    get:
+      summary: Get entities from related JobLogMessageSet
+      tags: [JobStepLogInfoSet, JobLogMessageSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobName desc, JobRunCount, JobRunCount desc, StepNumber, StepNumber desc, LogHandle, LogHandle desc, MsgNumber, MsgNumber desc, MsgType, MsgType desc, MsgId, MsgId desc, MsgNo, MsgNo desc, MsgV1, MsgV1 desc, MsgV2, MsgV2 desc, MsgV3, MsgV3 desc, MsgV4, MsgV4 desc, MsgText, MsgText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, StepNumber, LogHandle, MsgNumber, MsgType, MsgId, MsgNo, MsgV1, MsgV2, MsgV3, MsgV4, MsgText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobLogMessage
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobLogMessage'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ApplicationLogHeaderSet('{LogHandle}')/ApplicationLogMessageSet:
+    parameters:
+    - name: LogHandle
+      in: path
+      required: true
+      description: 'Application Log: Log Handle'
+      schema: {type: string, maxLength: 22}
+    get:
+      summary: Get entities from related ApplicationLogMessageSet
+      tags: [ApplicationLogHeaderSet, ApplicationLogMeassageSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TypeText, TypeText desc, Timestamp, Timestamp desc, Type, Type desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContextField1, FilterFieldName, FilterFieldValue, TypeText, DetailLevel, ContextField2, ContextField3, HasDetailText, ContextField4, ContextField5, LogHandle, MessageNumber, Timestamp, Type, Text, HasLongText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ApplicationLogMessage
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.ApplicationLogMessage'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateParamSectionSet:
+    get:
+      summary: Get entities from JobTemplateParamSectionSet
+      tags: [JobTemplateParamSectionSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JobSequenceName, JobParameterSectionName, JobParameterSectionPosition, JobParameterSectionText, BasicJobCatalogEntryName, JobTemplateParamGroupSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamGroupSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParamSection
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateParamSectionSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobParameterSectionName='{JobParameterSectionName}')
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobParameterSectionName
+      in: path
+      required: true
+      description: Section Name
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from JobTemplateParamSectionSet by key
+      tags: [JobTemplateParamSectionSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JobSequenceName, JobParameterSectionName, JobParameterSectionPosition, JobParameterSectionText, BasicJobCatalogEntryName, JobTemplateParamGroupSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamGroupSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobTemplateParamSection
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateParamSectionSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobParameterSectionName='{JobParameterSectionName}')/JobTemplateParamGroupSet
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobParameterSectionName
+      in: path
+      required: true
+      description: Section Name
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related JobTemplateParamGroupSet
+      tags: [JobTemplateParamSectionSet, JobTemplateParamGroupSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobSequenceName, JobTemplateName, JobTemplateVersion, JobTemplateParamGroupName, JobTemplateParamGroupText, JobParameterSectionName, BasicJobCatalogEntryName, BasicJobTemplateGroupName, JobTemplateParameterSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParamGroup
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateSequenceSet:
+    get:
+      summary: Get entities from JobTemplateSequenceSet
+      tags: [JobTemplateSequenceSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JceText, JobSequenceName, JobSequencePosition, JobSequenceText, BasicJobCatalogEntryName, JobTemplateParamSectionSet, JobTemplateParameterSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamSectionSet, JobTemplateParameterSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateSequence
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateSequenceSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobSequenceName='{JobSequenceName}')
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobSequenceName
+      in: path
+      required: true
+      description: Sequence Name
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entity from JobTemplateSequenceSet by key
+      tags: [JobTemplateSequenceSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JceText, JobSequenceName, JobSequencePosition, JobSequenceText, BasicJobCatalogEntryName, JobTemplateParamSectionSet, JobTemplateParameterSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamSectionSet, JobTemplateParameterSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobTemplateSequence
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateSequenceSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobSequenceName='{JobSequenceName}')/JobTemplateParamSectionSet
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobSequenceName
+      in: path
+      required: true
+      description: Sequence Name
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entities from related JobTemplateParamSectionSet
+      tags: [JobTemplateSequenceSet, JobTemplateParamSectionSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JobSequenceName, JobParameterSectionName, JobParameterSectionPosition, JobParameterSectionText, BasicJobCatalogEntryName, JobTemplateParamGroupSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParamGroupSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParamSection
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateSequenceSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobSequenceName='{JobSequenceName}')/JobTemplateParameterSet
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobSequenceName
+      in: path
+      required: true
+      description: Sequence Name
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entities from related JobTemplateParameterSet
+      tags: [JobTemplateSequenceSet, JobTemplateParameterSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BasicJobCatalogEntryName, JobTempParamHasVhInd, JobTemplateName, JobTempParamReadOnlyInd, JobTemplateParamGroupName, JobSequenceName, JobTemplateVersion, JobTemplateParameterName, JobTempParamHiddenInd, JobTempParamMandatoryInd, JobTemplateParameterValueDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateParameterValueDataSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParameter
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobLogSet:
+    get:
+      summary: Get entities from JobLogSet
+      tags: [JobLogSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobName desc, JobCount, JobCount desc, StepNumber, StepNumber desc, LogHandle, LogHandle desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobCount, StepNumber, LogHandle, ApplicationLogHeaderSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ApplicationLogHeaderSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobLog
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobLog'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobLogSet(JobName='{JobName}',JobCount='{JobCount}',StepNumber={StepNumber},LogHandle='{LogHandle}'):
+    parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job name
+      schema: {type: string, maxLength: 32}
+    - name: JobCount
+      in: path
+      required: true
+      description: Run ID
+      schema: {type: string, maxLength: 14}
+    - name: StepNumber
+      in: path
+      required: true
+      description: 'key: StepNumber'
+      schema: {type: integer, format: int32}
+    - name: LogHandle
+      in: path
+      required: true
+      description: Log Handle
+      schema: {type: string, maxLength: 22}
+    get:
+      summary: Get entity from JobLogSet by key
+      tags: [JobLogSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobCount, StepNumber, LogHandle, ApplicationLogHeaderSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ApplicationLogHeaderSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobLog
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobLog'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobLogSet(JobName='{JobName}',JobCount='{JobCount}',StepNumber={StepNumber},LogHandle='{LogHandle}')/ApplicationLogHeaderSet
+  : parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job name
+      schema: {type: string, maxLength: 32}
+    - name: JobCount
+      in: path
+      required: true
+      description: Run ID
+      schema: {type: string, maxLength: 14}
+    - name: StepNumber
+      in: path
+      required: true
+      description: 'key: StepNumber'
+      schema: {type: integer, format: int32}
+    - name: LogHandle
+      in: path
+      required: true
+      description: Log Handle
+      schema: {type: string, maxLength: 22}
+    get:
+      summary: Get entities from related ApplicationLogHeaderSet
+      tags: [JobLogSet, ApplicationLogHeaderSet]
+      parameters:
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobTemplateName, SeverityText, Text, JobCount, SubObjectText, SubObject, Severity, ObjectText, Object, MessageContextField5Type, MessageContextField4Type, MessageContextField3Type, MessageContextField2Type, MessageContextField1Type, MessageTotalCount, MessageCountW, MessageCountS, MessageCountI, MessageCountE, MessageCountA, MessageContextField5Label, MessageContextField4Label, MessageContextField3Label, MessageContextField2Label, MessageContextField1Label, LogNumber, LogHandle, LastChangedUser, LastChangedTime, LastChangedDate, HasMessageContextField5, HasMessageContextField4, HasMessageContextField3, HasMessageContextField2, HasMessageContextField1, ExternalNumber, ExpirationDate, CreatedByUser, CreatedByFormattedName, CreatedAtTime, CreatedAtDate, CreatedAt, ApplicationLogMessageSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ApplicationLogMessageSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ApplicationLogHeader
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.ApplicationLogHeader'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobHeaderSet:
+    get:
+      summary: Get entities from JobHeaderSet
+      tags: [JobHeaderSet]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobName desc, JobRunCount, JobRunCount desc, JobText, JobText desc, JobTemplateName, JobTemplateName desc, JobTemplateText, JobTemplateText desc, JobSeriesCreatedAt, JobSeriesCreatedAt desc, JobCreatedBy, JobCreatedBy desc, JobStatus, JobStatus desc, JobPlannedStartDateTime, JobPlannedStartDateTime desc, JobCreaDateTime, JobCreaDateTime desc, JobStartDateTime, JobStartDateTime desc, JobEndDateTime, JobEndDateTime desc, Periodic, Periodic desc, PeriodicMinutes, PeriodicMinutes desc, PeriodicHours, PeriodicHours desc, PeriodicDays, PeriodicDays desc, PeriodicWeeks, PeriodicWeeks desc, PeriodicMonths, PeriodicMonths desc, JobStepCount, JobStepCount desc, JobCreatedByFormattedName, JobCreatedByFormattedName desc, JobEndMaxIterations, JobEndMaxIterations desc, TaskEndDateTime, TaskEndDateTime desc, FactoryCalendar, FactoryCalendar desc, StartRestrictionCode, StartRestrictionCode desc, TaskWeekDay, TaskWeekDay desc, TaskWorkDayNo, TaskWorkDayNo desc, TaskWorkDirCdir, TaskWorkDirCdir desc, TaskUseWorkdaysInd, TaskUseWorkdaysInd desc, TimeZone, TimeZone desc, JobHasResults, JobHasResults desc, OrigJobName, OrigJobName desc, OrigJobCount, OrigJobCount desc, JobRestartCount, JobRestartCount desc, JobRunRestartMode, JobRunRestartMode desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, JobText, JobTemplateName, JobTemplateText, JobSeriesCreatedAt, JobCreatedBy, JobStatus, JobPlannedStartDateTime, JobCreaDateTime, JobStartDateTime, JobEndDateTime, Periodic, PeriodicMinutes, PeriodicHours, PeriodicDays, PeriodicWeeks, PeriodicMonths, JobStepCount, JobCreatedByFormattedName, JobEndMaxIterations, TaskEndDateTime, FactoryCalendar, StartRestrictionCode, TaskWeekDay, TaskWorkDayNo, TaskWorkDirCdir, TaskUseWorkdaysInd, TimeZone, JobHasResults, OrigJobName, OrigJobCount, JobRestartCount, JobRunRestartMode, JobStepSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobStepSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobHeader
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobHeader'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobHeaderSet(JobName='{JobName}',JobRunCount='{JobRunCount}'):
+    parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job Name
+      schema: {type: string, maxLength: 32}
+    - name: JobRunCount
+      in: path
+      required: true
+      description: Job No.
+      schema: {type: string, maxLength: 8}
+    get:
+      summary: Get entity from JobHeaderSet by key
+      tags: [JobHeaderSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, JobText, JobTemplateName, JobTemplateText, JobSeriesCreatedAt, JobCreatedBy, JobStatus, JobPlannedStartDateTime, JobCreaDateTime, JobStartDateTime, JobEndDateTime, Periodic, PeriodicMinutes, PeriodicHours, PeriodicDays, PeriodicWeeks, PeriodicMonths, JobStepCount, JobCreatedByFormattedName, JobEndMaxIterations, TaskEndDateTime, FactoryCalendar, StartRestrictionCode, TaskWeekDay, TaskWorkDayNo, TaskWorkDirCdir, TaskUseWorkdaysInd, TimeZone, JobHasResults, OrigJobName, OrigJobCount, JobRestartCount, JobRunRestartMode, JobStepSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobStepSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobHeader
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobHeader'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobHeaderSet(JobName='{JobName}',JobRunCount='{JobRunCount}')/JobStepSet:
+    parameters:
+    - name: JobName
+      in: path
+      required: true
+      description: Job Name
+      schema: {type: string, maxLength: 32}
+    - name: JobRunCount
+      in: path
+      required: true
+      description: Job No.
+      schema: {type: string, maxLength: 8}
+    get:
+      summary: Get entities from related JobStepSet
+      tags: [JobHeaderSet, JobStepSet]
+      parameters:
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobName desc, JobRunCount, JobRunCount desc, StepNumber, StepNumber desc, JobCatalogEntryName, JobCatalogEntryName desc, JobCatalogEntryText, JobCatalogEntryText desc, StepStartDateTime, StepStartDateTime desc, StepStatus, StepStatus desc, StepAppRC, StepAppRC desc, StepHasResults, StepHasResults desc, NrOfLogs, NrOfLogs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobName, JobRunCount, StepNumber, JobCatalogEntryName, JobCatalogEntryText, StepStartDateTime, StepStatus, StepAppRC, StepHasResults, NrOfLogs, JobStepLogInfoSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobStepLogInfoSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobStep
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStep'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobScheduleCheckCollection:
+    get:
+      summary: Get entities from JobScheduleCheckCollection
+      tags: [JobScheduleCheckCollection]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobParameterValues, SuccessfulInd, ChangedInd, DynamicProperties, ErrMessages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobScheduleCheck
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to JobScheduleCheckCollection
+      tags: [JobScheduleCheckCollection]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: JobScheduleCheck
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobScheduleCheckCollection({SuccessfulInd}):
+    parameters:
+    - name: SuccessfulInd
+      in: path
+      required: true
+      description: Boolean Variable (X=True, -=False, Space=Unknown)
+      schema: {type: boolean}
+    get:
+      summary: Get entity from JobScheduleCheckCollection by key
+      tags: [JobScheduleCheckCollection]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobParameterValues, SuccessfulInd, ChangedInd, DynamicProperties, ErrMessages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobScheduleCheck
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in JobScheduleCheckCollection
+      tags: [JobScheduleCheckCollection]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified JobScheduleCheck
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from JobScheduleCheckCollection
+      tags: [JobScheduleCheckCollection]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateParameterValueDataSet:
+    get:
+      summary: Get entities from JobTemplateParameterValueDataSet
+      tags: [Job Template Values]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JobTemplateParameterName, Uuid, Sign, Opt, Low, High]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobTemplateParameterValueData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JobTemplateParameterValueDataSet(JobTemplateName='{JobTemplateName}',JobTemplateVersion='{JobTemplateVersion}',JobTemplateParameterName='{JobTemplateParameterName}')
+  : parameters:
+    - name: JobTemplateName
+      in: path
+      required: true
+      description: Job Template Name
+      schema: {type: string, maxLength: 40}
+    - name: JobTemplateVersion
+      in: path
+      required: true
+      description: Object Version
+      schema: {type: string, maxLength: 1}
+    - name: JobTemplateParameterName
+      in: path
+      required: true
+      description: Parameter
+      schema: {type: string, maxLength: 38}
+    get:
+      summary: Get entity from JobTemplateParameterValueDataSet by key
+      tags: [Job Template Values]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [JobTemplateName, JobTemplateVersion, JobTemplateParameterName, Uuid, Sign, Opt, Low, High]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: JobTemplateParameterValueData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobinfoGet:
+    get:
+      summary: Invoke function JobinfoGet
+      tags: [Job Info]
+      parameters:
+      - name: JobName
+        in: query
+        required: true
+        description: "Job Name  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobRunCount
+        in: query
+        required: true
+        description: "Job No.  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 10, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Jobinfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.Jobinfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobListGet:
+    get:
+      summary: Invoke function JobListGet
+      tags: [Job List]
+      parameters:
+      - name: JobText
+        in: query
+        required: true
+        description: "Description  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 122, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: CreationTimeFrom
+        in: query
+        required: true
+        description: "Time Stamp  \n(Value needs to be enclosed in single quotes and prefixed with `datetime`, e.g. `datetime'2017-12-31T00:00'`)"
+        schema: {type: string, pattern: '^datetime''[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00''$'}
+      - name: CreationTimeTo
+        in: query
+        required: true
+        description: "Time Stamp  \n(Value needs to be enclosed in single quotes and prefixed with `datetime`, e.g. `datetime'2017-12-31T00:00'`)"
+        schema: {type: string, pattern: '^datetime''[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00''$'}
+      - name: TemplateName
+        in: query
+        required: true
+        description: "Job Template Name  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobCreator
+        in: query
+        required: true
+        description: "User Name  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 14, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: Report
+        in: query
+        required: true
+        description: "Report Name  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: Variant
+        in: query
+        required: true
+        description: "Variant  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 16, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobName
+        in: query
+        required: true
+        description: "Job Name  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Joblist
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.Joblist'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobSchedule:
+    post:
+      summary: Invoke action JobSchedule
+      tags: [Job Status]
+      parameters:
+      - name: JobUserID
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, maxLength: 14, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobUserName
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobText
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 122, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobTemplateName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobParameterValues
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: TestModeInd
+        in: query
+        description: Indicator
+        schema: {type: boolean, nullable: true}
+      - name: JobUser
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobParameterValuesSimple
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: JobScheduleStatus
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleStatus'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobCancel:
+    post:
+      summary: Invoke action JobCancel
+      tags: [Function Return Code]
+      parameters:
+      - name: JobRunCount
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 16, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: FuncImpReturn
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.FuncImpReturn'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobAbort:
+    post:
+      summary: Invoke action JobAbort
+      tags: [Function Return Code]
+      parameters:
+      - name: JobRunCount
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 16, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: FuncImpReturn
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.FuncImpReturn'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobStatusGet:
+    get:
+      summary: Invoke function JobStatusGet
+      tags: [Job Status]
+      parameters:
+      - name: JobName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobRunCount
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: JobScheduleStatus
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleStatus'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobRestart:
+    post:
+      summary: Invoke action JobRestart
+      tags: [Job Status]
+      parameters:
+      - name: JobName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobRunCount
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobRestartMode
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: JobScheduleStatus
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleStatus'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobScheduleCheck:
+    post:
+      summary: Invoke action JobScheduleCheck
+      tags: [JobScheduleCheckCollection]
+      parameters:
+      - name: JobUser
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobParameterValues
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobTemplateName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobParameterValuesSimple
+        in: query
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, nullable: true, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: JobScheduleCheck
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TemplateValuesGet:
+    get:
+      summary: Invoke function TemplateValuesGet
+      tags: [JobParamValuesSet]
+      parameters:
+      - name: JobTemplateName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: JobParamValues
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobParamValues'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobParamValuesGet:
+    get:
+      summary: Invoke function JobParamValuesGet
+      tags: [JobParamValuesSet]
+      parameters:
+      - name: JobName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 16, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobCount
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: JobParamValues
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobParamValues'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobParamValuesStructGet:
+    get:
+      summary: Invoke function JobParamValuesStructGet
+      tags: [JobParamValuesStructSet]
+      parameters:
+      - name: JobName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: JobCount
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobParamValuesStruct
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobParamValuesStruct'}
+        4XX: {$ref: '#/components/responses/error'}
+  /JobTemplateRead:
+    get:
+      summary: Invoke function JobTemplateRead
+      tags: [JobTemplateParamValueDataSet]
+      parameters:
+      - name: JobTemplateName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: JobTemplateParamValueData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamValueData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TemplateValuesStructGet:
+    get:
+      summary: Invoke function TemplateValuesStructGet
+      tags: [JobParamValuesStructSet]
+      parameters:
+      - name: JobTemplateName
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of JobParamValuesStruct
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobParamValuesStruct'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET JobinfoSet HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    BC_EXT_APPJOB_MANAGEMENT.Jobinfo:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        JobStatus: {type: string, nullable: true, maxLength: 1, title: Job status}
+        JobSdlDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobAppRC: {type: integer, nullable: true, format: int32}
+        StepCount: {type: integer, format: int32}
+        StepStatus: {type: string, nullable: true, maxLength: 1, title: Status}
+        StepStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        StepAppRC: {type: integer, nullable: true, format: int32}
+      title: Job Info
+    BC_EXT_APPJOB_MANAGEMENT.Jobinfo-create:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        JobStatus: {type: string, nullable: true, maxLength: 1, title: Job status}
+        JobSdlDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobAppRC: {type: integer, nullable: true, format: int32}
+        StepCount: {type: integer, format: int32}
+        StepStatus: {type: string, nullable: true, maxLength: 1, title: Status}
+        StepStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        StepAppRC: {type: integer, nullable: true, format: int32}
+      required: [JobName, JobRunCount, StepCount]
+      title: Job Info (for create)
+    BC_EXT_APPJOB_MANAGEMENT.Jobinfo-update:
+      type: object
+      properties:
+        JobStatus: {type: string, nullable: true, maxLength: 1, title: Job status}
+        JobSdlDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobAppRC: {type: integer, nullable: true, format: int32}
+        StepStatus: {type: string, nullable: true, maxLength: 1, title: Status}
+        StepStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        StepAppRC: {type: integer, nullable: true, format: int32}
+      title: Job Info (for update)
+    BC_EXT_APPJOB_MANAGEMENT.Joblist:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        JobText: {type: string, nullable: true, maxLength: 120, title: Description}
+        TemplateName: {type: string, nullable: true, maxLength: 40, title: Job Template Name}
+        JobCreator: {type: string, maxLength: 12, title: Job scheduler}
+        Report: {type: string, nullable: true, maxLength: 40, title: Report Name}
+        Variant: {type: string, nullable: true, maxLength: 14, title: Variant}
+        NrSteps: {type: integer, nullable: true, format: int32, title: Step no.}
+        JobStatus: {type: string, maxLength: 1, title: Job status}
+        JobLogStatus: {type: string, maxLength: 1, title: Status}
+        JobCreaDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp}
+        JobSchedDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobAppRC: {type: integer, nullable: true, format: int32}
+        StepStatus: {type: string, nullable: true, maxLength: 1, title: Status}
+        StepStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        StepApRC: {type: integer, nullable: true, format: int32}
+      title: Job List
+    BC_EXT_APPJOB_MANAGEMENT.Joblist-create:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        JobText: {type: string, nullable: true, maxLength: 120, title: Description}
+        TemplateName: {type: string, nullable: true, maxLength: 40, title: Job Template Name}
+        JobCreator: {type: string, maxLength: 12, title: Job scheduler}
+        Report: {type: string, nullable: true, maxLength: 40, title: Report Name}
+        Variant: {type: string, nullable: true, maxLength: 14, title: Variant}
+        NrSteps: {type: integer, nullable: true, format: int32, title: Step no.}
+        JobStatus: {type: string, maxLength: 1, title: Job status}
+        JobLogStatus: {type: string, maxLength: 1, title: Status}
+        JobCreaDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp}
+        JobSchedDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobAppRC: {type: integer, nullable: true, format: int32}
+        StepStatus: {type: string, nullable: true, maxLength: 1, title: Status}
+        StepStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        StepApRC: {type: integer, nullable: true, format: int32}
+      required: [JobName, JobRunCount]
+      title: Job List (for create)
+    BC_EXT_APPJOB_MANAGEMENT.Joblist-update:
+      type: object
+      properties:
+        JobText: {type: string, nullable: true, maxLength: 120, title: Description}
+        TemplateName: {type: string, nullable: true, maxLength: 40, title: Job Template Name}
+        JobCreator: {type: string, maxLength: 12, title: Job scheduler}
+        Report: {type: string, nullable: true, maxLength: 40, title: Report Name}
+        Variant: {type: string, nullable: true, maxLength: 14, title: Variant}
+        NrSteps: {type: integer, nullable: true, format: int32, title: Step no.}
+        JobStatus: {type: string, maxLength: 1, title: Job status}
+        JobLogStatus: {type: string, maxLength: 1, title: Status}
+        JobCreaDateTime: {type: string, example: /Date(1492098664000)/, title: Time Stamp}
+        JobSchedDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        JobAppRC: {type: integer, nullable: true, format: int32}
+        StepStatus: {type: string, nullable: true, maxLength: 1, title: Status}
+        StepStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        StepApRC: {type: integer, nullable: true, format: int32}
+      title: Job List (for update)
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplate:
+      type: object
+      properties:
+        JobReportName: {type: string, nullable: true, maxLength: 40, title: Report Name}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateVersion: {type: string, maxLength: 1, title: Object Version}
+        JobUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobCatalogEntryName: {type: string, nullable: true, maxLength: 40, title: Job Catalog}
+        SupportsTestMode: {type: boolean, nullable: true, title: Indicator}
+        JobTemplateText: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        CreationUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        LastChangeUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobPeriodicGranularity: {type: string, nullable: true, maxLength: 2, title: Recurrence Pattern}
+        JobPeriodicValue: {type: string, nullable: true, maxLength: 3, title: Periodic value}
+        JobTemplateLayerC: {type: string, nullable: true, maxLength: 1, title: Layer Code}
+        JobTemplateHiddenInd: {type: string, nullable: true, maxLength: 1, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        JobCatalogEntryTypeC: {type: string, nullable: true, maxLength: 1, title: Entry Type}
+        JobTemplateStepCount: {type: integer, nullable: true, format: int32, title: Steps}
+        JobTemplateSequence: {type: string, nullable: true, title: 'Template Sequence: used only for modify / empty when reading'}
+        JobTemplateValues: {type: string, nullable: true, title: 'Template Values: used only for modify / empty when reading'}
+        Text: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        TextEn: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        JobCatalogEntryText: {type: string, nullable: true, maxLength: 120, title: Job Catalog Text}
+        CreationFormattedName: {type: string, nullable: true, maxLength: 255, title: Name}
+        LastChangeFormattedName: {type: string, nullable: true, maxLength: 255, title: Name}
+        JobTemplateParamSectionSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection'}
+        JobTemplateParamGroupSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup'}
+        JobTemplateParameterSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+        JobTemplateSequenceSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence'}
+      title: Job Template
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplate-create:
+      type: object
+      properties:
+        JobReportName: {type: string, nullable: true, maxLength: 40, title: Report Name}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateVersion: {type: string, maxLength: 1, title: Object Version}
+        JobUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobCatalogEntryName: {type: string, nullable: true, maxLength: 40, title: Job Catalog}
+        SupportsTestMode: {type: boolean, nullable: true, title: Indicator}
+        JobTemplateText: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        CreationUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        LastChangeUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobPeriodicGranularity: {type: string, nullable: true, maxLength: 2, title: Recurrence Pattern}
+        JobPeriodicValue: {type: string, nullable: true, maxLength: 3, title: Periodic value}
+        JobTemplateLayerC: {type: string, nullable: true, maxLength: 1, title: Layer Code}
+        JobTemplateHiddenInd: {type: string, nullable: true, maxLength: 1, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        JobCatalogEntryTypeC: {type: string, nullable: true, maxLength: 1, title: Entry Type}
+        JobTemplateStepCount: {type: integer, nullable: true, format: int32, title: Steps}
+        JobTemplateSequence: {type: string, nullable: true, title: 'Template Sequence: used only for modify / empty when reading'}
+        JobTemplateValues: {type: string, nullable: true, title: 'Template Values: used only for modify / empty when reading'}
+        Text: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        TextEn: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        JobCatalogEntryText: {type: string, nullable: true, maxLength: 120, title: Job Catalog Text}
+        CreationFormattedName: {type: string, nullable: true, maxLength: 255, title: Name}
+        LastChangeFormattedName: {type: string, nullable: true, maxLength: 255, title: Name}
+        JobTemplateParamSectionSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection-create'}
+        JobTemplateParamGroupSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup-create'}
+        JobTemplateParameterSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter-create'}
+        JobTemplateSequenceSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence-create'}
+      required: [JobTemplateName, JobTemplateVersion]
+      title: Job Template (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplate-update:
+      type: object
+      properties:
+        JobReportName: {type: string, nullable: true, maxLength: 40, title: Report Name}
+        JobUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobCatalogEntryName: {type: string, nullable: true, maxLength: 40, title: Job Catalog}
+        SupportsTestMode: {type: boolean, nullable: true, title: Indicator}
+        JobTemplateText: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        CreationUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        LastChangeUserName: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobPeriodicGranularity: {type: string, nullable: true, maxLength: 2, title: Recurrence Pattern}
+        JobPeriodicValue: {type: string, nullable: true, maxLength: 3, title: Periodic value}
+        JobTemplateLayerC: {type: string, nullable: true, maxLength: 1, title: Layer Code}
+        JobTemplateHiddenInd: {type: string, nullable: true, maxLength: 1, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        JobCatalogEntryTypeC: {type: string, nullable: true, maxLength: 1, title: Entry Type}
+        JobTemplateStepCount: {type: integer, nullable: true, format: int32, title: Steps}
+        JobTemplateSequence: {type: string, nullable: true, title: 'Template Sequence: used only for modify / empty when reading'}
+        JobTemplateValues: {type: string, nullable: true, title: 'Template Values: used only for modify / empty when reading'}
+        Text: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        TextEn: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        JobCatalogEntryText: {type: string, nullable: true, maxLength: 120, title: Job Catalog Text}
+        CreationFormattedName: {type: string, nullable: true, maxLength: 255, title: Name}
+        LastChangeFormattedName: {type: string, nullable: true, maxLength: 255, title: Name}
+      title: Job Template (for update)
+    BC_EXT_APPJOB_MANAGEMENT.JobScheduleStatus:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32}
+        JobRunCount: {type: string, maxLength: 8}
+        JobStatus: {type: string, nullable: true, maxLength: 1}
+        ReturnCode: {type: integer, nullable: true, format: int16, title: Signed INT2 / int16}
+      title: Job Status
+    BC_EXT_APPJOB_MANAGEMENT.JobScheduleStatus-create:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32}
+        JobRunCount: {type: string, maxLength: 8}
+        JobStatus: {type: string, nullable: true, maxLength: 1}
+        ReturnCode: {type: integer, nullable: true, format: int16, title: Signed INT2 / int16}
+      required: [JobName, JobRunCount]
+      title: Job Status (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobScheduleStatus-update:
+      type: object
+      properties:
+        JobStatus: {type: string, nullable: true, maxLength: 1}
+        ReturnCode: {type: integer, nullable: true, format: int16, title: Signed INT2 / int16}
+      title: Job Status (for update)
+    BC_EXT_APPJOB_MANAGEMENT.FuncImpReturn:
+      type: object
+      properties:
+        ReturnCode: {type: integer, format: int16, title: Signed INT2 / int16}
+      title: Function Return Code
+    BC_EXT_APPJOB_MANAGEMENT.FuncImpReturn-create:
+      type: object
+      properties:
+        ReturnCode: {type: integer, format: int16, title: Signed INT2 / int16}
+      required: [ReturnCode]
+      title: Function Return Code (for create)
+    BC_EXT_APPJOB_MANAGEMENT.FuncImpReturn-update: {type: object, title: Function Return Code (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobParamValuesStruct:
+      type: object
+      properties:
+        StepNr: {type: integer, format: int32, title: Step no.}
+        JobParameterName: {type: string, maxLength: 38, title: Parameter}
+        Sign: {type: string, maxLength: 1, title: SIGN}
+        Option: {type: string, maxLength: 2, title: Option}
+        Low: {type: string, maxLength: 255, title: Value}
+        High: {type: string, maxLength: 255, title: Value}
+      title: JobParamValuesStruct
+    BC_EXT_APPJOB_MANAGEMENT.JobParamValuesStruct-create: {type: object, title: JobParamValuesStruct (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.JobParamValuesStruct-update: {type: object, title: JobParamValuesStruct (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter:
+      type: object
+      properties:
+        BasicJobCatalogEntryName: {type: string, maxLength: 40, title: Job Catalog}
+        JobTempParamHasVhInd: {type: string, maxLength: 1, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTempParamReadOnlyInd: {type: string, maxLength: 1, title: Read Only}
+        JobTemplateParamGroupName: {type: string, maxLength: 10, title: Parameter Group}
+        JobSequenceName: {type: string, maxLength: 30, title: Sequence Name}
+        JobTemplateVersion: {type: string, maxLength: 1, title: Object Version}
+        JobTemplateParameterName: {type: string, maxLength: 38, title: Parameter}
+        JobTempParamHiddenInd: {type: string, maxLength: 1, title: Hidden Indicator}
+        JobTempParamMandatoryInd: {type: string, maxLength: 1, title: Mandatory Parameter}
+        JobTemplateParameterValueDataSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData'}
+      title: JobTemplateParameter
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter-create:
+      type: object
+      properties:
+        JobTemplateParameterValueDataSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData-create'}
+      title: JobTemplateParameter (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter-update: {type: object, title: JobTemplateParameter (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobLogMessage:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        StepNumber: {type: integer, format: int32}
+        LogHandle: {type: string, maxLength: 22, title: Handle}
+        MsgNumber: {type: string, maxLength: 6}
+        MsgType: {type: string, nullable: true, maxLength: 1, title: Message Type}
+        MsgId: {type: string, nullable: true, maxLength: 20, title: Message Class}
+        MsgNo: {type: string, nullable: true, maxLength: 3, title: Message Number}
+        MsgV1: {type: string, nullable: true}
+        MsgV2: {type: string, nullable: true, maxLength: 50, title: Message Variable}
+        MsgV3: {type: string, nullable: true, maxLength: 50, title: Message Variable}
+        MsgV4: {type: string, nullable: true, maxLength: 50, title: Message Variable}
+        MsgText: {type: string, nullable: true}
+      title: JobLogMessage
+    BC_EXT_APPJOB_MANAGEMENT.JobLogMessage-create: {type: object, title: JobLogMessage (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.JobLogMessage-update: {type: object, title: JobLogMessage (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamValueData:
+      type: object
+      properties:
+        TemplateData: {type: string, title: TEMPLATE_DATA}
+      title: JobTemplateParamValueData
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamValueData-create: {type: object, title: JobTemplateParamValueData (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamValueData-update: {type: object, title: JobTemplateParamValueData (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.ApplicationLogMessage:
+      type: object
+      properties:
+        ContextField1: {type: string, nullable: true, maxLength: 256, title: Context Field 1}
+        FilterFieldName: {type: string, nullable: true, maxLength: 30, title: Filter Field Name}
+        FilterFieldValue: {type: string, nullable: true, maxLength: 100, title: Filter Field Value}
+        TypeText: {type: string, nullable: true, title: Severity Text}
+        DetailLevel: {type: string, nullable: true, maxLength: 1, title: Level of Detail}
+        ContextField2: {type: string, nullable: true, maxLength: 256, title: Context Field 2}
+        ContextField3: {type: string, nullable: true, maxLength: 256, title: Context Field 3}
+        HasDetailText: {type: boolean, nullable: true, title: Detail Texts Exists}
+        ContextField4: {type: string, nullable: true, maxLength: 256, title: Context Field 4}
+        ContextField5: {type: string, nullable: true, maxLength: 256, title: Context Field 5}
+        LogHandle: {type: string, maxLength: 22, title: Log Handle}
+        MessageNumber: {type: string, maxLength: 6, title: Message No.}
+        Timestamp: {type: string, nullable: true, example: /Date(1492098664000)/, title: Time Stamp}
+        Type: {type: string, nullable: true, maxLength: 1, title: Severity}
+        Text: {type: string, nullable: true, title: Description}
+        HasLongText: {type: boolean, nullable: true, title: Long Text Exists}
+      title: ApplicationLogMessage
+    BC_EXT_APPJOB_MANAGEMENT.ApplicationLogMessage-create: {type: object, title: ApplicationLogMessage (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.ApplicationLogMessage-update: {type: object, title: ApplicationLogMessage (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup:
+      type: object
+      properties:
+        JobSequenceName: {type: string, maxLength: 30, title: Sequence Name}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateVersion: {type: string, maxLength: 1, title: Object Version}
+        JobTemplateParamGroupName: {type: string, maxLength: 10, title: Parameter Group}
+        JobTemplateParamGroupText: {type: string, maxLength: 120, title: Parameter Group}
+        JobParameterSectionName: {type: string, maxLength: 10, title: Section Name}
+        BasicJobCatalogEntryName: {type: string, maxLength: 40, title: Job Catalog}
+        BasicJobTemplateGroupName: {type: string, maxLength: 10, title: Parameter Group}
+        JobTemplateParameterSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+      title: JobTemplateParamGroup
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup-create:
+      type: object
+      properties:
+        JobTemplateParameterSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter-create'}
+      title: JobTemplateParamGroup (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup-update: {type: object, title: JobTemplateParamGroup (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobStatusInfo:
+      type: object
+      properties:
+        JobStatus: {type: string, maxLength: 1}
+        JobStatusText: {type: string, nullable: true, maxLength: 60}
+      title: Job Status Info
+    BC_EXT_APPJOB_MANAGEMENT.JobStatusInfo-create: {type: object, title: Job Status Info (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.JobStatusInfo-update: {type: object, title: Job Status Info (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobStep:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        StepNumber: {type: integer, format: int32}
+        JobCatalogEntryName: {type: string, maxLength: 40, title: Job Catalog}
+        JobCatalogEntryText: {type: string, nullable: true, maxLength: 120, title: Job Catalog Text}
+        StepStartDateTime: {type: string, nullable: true, maxLength: 20}
+        StepStatus: {type: string, nullable: true, maxLength: 1, title: Job status}
+        StepAppRC: {type: integer, nullable: true, format: int32}
+        StepHasResults: {type: boolean, nullable: true, title: Indicator}
+        NrOfLogs: {type: integer, nullable: true, format: int32}
+        JobStepLogInfoSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo'}
+      title: JobStep
+    BC_EXT_APPJOB_MANAGEMENT.JobStep-create:
+      type: object
+      properties:
+        JobStepLogInfoSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo-create'}
+      title: JobStep (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobStep-update: {type: object, title: JobStep (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        StepNumber: {type: integer, format: int32}
+        LogHandle: {type: string, maxLength: 22, title: Handle}
+        LogNumber: {type: string, nullable: true, maxLength: 20, title: Log Number}
+        MsgCntAll: {type: integer, nullable: true, format: int32}
+        MsgCntA: {type: integer, nullable: true, format: int32}
+        MsgCntE: {type: integer, nullable: true, format: int32}
+        MsgCntW: {type: integer, nullable: true, format: int32}
+        MsgCntI: {type: integer, nullable: true, format: int32}
+        MsgCntS: {type: integer, nullable: true, format: int32}
+        CreaDateTime: {type: string, nullable: true, maxLength: 20}
+        CreaUser: {type: string, nullable: true, maxLength: 12, title: User}
+        CreaUserLong: {type: string, nullable: true}
+        Severity: {type: string, nullable: true, maxLength: 1}
+        SeverityText: {type: string, nullable: true, title: X}
+        JobLogMessageSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobLogMessage'}
+      title: JobStepLogInfo
+    BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo-create:
+      type: object
+      properties:
+        JobLogMessageSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobLogMessage-create'}
+      title: JobStepLogInfo (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobStepLogInfo-update: {type: object, title: JobStepLogInfo (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.ApplicationLogHeader:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        SeverityText: {type: string, maxLength: 100, title: Severity Text}
+        Text: {type: string, nullable: true, title: 'Application log: Standard text'}
+        JobCount: {type: string, maxLength: 8, title: Job No.}
+        SubObjectText: {type: string, nullable: true, maxLength: 60, title: Subcategory Description}
+        SubObject: {type: string, nullable: true, maxLength: 20, title: Subcategory ID}
+        Severity: {type: string, nullable: true, maxLength: 1, title: Severity}
+        ObjectText: {type: string, nullable: true, maxLength: 60, title: Category Description}
+        Object: {type: string, nullable: true, maxLength: 20, title: Category ID}
+        MessageContextField5Type: {type: string, nullable: true, maxLength: 1, title: Data Type}
+        MessageContextField4Type: {type: string, nullable: true, maxLength: 1, title: Data Type}
+        MessageContextField3Type: {type: string, nullable: true, maxLength: 1, title: Data Type}
+        MessageContextField2Type: {type: string, nullable: true, maxLength: 1, title: Data Type}
+        MessageContextField1Type: {type: string, nullable: true, maxLength: 1, title: Data Type}
+        MessageTotalCount: {type: integer, nullable: true, format: int32, title: 'Application Log: Total Number of Messages'}
+        MessageCountW: {type: integer, nullable: true, format: int32, title: 'Application Log: Number of W Messages'}
+        MessageCountS: {type: integer, nullable: true, format: int32, title: 'Application Log: Number of S Messages'}
+        MessageCountI: {type: integer, nullable: true, format: int32, title: 'Application Log: Number of I Messages'}
+        MessageCountE: {type: integer, nullable: true, format: int32, title: 'Application Log: Number of E Messages'}
+        MessageCountA: {type: integer, nullable: true, format: int32, title: 'Application Log: Number of A Messages'}
+        MessageContextField5Label: {type: string, nullable: true, title: Label}
+        MessageContextField4Label: {type: string, nullable: true, title: Label}
+        MessageContextField3Label: {type: string, nullable: true, title: Label}
+        MessageContextField2Label: {type: string, nullable: true, title: Label}
+        MessageContextField1Label: {type: string, nullable: true, title: Label}
+        LogNumber: {type: string, nullable: true, maxLength: 20, title: Log number}
+        LogHandle: {type: string, maxLength: 22, title: 'Application Log: Log Handle'}
+        LastChangedUser: {type: string, nullable: true, maxLength: 12, title: 'Application Log: User that changed the log'}
+        LastChangedTime: {type: string, nullable: true, example: PT15H51M04S, title: 'Application Log: Time of last change'}
+        LastChangedDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: 'Application Log: Date of last change'}
+        HasMessageContextField5: {type: boolean, nullable: true, title: 'Boolean Variable (X=True, -=False, Space=Unknown)'}
+        HasMessageContextField4: {type: boolean, nullable: true, title: 'Boolean Variable (X=True, -=False, Space=Unknown)'}
+        HasMessageContextField3: {type: boolean, nullable: true, title: 'Boolean Variable (X=True, -=False, Space=Unknown)'}
+        HasMessageContextField2: {type: boolean, nullable: true, title: 'Boolean Variable (X=True, -=False, Space=Unknown)'}
+        HasMessageContextField1: {type: boolean, nullable: true, title: 'Boolean Variable (X=True, -=False, Space=Unknown)'}
+        ExternalNumber: {type: string, nullable: true, maxLength: 100, title: External Reference}
+        ExpirationDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: 'Application Log: Expiration Date'}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created by User}
+        CreatedByFormattedName: {type: string, nullable: true, maxLength: 255, title: Created By}
+        CreatedAtTime: {type: string, nullable: true, example: PT15H51M04S, title: Creation Time}
+        CreatedAtDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Creation Date}
+        CreatedAt: {type: string, nullable: true, example: /Date(1492098664000)/, title: Created At}
+        ApplicationLogMessageSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.ApplicationLogMessage'}
+      title: ApplicationLogHeader
+    BC_EXT_APPJOB_MANAGEMENT.ApplicationLogHeader-create:
+      type: object
+      properties:
+        ApplicationLogMessageSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.ApplicationLogMessage-create'}
+      title: ApplicationLogHeader (for create)
+    BC_EXT_APPJOB_MANAGEMENT.ApplicationLogHeader-update: {type: object, title: ApplicationLogHeader (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection:
+      type: object
+      properties:
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateVersion: {type: string, maxLength: 1, title: Object Version}
+        JobSequenceName: {type: string, maxLength: 30, title: Sequence Name}
+        JobParameterSectionName: {type: string, maxLength: 10, title: Section Name}
+        JobParameterSectionPosition: {type: integer, format: int32, title: Position}
+        JobParameterSectionText: {type: string, maxLength: 120, title: Section Text}
+        BasicJobCatalogEntryName: {type: string, maxLength: 40, title: Job Catalog}
+        JobTemplateParamGroupSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup'}
+      title: JobTemplateParamSection
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection-create:
+      type: object
+      properties:
+        JobTemplateParamGroupSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamGroup-create'}
+      title: JobTemplateParamSection (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection-update: {type: object, title: JobTemplateParamSection (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence:
+      type: object
+      properties:
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateVersion: {type: string, maxLength: 1, title: Object Version}
+        JceText: {type: string, maxLength: 120, title: Job Catalog Text}
+        JobSequenceName: {type: string, maxLength: 30, title: Sequence Name}
+        JobSequencePosition: {type: integer, format: int32, title: JOB_SEQUENCE_POSITION}
+        JobSequenceText: {type: string, maxLength: 120, title: Sequence Text}
+        BasicJobCatalogEntryName: {type: string, maxLength: 40, title: Job Catalog}
+        JobTemplateParamSectionSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection'}
+        JobTemplateParameterSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter'}
+      title: JobTemplateSequence
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence-create:
+      type: object
+      properties:
+        JobTemplateParamSectionSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParamSection-create'}
+        JobTemplateParameterSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameter-create'}
+      title: JobTemplateSequence (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateSequence-update: {type: object, title: JobTemplateSequence (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobLog:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job name}
+        JobCount: {type: string, maxLength: 14, title: Run ID}
+        StepNumber: {type: integer, format: int32}
+        LogHandle: {type: string, maxLength: 22, title: Log Handle}
+        ApplicationLogHeaderSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.ApplicationLogHeader'}
+      title: JobLog
+    BC_EXT_APPJOB_MANAGEMENT.JobLog-create:
+      type: object
+      properties:
+        ApplicationLogHeaderSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.ApplicationLogHeader-create'}
+      title: JobLog (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobLog-update: {type: object, title: JobLog (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobHeader:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        JobText: {type: string}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateText: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        JobSeriesCreatedAt: {type: string, nullable: true, maxLength: 20}
+        JobCreatedBy: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobStatus: {type: string, nullable: true, maxLength: 1, title: Job status}
+        JobPlannedStartDateTime: {type: string, nullable: true, maxLength: 20}
+        JobCreaDateTime: {type: string, nullable: true, maxLength: 20}
+        JobStartDateTime: {type: string, nullable: true, maxLength: 20}
+        JobEndDateTime: {type: string, nullable: true, maxLength: 20}
+        Periodic: {type: boolean, nullable: true, title: Indicator}
+        PeriodicMinutes: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicHours: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicDays: {type: string, nullable: true, maxLength: 3, title: Periodic job}
+        PeriodicWeeks: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicMonths: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        JobStepCount: {type: integer, nullable: true, format: int32}
+        JobCreatedByFormattedName: {type: string, nullable: true, maxLength: 80}
+        JobEndMaxIterations: {type: integer, nullable: true, format: int32}
+        TaskEndDateTime: {type: string, nullable: true, maxLength: 20}
+        FactoryCalendar: {type: string, nullable: true, maxLength: 2, title: Calendar}
+        StartRestrictionCode: {type: string, nullable: true, maxLength: 1}
+        TaskWeekDay: {type: string, nullable: true, maxLength: 7, title: Weekdays}
+        TaskWorkDayNo: {type: string, nullable: true, maxLength: 2, title: Workday}
+        TaskWorkDirCdir: {type: string, nullable: true, maxLength: 2, title: Count direction}
+        TaskUseWorkdaysInd: {type: boolean, nullable: true, title: Indicator}
+        TimeZone: {type: string, nullable: true, maxLength: 6, title: Time Zone}
+        JobHasResults: {type: boolean, nullable: true, title: Indicator}
+        OrigJobName: {type: string, nullable: true, maxLength: 32, title: Job Name}
+        OrigJobCount: {type: string, nullable: true, maxLength: 8, title: Job No.}
+        JobRestartCount: {type: integer, nullable: true, format: int32}
+        JobRunRestartMode: {type: string, nullable: true, maxLength: 1, title: Job Frequency}
+        JobStepSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStep'}
+      title: JobHeader
+    BC_EXT_APPJOB_MANAGEMENT.JobHeader-create:
+      type: object
+      properties:
+        JobName: {type: string, maxLength: 32, title: Job Name}
+        JobRunCount: {type: string, maxLength: 8, title: Job No.}
+        JobText: {type: string}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateText: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        JobSeriesCreatedAt: {type: string, nullable: true, maxLength: 20}
+        JobCreatedBy: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobStatus: {type: string, nullable: true, maxLength: 1, title: Job status}
+        JobPlannedStartDateTime: {type: string, nullable: true, maxLength: 20}
+        JobCreaDateTime: {type: string, nullable: true, maxLength: 20}
+        JobStartDateTime: {type: string, nullable: true, maxLength: 20}
+        JobEndDateTime: {type: string, nullable: true, maxLength: 20}
+        Periodic: {type: boolean, nullable: true, title: Indicator}
+        PeriodicMinutes: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicHours: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicDays: {type: string, nullable: true, maxLength: 3, title: Periodic job}
+        PeriodicWeeks: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicMonths: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        JobStepCount: {type: integer, nullable: true, format: int32}
+        JobCreatedByFormattedName: {type: string, nullable: true, maxLength: 80}
+        JobEndMaxIterations: {type: integer, nullable: true, format: int32}
+        TaskEndDateTime: {type: string, nullable: true, maxLength: 20}
+        FactoryCalendar: {type: string, nullable: true, maxLength: 2, title: Calendar}
+        StartRestrictionCode: {type: string, nullable: true, maxLength: 1}
+        TaskWeekDay: {type: string, nullable: true, maxLength: 7, title: Weekdays}
+        TaskWorkDayNo: {type: string, nullable: true, maxLength: 2, title: Workday}
+        TaskWorkDirCdir: {type: string, nullable: true, maxLength: 2, title: Count direction}
+        TaskUseWorkdaysInd: {type: boolean, nullable: true, title: Indicator}
+        TimeZone: {type: string, nullable: true, maxLength: 6, title: Time Zone}
+        JobHasResults: {type: boolean, nullable: true, title: Indicator}
+        OrigJobName: {type: string, nullable: true, maxLength: 32, title: Job Name}
+        OrigJobCount: {type: string, nullable: true, maxLength: 8, title: Job No.}
+        JobRestartCount: {type: integer, nullable: true, format: int32}
+        JobRunRestartMode: {type: string, nullable: true, maxLength: 1, title: Job Frequency}
+        JobStepSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/BC_EXT_APPJOB_MANAGEMENT.JobStep-create'}
+      required: [JobName, JobRunCount]
+      title: JobHeader (for create)
+    BC_EXT_APPJOB_MANAGEMENT.JobHeader-update:
+      type: object
+      properties:
+        JobText: {type: string}
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateText: {type: string, nullable: true, maxLength: 120, title: Job Template}
+        JobSeriesCreatedAt: {type: string, nullable: true, maxLength: 20}
+        JobCreatedBy: {type: string, nullable: true, maxLength: 12, title: User Name}
+        JobStatus: {type: string, nullable: true, maxLength: 1, title: Job status}
+        JobPlannedStartDateTime: {type: string, nullable: true, maxLength: 20}
+        JobCreaDateTime: {type: string, nullable: true, maxLength: 20}
+        JobStartDateTime: {type: string, nullable: true, maxLength: 20}
+        JobEndDateTime: {type: string, nullable: true, maxLength: 20}
+        Periodic: {type: boolean, nullable: true, title: Indicator}
+        PeriodicMinutes: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicHours: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicDays: {type: string, nullable: true, maxLength: 3, title: Periodic job}
+        PeriodicWeeks: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        PeriodicMonths: {type: string, nullable: true, maxLength: 2, title: Periodic job}
+        JobStepCount: {type: integer, nullable: true, format: int32}
+        JobCreatedByFormattedName: {type: string, nullable: true, maxLength: 80}
+        JobEndMaxIterations: {type: integer, nullable: true, format: int32}
+        TaskEndDateTime: {type: string, nullable: true, maxLength: 20}
+        FactoryCalendar: {type: string, nullable: true, maxLength: 2, title: Calendar}
+        StartRestrictionCode: {type: string, nullable: true, maxLength: 1}
+        TaskWeekDay: {type: string, nullable: true, maxLength: 7, title: Weekdays}
+        TaskWorkDayNo: {type: string, nullable: true, maxLength: 2, title: Workday}
+        TaskWorkDirCdir: {type: string, nullable: true, maxLength: 2, title: Count direction}
+        TaskUseWorkdaysInd: {type: boolean, nullable: true, title: Indicator}
+        TimeZone: {type: string, nullable: true, maxLength: 6, title: Time Zone}
+        JobHasResults: {type: boolean, nullable: true, title: Indicator}
+        OrigJobName: {type: string, nullable: true, maxLength: 32, title: Job Name}
+        OrigJobCount: {type: string, nullable: true, maxLength: 8, title: Job No.}
+        JobRestartCount: {type: integer, nullable: true, format: int32}
+        JobRunRestartMode: {type: string, nullable: true, maxLength: 1, title: Job Frequency}
+      title: JobHeader (for update)
+    BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck:
+      type: object
+      properties:
+        JobParameterValues: {type: string, title: JOB_PARAMETER_VALUES}
+        SuccessfulInd: {type: boolean, title: 'Boolean Variable (X=True, -=False, Space=Unknown)'}
+        ChangedInd: {type: boolean, title: 'Boolean Variable (X=True, -=False, Space=Unknown)'}
+        DynamicProperties: {type: string, nullable: true}
+        ErrMessages: {type: string}
+      title: JobScheduleCheck
+    BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck-create: {type: object, title: JobScheduleCheck (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.JobScheduleCheck-update: {type: object, title: JobScheduleCheck (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData:
+      type: object
+      properties:
+        JobTemplateName: {type: string, maxLength: 40, title: Job Template Name}
+        JobTemplateVersion: {type: string, maxLength: 1, title: Object Version}
+        JobTemplateParameterName: {type: string, maxLength: 38, title: Parameter}
+        Uuid: {type: string, maxLength: 32, title: Identifier}
+        Sign: {type: string, maxLength: 1, title: SIGN}
+        Opt: {type: string, maxLength: 2, title: Option}
+        Low: {type: string, maxLength: 255, title: Value}
+        High: {type: string, maxLength: 255, title: Value}
+      title: Job Template Values
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData-create: {type: object, title: Job Template Values (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.JobTemplateParameterValueData-update: {type: object, title: Job Template Values (for update)}
+    BC_EXT_APPJOB_MANAGEMENT.JobParamValues:
+      type: object
+      properties:
+        ParameterValues: {type: string, title: PARAMETER_VALUES}
+      title: JobParamValues
+    BC_EXT_APPJOB_MANAGEMENT.JobParamValues-create: {type: object, title: JobParamValues (for create)}
+    BC_EXT_APPJOB_MANAGEMENT.JobParamValues-update: {type: object, title: JobParamValues (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+    search:
+      name: search
+      in: query
+      description: Search items by search phrases, see [Searching](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0#SAPAnnotationsforODataVersion2.0-Query_Option_searchQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

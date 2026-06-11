@@ -1,0 +1,909 @@
+openapi: 3.0.0
+info: {title: Flexible Constraint for PP/DS, version: 1.2.0, description: 'The service enables you to create, read, and update flexible constrains. Flexible constraints are defined by key information and are valid for a specified planning version, simulation version, and a specified time interval.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/53/0c7313b48e4536ba8c423e84b510e9/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, and update flexible constraints for Production Planning and Detailed Scheduling (PP/DS) using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SCM_FLEX_CONSTR_V4, format: plain}
+- name: Business Object
+  values:
+  - {text: Flexible constraints, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_scm_flex_constr_v4/srvd_a2x/sap/apiflexibleconstraints/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Flexible Constraint Data}
+- {name: Flexible Constraint Key}
+paths:
+  /Constraint:
+    get:
+      summary: Get entities from Constraint
+      tags: [Flexible Constraint Data]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngPlanningVersion, AdvncdPlngPlanningVersion desc, AdvncdPlngSimVersionID, AdvncdPlngSimVersionID desc, AdvncdPlngFlxCnsUUID, AdvncdPlngFlxCnsUUID desc, AdvncdPlngStrtDteTme, AdvncdPlngStrtDteTme desc, AdvncdPlngFlxCnsKey, AdvncdPlngFlxCnsKey desc, AdvncdPlngFlxCnsGrpId, AdvncdPlngFlxCnsGrpId desc, AdvncdPlngEndDteTme, AdvncdPlngEndDteTme desc, AdvncdPlngFlxCnsObslt, AdvncdPlngFlxCnsObslt desc, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgDteTme desc, AdvncdPlngLstChgPersn, AdvncdPlngLstChgPersn desc, AdvncdPlngFlxCnsMinQty, AdvncdPlngFlxCnsMinQty desc, AdvncdPlngFlxCnsMinUnit, AdvncdPlngFlxCnsMinUnit desc, AdvncdPlngFlxCnsMaxQty, AdvncdPlngFlxCnsMaxQty desc, AdvncdPlngFlxCnsMaxUnit, AdvncdPlngFlxCnsMaxUnit desc, AdvncdPlngFlxCnsTgtQty, AdvncdPlngFlxCnsTgtQty desc, AdvncdPlngFlxCnsTgtUnit, AdvncdPlngFlxCnsTgtUnit desc, PlanningVersionExternal, PlanningVersionExternal desc, AdvncdPlngSimulationVersion, AdvncdPlngSimulationVersion desc, AdvncdPlngFlxCnsIdDesc, AdvncdPlngFlxCnsIdDesc desc, AdvncdPlngFlxCnsRcrrc, AdvncdPlngFlxCnsRcrrc desc, PPDSFlxCnsPriority, PPDSFlxCnsPriority desc, PPDSFlxCnsMinPenaltyValue, PPDSFlxCnsMinPenaltyValue desc, PPDSFlxCnsTgtPenaltyValue, PPDSFlxCnsTgtPenaltyValue desc, PPDSFlxCnsMaxPenaltyValue, PPDSFlxCnsMaxPenaltyValue desc, PPDSFlxCnsMinPnltyFlag, PPDSFlxCnsMinPnltyFlag desc, PPDSFlxCnsTgtPnltyFlag, PPDSFlxCnsTgtPnltyFlag desc, PPDSFlxCnsMaxPnltyFlag, PPDSFlxCnsMaxPnltyFlag desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngPlanningVersion, AdvncdPlngSimVersionID, AdvncdPlngFlxCnsUUID, AdvncdPlngStrtDteTme, AdvncdPlngFlxCnsKey, AdvncdPlngFlxCnsGrpId, AdvncdPlngEndDteTme, AdvncdPlngFlxCnsObslt, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgPersn, AdvncdPlngFlxCnsMinQty, AdvncdPlngFlxCnsMinUnit, AdvncdPlngFlxCnsMaxQty, AdvncdPlngFlxCnsMaxUnit, AdvncdPlngFlxCnsTgtQty, AdvncdPlngFlxCnsTgtUnit, PlanningVersionExternal, AdvncdPlngSimulationVersion, AdvncdPlngFlxCnsIdDesc, AdvncdPlngFlxCnsRcrrc, PPDSFlxCnsPriority, PPDSFlxCnsMinPenaltyValue, PPDSFlxCnsTgtPenaltyValue, PPDSFlxCnsMaxPenaltyValue, PPDSFlxCnsMinPnltyFlag, PPDSFlxCnsTgtPnltyFlag, PPDSFlxCnsMaxPnltyFlag, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Lookup]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of AdvncdPlngFlexibleConstraints_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /Constraint/{AdvncdPlngPlanningVersion}/{AdvncdPlngSimVersionID}/{AdvncdPlngFlxCnsUUID}/{AdvncdPlngStrtDteTme}/{AdvncdPlngFlxCnsKey}
+  : parameters:
+    - name: AdvncdPlngPlanningVersion
+      in: path
+      required: true
+      description: Name of Planning Version
+      schema: {type: string, maxLength: 22}
+    - name: AdvncdPlngSimVersionID
+      in: path
+      required: true
+      description: Simulation Session ID
+      schema: {type: string, maxLength: 22}
+    - name: AdvncdPlngFlxCnsUUID
+      in: path
+      required: true
+      description: Flexible Constraints GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: AdvncdPlngStrtDteTme
+      in: path
+      required: true
+      description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)
+      schema: {type: string, format: date-time, example: '2017-04-13T15:51:04Z'}
+    - name: AdvncdPlngFlxCnsKey
+      in: path
+      required: true
+      description: Flexible Constraint Scope
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from Constraint by key
+      tags: [Flexible Constraint Data]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngPlanningVersion, AdvncdPlngSimVersionID, AdvncdPlngFlxCnsUUID, AdvncdPlngStrtDteTme, AdvncdPlngFlxCnsKey, AdvncdPlngFlxCnsGrpId, AdvncdPlngEndDteTme, AdvncdPlngFlxCnsObslt, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgPersn, AdvncdPlngFlxCnsMinQty, AdvncdPlngFlxCnsMinUnit, AdvncdPlngFlxCnsMaxQty, AdvncdPlngFlxCnsMaxUnit, AdvncdPlngFlxCnsTgtQty, AdvncdPlngFlxCnsTgtUnit, PlanningVersionExternal, AdvncdPlngSimulationVersion, AdvncdPlngFlxCnsIdDesc, AdvncdPlngFlxCnsRcrrc, PPDSFlxCnsPriority, PPDSFlxCnsMinPenaltyValue, PPDSFlxCnsTgtPenaltyValue, PPDSFlxCnsMaxPenaltyValue, PPDSFlxCnsMinPnltyFlag, PPDSFlxCnsTgtPnltyFlag, PPDSFlxCnsMaxPnltyFlag, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Lookup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in Constraint
+      tags: [Flexible Constraint Data]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from Constraint
+      tags: [Flexible Constraint Data]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /Constraint/{AdvncdPlngPlanningVersion}/{AdvncdPlngSimVersionID}/{AdvncdPlngFlxCnsUUID}/{AdvncdPlngStrtDteTme}/{AdvncdPlngFlxCnsKey}/_Lookup
+  : parameters:
+    - name: AdvncdPlngPlanningVersion
+      in: path
+      required: true
+      description: Name of Planning Version
+      schema: {type: string, maxLength: 22}
+    - name: AdvncdPlngSimVersionID
+      in: path
+      required: true
+      description: Simulation Session ID
+      schema: {type: string, maxLength: 22}
+    - name: AdvncdPlngFlxCnsUUID
+      in: path
+      required: true
+      description: Flexible Constraints GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: AdvncdPlngStrtDteTme
+      in: path
+      required: true
+      description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)
+      schema: {type: string, format: date-time, example: '2017-04-13T15:51:04Z'}
+    - name: AdvncdPlngFlxCnsKey
+      in: path
+      required: true
+      description: Flexible Constraint Scope
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _Lookup
+      tags: [Flexible Constraint Data, Flexible Constraint Key]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngFlxCnsUUID, AdvncdPlngFlxCnsKey, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgPersn, AdvancedPlanningProductName, AdvancedPlanningFilterLocation, AdvncdPlngSupNameSrce, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Constraints]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Lookup:
+    get:
+      summary: Get entities from Lookup
+      tags: [Flexible Constraint Key]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngFlxCnsUUID, AdvncdPlngFlxCnsUUID desc, AdvncdPlngFlxCnsKey, AdvncdPlngFlxCnsKey desc, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgDteTme desc, AdvncdPlngLstChgPersn, AdvncdPlngLstChgPersn desc, AdvancedPlanningProductName, AdvancedPlanningProductName desc, AdvancedPlanningFilterLocation, AdvancedPlanningFilterLocation desc, AdvncdPlngSupNameSrce, AdvncdPlngSupNameSrce desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngFlxCnsUUID, AdvncdPlngFlxCnsKey, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgPersn, AdvancedPlanningProductName, AdvancedPlanningFilterLocation, AdvncdPlngSupNameSrce, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Constraints]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of AdvncdPlngFlxCnsLookup_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to Lookup
+      tags: [Flexible Constraint Key]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Lookup/{AdvncdPlngFlxCnsUUID}/{AdvncdPlngFlxCnsKey}:
+    parameters:
+    - name: AdvncdPlngFlxCnsUUID
+      in: path
+      required: true
+      description: Flexible Constraints GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: AdvncdPlngFlxCnsKey
+      in: path
+      required: true
+      description: Flexible Constraint Scope
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from Lookup by key
+      tags: [Flexible Constraint Key]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngFlxCnsUUID, AdvncdPlngFlxCnsKey, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgPersn, AdvancedPlanningProductName, AdvancedPlanningFilterLocation, AdvncdPlngSupNameSrce, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Constraints]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Lookup/{AdvncdPlngFlxCnsUUID}/{AdvncdPlngFlxCnsKey}/_Constraints:
+    parameters:
+    - name: AdvncdPlngFlxCnsUUID
+      in: path
+      required: true
+      description: Flexible Constraints GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: AdvncdPlngFlxCnsKey
+      in: path
+      required: true
+      description: Flexible Constraint Scope
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _Constraints
+      tags: [Flexible Constraint Key, Flexible Constraint Data]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngPlanningVersion, AdvncdPlngPlanningVersion desc, AdvncdPlngSimVersionID, AdvncdPlngSimVersionID desc, AdvncdPlngFlxCnsUUID, AdvncdPlngFlxCnsUUID desc, AdvncdPlngStrtDteTme, AdvncdPlngStrtDteTme desc, AdvncdPlngFlxCnsKey, AdvncdPlngFlxCnsKey desc, AdvncdPlngFlxCnsGrpId, AdvncdPlngFlxCnsGrpId desc, AdvncdPlngEndDteTme, AdvncdPlngEndDteTme desc, AdvncdPlngFlxCnsObslt, AdvncdPlngFlxCnsObslt desc, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgDteTme desc, AdvncdPlngLstChgPersn, AdvncdPlngLstChgPersn desc, AdvncdPlngFlxCnsMinQty, AdvncdPlngFlxCnsMinQty desc, AdvncdPlngFlxCnsMinUnit, AdvncdPlngFlxCnsMinUnit desc, AdvncdPlngFlxCnsMaxQty, AdvncdPlngFlxCnsMaxQty desc, AdvncdPlngFlxCnsMaxUnit, AdvncdPlngFlxCnsMaxUnit desc, AdvncdPlngFlxCnsTgtQty, AdvncdPlngFlxCnsTgtQty desc, AdvncdPlngFlxCnsTgtUnit, AdvncdPlngFlxCnsTgtUnit desc, PlanningVersionExternal, PlanningVersionExternal desc, AdvncdPlngSimulationVersion, AdvncdPlngSimulationVersion desc, AdvncdPlngFlxCnsIdDesc, AdvncdPlngFlxCnsIdDesc desc, AdvncdPlngFlxCnsRcrrc, AdvncdPlngFlxCnsRcrrc desc, PPDSFlxCnsPriority, PPDSFlxCnsPriority desc, PPDSFlxCnsMinPenaltyValue, PPDSFlxCnsMinPenaltyValue desc, PPDSFlxCnsTgtPenaltyValue, PPDSFlxCnsTgtPenaltyValue desc, PPDSFlxCnsMaxPenaltyValue, PPDSFlxCnsMaxPenaltyValue desc, PPDSFlxCnsMinPnltyFlag, PPDSFlxCnsMinPnltyFlag desc, PPDSFlxCnsTgtPnltyFlag, PPDSFlxCnsTgtPnltyFlag desc, PPDSFlxCnsMaxPnltyFlag, PPDSFlxCnsMaxPnltyFlag desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdvncdPlngPlanningVersion, AdvncdPlngSimVersionID, AdvncdPlngFlxCnsUUID, AdvncdPlngStrtDteTme, AdvncdPlngFlxCnsKey, AdvncdPlngFlxCnsGrpId, AdvncdPlngEndDteTme, AdvncdPlngFlxCnsObslt, AdvncdPlngLstChgDteTme, AdvncdPlngLstChgPersn, AdvncdPlngFlxCnsMinQty, AdvncdPlngFlxCnsMinUnit, AdvncdPlngFlxCnsMaxQty, AdvncdPlngFlxCnsMaxUnit, AdvncdPlngFlxCnsTgtQty, AdvncdPlngFlxCnsTgtUnit, PlanningVersionExternal, AdvncdPlngSimulationVersion, AdvncdPlngFlxCnsIdDesc, AdvncdPlngFlxCnsRcrrc, PPDSFlxCnsPriority, PPDSFlxCnsMinPenaltyValue, PPDSFlxCnsTgtPenaltyValue, PPDSFlxCnsMaxPenaltyValue, PPDSFlxCnsMinPnltyFlag, PPDSFlxCnsTgtPnltyFlag, PPDSFlxCnsMaxPnltyFlag, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Lookup]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of AdvncdPlngFlexibleConstraints_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _Constraints
+      tags: [Flexible Constraint Key, Flexible Constraint Data]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Constraint HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type:
+      type: object
+      x-sap-object-node-type: AdvncdPlngFlxCnsInterval
+      properties:
+        AdvncdPlngPlanningVersion: {type: string, maxLength: 22, title: Plan Version, description: Name of Planning Version}
+        AdvncdPlngSimVersionID: {type: string, maxLength: 22, title: Simulation Session ID}
+        AdvncdPlngFlxCnsUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Flexible Constraints GUID}
+        AdvncdPlngStrtDteTme: {type: string, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        AdvncdPlngFlxCnsKey: {type: string, maxLength: 10, title: Constraint Scope, description: Flexible Constraint Scope}
+        AdvncdPlngFlxCnsGrpId: {type: string, maxLength: 10, title: Group ID, description: Flexible Constraints Group Identifier}
+        AdvncdPlngEndDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        AdvncdPlngFlxCnsObslt: {type: boolean, title: Inactive, description: Flexible Constraint Is Inactive}
+        AdvncdPlngLstChgDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        AdvncdPlngLstChgPersn: {type: string, maxLength: 12, title: Last Changed By}
+        AdvncdPlngFlxCnsMinQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Minimum Supply
+          description: Minimum Supply Quantity
+        AdvncdPlngFlxCnsMinUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        AdvncdPlngFlxCnsMaxQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Maximum Supply
+          description: Maximum Supply Quantity
+        AdvncdPlngFlxCnsMaxUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        AdvncdPlngFlxCnsTgtQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Target Supply
+          description: Target Supply Quantity
+        AdvncdPlngFlxCnsTgtUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        PlanningVersionExternal: {type: string, maxLength: 10, title: Planning Version}
+        AdvncdPlngSimulationVersion: {type: string, maxLength: 40, title: Simulation Version, description: Name of Simulation Version}
+        AdvncdPlngFlxCnsIdDesc: {type: string, maxLength: 40, title: FlxCstrGrpDesc., description: Flexible Constraint Group Description}
+        AdvncdPlngFlxCnsRcrrc: {type: string, maxLength: 1, title: Recurrence, description: Recurrence of Flexible Constraints}
+        PPDSFlxCnsPriority: {type: string, maxLength: 1, title: Priority, description: Priority for Flexible Constraints}
+        PPDSFlxCnsMinPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Minimum Penalty
+          description: Penalty Below Minimum Supply
+        PPDSFlxCnsTgtPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Target Penalty
+          description: Penalty Deviating Target Supply
+        PPDSFlxCnsMaxPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Maximum Penalty
+          description: Penalty Above Maximum Supply
+        PPDSFlxCnsMinPnltyFlag: {type: string, maxLength: 1, title: Minimum Penalty Ind., description: Minimum Supply Penalty Indicator}
+        PPDSFlxCnsTgtPnltyFlag: {type: string, maxLength: 1, title: Target Penalty Ind., description: Penalty Deviating Target Supply Indicator}
+        PPDSFlxCnsMaxPnltyFlag: {type: string, maxLength: 1, title: Maximum Penalty Ind., description: Maximum Supply Penalty Indicator}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message'}
+        _Lookup: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type'}
+      title: Flexible Constraint Data
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type-create:
+      type: object
+      x-sap-object-node-type: AdvncdPlngFlxCnsInterval
+      properties:
+        AdvncdPlngStrtDteTme: {type: string, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        AdvncdPlngFlxCnsGrpId: {type: string, maxLength: 10, title: Group ID, description: Flexible Constraints Group Identifier}
+        AdvncdPlngEndDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        AdvncdPlngFlxCnsObslt: {type: boolean, title: Inactive, description: Flexible Constraint Is Inactive}
+        AdvncdPlngFlxCnsMinQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Minimum Supply
+          description: Minimum Supply Quantity
+        AdvncdPlngFlxCnsMinUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        AdvncdPlngFlxCnsMaxQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Maximum Supply
+          description: Maximum Supply Quantity
+        AdvncdPlngFlxCnsMaxUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        AdvncdPlngFlxCnsTgtQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Target Supply
+          description: Target Supply Quantity
+        AdvncdPlngFlxCnsTgtUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        PlanningVersionExternal: {type: string, maxLength: 10, title: Planning Version}
+        AdvncdPlngSimulationVersion: {type: string, maxLength: 40, title: Simulation Version, description: Name of Simulation Version}
+        AdvncdPlngFlxCnsIdDesc: {type: string, maxLength: 40, title: FlxCstrGrpDesc., description: Flexible Constraint Group Description}
+        AdvncdPlngFlxCnsRcrrc: {type: string, maxLength: 1, title: Recurrence, description: Recurrence of Flexible Constraints}
+        PPDSFlxCnsPriority: {type: string, maxLength: 1, title: Priority, description: Priority for Flexible Constraints}
+        PPDSFlxCnsMinPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Minimum Penalty
+          description: Penalty Below Minimum Supply
+        PPDSFlxCnsTgtPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Target Penalty
+          description: Penalty Deviating Target Supply
+        PPDSFlxCnsMaxPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Maximum Penalty
+          description: Penalty Above Maximum Supply
+        PPDSFlxCnsMinPnltyFlag: {type: string, maxLength: 1, title: Minimum Penalty Ind., description: Minimum Supply Penalty Indicator}
+        PPDSFlxCnsTgtPnltyFlag: {type: string, maxLength: 1, title: Target Penalty Ind., description: Penalty Deviating Target Supply Indicator}
+        PPDSFlxCnsMaxPnltyFlag: {type: string, maxLength: 1, title: Maximum Penalty Ind., description: Maximum Supply Penalty Indicator}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message-create'}
+        _Lookup: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type-create'}
+      required: [AdvncdPlngStrtDteTme]
+      title: Flexible Constraint Data (for create)
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type-update:
+      type: object
+      x-sap-object-node-type: AdvncdPlngFlxCnsInterval
+      properties:
+        AdvncdPlngEndDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        AdvncdPlngFlxCnsObslt: {type: boolean, title: Inactive, description: Flexible Constraint Is Inactive}
+        AdvncdPlngFlxCnsMinQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Minimum Supply
+          description: Minimum Supply Quantity
+        AdvncdPlngFlxCnsMinUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        AdvncdPlngFlxCnsMaxQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Maximum Supply
+          description: Maximum Supply Quantity
+        AdvncdPlngFlxCnsMaxUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        AdvncdPlngFlxCnsTgtQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.99999999999999E11
+          maximum: 9.99999999999999E11
+          example: 0
+          title: Target Supply
+          description: Target Supply Quantity
+        AdvncdPlngFlxCnsTgtUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        AdvncdPlngFlxCnsIdDesc: {type: string, maxLength: 40, title: FlxCstrGrpDesc., description: Flexible Constraint Group Description}
+        AdvncdPlngFlxCnsRcrrc: {type: string, maxLength: 1, title: Recurrence, description: Recurrence of Flexible Constraints}
+        PPDSFlxCnsPriority: {type: string, maxLength: 1, title: Priority, description: Priority for Flexible Constraints}
+        PPDSFlxCnsMinPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Minimum Penalty
+          description: Penalty Below Minimum Supply
+        PPDSFlxCnsTgtPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Target Penalty
+          description: Penalty Deviating Target Supply
+        PPDSFlxCnsMaxPenaltyValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          multipleOf: 1
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Maximum Penalty
+          description: Penalty Above Maximum Supply
+        PPDSFlxCnsMinPnltyFlag: {type: string, maxLength: 1, title: Minimum Penalty Ind., description: Minimum Supply Penalty Indicator}
+        PPDSFlxCnsTgtPnltyFlag: {type: string, maxLength: 1, title: Target Penalty Ind., description: Penalty Deviating Target Supply Indicator}
+        PPDSFlxCnsMaxPnltyFlag: {type: string, maxLength: 1, title: Maximum Penalty Ind., description: Maximum Supply Penalty Indicator}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message-update'}
+      title: Flexible Constraint Data (for update)
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type:
+      type: object
+      x-sap-object-node-type: AdvncdPlngFlexibleConstraints
+      properties:
+        AdvncdPlngFlxCnsUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Flexible Constraints GUID}
+        AdvncdPlngFlxCnsKey: {type: string, maxLength: 10, title: Constraint Scope, description: Flexible Constraint Scope}
+        AdvncdPlngLstChgDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        AdvncdPlngLstChgPersn: {type: string, maxLength: 12, title: Last Changed By}
+        AdvancedPlanningProductName: {type: string, maxLength: 40, title: Product, description: Product Number}
+        AdvancedPlanningFilterLocation: {type: string, maxLength: 20, title: Location}
+        AdvncdPlngSupNameSrce: {type: string, maxLength: 60, title: Logical System, description: Char 60}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message'}
+        _Constraints:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type'}
+      title: Flexible Constraint Key
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type-create:
+      type: object
+      x-sap-object-node-type: AdvncdPlngFlexibleConstraints
+      properties:
+        AdvncdPlngFlxCnsKey: {type: string, maxLength: 10, title: Constraint Scope, description: Flexible Constraint Scope}
+        AdvancedPlanningProductName: {type: string, maxLength: 40, title: Product, description: Product Number}
+        AdvancedPlanningFilterLocation: {type: string, maxLength: 20, title: Location}
+        AdvncdPlngSupNameSrce: {type: string, maxLength: 60, title: Logical System, description: Char 60}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message-create'}
+        _Constraints:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlexibleConstraints_Type-create'}
+      required: [AdvncdPlngFlxCnsKey]
+      title: Flexible Constraint Key (for create)
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.AdvncdPlngFlxCnsLookup_Type-update:
+      type: object
+      x-sap-object-node-type: AdvncdPlngFlexibleConstraints
+      properties:
+        AdvancedPlanningProductName: {type: string, maxLength: 40, title: Product, description: Product Number}
+        AdvancedPlanningFilterLocation: {type: string, maxLength: 20, title: Location}
+        AdvncdPlngSupNameSrce: {type: string, maxLength: 60, title: Logical System, description: Char 60}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message-update'}
+      title: Flexible Constraint Key (for update)
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_scm_flex_constr.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,527 @@
+openapi: 3.0.0
+info: {title: Allergen - Read, version: 1.0.0, description: 'The service reads data from specifications with category ALLERGEN, and can retrieve allergen header data and description. You can use the Allergen Statement - Read API to read allergen exception values.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/3e/6cc79d3ba9404c80d071b6da3ab121/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read allergen data using this asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Allergen, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_ALLERGEN
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Allergen}
+- {name: Allergen Description}
+paths:
+  /Allergen:
+    get:
+      summary: Get entities from Allergen
+      tags: [Allergen]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, AllergenInternalID desc, Allergen, Allergen desc, AllergenCreationDate, AllergenCreationDate desc, AllergenCreatedByUser, AllergenCreatedByUser desc, AllergenChangeDate, AllergenChangeDate desc, AllergenChangedByUser, AllergenChangedByUser desc, AllergenVersIndepLstChgDate, AllergenVersIndepLstChgDate desc, AllergenVersIndepLstChgTime, AllergenVersIndepLstChgTime desc, AllergenValidityStartDate, AllergenValidityStartDate desc, AllergenValidityEndDate, AllergenValidityEndDate desc, ListedSubstance, ListedSubstance desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, Allergen, AllergenCreationDate, AllergenCreatedByUser, AllergenChangeDate, AllergenChangedByUser, AllergenVersIndepLstChgDate, AllergenVersIndepLstChgTime, AllergenValidityStartDate, AllergenValidityEndDate, ListedSubstance, to_AllergenDescription]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_AllergenDescription]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AllergenType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_allergen.AllergenType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Allergen('{AllergenInternalID}'):
+    parameters:
+    - name: AllergenInternalID
+      in: path
+      required: true
+      description: Allergen Internal ID
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from Allergen by key
+      tags: [Allergen]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, Allergen, AllergenCreationDate, AllergenCreatedByUser, AllergenChangeDate, AllergenChangedByUser, AllergenVersIndepLstChgDate, AllergenVersIndepLstChgTime, AllergenValidityStartDate, AllergenValidityEndDate, ListedSubstance, to_AllergenDescription]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_AllergenDescription]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: AllergenType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_allergen.AllergenType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Allergen('{AllergenInternalID}')/to_AllergenDescription:
+    parameters:
+    - name: AllergenInternalID
+      in: path
+      required: true
+      description: Allergen Internal ID
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entities from related to_AllergenDescription
+      tags: [Allergen, Allergen Description]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, AllergenInternalID desc, AllergenDescriptionLanguage, AllergenDescriptionLanguage desc, AllergenDescription, AllergenDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, AllergenDescriptionLanguage, AllergenDescription, to_Allergen]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Allergen]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AllergenDescriptionType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_allergen.AllergenDescriptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AllergenDescription:
+    get:
+      summary: Get entities from AllergenDescription
+      tags: [Allergen Description]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, AllergenInternalID desc, AllergenDescriptionLanguage, AllergenDescriptionLanguage desc, AllergenDescription, AllergenDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, AllergenDescriptionLanguage, AllergenDescription, to_Allergen]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Allergen]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AllergenDescriptionType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_allergen.AllergenDescriptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /AllergenDescription(AllergenInternalID='{AllergenInternalID}',AllergenDescriptionLanguage='{AllergenDescriptionLanguage}')
+  : parameters:
+    - name: AllergenInternalID
+      in: path
+      required: true
+      description: Sequential Number of Data Record
+      schema: {type: string, maxLength: 20}
+    - name: AllergenDescriptionLanguage
+      in: path
+      required: true
+      description: Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from AllergenDescription by key
+      tags: [Allergen Description]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, AllergenDescriptionLanguage, AllergenDescription, to_Allergen]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Allergen]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: AllergenDescriptionType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_allergen.AllergenDescriptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /AllergenDescription(AllergenInternalID='{AllergenInternalID}',AllergenDescriptionLanguage='{AllergenDescriptionLanguage}')/to_Allergen
+  : parameters:
+    - name: AllergenInternalID
+      in: path
+      required: true
+      description: Sequential Number of Data Record
+      schema: {type: string, maxLength: 20}
+    - name: AllergenDescriptionLanguage
+      in: path
+      required: true
+      description: Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related to_Allergen
+      tags: [Allergen Description, Allergen]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AllergenInternalID, Allergen, AllergenCreationDate, AllergenCreatedByUser, AllergenChangeDate, AllergenChangedByUser, AllergenVersIndepLstChgDate, AllergenVersIndepLstChgTime, AllergenValidityStartDate, AllergenValidityEndDate, ListedSubstance, to_AllergenDescription]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_AllergenDescription]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: AllergenType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_allergen.AllergenType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Allergen HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_allergen.AllergenType:
+      type: object
+      properties:
+        AllergenInternalID: {type: string, maxLength: 20, title: Allergen Internal ID}
+        Allergen: {type: string, nullable: true, maxLength: 12, title: Allergen}
+        AllergenCreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On}
+        AllergenCreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By}
+        AllergenChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Changed On}
+        AllergenChangedByUser: {type: string, nullable: true, maxLength: 12, title: Changed By}
+        AllergenVersIndepLstChgDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Vrsn Indep LstChg Dt, description: Version Independent Last Change Date}
+        AllergenVersIndepLstChgTime: {type: string, nullable: true, example: PT15H51M04S, title: Vrsn Indep LstChg Tm, description: Version Independent Last Change Time}
+        AllergenValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid from (incl.), description: Valid-From Date}
+        AllergenValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid to (incl.), description: Valid-To Date}
+        ListedSubstance: {type: string, nullable: true, maxLength: 12, title: Listed Substance}
+        to_AllergenDescription:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_allergen.AllergenDescriptionType'}
+      title: Allergen
+    cds_api_allergen.AllergenType-create:
+      type: object
+      properties:
+        AllergenInternalID: {type: string, maxLength: 20, title: Allergen Internal ID}
+        Allergen: {type: string, nullable: true, maxLength: 12, title: Allergen}
+        AllergenCreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On}
+        AllergenCreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By}
+        AllergenChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Changed On}
+        AllergenChangedByUser: {type: string, nullable: true, maxLength: 12, title: Changed By}
+        AllergenVersIndepLstChgDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Vrsn Indep LstChg Dt, description: Version Independent Last Change Date}
+        AllergenVersIndepLstChgTime: {type: string, nullable: true, example: PT15H51M04S, title: Vrsn Indep LstChg Tm, description: Version Independent Last Change Time}
+        AllergenValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid from (incl.), description: Valid-From Date}
+        AllergenValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid to (incl.), description: Valid-To Date}
+        ListedSubstance: {type: string, nullable: true, maxLength: 12, title: Listed Substance}
+        to_AllergenDescription:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_allergen.AllergenDescriptionType-create'}
+      required: [AllergenInternalID]
+      title: Allergen (for create)
+    cds_api_allergen.AllergenType-update:
+      type: object
+      properties:
+        Allergen: {type: string, nullable: true, maxLength: 12, title: Allergen}
+        AllergenCreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On}
+        AllergenCreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By}
+        AllergenChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Changed On}
+        AllergenChangedByUser: {type: string, nullable: true, maxLength: 12, title: Changed By}
+        AllergenVersIndepLstChgDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Vrsn Indep LstChg Dt, description: Version Independent Last Change Date}
+        AllergenVersIndepLstChgTime: {type: string, nullable: true, example: PT15H51M04S, title: Vrsn Indep LstChg Tm, description: Version Independent Last Change Time}
+        AllergenValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid from (incl.), description: Valid-From Date}
+        AllergenValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid to (incl.), description: Valid-To Date}
+        ListedSubstance: {type: string, nullable: true, maxLength: 12, title: Listed Substance}
+      title: Allergen (for update)
+    cds_api_allergen.AllergenDescriptionType:
+      type: object
+      properties:
+        AllergenInternalID: {type: string, maxLength: 20, title: Seq. record number, description: Sequential Number of Data Record}
+        AllergenDescriptionLanguage: {type: string, maxLength: 2, title: Language key, description: Language}
+        AllergenDescription: {type: string, nullable: true, maxLength: 132, title: Identifier}
+        to_Allergen:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/cds_api_allergen.AllergenType'}
+      title: Allergen Description
+    cds_api_allergen.AllergenDescriptionType-create:
+      type: object
+      properties:
+        AllergenInternalID: {type: string, maxLength: 20, title: Seq. record number, description: Sequential Number of Data Record}
+        AllergenDescriptionLanguage: {type: string, maxLength: 2, title: Language key, description: Language}
+        AllergenDescription: {type: string, nullable: true, maxLength: 132, title: Identifier}
+        to_Allergen:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/cds_api_allergen.AllergenType-create'}
+      required: [AllergenInternalID, AllergenDescriptionLanguage]
+      title: Allergen Description (for create)
+    cds_api_allergen.AllergenDescriptionType-update:
+      type: object
+      properties:
+        AllergenDescription: {type: string, nullable: true, maxLength: 132, title: Identifier}
+      title: Allergen Description (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

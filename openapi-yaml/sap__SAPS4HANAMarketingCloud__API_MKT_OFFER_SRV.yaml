@@ -1,0 +1,2242 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Offers', version: 1.0.0, description: 'This service contains offer and dependent nodes like offer content, marketing locations, products, product categories and target groups. It can be used to return information regarding offers and dependent objects maintained in SAP Marketing Cloud.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read Offers and dependent objects using this synchronous inbound service
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Offers Integration (SAP_COM_0306), format: plain}
+  - {text: Marketing - Recommendation Cache Integration (SAP_COM_1043), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Offer and Coupon Management in Marketing (1HQ)](https://me.sap.com/processnavigator/SolP/1HQ " Link To BP ")', format: markdown}
+  - {text: '[Marketing Lead Management (JC0)](https://me.sap.com/processnavigator/SolP/JC0 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Offer, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_OFFER_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Offer Header Data (MKT_OFFER)\r\n* Marketing: Offer Content Data (MKT_OFFER_CONTENT)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: Offers}
+- {name: OfferContents}
+- {name: OfferCoupons}
+- {name: OfferMarketingLocations}
+- {name: OfferFeatures}
+- {name: OfferFacets}
+- {name: OfferTargetGroups}
+- {name: OfferProducts}
+- {name: OfferProductCategories}
+paths:
+  /Offers:
+    get:
+      summary: Get entities from Offers
+      tags: [Offers]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOfferUUID desc, MarketingOffer, MarketingOffer desc, OfferName, OfferName desc, OfferIsRecurring, OfferIsRecurring desc, OfferStatus, OfferStatus desc, OfferStatusName, OfferStatusName desc, MarketingArea, MarketingArea desc, MarketingAreaName, MarketingAreaName desc, CreatedByUser, CreatedByUser desc, CreatedByUserName, CreatedByUserName desc, LastChangedByUser, LastChangedByUser desc, LastChangedByUserName, LastChangedByUserName desc, CreationDateTme, CreationDateTme desc, LastChangeDateTime, LastChangeDateTime desc, OfferStartDateTime, OfferStartDateTime desc, OfferEndDateTime, OfferEndDateTime desc, OfferIsFundedBySupplier, OfferIsFundedBySupplier desc, ProjectedGrossMarginInPercent, ProjectedGrossMarginInPercent desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}'):
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Offers by key
+      tags: [Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferCoupons:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferCoupons
+      tags: [Offers, OfferCoupons]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CouponUUID, CouponUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, Coupon, Coupon desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CouponUUID, MarketingOfferUUID, Coupon, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferCouponEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferCouponEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferMarketingLocations:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferMarketingLocations
+      tags: [Offers, OfferMarketingLocations]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingLocationUUID desc, MarketingOfferUUID, MarketingOfferUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingOfferUUID, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferMarketingLocationEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferMarketingLocationEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferProducts:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferProducts
+      tags: [Offers, OfferProducts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, ProductUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, Product, Product desc, ProductOrigin, ProductOrigin desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, MarketingOfferUUID, Product, ProductOrigin, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferProductEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferProductCategories:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferProductCategories
+      tags: [Offers, OfferProductCategories]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductCategoryUUID, ProductCategoryUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, ProductCategory, ProductCategory desc, ProductCategoryHierarchy, ProductCategoryHierarchy desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductCategoryUUID, MarketingOfferUUID, ProductCategory, ProductCategoryHierarchy, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferProductCategoryEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductCategoryEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferTargetGroups:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferTargetGroups
+      tags: [Offers, OfferTargetGroups]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, TargetGroupUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, TargetGroup, TargetGroup desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, MarketingOfferUUID, TargetGroup, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferTargetGroupEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferTargetGroupEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferFeatures:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferFeatures
+      tags: [Offers, OfferFeatures]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOfferUUID desc, OfferFeature, OfferFeature desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, OfferFeature, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferFeatureEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFeatureEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferFacets:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferFacets
+      tags: [Offers, OfferFacets]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOfferUUID desc, ExternalOffer, ExternalOffer desc, ExternalOfferOrigin, ExternalOfferOrigin desc, ExternalOfferOriginName, ExternalOfferOriginName desc, ExternalOfferStatus, ExternalOfferStatus desc, ExternalOfferStatusName, ExternalOfferStatusName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, ExternalOffer, ExternalOfferOrigin, ExternalOfferOriginName, ExternalOfferStatus, ExternalOfferStatusName, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferFacetEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFacetEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Offers(guid'{MarketingOfferUUID}')/OfferContents:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related OfferContents
+      tags: [Offers, OfferContents]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferContentUUID, MarketingOfferContentUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, MarketingOfferContent, MarketingOfferContent desc, OfferContentType, OfferContentType desc, OfferContentTypeName, OfferContentTypeName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, LanguageISOCode, LanguageISOCode desc, MarketingArea, MarketingArea desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, OfferContentPosition, OfferContentPosition desc, OfferContentSourceURLDesc, OfferContentSourceURLDesc desc, OfferContentTargetURLDesc, OfferContentTargetURLDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferContentUUID, MarketingOfferUUID, MarketingOfferContent, OfferContentType, OfferContentTypeName, CommunicationMedium, CommunicationMediumName, LanguageISOCode, MarketingArea, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, OfferContentPosition, OfferContentSourceURL, OfferContentSourceURLDesc, OfferContentTargetURL, OfferContentTargetURLDesc, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferContentEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferContents:
+    get:
+      summary: Get entities from OfferContents
+      tags: [OfferContents]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferContentUUID, MarketingOfferContentUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, MarketingOfferContent, MarketingOfferContent desc, OfferContentType, OfferContentType desc, OfferContentTypeName, OfferContentTypeName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, LanguageISOCode, LanguageISOCode desc, MarketingArea, MarketingArea desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, OfferContentPosition, OfferContentPosition desc, OfferContentSourceURLDesc, OfferContentSourceURLDesc desc, OfferContentTargetURLDesc, OfferContentTargetURLDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferContentUUID, MarketingOfferUUID, MarketingOfferContent, OfferContentType, OfferContentTypeName, CommunicationMedium, CommunicationMediumName, LanguageISOCode, MarketingArea, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, OfferContentPosition, OfferContentSourceURL, OfferContentSourceURLDesc, OfferContentTargetURL, OfferContentTargetURLDesc, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferContentEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferContents(guid'{MarketingOfferContentUUID}'):
+    parameters:
+    - name: MarketingOfferContentUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from OfferContents by key
+      tags: [OfferContents]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferContentUUID, MarketingOfferUUID, MarketingOfferContent, OfferContentType, OfferContentTypeName, CommunicationMedium, CommunicationMediumName, LanguageISOCode, MarketingArea, CreatedByUser, CreationDateTime, LastChangeDateTime, LastChangedByUser, OfferContentPosition, OfferContentSourceURL, OfferContentSourceURLDesc, OfferContentTargetURL, OfferContentTargetURLDesc, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferContentEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferContentEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferContents(guid'{MarketingOfferContentUUID}')/Offer:
+    parameters:
+    - name: MarketingOfferContentUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related Offer
+      tags: [OfferContents, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferCoupons:
+    get:
+      summary: Get entities from OfferCoupons
+      tags: [OfferCoupons]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CouponUUID, CouponUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, Coupon, Coupon desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CouponUUID, MarketingOfferUUID, Coupon, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferCouponEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferCouponEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferCoupons(CouponUUID=guid'{CouponUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}'):
+    parameters:
+    - name: CouponUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from OfferCoupons by key
+      tags: [OfferCoupons]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CouponUUID, MarketingOfferUUID, Coupon, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferCouponEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferCouponEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferCoupons(CouponUUID=guid'{CouponUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}')/Offer:
+    parameters:
+    - name: CouponUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related Offer
+      tags: [OfferCoupons, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferMarketingLocations:
+    get:
+      summary: Get entities from OfferMarketingLocations
+      tags: [OfferMarketingLocations]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingLocationUUID desc, MarketingOfferUUID, MarketingOfferUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingOfferUUID, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferMarketingLocationEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferMarketingLocationEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /OfferMarketingLocations(MarketingLocationUUID=guid'{MarketingLocationUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}')
+  : parameters:
+    - name: MarketingLocationUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from OfferMarketingLocations by key
+      tags: [OfferMarketingLocations]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingOfferUUID, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferMarketingLocationEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferMarketingLocationEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /OfferMarketingLocations(MarketingLocationUUID=guid'{MarketingLocationUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}')/Offer
+  : parameters:
+    - name: MarketingLocationUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related Offer
+      tags: [OfferMarketingLocations, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferFeatures:
+    get:
+      summary: Get entities from OfferFeatures
+      tags: [OfferFeatures]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOfferUUID desc, OfferFeature, OfferFeature desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, OfferFeature, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferFeatureEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFeatureEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferFeatures(MarketingOfferUUID=guid'{MarketingOfferUUID}',OfferFeature='{OfferFeature}'):
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: OfferFeature
+      in: path
+      required: true
+      description: Feature ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from OfferFeatures by key
+      tags: [OfferFeatures]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, OfferFeature, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferFeatureEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFeatureEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferFeatures(MarketingOfferUUID=guid'{MarketingOfferUUID}',OfferFeature='{OfferFeature}')/Offer:
+    parameters:
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: OfferFeature
+      in: path
+      required: true
+      description: Feature ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related Offer
+      tags: [OfferFeatures, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferFacets:
+    get:
+      summary: Get entities from OfferFacets
+      tags: [OfferFacets]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOfferUUID desc, ExternalOffer, ExternalOffer desc, ExternalOfferOrigin, ExternalOfferOrigin desc, ExternalOfferOriginName, ExternalOfferOriginName desc, ExternalOfferStatus, ExternalOfferStatus desc, ExternalOfferStatusName, ExternalOfferStatusName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, ExternalOffer, ExternalOfferOrigin, ExternalOfferOriginName, ExternalOfferStatus, ExternalOfferStatusName, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferFacetEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFacetEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferFacets(ExternalOffer='{ExternalOffer}',ExternalOfferOrigin='{ExternalOfferOrigin}'):
+    parameters:
+    - name: ExternalOffer
+      in: path
+      required: true
+      description: External Offer ID
+      schema: {type: string, maxLength: 60}
+    - name: ExternalOfferOrigin
+      in: path
+      required: true
+      description: Origin ID of External Offer
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entity from OfferFacets by key
+      tags: [OfferFacets]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, ExternalOffer, ExternalOfferOrigin, ExternalOfferOriginName, ExternalOfferStatus, ExternalOfferStatusName, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferFacetEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFacetEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferFacets(ExternalOffer='{ExternalOffer}',ExternalOfferOrigin='{ExternalOfferOrigin}')/Offer:
+    parameters:
+    - name: ExternalOffer
+      in: path
+      required: true
+      description: External Offer ID
+      schema: {type: string, maxLength: 60}
+    - name: ExternalOfferOrigin
+      in: path
+      required: true
+      description: Origin ID of External Offer
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get related Offer
+      tags: [OfferFacets, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferTargetGroups:
+    get:
+      summary: Get entities from OfferTargetGroups
+      tags: [OfferTargetGroups]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, TargetGroupUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, TargetGroup, TargetGroup desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, MarketingOfferUUID, TargetGroup, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferTargetGroupEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferTargetGroupEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferTargetGroups(TargetGroupUUID=guid'{TargetGroupUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}'):
+    parameters:
+    - name: TargetGroupUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from OfferTargetGroups by key
+      tags: [OfferTargetGroups]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, MarketingOfferUUID, TargetGroup, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferTargetGroupEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferTargetGroupEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferTargetGroups(TargetGroupUUID=guid'{TargetGroupUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}')/Offer:
+    parameters:
+    - name: TargetGroupUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related Offer
+      tags: [OfferTargetGroups, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferProducts:
+    get:
+      summary: Get entities from OfferProducts
+      tags: [OfferProducts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, ProductUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, Product, Product desc, ProductOrigin, ProductOrigin desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, MarketingOfferUUID, Product, ProductOrigin, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferProductEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferProducts(ProductUUID=guid'{ProductUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}'):
+    parameters:
+    - name: ProductUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from OfferProducts by key
+      tags: [OfferProducts]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, MarketingOfferUUID, Product, ProductOrigin, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferProductEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferProducts(ProductUUID=guid'{ProductUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}')/Offer:
+    parameters:
+    - name: ProductUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related Offer
+      tags: [OfferProducts, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferProductCategories:
+    get:
+      summary: Get entities from OfferProductCategories
+      tags: [OfferProductCategories]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductCategoryUUID, ProductCategoryUUID desc, MarketingOfferUUID, MarketingOfferUUID desc, ProductCategory, ProductCategory desc, ProductCategoryHierarchy, ProductCategoryHierarchy desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductCategoryUUID, MarketingOfferUUID, ProductCategory, ProductCategoryHierarchy, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of OfferProductCategoryEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductCategoryEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /OfferProductCategories(ProductCategoryUUID=guid'{ProductCategoryUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}'):
+    parameters:
+    - name: ProductCategoryUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from OfferProductCategories by key
+      tags: [OfferProductCategories]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductCategoryUUID, MarketingOfferUUID, ProductCategory, ProductCategoryHierarchy, Offer]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Offer]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferProductCategoryEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductCategoryEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /OfferProductCategories(ProductCategoryUUID=guid'{ProductCategoryUUID}',MarketingOfferUUID=guid'{MarketingOfferUUID}')/Offer
+  : parameters:
+    - name: ProductCategoryUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: MarketingOfferUUID
+      in: path
+      required: true
+      description: Marketing Offer UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related Offer
+      tags: [OfferProductCategories, Offers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingOfferUUID, MarketingOffer, OfferName, OfferDescription, OfferIsRecurring, OfferStatus, OfferStatusName, MarketingArea, MarketingAreaName, CreatedByUser, CreatedByUserName, LastChangedByUser, LastChangedByUserName, CreationDateTme, LastChangeDateTime, OfferStartDateTime, OfferEndDateTime, OfferIsFundedBySupplier, ProjectedGrossMarginInPercent, OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [OfferCoupons, OfferMarketingLocations, OfferProducts, OfferProductCategories, OfferTargetGroups, OfferFeatures, OfferFacets, OfferContents]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: OfferEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Offers HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_OFFER_SRV.OfferEntityType:
+      type: object
+      properties:
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingOffer: {type: string, maxLength: 10, title: Marketing Offer ID}
+        OfferName: {type: string, maxLength: 40, title: Name}
+        OfferDescription: {type: string, maxLength: 1000, title: Description}
+        OfferIsRecurring: {type: boolean, title: Is Recurring}
+        OfferStatus: {type: string, maxLength: 2, title: Status}
+        OfferStatusName: {type: string, maxLength: 60, title: Status Name}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, maxLength: 120, title: Marketing Area}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By User}
+        CreatedByUserName: {type: string, maxLength: 80, title: Created By Username}
+        LastChangedByUser: {type: string, maxLength: 12, title: Last Changed By User}
+        LastChangedByUserName: {type: string, maxLength: 80, title: Last Changed By Username}
+        CreationDateTme: {type: string, example: /Date(1492098664000)/, title: Creation Date Time}
+        LastChangeDateTime: {type: string, example: /Date(1492098664000)/, title: Last Change Date Time}
+        OfferStartDateTime: {type: string, example: /Date(1492098664000)/, title: Start Date Time}
+        OfferEndDateTime: {type: string, example: /Date(1492098664000)/, title: End Date Time}
+        OfferIsFundedBySupplier: {type: boolean, title: Funded By Supplier}
+        ProjectedGrossMarginInPercent: {type: string, format: decimal, x-sap-precision: 8, x-sap-scale: 1, multipleOf: 0.1, minimum: -9999999.9, maximum: 9999999.9, example: '0', title: Proj. Gross Marg. %}
+        OfferCoupons:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferCouponEntityType'}
+        OfferMarketingLocations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferMarketingLocationEntityType'}
+        OfferProducts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductEntityType'}
+        OfferProductCategories:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductCategoryEntityType'}
+        OfferTargetGroups:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferTargetGroupEntityType'}
+        OfferFeatures:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFeatureEntityType'}
+        OfferFacets:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFacetEntityType'}
+        OfferContents:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferContentEntityType'}
+      title: OfferEntityType
+    API_MKT_OFFER_SRV.OfferEntityType-create:
+      type: object
+      properties:
+        OfferCoupons:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferCouponEntityType-create'}
+        OfferMarketingLocations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferMarketingLocationEntityType-create'}
+        OfferProducts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductEntityType-create'}
+        OfferProductCategories:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferProductCategoryEntityType-create'}
+        OfferTargetGroups:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferTargetGroupEntityType-create'}
+        OfferFeatures:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFeatureEntityType-create'}
+        OfferFacets:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferFacetEntityType-create'}
+        OfferContents:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferContentEntityType-create'}
+      title: OfferEntityType (for create)
+    API_MKT_OFFER_SRV.OfferEntityType-update: {type: object, title: OfferEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferContentEntityType:
+      type: object
+      properties:
+        MarketingOfferContentUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        MarketingOfferContent: {type: string, maxLength: 5, title: Content ID}
+        OfferContentType: {type: string, maxLength: 2, title: Type}
+        OfferContentTypeName: {type: string, maxLength: 40, title: Type Name}
+        CommunicationMedium: {type: string, maxLength: 20, title: Communication Medium}
+        CommunicationMediumName: {type: string, maxLength: 40, title: Communication Medium Name}
+        LanguageISOCode: {type: string, maxLength: 2, title: Language Code}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By User}
+        CreationDateTime: {type: string, example: /Date(1492098664000)/, title: Creation Date Time}
+        LastChangeDateTime: {type: string, example: /Date(1492098664000)/, title: Last Change Date Time}
+        LastChangedByUser: {type: string, maxLength: 12, title: Last Changed By User}
+        OfferContentPosition: {type: string, maxLength: 40, title: Position}
+        OfferContentSourceURL: {type: string, title: Source}
+        OfferContentSourceURLDesc: {type: string, maxLength: 60, title: Source Description}
+        OfferContentTargetURL: {type: string, title: Target}
+        OfferContentTargetURLDesc: {type: string, maxLength: 60, title: Target Description}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferContentEntityType
+    API_MKT_OFFER_SRV.OfferContentEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferContentEntityType (for create)
+    API_MKT_OFFER_SRV.OfferContentEntityType-update: {type: object, title: OfferContentEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferCouponEntityType:
+      type: object
+      properties:
+        CouponUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        Coupon: {type: string, maxLength: 32, title: Coupon}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferCouponEntityType
+    API_MKT_OFFER_SRV.OfferCouponEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferCouponEntityType (for create)
+    API_MKT_OFFER_SRV.OfferCouponEntityType-update: {type: object, title: OfferCouponEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferMarketingLocationEntityType:
+      type: object
+      properties:
+        MarketingLocationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferMarketingLocationEntityType
+    API_MKT_OFFER_SRV.OfferMarketingLocationEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferMarketingLocationEntityType (for create)
+    API_MKT_OFFER_SRV.OfferMarketingLocationEntityType-update: {type: object, title: OfferMarketingLocationEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferFeatureEntityType:
+      type: object
+      properties:
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        OfferFeature: {type: string, maxLength: 10, title: Feature ID}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferFeatureEntityType
+    API_MKT_OFFER_SRV.OfferFeatureEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferFeatureEntityType (for create)
+    API_MKT_OFFER_SRV.OfferFeatureEntityType-update: {type: object, title: OfferFeatureEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferFacetEntityType:
+      type: object
+      properties:
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        ExternalOffer: {type: string, maxLength: 60, title: External Offer ID}
+        ExternalOfferOrigin: {type: string, maxLength: 30, title: Origin ID of External Offer}
+        ExternalOfferOriginName: {type: string, maxLength: 60, title: Origin of External Offer}
+        ExternalOfferStatus: {type: string, maxLength: 2, title: Status ID of External Offer}
+        ExternalOfferStatusName: {type: string, maxLength: 60, title: Status of External Offer}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferFacetEntityType
+    API_MKT_OFFER_SRV.OfferFacetEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferFacetEntityType (for create)
+    API_MKT_OFFER_SRV.OfferFacetEntityType-update: {type: object, title: OfferFacetEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferTargetGroupEntityType:
+      type: object
+      properties:
+        TargetGroupUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        TargetGroup: {type: string, maxLength: 10, title: Target Group}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferTargetGroupEntityType
+    API_MKT_OFFER_SRV.OfferTargetGroupEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferTargetGroupEntityType (for create)
+    API_MKT_OFFER_SRV.OfferTargetGroupEntityType-update: {type: object, title: OfferTargetGroupEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferProductEntityType:
+      type: object
+      properties:
+        ProductUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        Product: {type: string, maxLength: 50, title: Product ID}
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferProductEntityType
+    API_MKT_OFFER_SRV.OfferProductEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferProductEntityType (for create)
+    API_MKT_OFFER_SRV.OfferProductEntityType-update: {type: object, title: OfferProductEntityType (for update)}
+    API_MKT_OFFER_SRV.OfferProductCategoryEntityType:
+      type: object
+      properties:
+        ProductCategoryUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingOfferUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Offer UUID}
+        ProductCategory: {type: string, maxLength: 50, title: Category ID}
+        ProductCategoryHierarchy: {type: string, maxLength: 50, title: Hierarchy ID}
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType'}
+      title: OfferProductCategoryEntityType
+    API_MKT_OFFER_SRV.OfferProductCategoryEntityType-create:
+      type: object
+      properties:
+        Offer: {$ref: '#/components/schemas/API_MKT_OFFER_SRV.OfferEntityType-create'}
+      title: OfferProductCategoryEntityType (for create)
+    API_MKT_OFFER_SRV.OfferProductCategoryEntityType-update: {type: object, title: OfferProductCategoryEntityType (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_OFFER_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_OFFER_SRV_0001]
+- BasicAuth: []

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Aggregation.V1.xml">
+        <edmx:Include Namespace="Org.OData.Aggregation" Alias="Aggregation"></edmx:Include>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common" Alias="Common"></edmx:Include>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Analytics.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics" Alias="Analytics"></edmx:Include>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Measure.V1.xml">
+        <edmx:Include Namespace="Org.OData.Measure" Alias="Measure"></edmx:Include>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Namespace="Org.OData.Capabilities" Alias="Capabilities"></edmx:Include>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="EBPP_BD_CCP_SRV">
+            <EntityType Name="SelfRegSetting">
+                <Key>
+                    <PropertyRef Name="SubDomain"/>
+                </Key>
+                <Property Name="SubDomain" Type="Edm.String"></Property>
+                <Property Name="PostingDateRangeForValidation" Type="Edm.Int64"></Property>
+                <Property Name="NoOfDocForValidation" Type="Edm.Int64"></Property>
+                <Property Name="DeactiveSelfReg" Type="Edm.Boolean"></Property>
+            </EntityType>
+            <EntityType Name="RegisteredUser">
+                <Key>
+                    <PropertyRef Name="SubDomain"/>
+                    <PropertyRef Name="LastName"/>
+                    <PropertyRef Name="Invoices"/>
+                    <PropertyRef Name="EMail"/>
+                </Key>
+                <Property Name="SubDomain" Type="Edm.String"></Property>
+                <Property Name="CustomerNumber" Type="Edm.String"></Property>
+                <Property Name="FirstName" Type="Edm.String"></Property>
+                <Property Name="LastName" Type="Edm.String"></Property>
+                <Property Name="Invoices" Type="Edm.String"></Property>
+                <Property Name="EMail" Type="Edm.String"></Property>
+            </EntityType>
+            <Action Name="ClearCache" IsBound="false"></Action>
+            <EntityContainer Name="CPContainer">
+                <EntitySet Name="RegisteredUserSet" EntityType="EBPP_BD_CCP_SRV.RegisteredUser">
+                    <Annotation Term="Capabilities.FilterRestrictions">
+                        <Record Type="Capabilities.FilterRestrictionType">
+                            <PropertyValue Property="NonFilterableProperties">
+                                <Collection>
+                                    <String>SubDomain</String>
+                                    <String>CustomerNumber</String>
+                                    <String>FirstName</String>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Annotation>
+                </EntitySet>
+                <EntitySet Name="SelfRegSettingSet" EntityType="EBPP_BD_CCP_SRV.SelfRegSetting">
+                    <Annotation Term="Capabilities.FilterRestrictions">
+                        <Record Type="Capabilities.FilterRestrictionType">
+                            <PropertyValue Property="NonFilterableProperties">
+                                <Collection>
+                                    <String>SubDomain</String>
+                                    <String>PostingDateRangeForValidation</String>
+                                    <String>NoOfDocForValidation</String>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Annotation>
+                </EntitySet>
+                <ActionImport Name="ClearCache" Action="EBPP_BD_CCP_SRV.ClearCache"></ActionImport>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

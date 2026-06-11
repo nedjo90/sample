@@ -1,0 +1,1935 @@
+openapi: 3.0.3
+info:
+  version: 1.0.0
+  title: Customer payment initiation and request for cancellation
+  description: "This is a Simple REST based API that provides the following features: \n- Creating  a customer payment initiation request. \n- Retrieving the original payment initiation request. \n- Request an update on the payment status of the customer initiated payment. \n- Request for a cancellation of the payment initiation request. \n- Request for status of cancellation of the payment initiation request"
+externalDocs: {description: SAP S/4HANA Banking for payment centralization, url: 'https://help.sap.com/docs/SAP_S4HANA_BANKING_FOR_PAYMENT_CENTRALIZATION/d38a93482a2b492694c2acaac3372566/42080800101f4bbda2291dfa6da8f1e0.html'}
+servers:
+- url: https://ldcifib.wdf.sap.corp:44300/sap/restapi/pe1/payment
+  variables:
+    host: {default: 'ldcifib.wdf.sap.corp:44300', description: Your host where Payment initiation service has been deployed}
+    environment: {default: sap, description: Your host where Payment initiation service has been deployed.}
+    domain: {default: restapi/pe1/payment}
+security:
+- basicAuthentication: []
+x-sap-shortText: SAP S/4HANA Banking for Payment Centralization
+x-sap-stateInfo: {state: Active}
+paths:
+  /payment:
+    post:
+      tags: [payment]
+      summary: Creating a customer payment initiation request
+      description: Creating a customer payment initiation request using ISO pain.001.001.03 message and generate a pain.002 message as a response.
+      parameters:
+      - name: msgid
+        in: query
+        description: Message Id for the payment
+        schema: {type: string}
+      requestBody:
+        description: An ISO pain.001.001.03 message to create a new customer initiated payment.
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PaymentInitiation'}
+            examples:
+              ISO pain.001.001.03 payment file example:
+                description: Test
+                value:
+                  Document:
+                    CstmrCdtTrfInitn:
+                      GrpHdr:
+                        MsgId: PAIN00120220908105527
+                        CreDtTm: '2022-09-08T10:55:27+02:00'
+                        NbOfTxs: '00000002'
+                        CtrlSum: '3.00'
+                        InitgPty: {Nm: Initiating Party Name}
+                      PmtInf:
+                        PmtInfId: PMTINFID000001
+                        PmtMtd: TRF
+                        NbOfTxs: '00000001'
+                        CtrlSum: '3.00'
+                        PmtTpInf:
+                          SvcLvl: {Cd: SEPA}
+                        ReqdExctnDt: '2022-09-08'
+                        Dbtr: {Nm: Debtor Name}
+                        DbtrAcct:
+                          Id: {IBAN: DE58900100000010197983}
+                        DbtrAgt:
+                          FinInstnId: {BIC: WOWIDES1088}
+                        CdtTrfTxInf:
+                        - PmtId: {InstrId: PID00000001, EndToEndId: E2E00000001}
+                          Amt:
+                            InstdAmt: {Ccy: EUR, value: '1.00'}
+                          CdtrAgt:
+                            FinInstnId: {BIC: WOWIDES1088}
+                          Cdtr: {Nm: Creditor Name}
+                          CdtrAcct:
+                            Id: {IBAN: DE58900100000010197983}
+                          Purp: {Cd: SUPP}
+                          RmtInf:
+                            Ustrd:
+                            - {items: Test Account Transfer}
+                        - PmtId: {InstrId: PID00000002, EndToEndId: E2E00000002}
+                          Amt:
+                            InstdAmt: {Ccy: EUR, value: '2.00'}
+                          CdtrAgt:
+                            FinInstnId: {BIC: WOWIDES1088}
+                          Cdtr: {Nm: Creditor Name}
+                          CdtrAcct:
+                            Id: {IBAN: DE58900100000010197983}
+                          Purp: {Cd: SALA}
+                          RmtInf:
+                            Ustrd:
+                            - {items: Test Account Transfer}
+          application/xml:
+            schema: {$ref: '#/components/schemas/PaymentInitiation'}
+            examples:
+              xml:
+                summary: ISO pain.001.001.03 payment file example
+                value: |-
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <Document>
+                  <CstmrCdtTrfInitn>
+                  <GrpHdr>
+                  <MsgId>PAIN00120220908105528</MsgId>
+                  <CreDtTm>2022-09-08T10:55:27+02:00</CreDtTm>
+                  <NbOfTxs>00000001</NbOfTxs>
+                  <CtrlSum>1.00</CtrlSum>
+                  <InitgPty>
+                  <Nm>Initiating Party Name</Nm>
+                  </InitgPty>
+                  </GrpHdr>
+                  <PmtInf>
+                  <PmtInfId>PMTINFID000001</PmtInfId>
+                  <PmtMtd>TRF</PmtMtd>
+                  <NbOfTxs>00000001</NbOfTxs>
+                  <CtrlSum>1.00</CtrlSum>
+                  <PmtTpInf>
+                  <SvcLvl>
+                  <Cd>SEPA</Cd>
+                  </SvcLvl>
+                  </PmtTpInf>
+                  <ReqdExctnDt>2021-02-15</ReqdExctnDt>
+                  <Dbtr>
+                  <Nm>Debtor Name</Nm>
+                  </Dbtr>
+                  <DbtrAcct>
+                  <Id>
+                  <IBAN>DE58900100000010197983</IBAN>
+                  </Id>
+                  </DbtrAcct>
+                  <DbtrAgt>
+                  <FinInstnId>
+                  <BIC>WOWIDES1088</BIC>
+                  </FinInstnId>
+                  </DbtrAgt>
+                  <CdtTrfTxInf>
+                  <PmtId>
+                  <InstrId>PID00000001</InstrId>
+                  <EndToEndId>E2E00000001</EndToEndId>
+                  </PmtId>
+                  <Amt>
+                  <InstdAmt Ccy="EUR">1.00</InstdAmt>
+                  </Amt>
+                  <CdtrAgt>
+                  <FinInstnId>
+                  <BIC>WOWIDES1088</BIC>
+                  </FinInstnId>
+                  </CdtrAgt>
+                  <Cdtr>
+                  <Nm>Creditor Name</Nm>
+                  </Cdtr>
+                  <CdtrAcct>
+                  <Id>
+                  <IBAN>DE58900100000010197983</IBAN>
+                  </Id>
+                  </CdtrAcct>
+                  <Purp>
+                  <Cd>SUPP</Cd>
+                  </Purp>
+                  <RmtInf>
+                  <Ustrd>Test Account Transfer</Ustrd>
+                  </RmtInf>
+                  </CdtTrfTxInf>
+                  </PmtInf>
+                  </CstmrCdtTrfInitn>
+                  </Document>
+        required: true
+      responses:
+        '201':
+          description: Resource successfully created on the server side.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Response'}
+            application/xml:
+              schema: {$ref: '#/components/schemas/Response'}
+        '400': {description: Bad request}
+        '401': {description: Unauthorized operation}
+        '415': {description: The media-type in Content-Type of the request is not supported by the server.}
+        '500': {description: Internal server error}
+  /payment/{resource}:
+    get:
+      tags: [payment]
+      summary: Retrieving the original customer payment initiation request
+      description: Retrieving the original customer payment initiation request.
+      parameters:
+      - name: resource
+        in: path
+        description: Retrieving the original customer payment initiation request
+        required: true
+        schema: {type: string}
+      responses:
+        '200':
+          description: Response contains the requested payment resource.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PaymentRequestResponse'}
+            application/xml:
+              schema: {$ref: '#/components/schemas/PaymentRequestResponse'}
+        '400': {description: Bad request}
+        '401': {description: Unauthorized operation}
+        '404': {description: Requested resource cannot be found}
+  /payment/{resource}/psr:
+    post:
+      tags: [payment]
+      summary: Request an update on the payment status of the customer payment initiation request
+      description: Generate a pain.002 message as a status response with the recent payment status of the customer payment initiation request.
+      parameters:
+      - name: resource
+        in: path
+        description: Fetch the recent payment status of the customer payment initiation request.
+        required: true
+        schema: {type: string}
+      - name: msgid
+        in: query
+        description: Message Id for the payment
+        schema: {type: string}
+      responses:
+        '201':
+          description: Resource successfully created on the server side.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Response'}
+            application/xml:
+              schema: {$ref: '#/components/schemas/Response'}
+        '400': {description: Bad request}
+        '401': {description: Unauthorized operation}
+        '404': {description: Requested resource cannot be found}
+        '415': {description: The media-type in Content-Type of the request is not supported by the server}
+        '500': {description: Internal server error}
+  /payment/{resource}/rfc:
+    post:
+      tags: [payment]
+      summary: Request for a cancellation of the customer payment initiation request and generate a camt.029 message as response
+      description: "Request for a cancellation of the customer payment initiation request.  \n- If we need to cancel the entire payment, then a payload is not required.  \n- If we want to cancel a particular payment item, then the respective payload needs to be provided."
+      parameters:
+      - name: resource
+        in: path
+        description: Request for a cancellation of the customer payment initiation request.
+        required: true
+        schema: {type: string}
+      requestBody:
+        description: An ISO camt.055 message to request cancellation of a payment item for a customer initiated payment.
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PaymentCancellation'}
+            examples:
+              ISO camt.055 payment cancellation file example:
+                description: Test
+                value:
+                  Document:
+                    CstmrPmtCxlReq:
+                      Assgnmt:
+                        Id: Test-camt55
+                        Assgnr:
+                          Pty:
+                            Nm: Name
+                            Id:
+                              OrgId:
+                                Othr: {Id: Customer ID}
+                        Assgne:
+                          Agt:
+                            FinInstnId: {BICFI: WOWIDES1088}
+                        CreDtTm: '2016-03-15T09:30:47Z'
+                      Undrlyg:
+                        OrgnlPmtInfAndCxl:
+                          Case:
+                            Id: CAN2016-03-15-CASE055
+                            Cretr:
+                              Pty:
+                                Nm: Name
+                                Id:
+                                  OrgId:
+                                    Othr: {Id: DE95900100000010000310}
+                          OrgnlPmtInfId: PMTINFID000001
+                          OrgnlGrpInf: {OrgnlMsgId: PAIN00120220908105528, OrgnlMsgNmId: pain.001}
+                          NbOfTxs: '1'
+                          CtrlSum: '0.09'
+                          PmtInfCxl: 'true'
+                          TxInf:
+                            OrgnlInstrId: PID00000002
+                            OrgnlEndToEndId: E2E00000002
+                            OrgnlInstdAmt: {_Ccy: EUR, __text: '0.09'}
+                            OrgnlReqdExctnDt: '2021-02-15'
+                            OrgnlTxRef:
+                              Amt:
+                                InstdAmt: {_Ccy: EUR, __text: '0.09'}
+                              RmtInf: {Ustrd: Test Account Transfer}
+                              Dbtr: {Nm: Debtor Name}
+                              DbtrAcct:
+                                Id: {IBAN: DE58900100000010197983}
+                              DbtrAgt:
+                                FinInstnId: {BICFI: WOWIDES1077}
+                              CdtrAgt:
+                                FinInstnId: {BICFI: BFSWDE33XXX}
+                              Cdtr: {Nm: Creditor Name}
+                              CdtrAcct:
+                                Id: {IBAN: DE14370205000009922301}
+          application/xml:
+            schema: {$ref: '#/components/schemas/PaymentCancellation'}
+            examples:
+              xml:
+                summary: Sample
+                value: |-
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <Document>
+                  <CstmrPmtCxlReq>
+                  <Assgnmt>
+                  <Id>Test-camt55
+                  </Id>
+                  <Assgnr>
+                  <Pty>
+                  <Nm>Name
+                  </Nm>
+                  <Id>
+                  <OrgId>
+                  <Othr>
+                  <Id>Customer ID
+                  </Id>
+                  </Othr>
+                  </OrgId>
+                  </Id>
+                  </Pty>
+                  </Assgnr>
+                  <Assgne>
+                  <Agt>
+                  <FinInstnId>
+                  <BICFI>WOWIDES1088
+                  </BICFI>
+                  </FinInstnId>
+                  </Agt>
+                  </Assgne>
+                  <CreDtTm>2016-03-15T09:30:47Z
+                  </CreDtTm>
+                  </Assgnmt>
+                  <Undrlyg>
+                  <OrgnlPmtInfAndCxl>
+                  <Case>
+                  <Id>CAN2016-03-15-CASE055
+                  </Id>
+                  <Cretr>
+                  <Pty>
+                  <Nm>Name
+                  </Nm>
+                  <Id>
+                  <OrgId>
+                  <Othr>
+                  <Id>DE95900100000010000310
+                  </Id>
+                  </Othr>
+                  </OrgId>
+                  </Id>
+                  </Pty>
+                  </Cretr>
+                  </Case>
+                  <OrgnlPmtInfId>PMTINFID000001
+                  </OrgnlPmtInfId>
+                  <OrgnlGrpInf>
+                  <OrgnlMsgId>PAIN00120220908105528
+                  </OrgnlMsgId>
+                  <OrgnlMsgNmId>pain.001
+                  </OrgnlMsgNmId>
+                  </OrgnlGrpInf>
+                  <NbOfTxs>1
+                  </NbOfTxs>
+                  <CtrlSum>0.09
+                  </CtrlSum>
+                  <PmtInfCxl>true
+                  </PmtInfCxl>
+                  <TxInf>
+                  <OrgnlInstrId>PID00000002
+                  </OrgnlInstrId>
+                  <OrgnlEndToEndId>E2E00000002
+                  </OrgnlEndToEndId>
+                  <OrgnlInstdAmt Ccy="EUR">0.09
+                  </OrgnlInstdAmt>
+                  <OrgnlReqdExctnDt>2021-02-15
+                  </OrgnlReqdExctnDt>
+                  <OrgnlTxRef>
+                  <Amt>
+                  <InstdAmt Ccy="EUR">0.09
+                  </InstdAmt>
+                  </Amt>
+                  <RmtInf>
+                  <Ustrd>Test Account Transfer
+                  </Ustrd>
+                  </RmtInf>
+                  <Dbtr>
+                  <Nm>Debtor Name
+                  </Nm>
+                  </Dbtr>
+                  <DbtrAcct>
+                  <Id>
+                  <IBAN>DE58900100000010197983
+                  </IBAN>
+                  </Id>
+                  </DbtrAcct>
+                  <DbtrAgt>
+                  <FinInstnId>
+                  <BICFI>WOWIDES1077
+                  </BICFI>
+                  </FinInstnId>
+                  </DbtrAgt>
+                  <CdtrAgt>
+                  <FinInstnId>
+                  <BICFI>BFSWDE33XXX
+                  </BICFI>
+                  </FinInstnId>
+                  </CdtrAgt>
+                  <Cdtr>
+                  <Nm>Creditor Name
+                  </Nm>
+                  </Cdtr>
+                  <CdtrAcct>
+                  <Id>
+                  <IBAN>DE14370205000009922301
+                  </IBAN>
+                  </Id>
+                  </CdtrAcct>
+                  </OrgnlTxRef>
+                  </TxInf>
+                  </OrgnlPmtInfAndCxl>
+                  </Undrlyg>
+                  </CstmrPmtCxlReq>
+                  </Document>
+        required: false
+      responses:
+        '201':
+          description: Resource successfully created on the server side.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PaymentCancellationResponse'}
+            application/xml:
+              schema: {$ref: '#/components/schemas/PaymentCancellationResponse'}
+        '400': {description: Bad request}
+        '401': {description: Unauthorized operation}
+        '404': {description: Requested resource cannot be found}
+        '415': {description: The media-type in Content-Type of the request is not supported by the server}
+        '500': {description: Internal server error}
+  /payment/{resource}/rfc/{recall}/psr:
+    post:
+      tags: [payment]
+      summary: Request for status of cancellation of the customer payment initiation request and generate a camt.029 message as response
+      description: Request for status of cancellation of the customer payment initiation request and generate a camt.029 message as response.
+      parameters:
+      - name: resource
+        in: path
+        description: Request for status of cancellation of the customer payment initiation request and generate a camt.029 message as response.
+        required: true
+        schema: {type: string}
+      - name: recall
+        in: path
+        description: Request for status of cancellation of the customer payment initiation request and generate a camt.029 message as response.
+        required: true
+        schema: {type: string}
+      responses:
+        '201':
+          description: Resource successfully created on the server side.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PaymentCancellationResponse'}
+            application/xml:
+              schema: {$ref: '#/components/schemas/PaymentCancellationResponse'}
+        '400': {description: Bad request}
+        '401': {description: Unauthorized operation}
+        '404': {description: Requested resource cannot be found}
+        '415': {description: The media-type in Content-Type of the request is not supported by the server}
+        '500': {description: Internal server error}
+components:
+  schemas:
+    PaymentInitiation:
+      type: object
+      properties:
+        Document:
+          type: object
+          properties:
+            CdtrPmtActvtnReq:
+              type: object
+              properties:
+                GrpHdr:
+                  type: object
+                  properties:
+                    MsgId: {type: string}
+                    CreDtTm: {type: string}
+                    NbOfTxs: {type: string}
+                    InitgPty:
+                      type: object
+                      properties:
+                        Nm: {type: string}
+                        Id:
+                          type: object
+                          properties:
+                            OrgId:
+                              type: object
+                              properties:
+                                AnyBIC: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      Id: {type: string}
+                                      SchmeNm: {type: object}
+                                      Issr: {type: string}
+                PmtInf:
+                  type: object
+                  properties:
+                    PmtInfId: {type: string}
+                    PmtMtd: {type: string}
+                    ReqdExctnDt:
+                      type: object
+                      properties:
+                        Dt: {type: string}
+                    XpryDt:
+                      type: object
+                      properties:
+                        Dt: {type: string}
+                    Dbtr:
+                      type: object
+                      properties:
+                        Nm: {type: string}
+                        PstlAdr:
+                          type: object
+                          properties:
+                            Ctry: {type: string}
+                            AdrLine:
+                              type: array
+                              items: {type: string}
+                        Id:
+                          type: object
+                          properties:
+                            OrgId:
+                              type: object
+                              properties:
+                                AnyBIC: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      Id: {type: string}
+                                      SchmeNm: {type: object}
+                    DbtrAcct:
+                      type: object
+                      properties:
+                        Id:
+                          type: object
+                          properties:
+                            Iban: {type: string}
+                        Nm: {type: string}
+                        Prxy:
+                          type: object
+                          properties:
+                            Tp:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                            Id: {type: string}
+                    DbtrAgt:
+                      type: object
+                      properties:
+                        FinInstnId:
+                          type: object
+                          properties:
+                            BICFI: {type: string}
+                            LEI: {type: string}
+                            Othr:
+                              type: object
+                              properties:
+                                Id: {type: string}
+                                SchmeNm:
+                                  type: object
+                                  properties:
+                                    Cd: {type: string}
+                                Issr: {type: string}
+                    CdtTrfTx:
+                      type: object
+                      properties:
+                        PmtId:
+                          type: object
+                          properties:
+                            InstrId: {type: string}
+                            EndToEndId: {type: string}
+                        PmtTpInf:
+                          type: object
+                          properties:
+                            SvcLvl:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                            LclInstrm:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                            CtgyPurp:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                        PmtCond:
+                          type: object
+                          properties:
+                            AmtModAllwd: {type: boolean}
+                            EarlyPmtAllwd: {type: boolean}
+                            GrntedPmtReqd: {type: boolean}
+                        Amt:
+                          type: object
+                          properties:
+                            InstdAmnt:
+                              type: object
+                              properties:
+                                Amnt: {type: number}
+                                Ccy: {type: string}
+                        ChrgBr: {type: string}
+                        CdtrAgt:
+                          type: object
+                          properties:
+                            FinInstnId:
+                              type: object
+                              properties:
+                                BICFI: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: object
+                                  properties:
+                                    Id: {type: string}
+                                    SchmeNm:
+                                      type: object
+                                      properties:
+                                        Cd: {type: string}
+                                    Issr: {type: string}
+                        Cdtr:
+                          type: object
+                          properties:
+                            Nm: {type: string}
+                            PstlAdr:
+                              type: object
+                              properties:
+                                Ctry: {type: string}
+                                AdrLine:
+                                  type: array
+                                  items: {type: string}
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr:
+                                      type: array
+                                      items: {type: object}
+                        CdtrAcct:
+                          type: object
+                          properties:
+                            Id:
+                              type: object
+                              properties:
+                                Iban: {type: string}
+                        UltmtCdtr:
+                          type: object
+                          properties:
+                            Nm: {type: string}
+                            PstlAdr:
+                              type: object
+                              properties:
+                                Ctry: {type: string}
+                                AdrLine:
+                                  type: array
+                                  items: {type: string}
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr:
+                                      type: array
+                                      items: {type: object}
+                        InstrForCdtrAgt:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              InstrInf: {type: string}
+                        Purp:
+                          type: object
+                          properties:
+                            Cd: {type: string}
+                        RltdRmtInf:
+                          type: object
+                          properties:
+                            RmtId: {type: string}
+                            RmtLctnDtls:
+                              type: object
+                              properties:
+                                Mtd: {type: string}
+                                ElctrncAdr: {type: string}
+                        RmtInf:
+                          type: object
+                          properties:
+                            Ustrd:
+                              type: array
+                              items: {type: string}
+                            Strd:
+                              type: object
+                              properties:
+                                CdtrRefInf:
+                                  type: object
+                                  properties:
+                                    Tp:
+                                      type: object
+                                      properties:
+                                        CdOrPrtry: {type: object}
+                                        Issr: {type: string}
+                                    Ref: {type: string}
+                        NclsdFile:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              Tp:
+                                type: object
+                                properties:
+                                  Cd: {type: string}
+                              Id: {type: string}
+                              IsseDt:
+                                type: object
+                                properties:
+                                  Dt: {type: string}
+                              Nm: {type: string}
+                              Frmt:
+                                type: object
+                                properties:
+                                  Cd: {type: string}
+                              DgtlSgntr:
+                                type: object
+                                properties:
+                                  Pty:
+                                    type: object
+                                    properties:
+                                      Nm: {type: string}
+                                      PstlAdr:
+                                        type: object
+                                        properties:
+                                          AdrLine:
+                                            type: array
+                                            items: {type: object}
+                                      Id: {type: object}
+                                      CtryOfRes: {type: string}
+                                      CtctDtls:
+                                        type: object
+                                        properties:
+                                          Othr:
+                                            type: array
+                                            items: {type: object}
+                                  Sgntr:
+                                    type: object
+                                    properties:
+                                      any: {type: object}
+                              Nclsr: {type: string}
+        _links:
+          type: object
+          properties:
+            sepaRequestToPayCancellationRequestUri:
+              type: object
+              properties:
+                href: {type: string}
+                templated: {type: string}
+        resourceId: {type: string}
+      xml: {name: payment}
+    Response:
+      type: object
+      properties:
+        CdtrPmtActvtnReqStsRpt:
+          type: object
+          properties:
+            GrpHdr:
+              type: object
+              properties:
+                MsgId: {type: string}
+                CreDtTm: {type: string}
+                InitgPty:
+                  type: object
+                  properties:
+                    Id:
+                      type: object
+                      properties:
+                        OrgId:
+                          type: object
+                          properties:
+                            AnyBIC: {type: string}
+                            LEI: {type: string}
+                            Othr:
+                              type: object
+                              properties:
+                                Id: {type: string}
+                                SchmeNm:
+                                  type: object
+                                  properties:
+                                    Cd: {type: string}
+                                Issr: {type: string}
+            OrgnlGrpInfAndSts:
+              type: object
+              properties:
+                OrgnlMsgId: {type: string}
+                OrgnlMsgNmId: {type: string}
+                OrgnlCreDtTm: {type: string}
+            OrgnlPmtInfAndSts:
+              type: object
+              properties:
+                OrgnlPmtInfId: {type: string}
+                TxInfAndSts:
+                  type: object
+                  properties:
+                    StsId: {type: string}
+                    OrgnlInstrId: {type: string}
+                    OrgnlEndToEndId: {type: string}
+                    TxSts: {type: string}
+                    StsRsnInf:
+                      type: object
+                      properties:
+                        Orgtr:
+                          type: object
+                          properties:
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr: {type: object}
+                    OrgnlTxRef:
+                      type: object
+                      properties:
+                        Amt:
+                          type: object
+                          properties:
+                            InstdAmnt:
+                              type: object
+                              properties:
+                                Amnt: {type: number}
+                                Ccy: {type: string}
+                        ReqdExctnDt:
+                          type: object
+                          properties:
+                            Dt: {type: string}
+                        XpryDt:
+                          type: object
+                          properties:
+                            Dt: {type: string}
+                        PmtTpInf:
+                          type: object
+                          properties:
+                            SvcLvl:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                            LclInstrm:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                        RmtInf:
+                          type: object
+                          properties:
+                            Ustrd: {type: string}
+                            Strd:
+                              type: object
+                              properties:
+                                CdtrRefInf:
+                                  type: object
+                                  properties:
+                                    Tp: {type: object}
+                                    Ref: {type: string}
+                        Dbtr:
+                          type: object
+                          properties:
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr: {type: object}
+                        DbtrAcct:
+                          type: object
+                          properties:
+                            Id:
+                              type: object
+                              properties:
+                                Iban: {type: string}
+                            Nm: {type: string}
+                            Prxy:
+                              type: object
+                              properties:
+                                Tp:
+                                  type: object
+                                  properties:
+                                    Cd: {type: string}
+                                Id: {type: string}
+                        DbtrAgt:
+                          type: object
+                          properties:
+                            FinInstnId:
+                              type: object
+                              properties:
+                                BICFI: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: object
+                                  properties:
+                                    Id: {type: string}
+                                    SchmeNm: {type: object}
+                                    Issr: {type: string}
+                        CdtrAgt:
+                          type: object
+                          properties:
+                            FinInstnId:
+                              type: object
+                              properties:
+                                BICFI: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: object
+                                  properties:
+                                    Id: {type: string}
+                                    SchmeNm: {type: object}
+                                    Issr: {type: string}
+                        Cdtr:
+                          type: object
+                          properties:
+                            Nm: {type: string}
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr: {type: object}
+                        CdtrAcct:
+                          type: object
+                          properties:
+                            Id:
+                              type: object
+                              properties:
+                                Iban: {type: string}
+        _links:
+          type: object
+          properties:
+            initialSepaRequestToPayUri:
+              type: object
+              properties:
+                href: {type: string}
+                templated: {type: string}
+        resourceId: {type: string}
+      xml: {name: response}
+    PaymentRequestResponse:
+      type: object
+      properties:
+        Document:
+          type: object
+          properties:
+            CdtrPmtActvtnReq:
+              type: object
+              properties:
+                GrpHdr:
+                  type: object
+                  properties:
+                    MsgId: {type: string}
+                    CreDtTm: {type: string}
+                    NbOfTxs: {type: string}
+                    InitgPty:
+                      type: object
+                      properties:
+                        Nm: {type: string}
+                        Id:
+                          type: object
+                          properties:
+                            OrgId:
+                              type: object
+                              properties:
+                                AnyBIC: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      Id: {type: string}
+                                      SchmeNm: {type: object}
+                                      Issr: {type: string}
+                                    required: [Id, SchmeNm, Issr]
+                              required: [AnyBIC, LEI, Othr]
+                          required: [OrgId]
+                      required: [Nm, Id]
+                  required: [MsgId, CreDtTm, NbOfTxs, InitgPty]
+                PmtInf:
+                  type: object
+                  properties:
+                    PmtInfId: {type: string}
+                    PmtMtd: {type: string}
+                    ReqdExctnDt:
+                      type: object
+                      properties:
+                        Dt: {type: string}
+                      required: [Dt]
+                    XpryDt:
+                      type: object
+                      properties:
+                        Dt: {type: string}
+                      required: [Dt]
+                    Dbtr:
+                      type: object
+                      properties:
+                        Nm: {type: string}
+                        PstlAdr:
+                          type: object
+                          properties:
+                            Ctry: {type: string}
+                            AdrLine:
+                              type: array
+                              items: {type: string}
+                          required: [Ctry, AdrLine]
+                        Id:
+                          type: object
+                          properties:
+                            OrgId:
+                              type: object
+                              properties:
+                                AnyBIC: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      Id: {type: string}
+                                      SchmeNm: {type: object}
+                                    required: [Id, SchmeNm]
+                              required: [AnyBIC, LEI, Othr]
+                          required: [OrgId]
+                      required: [Nm, PstlAdr, Id]
+                    DbtrAcct:
+                      type: object
+                      properties:
+                        Id:
+                          type: object
+                          properties:
+                            Iban: {type: string}
+                          required: [Iban]
+                        Nm: {type: string}
+                        Prxy:
+                          type: object
+                          properties:
+                            Tp:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                            Id: {type: string}
+                          required: [Tp, Id]
+                      required: [Id, Nm, Prxy]
+                    DbtrAgt:
+                      type: object
+                      properties:
+                        FinInstnId:
+                          type: object
+                          properties:
+                            BICFI: {type: string}
+                            LEI: {type: string}
+                            Othr:
+                              type: object
+                              properties:
+                                Id: {type: string}
+                                SchmeNm:
+                                  type: object
+                                  properties:
+                                    Cd: {type: string}
+                                  required: [Cd]
+                                Issr: {type: string}
+                              required: [Id, SchmeNm, Issr]
+                          required: [BICFI, LEI, Othr]
+                      required: [FinInstnId]
+                    CdtTrfTx:
+                      type: object
+                      properties:
+                        PmtId:
+                          type: object
+                          properties:
+                            InstrId: {type: string}
+                            EndToEndId: {type: string}
+                          required: [InstrId, EndToEndId]
+                        PmtTpInf:
+                          type: object
+                          properties:
+                            SvcLvl:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                            LclInstrm:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                            CtgyPurp:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                          required: [SvcLvl, LclInstrm, CtgyPurp]
+                        PmtCond:
+                          type: object
+                          properties:
+                            AmtModAllwd: {type: boolean}
+                            EarlyPmtAllwd: {type: boolean}
+                            GrntedPmtReqd: {type: boolean}
+                          required: [AmtModAllwd, EarlyPmtAllwd, GrntedPmtReqd]
+                        Amt:
+                          type: object
+                          properties:
+                            InstdAmnt:
+                              type: object
+                              properties:
+                                Amnt: {type: number}
+                                Ccy: {type: string}
+                              required: [Amnt, Ccy]
+                          required: [InstdAmnt]
+                        ChrgBr: {type: string}
+                        CdtrAgt:
+                          type: object
+                          properties:
+                            FinInstnId:
+                              type: object
+                              properties:
+                                BICFI: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: object
+                                  properties:
+                                    Id: {type: string}
+                                    SchmeNm:
+                                      type: object
+                                      properties:
+                                        Cd: {type: string}
+                                      required: [Cd]
+                                    Issr: {type: string}
+                                  required: [Id, SchmeNm, Issr]
+                              required: [BICFI, LEI, Othr]
+                          required: [FinInstnId]
+                        Cdtr:
+                          type: object
+                          properties:
+                            Nm: {type: string}
+                            PstlAdr:
+                              type: object
+                              properties:
+                                Ctry: {type: string}
+                                AdrLine:
+                                  type: array
+                                  items: {type: string}
+                              required: [Ctry, AdrLine]
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr:
+                                      type: array
+                                      items: {type: object}
+                                  required: [AnyBIC, LEI, Othr]
+                              required: [OrgId]
+                          required: [Nm, PstlAdr, Id]
+                        CdtrAcct:
+                          type: object
+                          properties:
+                            Id:
+                              type: object
+                              properties:
+                                Iban: {type: string}
+                              required: [Iban]
+                          required: [Id]
+                        UltmtCdtr:
+                          type: object
+                          properties:
+                            Nm: {type: string}
+                            PstlAdr:
+                              type: object
+                              properties:
+                                Ctry: {type: string}
+                                AdrLine:
+                                  type: array
+                                  items: {type: string}
+                              required: [Ctry, AdrLine]
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr:
+                                      type: array
+                                      items: {type: object}
+                                  required: [AnyBIC, LEI, Othr]
+                              required: [OrgId]
+                          required: [Nm, PstlAdr, Id]
+                        InstrForCdtrAgt:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              InstrInf: {type: string}
+                            required: [InstrInf]
+                        Purp:
+                          type: object
+                          properties:
+                            Cd: {type: string}
+                          required: [Cd]
+                        RltdRmtInf:
+                          type: object
+                          properties:
+                            RmtId: {type: string}
+                            RmtLctnDtls:
+                              type: object
+                              properties:
+                                Mtd: {type: string}
+                                ElctrncAdr: {type: string}
+                              required: [Mtd, ElctrncAdr]
+                          required: [RmtId, RmtLctnDtls]
+                        RmtInf:
+                          type: object
+                          properties:
+                            Ustrd:
+                              type: array
+                              items: {type: string}
+                            Strd:
+                              type: object
+                              properties:
+                                CdtrRefInf:
+                                  type: object
+                                  properties:
+                                    Tp:
+                                      type: object
+                                      properties:
+                                        CdOrPrtry: {type: object}
+                                        Issr: {type: string}
+                                      required: [CdOrPrtry, Issr]
+                                    Ref: {type: string}
+                                  required: [Tp, Ref]
+                              required: [CdtrRefInf]
+                          required: [Ustrd, Strd]
+                        NclsdFile:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              Tp:
+                                type: object
+                                properties:
+                                  Cd: {type: string}
+                                required: [Cd]
+                              Id: {type: string}
+                              IsseDt:
+                                type: object
+                                properties:
+                                  Dt: {type: string}
+                                required: [Dt]
+                              Nm: {type: string}
+                              Frmt:
+                                type: object
+                                properties:
+                                  Cd: {type: string}
+                                required: [Cd]
+                              DgtlSgntr:
+                                type: object
+                                properties:
+                                  Pty:
+                                    type: object
+                                    properties:
+                                      Nm: {type: string}
+                                      PstlAdr:
+                                        type: object
+                                        properties:
+                                          AdrLine:
+                                            type: array
+                                            items: {}
+                                        required: [AdrLine]
+                                      Id: {type: object}
+                                      CtryOfRes: {type: string}
+                                      CtctDtls:
+                                        type: object
+                                        properties:
+                                          Othr:
+                                            type: array
+                                            items: {}
+                                        required: [Othr]
+                                    required: [Nm, PstlAdr, Id, CtryOfRes, CtctDtls]
+                                  Sgntr:
+                                    type: object
+                                    properties:
+                                      any: {type: object}
+                                    required: [any]
+                                required: [Pty, Sgntr]
+                              Nclsr: {type: string}
+                            required: [Tp, Id, IsseDt, Nm, Frmt, DgtlSgntr, Nclsr]
+                      required: [PmtId, PmtTpInf, PmtCond, Amt, ChrgBr, CdtrAgt, Cdtr, CdtrAcct, UltmtCdtr, InstrForCdtrAgt, Purp, RltdRmtInf, RmtInf, NclsdFile]
+                  required: [PmtInfId, PmtMtd, ReqdExctnDt, XpryDt, Dbtr, DbtrAcct, DbtrAgt, CdtTrfTx]
+              required: [GrpHdr, PmtInf]
+          required: [CdtrPmtActvtnReq]
+        _links:
+          type: object
+          properties:
+            sepaRequestToPayCancellationRequestUri:
+              type: object
+              properties:
+                href: {type: string}
+                templated: {type: string}
+              required: [href, templated]
+          required: [sepaRequestToPayCancellationRequestUri]
+        callbackUrl: {type: string}
+        resourceId: {type: string}
+    PaymentCancellation:
+      type: object
+      properties:
+        Document:
+          type: object
+          properties:
+            CdtrPmtActvtnReq:
+              type: object
+              properties:
+                GrpHdr:
+                  type: object
+                  properties:
+                    MsgId: {type: string}
+                    CreDtTm: {type: string}
+                    NbOfTxs: {type: string}
+                    InitgPty:
+                      type: object
+                      properties:
+                        Nm: {type: string}
+                        Id:
+                          type: object
+                          properties:
+                            OrgId:
+                              type: object
+                              properties:
+                                AnyBIC: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      Id: {type: string}
+                                      SchmeNm: {type: object}
+                                      Issr: {type: string}
+                                    required: [Id, SchmeNm, Issr]
+                              required: [AnyBIC, LEI, Othr]
+                          required: [OrgId]
+                      required: [Nm, Id]
+                  required: [MsgId, CreDtTm, NbOfTxs, InitgPty]
+                PmtInf:
+                  type: object
+                  properties:
+                    PmtInfId: {type: string}
+                    PmtMtd: {type: string}
+                    ReqdExctnDt:
+                      type: object
+                      properties:
+                        Dt: {type: string}
+                      required: [Dt]
+                    XpryDt:
+                      type: object
+                      properties:
+                        Dt: {type: string}
+                      required: [Dt]
+                    Dbtr:
+                      type: object
+                      properties:
+                        Nm: {type: string}
+                        PstlAdr:
+                          type: object
+                          properties:
+                            Ctry: {type: string}
+                            AdrLine:
+                              type: array
+                              items: {type: string}
+                          required: [Ctry, AdrLine]
+                        Id:
+                          type: object
+                          properties:
+                            OrgId:
+                              type: object
+                              properties:
+                                AnyBIC: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      Id: {type: string}
+                                      SchmeNm: {type: object}
+                                    required: [Id, SchmeNm]
+                              required: [AnyBIC, LEI, Othr]
+                          required: [OrgId]
+                      required: [Nm, PstlAdr, Id]
+                    DbtrAcct:
+                      type: object
+                      properties:
+                        Id:
+                          type: object
+                          properties:
+                            Iban: {type: string}
+                          required: [Iban]
+                        Nm: {type: string}
+                        Prxy:
+                          type: object
+                          properties:
+                            Tp:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                            Id: {type: string}
+                          required: [Tp, Id]
+                      required: [Id, Nm, Prxy]
+                    DbtrAgt:
+                      type: object
+                      properties:
+                        FinInstnId:
+                          type: object
+                          properties:
+                            BICFI: {type: string}
+                            LEI: {type: string}
+                            Othr:
+                              type: object
+                              properties:
+                                Id: {type: string}
+                                SchmeNm:
+                                  type: object
+                                  properties:
+                                    Cd: {type: string}
+                                  required: [Cd]
+                                Issr: {type: string}
+                              required: [Id, SchmeNm, Issr]
+                          required: [BICFI, LEI, Othr]
+                      required: [FinInstnId]
+                    CdtTrfTx:
+                      type: object
+                      properties:
+                        PmtId:
+                          type: object
+                          properties:
+                            InstrId: {type: string}
+                            EndToEndId: {type: string}
+                          required: [InstrId, EndToEndId]
+                        PmtTpInf:
+                          type: object
+                          properties:
+                            SvcLvl:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                            LclInstrm:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                            CtgyPurp:
+                              type: object
+                              properties:
+                                Cd: {type: string}
+                              required: [Cd]
+                          required: [SvcLvl, LclInstrm, CtgyPurp]
+                        PmtCond:
+                          type: object
+                          properties:
+                            AmtModAllwd: {type: boolean}
+                            EarlyPmtAllwd: {type: boolean}
+                            GrntedPmtReqd: {type: boolean}
+                          required: [AmtModAllwd, EarlyPmtAllwd, GrntedPmtReqd]
+                        Amt:
+                          type: object
+                          properties:
+                            InstdAmnt:
+                              type: object
+                              properties:
+                                Amnt: {type: number}
+                                Ccy: {type: string}
+                              required: [Amnt, Ccy]
+                          required: [InstdAmnt]
+                        ChrgBr: {type: string}
+                        CdtrAgt:
+                          type: object
+                          properties:
+                            FinInstnId:
+                              type: object
+                              properties:
+                                BICFI: {type: string}
+                                LEI: {type: string}
+                                Othr:
+                                  type: object
+                                  properties:
+                                    Id: {type: string}
+                                    SchmeNm:
+                                      type: object
+                                      properties:
+                                        Cd: {type: string}
+                                      required: [Cd]
+                                    Issr: {type: string}
+                                  required: [Id, SchmeNm, Issr]
+                              required: [BICFI, LEI, Othr]
+                          required: [FinInstnId]
+                        Cdtr:
+                          type: object
+                          properties:
+                            Nm: {type: string}
+                            PstlAdr:
+                              type: object
+                              properties:
+                                Ctry: {type: string}
+                                AdrLine:
+                                  type: array
+                                  items: {type: string}
+                              required: [Ctry, AdrLine]
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr:
+                                      type: array
+                                      items: {type: object}
+                                  required: [AnyBIC, LEI, Othr]
+                              required: [OrgId]
+                          required: [Nm, PstlAdr, Id]
+                        CdtrAcct:
+                          type: object
+                          properties:
+                            Id:
+                              type: object
+                              properties:
+                                Iban: {type: string}
+                              required: [Iban]
+                          required: [Id]
+                        UltmtCdtr:
+                          type: object
+                          properties:
+                            Nm: {type: string}
+                            PstlAdr:
+                              type: object
+                              properties:
+                                Ctry: {type: string}
+                                AdrLine:
+                                  type: array
+                                  items: {type: string}
+                              required: [Ctry, AdrLine]
+                            Id:
+                              type: object
+                              properties:
+                                OrgId:
+                                  type: object
+                                  properties:
+                                    AnyBIC: {type: string}
+                                    LEI: {type: string}
+                                    Othr:
+                                      type: array
+                                      items: {type: object}
+                                  required: [AnyBIC, LEI, Othr]
+                              required: [OrgId]
+                          required: [Nm, PstlAdr, Id]
+                        InstrForCdtrAgt:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              InstrInf: {type: string}
+                            required: [InstrInf]
+                        Purp:
+                          type: object
+                          properties:
+                            Cd: {type: string}
+                          required: [Cd]
+                        RltdRmtInf:
+                          type: object
+                          properties:
+                            RmtId: {type: string}
+                            RmtLctnDtls:
+                              type: object
+                              properties:
+                                Mtd: {type: string}
+                                ElctrncAdr: {type: string}
+                              required: [Mtd, ElctrncAdr]
+                          required: [RmtId, RmtLctnDtls]
+                        RmtInf:
+                          type: object
+                          properties:
+                            Ustrd:
+                              type: array
+                              items: {type: string}
+                            Strd:
+                              type: object
+                              properties:
+                                CdtrRefInf:
+                                  type: object
+                                  properties:
+                                    Tp:
+                                      type: object
+                                      properties:
+                                        CdOrPrtry: {type: object}
+                                        Issr: {type: string}
+                                      required: [CdOrPrtry, Issr]
+                                    Ref: {type: string}
+                                  required: [Tp, Ref]
+                              required: [CdtrRefInf]
+                          required: [Ustrd, Strd]
+                        NclsdFile:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              Tp:
+                                type: object
+                                properties:
+                                  Cd: {type: string}
+                                required: [Cd]
+                              Id: {type: string}
+                              IsseDt:
+                                type: object
+                                properties:
+                                  Dt: {type: string}
+                                required: [Dt]
+                              Nm: {type: string}
+                              Frmt:
+                                type: object
+                                properties:
+                                  Cd: {type: string}
+                                required: [Cd]
+                              DgtlSgntr:
+                                type: object
+                                properties:
+                                  Pty:
+                                    type: object
+                                    properties:
+                                      Nm: {type: string}
+                                      PstlAdr:
+                                        type: object
+                                        properties:
+                                          AdrLine:
+                                            type: array
+                                            items: {}
+                                        required: [AdrLine]
+                                      Id: {type: object}
+                                      CtryOfRes: {type: string}
+                                      CtctDtls:
+                                        type: object
+                                        properties:
+                                          Othr:
+                                            type: array
+                                            items: {}
+                                        required: [Othr]
+                                    required: [Nm, PstlAdr, Id, CtryOfRes, CtctDtls]
+                                  Sgntr:
+                                    type: object
+                                    properties:
+                                      any: {type: object}
+                                    required: [any]
+                                required: [Pty, Sgntr]
+                              Nclsr: {type: string}
+                            required: [Tp, Id, IsseDt, Nm, Frmt, DgtlSgntr, Nclsr]
+                      required: [PmtId, PmtTpInf, PmtCond, Amt, ChrgBr, CdtrAgt, Cdtr, CdtrAcct, UltmtCdtr, InstrForCdtrAgt, Purp, RltdRmtInf, RmtInf, NclsdFile]
+                  required: [PmtInfId, PmtMtd, ReqdExctnDt, XpryDt, Dbtr, DbtrAcct, DbtrAgt, CdtTrfTx]
+              required: [GrpHdr, PmtInf]
+          required: [CdtrPmtActvtnReq]
+        _links:
+          type: object
+          properties:
+            sepaRequestToPayCancellationRequestUri:
+              type: object
+              properties:
+                href: {type: string}
+                templated: {type: string}
+              required: [href, templated]
+          required: [sepaRequestToPayCancellationRequestUri]
+        resourceId: {type: string}
+      xml: {name: paymentcancel}
+    PaymentCancellationResponse:
+      type: object
+      properties:
+        SepaRequestToPayCancellationResponse:
+          type: object
+          properties:
+            Document_DS12P:
+              type: object
+              properties:
+                RsltnOfInvstgtn:
+                  type: object
+                  properties:
+                    Assgnmt:
+                      type: object
+                      properties:
+                        Id: {type: string}
+                        Assgnr:
+                          type: object
+                          properties:
+                            Pty:
+                              type: object
+                              properties:
+                                Id:
+                                  type: object
+                                  properties:
+                                    OrgId:
+                                      type: object
+                                      properties:
+                                        AnyBIC: {type: string}
+                                        LEI: {type: string}
+                                        Othr: {type: object}
+                                      required: [AnyBIC, LEI, Othr]
+                                  required: [OrgId]
+                              required: [Id]
+                          required: [Pty]
+                        Assgne:
+                          type: object
+                          properties:
+                            Pty:
+                              type: object
+                              properties:
+                                Id:
+                                  type: object
+                                  properties:
+                                    OrgId:
+                                      type: object
+                                      properties:
+                                        AnyBIC: {type: string}
+                                        LEI: {type: string}
+                                        Othr: {type: object}
+                                      required: [AnyBIC, LEI, Othr]
+                                  required: [OrgId]
+                              required: [Id]
+                          required: [Pty]
+                        CreDtTm: {type: string}
+                      required: [Id, Assgnr, Assgne, CreDtTm]
+                    Sts:
+                      type: object
+                      properties:
+                        Conf: {type: string}
+                      required: [Conf]
+                    CxlDtls:
+                      type: object
+                      properties:
+                        TxInfAndSts:
+                          type: object
+                          properties:
+                            CxlStsId: {type: string}
+                            OrgnlGrpInf:
+                              type: object
+                              properties:
+                                OrgnlMsgId: {type: string}
+                                OrgnlMsgNmId: {type: string}
+                                OrgnlCreDtTm: {type: string}
+                              required: [OrgnlMsgId, OrgnlMsgNmId, OrgnlCreDtTm]
+                            OrgnlInstrId: {type: string}
+                            OrgnlEndToEndId: {type: string}
+                            OrgnlTxId: {type: string}
+                            TxCxlSts: {type: string}
+                            CxlStsRsnInf:
+                              type: object
+                              properties:
+                                Orgtr:
+                                  type: object
+                                  properties:
+                                    Id:
+                                      type: object
+                                      properties:
+                                        OrgId: {type: object}
+                                      required: [OrgId]
+                                  required: [Id]
+                                AddtlInf:
+                                  type: array
+                                  items: {type: string}
+                              required: [Orgtr, AddtlInf]
+                            RsltnRltdInf:
+                              type: object
+                              properties:
+                                Chrgs:
+                                  type: object
+                                  properties:
+                                    Amt:
+                                      type: object
+                                      properties:
+                                        Amnt: {type: number}
+                                        Ccy: {type: string}
+                                      required: [Amnt, Ccy]
+                                    Agt:
+                                      type: object
+                                      properties:
+                                        FinInstnId: {type: object}
+                                      required: [FinInstnId]
+                                  required: [Amt, Agt]
+                              required: [Chrgs]
+                            OrgnlTxRef:
+                              type: object
+                              properties:
+                                Amt:
+                                  type: object
+                                  properties:
+                                    InstdAmnt:
+                                      type: object
+                                      properties:
+                                        Amnt: {type: integer}
+                                        Ccy: {type: string}
+                                      required: [Amnt, Ccy]
+                                  required: [InstdAmnt]
+                                ReqdExctnDt:
+                                  type: object
+                                  properties:
+                                    Dt: {type: string}
+                                  required: [Dt]
+                                PmtTpInf:
+                                  type: object
+                                  properties:
+                                    SvcLvl:
+                                      type: object
+                                      properties:
+                                        Cd: {type: string}
+                                      required: [Cd]
+                                    LclInstrm:
+                                      type: object
+                                      properties:
+                                        Cd: {type: string}
+                                      required: [Cd]
+                                  required: [SvcLvl, LclInstrm]
+                                RmtInf:
+                                  type: object
+                                  properties:
+                                    Ustrd: {type: string}
+                                    Strd:
+                                      type: object
+                                      properties:
+                                        CdtrRefInf: {type: object}
+                                      required: [CdtrRefInf]
+                                  required: [Ustrd, Strd]
+                                Dbtr:
+                                  type: object
+                                  properties:
+                                    Pty:
+                                      type: object
+                                      properties:
+                                        Id: {type: object}
+                                      required: [Id]
+                                  required: [Pty]
+                                DbtrAcct:
+                                  type: object
+                                  properties:
+                                    Id:
+                                      type: object
+                                      properties:
+                                        Iban: {type: string}
+                                      required: [Iban]
+                                    Nm: {type: string}
+                                    Prxy:
+                                      type: object
+                                      properties:
+                                        Tp: {type: object}
+                                        Id: {type: string}
+                                      required: [Tp, Id]
+                                  required: [Id, Nm, Prxy]
+                                DbtrAgt:
+                                  type: object
+                                  properties:
+                                    FinInstnId:
+                                      type: object
+                                      properties:
+                                        BICFI: {type: string}
+                                        LEI: {type: string}
+                                        Othr: {type: object}
+                                      required: [BICFI, LEI, Othr]
+                                  required: [FinInstnId]
+                                CdtrAgt:
+                                  type: object
+                                  properties:
+                                    FinInstnId:
+                                      type: object
+                                      properties:
+                                        BICFI: {type: string}
+                                        LEI: {type: string}
+                                        Othr: {type: object}
+                                      required: [BICFI, LEI, Othr]
+                                  required: [FinInstnId]
+                                Cdtr:
+                                  type: object
+                                  properties:
+                                    Pty:
+                                      type: object
+                                      properties:
+                                        Nm: {type: string}
+                                        Id: {type: object}
+                                      required: [Nm, Id]
+                                  required: [Pty]
+                                CdtrAcct:
+                                  type: object
+                                  properties:
+                                    Id:
+                                      type: object
+                                      properties:
+                                        Iban: {type: string}
+                                      required: [Iban]
+                                  required: [Id]
+                              required: [Amt, ReqdExctnDt, PmtTpInf, RmtInf, Dbtr, DbtrAcct, DbtrAgt, CdtrAgt, Cdtr, CdtrAcct]
+                          required: [CxlStsId, OrgnlGrpInf, OrgnlInstrId, OrgnlEndToEndId, OrgnlTxId, TxCxlSts, CxlStsRsnInf, RsltnRltdInf, OrgnlTxRef]
+                      required: [TxInfAndSts]
+                  required: [Assgnmt, Sts, CxlDtls]
+              required: [RsltnOfInvstgtn]
+          required: [Document_DS12P]
+        _links:
+          type: object
+          properties:
+            initialSepaRequestToPayUri:
+              type: object
+              properties:
+                href: {type: string}
+                templated: {type: string}
+              required: [href, templated]
+          required: [initialSepaRequestToPayUri]
+        resourceId: {type: string}
+  securitySchemes:
+    basicAuthentication: {type: http, scheme: basic}

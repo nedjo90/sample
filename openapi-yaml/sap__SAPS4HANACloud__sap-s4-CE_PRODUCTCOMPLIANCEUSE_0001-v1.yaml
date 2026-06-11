@@ -1,0 +1,1064 @@
+openapi: 3.0.0
+info: {title: Product Compliance Uses, version: 1.0.0, description: 'The service creates and releases uses data that is provided by an external application into the uses data of a product in the Product Compliance solution as part of SAP S/4HANA Cloud. The uses data of a substance or mixture includes recommended uses, restrictions on use, and ways of application. In addition, the service can also read uses data and provide this data to an external application. You can query each entity to retrieve the corresponding business data.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/00/542658b721413ab273456ca9e3b716/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read, create and release of product compliance uses using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Product Compliance - Integration (SAP_COM_0797), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Assess Marketability of a Product (31H)](https://me.sap.com/processnavigator/SolP/31H " Link To BP ")', format: markdown}
+  - {text: '[Chemical Compliance Approval for Purchased Material and Supplier (31G)](https://me.sap.com/processnavigator/SolP/31G " Link To BP ")', format: markdown}
+  - {text: '[Product Compliance Document Authoring (7DO)](https://me.sap.com/processnavigator/SolP/7DO " Link To BP ")', format: markdown}
+  - {text: '[Assess Dangerous Goods for a Product (3FC)](https://me.sap.com/processnavigator/SolP/3FC " Link To BP ")', format: markdown}
+  - {text: '[Substance Volume Tracking (4OL)](https://me.sap.com/processnavigator/SolP/4OL " Link To BP ")', format: markdown}
+  - {text: '[Manage Safety Data Sheets for Products (3VR)](https://me.sap.com/processnavigator/SolP/3VR " Link To BP ")', format: markdown}
+  - {text: '[Request Regulatory Documentation from Service Provider (6AV)](https://me.sap.com/processnavigator/SolP/6AV " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_PRODUCTCOMPLIANCEUSE, format: plain}
+- name: Business Object
+  values:
+  - {text: Product Compliance Use, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_productcomplianceuse/srvd_a2x/sap/productcomplianceuse/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_productcomplianceuse/srvd_a2x/sap/productcomplianceuse/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Recommended Use}
+- {name: Restrictions on Use}
+- {name: Use}
+- {name: Way of Application}
+paths:
+  /ProductComplianceRecmddUse:
+    get:
+      summary: Get entities from ProductComplianceRecmddUse
+      tags: [Recommended Use]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncSpcfcUseUUID, ProdCmplncSpcfcUseUUID desc, ProdCmplncUseUUID, ProdCmplncUseUUID desc, ProdCmplncUsePhrase, ProdCmplncUsePhrase desc, ProdCmplncUseRating, ProdCmplncUseRating desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncSpcfcUseUUID, ProdCmplncUseUUID, ProdCmplncUsePhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProductComplianceRecmddUse_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceRecmddUse/{ProdCmplncSpcfcUseUUID}:
+    parameters:
+    - name: ProdCmplncSpcfcUseUUID
+      in: path
+      required: true
+      description: Recommended Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ProductComplianceRecmddUse by key
+      tags: [Recommended Use]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncSpcfcUseUUID, ProdCmplncUseUUID, ProdCmplncUsePhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceRecmddUse/{ProdCmplncSpcfcUseUUID}/_ProdCmplncUse:
+    parameters:
+    - name: ProdCmplncSpcfcUseUUID
+      in: path
+      required: true
+      description: Recommended Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ProdCmplncUse
+      tags: [Recommended Use, Use]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncUseUUID, ChmlCmplncInfoUUID, ProdCmplncLegalArea, ProdCmplncUseProcgSts, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncRecmddUse, _ProdCmplncRstrcdUse, _ProdCmplncWayOfAppl]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceRestrictedUse:
+    get:
+      summary: Get entities from ProductComplianceRestrictedUse
+      tags: [Restrictions on Use]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncRstrcdUseUUID, ProdCmplncRstrcdUseUUID desc, ProdCmplncUseUUID, ProdCmplncUseUUID desc, ProdCmplncUsePhrase, ProdCmplncUsePhrase desc, ProdCmplncUseRating, ProdCmplncUseRating desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncRstrcdUseUUID, ProdCmplncUseUUID, ProdCmplncUsePhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProductComplianceRestrictedUse_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceRestrictedUse/{ProdCmplncRstrcdUseUUID}:
+    parameters:
+    - name: ProdCmplncRstrcdUseUUID
+      in: path
+      required: true
+      description: Restriction on Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ProductComplianceRestrictedUse by key
+      tags: [Restrictions on Use]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncRstrcdUseUUID, ProdCmplncUseUUID, ProdCmplncUsePhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceRestrictedUse/{ProdCmplncRstrcdUseUUID}/_ProdCmplncUse:
+    parameters:
+    - name: ProdCmplncRstrcdUseUUID
+      in: path
+      required: true
+      description: Restriction on Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ProdCmplncUse
+      tags: [Restrictions on Use, Use]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncUseUUID, ChmlCmplncInfoUUID, ProdCmplncLegalArea, ProdCmplncUseProcgSts, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncRecmddUse, _ProdCmplncRstrcdUse, _ProdCmplncWayOfAppl]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceUse:
+    get:
+      summary: Get entities from ProductComplianceUse
+      tags: [Use]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncUseUUID, ProdCmplncUseUUID desc, ChmlCmplncInfoUUID, ChmlCmplncInfoUUID desc, ProdCmplncLegalArea, ProdCmplncLegalArea desc, ProdCmplncUseProcgSts, ProdCmplncUseProcgSts desc, ValidityStartDateTime, ValidityStartDateTime desc, ValidityEndDateTime, ValidityEndDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncUseUUID, ChmlCmplncInfoUUID, ProdCmplncLegalArea, ProdCmplncUseProcgSts, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncRecmddUse, _ProdCmplncRstrcdUse, _ProdCmplncWayOfAppl]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProductComplianceUse_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceUse/SAP__self.CreateAndReleaseVersion:
+    post:
+      summary: Invoke action CreateAndReleaseVersion
+      tags: [Use]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChemicalComplianceInfo: {type: string, maxLength: 12}
+                ProdCmplncLegalArea: {type: string, maxLength: 10}
+                _ProdCmplncRecmddUse:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRecmddUseP'}
+                _ProdCmplncRstrcdUse:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRstrcdUseP'}
+                _ProdCmplncWayOfAppl:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncWayOfApplP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceUse/{ProdCmplncUseUUID}:
+    parameters:
+    - name: ProdCmplncUseUUID
+      in: path
+      required: true
+      description: Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ProductComplianceUse by key
+      tags: [Use]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncUseUUID, ChmlCmplncInfoUUID, ProdCmplncLegalArea, ProdCmplncUseProcgSts, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncRecmddUse, _ProdCmplncRstrcdUse, _ProdCmplncWayOfAppl]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceUse/{ProdCmplncUseUUID}/_ProdCmplncRecmddUse:
+    parameters:
+    - name: ProdCmplncUseUUID
+      in: path
+      required: true
+      description: Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ProdCmplncRecmddUse
+      tags: [Use, Recommended Use]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncSpcfcUseUUID, ProdCmplncSpcfcUseUUID desc, ProdCmplncUseUUID, ProdCmplncUseUUID desc, ProdCmplncUsePhrase, ProdCmplncUsePhrase desc, ProdCmplncUseRating, ProdCmplncUseRating desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncSpcfcUseUUID, ProdCmplncUseUUID, ProdCmplncUsePhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProductComplianceRecmddUse_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceUse/{ProdCmplncUseUUID}/_ProdCmplncRstrcdUse:
+    parameters:
+    - name: ProdCmplncUseUUID
+      in: path
+      required: true
+      description: Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ProdCmplncRstrcdUse
+      tags: [Use, Restrictions on Use]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncRstrcdUseUUID, ProdCmplncRstrcdUseUUID desc, ProdCmplncUseUUID, ProdCmplncUseUUID desc, ProdCmplncUsePhrase, ProdCmplncUsePhrase desc, ProdCmplncUseRating, ProdCmplncUseRating desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncRstrcdUseUUID, ProdCmplncUseUUID, ProdCmplncUsePhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProductComplianceRestrictedUse_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceUse/{ProdCmplncUseUUID}/_ProdCmplncWayOfAppl:
+    parameters:
+    - name: ProdCmplncUseUUID
+      in: path
+      required: true
+      description: Use
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ProdCmplncWayOfAppl
+      tags: [Use, Way of Application]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncWayOfApplUUID, ProdCmplncWayOfApplUUID desc, ProdCmplncUseUUID, ProdCmplncUseUUID desc, ProdCmplncWayOfApplPhrase, ProdCmplncWayOfApplPhrase desc, ProdCmplncUseRating, ProdCmplncUseRating desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncWayOfApplUUID, ProdCmplncUseUUID, ProdCmplncWayOfApplPhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProductComplianceWayOfAppl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceWayOfAppl:
+    get:
+      summary: Get entities from ProductComplianceWayOfAppl
+      tags: [Way of Application]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncWayOfApplUUID, ProdCmplncWayOfApplUUID desc, ProdCmplncUseUUID, ProdCmplncUseUUID desc, ProdCmplncWayOfApplPhrase, ProdCmplncWayOfApplPhrase desc, ProdCmplncUseRating, ProdCmplncUseRating desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncWayOfApplUUID, ProdCmplncUseUUID, ProdCmplncWayOfApplPhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProductComplianceWayOfAppl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceWayOfAppl/{ProdCmplncWayOfApplUUID}:
+    parameters:
+    - name: ProdCmplncWayOfApplUUID
+      in: path
+      required: true
+      description: Way of Application
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ProductComplianceWayOfAppl by key
+      tags: [Way of Application]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncWayOfApplUUID, ProdCmplncUseUUID, ProdCmplncWayOfApplPhrase, ProdCmplncUseRating]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncUse]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductComplianceWayOfAppl/{ProdCmplncWayOfApplUUID}/_ProdCmplncUse:
+    parameters:
+    - name: ProdCmplncWayOfApplUUID
+      in: path
+      required: true
+      description: Way of Application
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ProdCmplncUse
+      tags: [Way of Application, Use]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdCmplncUseUUID, ChmlCmplncInfoUUID, ProdCmplncLegalArea, ProdCmplncUseProcgSts, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProdCmplncRecmddUse, _ProdCmplncRstrcdUse, _ProdCmplncWayOfAppl]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ProductComplianceRecmddUse HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type:
+      type: object
+      properties:
+        ProdCmplncRstrcdUseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Restriction on Use}
+        ProdCmplncUseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Use}
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Phrase ID}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+        _ProdCmplncUse: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+      title: Restrictions on Use
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type-create:
+      type: object
+      properties:
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+        _ProdCmplncUse: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type-create'}
+      required: [ProdCmplncUseRating]
+      title: Restrictions on Use (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type-update:
+      type: object
+      properties:
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: Restrictions on Use (for update)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type:
+      type: object
+      properties:
+        ProdCmplncWayOfApplUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Way of Application}
+        ProdCmplncUseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Use}
+        ProdCmplncWayOfApplPhrase: {type: string, maxLength: 30, title: Phrase ID}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+        _ProdCmplncUse: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+      title: Way of Application
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type-create:
+      type: object
+      properties:
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+        _ProdCmplncUse: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type-create'}
+      required: [ProdCmplncUseRating]
+      title: Way of Application (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type-update:
+      type: object
+      properties:
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: Way of Application (for update)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type:
+      type: object
+      properties:
+        ProdCmplncUseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Use}
+        ChmlCmplncInfoUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Chemical Compliance Information}
+        ProdCmplncLegalArea: {type: string, maxLength: 10, title: Legal Area}
+        ProdCmplncUseProcgSts: {type: string, maxLength: 2, title: Status, description: Processing Status for "Use"}
+        ValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From, description: Valid-From Date Time Stamp}
+        ValidityEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: Valid-To Date Time Stamp}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.SAP__Message'}
+        _ProdCmplncRecmddUse:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type'}
+        _ProdCmplncRstrcdUse:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type'}
+        _ProdCmplncWayOfAppl:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type'}
+      title: Use
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type-create:
+      type: object
+      properties:
+        ChmlCmplncInfoUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Chemical Compliance Information}
+        ProdCmplncLegalArea: {type: string, maxLength: 10, title: Legal Area}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.SAP__Message-create'}
+        _ProdCmplncRecmddUse:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type-create'}
+        _ProdCmplncRstrcdUse:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRestrictedUse_Type-create'}
+        _ProdCmplncWayOfAppl:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceWayOfAppl_Type-create'}
+      title: Use (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type-update:
+      type: object
+      properties:
+        ChmlCmplncInfoUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Chemical Compliance Information}
+        ProdCmplncLegalArea: {type: string, maxLength: 10, title: Legal Area}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.SAP__Message-update'}
+      title: Use (for update)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type:
+      type: object
+      properties:
+        ProdCmplncSpcfcUseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Recommended Use}
+        ProdCmplncUseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Use}
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Phrase ID}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+        _ProdCmplncUse: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type'}
+      title: Recommended Use
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type-create:
+      type: object
+      properties:
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+        _ProdCmplncUse: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceUse_Type-create'}
+      required: [ProdCmplncUseRating]
+      title: Recommended Use (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.ProductComplianceRecmddUse_Type-update:
+      type: object
+      properties:
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: Recommended Use (for update)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncWayOfApplP:
+      type: object
+      properties:
+        ProdCmplncWayOfApplPhrase: {type: string, maxLength: 30, title: Way of Application, description: Way of Application (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: D_ProdCmplncWayOfApplP
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncWayOfApplP-create:
+      type: object
+      properties:
+        ProdCmplncWayOfApplPhrase: {type: string, maxLength: 30, title: Way of Application, description: Way of Application (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      required: [ProdCmplncWayOfApplPhrase, ProdCmplncUseRating]
+      title: D_ProdCmplncWayOfApplP (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncWayOfApplP-update:
+      type: object
+      properties:
+        ProdCmplncWayOfApplPhrase: {type: string, maxLength: 30, title: Way of Application, description: Way of Application (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: D_ProdCmplncWayOfApplP (for update)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRecmddUseP:
+      type: object
+      properties:
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Recommended Use, description: Recommended Use (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: D_ProdCmplncRecmddUseP
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRecmddUseP-create:
+      type: object
+      properties:
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Recommended Use, description: Recommended Use (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      required: [ProdCmplncUsePhrase, ProdCmplncUseRating]
+      title: D_ProdCmplncRecmddUseP (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRecmddUseP-update:
+      type: object
+      properties:
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Recommended Use, description: Recommended Use (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: D_ProdCmplncRecmddUseP (for update)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRstrcdUseP:
+      type: object
+      properties:
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Restriction on Use, description: Restriction on Use (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: D_ProdCmplncRstrcdUseP
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRstrcdUseP-create:
+      type: object
+      properties:
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Restriction on Use, description: Restriction on Use (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      required: [ProdCmplncUsePhrase, ProdCmplncUseRating]
+      title: D_ProdCmplncRstrcdUseP (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.D_ProdCmplncRstrcdUseP-update:
+      type: object
+      properties:
+        ProdCmplncUsePhrase: {type: string, maxLength: 30, title: Restriction on Use, description: Restriction on Use (Phrase ID)}
+        ProdCmplncUseRating: {type: string, maxLength: 10, title: Use of Data}
+      title: D_ProdCmplncRstrcdUseP (for update)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_productcomplianceuse.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {'OV4:API_PRODUCTCOMPLIANCEUSE': ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: ['OV4:API_PRODUCTCOMPLIANCEUSE']
+- BasicAuth: []

@@ -1,0 +1,240 @@
+openapi: 3.0.0
+info: {title: Service Document Rejection Reason Assignment, version: 1.0.0, description: This service provides information about rejection reasons used in service transactions. It determines rejection reasons based on a combination of the service transaction type and the sales organization.}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/5f/b2b4aa2fe1441fbd15685382ebe112/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read rejection reasons in service transactions using this service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SRVCDOCITEMREJECTIONREASON, format: plain}
+- name: Business Object
+  values:
+  - {text: Sales Document Rejection Reason, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_srvcdocitemrejectionreason/srvd_a2x/sap/srvcdocitemrejectionreason/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Rejection Reason Assignment}
+paths:
+  /SrvcDocItemRejectionReason:
+    get:
+      summary: Get entities from SrvcDocItemRejectionReason
+      tags: [Rejection Reason Assignment]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ServiceDocumentType, ServiceDocumentType desc, SalesOrganization, SalesOrganization desc, ServiceDocumentRejectionReason, ServiceDocumentRejectionReason desc, SrvcDocItemRejectionReasonText, SrvcDocItemRejectionReasonText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ServiceDocumentType, SalesOrganization, ServiceDocumentRejectionReason, SrvcDocItemRejectionReasonText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcDocItemRejectionReason
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcdocitemrejectionreason.v0001.SrvcDocItemRejectionReason'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcDocItemRejectionReason/{ServiceDocumentType}/{SalesOrganization}/{ServiceDocumentRejectionReason}:
+    parameters:
+    - name: ServiceDocumentType
+      in: path
+      required: true
+      description: Business Transaction Type
+      schema: {type: string, maxLength: 4}
+    - name: SalesOrganization
+      in: path
+      required: true
+      description: Sales Organization
+      schema: {type: string, maxLength: 4}
+    - name: ServiceDocumentRejectionReason
+      in: path
+      required: true
+      description: Rejection Reason
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from SrvcDocItemRejectionReason by key
+      tags: [Rejection Reason Assignment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ServiceDocumentType, SalesOrganization, ServiceDocumentRejectionReason, SrvcDocItemRejectionReasonText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcdocitemrejectionreason.v0001.SrvcDocItemRejectionReason'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SrvcDocItemRejectionReason HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_srvcdocitemrejectionreason.v0001.SrvcDocItemRejectionReason:
+      type: object
+      properties:
+        ServiceDocumentType: {type: string, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        ServiceDocumentRejectionReason: {type: string, maxLength: 2, title: Rejection Reason}
+        SrvcDocItemRejectionReasonText: {type: string, maxLength: 40, title: Description}
+      title: Rejection Reason Assignment
+    com.sap.gateway.srvd_a2x.api_srvcdocitemrejectionreason.v0001.SrvcDocItemRejectionReason-create:
+      type: object
+      properties:
+        ServiceDocumentType: {type: string, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        ServiceDocumentRejectionReason: {type: string, maxLength: 2, title: Rejection Reason}
+        SrvcDocItemRejectionReasonText: {type: string, maxLength: 40, title: Description}
+      required: [ServiceDocumentType, SalesOrganization, ServiceDocumentRejectionReason]
+      title: Rejection Reason Assignment (for create)
+    com.sap.gateway.srvd_a2x.api_srvcdocitemrejectionreason.v0001.SrvcDocItemRejectionReason-update:
+      type: object
+      properties:
+        SrvcDocItemRejectionReasonText: {type: string, maxLength: 40, title: Description}
+      title: Rejection Reason Assignment (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

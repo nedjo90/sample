@@ -1,0 +1,1107 @@
+openapi: 3.0.0
+info:
+  title: Lead (A2X)
+  version: 1.0.0
+  description: "The service contains header, item, person responsible, and text entities. The information is sent in the request as a payload. All information is used when creating, updating or deleting a lead data, including appropriate checks for restricted values and authorizations. Once the lead has been created or updated, the lead information is sent in the response. If there are any issues when the lead is created or updated, the system returns error messages. In each API call, you can use the following operations:\r\n - Retrieve leads.\r\n - Create leads. Note: You must use “deep insert” requests (a header plus the following entities: person responsible, text, and item).\r\n - Create new item, person responsible, text for existing leads.\r\n - Update the header, person responsible, text, and item for existing leads.\r\n - Delete the person responsible, text, and item for existing leads."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/c1/f74f927c6641039093d7210078e70f/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Maintain leads using this asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Lead, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_LEAD_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Opportunity/Lead Header (CRMS4_OPPT_H)\r\n* Opportunity/Lead Item (CRMS4_OPPT_I)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Lead}
+- {name: Lead Items}
+- {name: Person Responsible for Lead}
+- {name: Lead Text}
+paths:
+  /A_Lead:
+    get:
+      summary: Reads the header information of all leads in the system.
+      description: Reads the header information of all leads in the system. It reads information such as lead ID, description, partner functions, and so on.
+      tags: [Lead]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, Lead desc, LeadProcessType, LeadProcessType desc, LeadDescription, LeadDescription desc, LeadUUID, LeadUUID desc, LeadOrigin, LeadOrigin desc, LeadPriority, LeadPriority desc, StatusActiveSinceDate, StatusActiveSinceDate desc, LeadGroup, LeadGroup desc, LeadQualificationLevel, LeadQualificationLevel desc, LeadEndDateTime, LeadEndDateTime desc, LeadStartDateTime, LeadStartDateTime desc, LeadIsCompleted, LeadIsCompleted desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SalesOrganizationOrgUnitID, SalesOrganizationOrgUnitID desc, SalesOfficeOrgUnitID, SalesOfficeOrgUnitID desc, SalesGroupOrgUnitID, SalesGroupOrgUnitID desc, ResponsibleSalesOrganization, ResponsibleSalesOrganization desc, ServiceOrganization, ServiceOrganization desc, ResponsibleServiceOrganization, ResponsibleServiceOrganization desc, SalesRepresentative, SalesRepresentative desc, ContactPerson, ContactPerson desc, Prospect, Prospect desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, LeadProcessType, LeadDescription, LeadUUID, LeadOrigin, LeadPriority, StatusActiveSinceDate, LeadGroup, LeadQualificationLevel, LeadEndDateTime, LeadStartDateTime, LeadIsCompleted, DistributionChannel, Division, SalesOrganizationOrgUnitID, SalesOfficeOrgUnitID, SalesGroupOrgUnitID, ResponsibleSalesOrganization, ServiceOrganization, ResponsibleServiceOrganization, SalesRepresentative, ContactPerson, Prospect, to_Item, to_PersonResponsible, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Item, to_PersonResponsible, to_Text]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_LeadType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates a lead.
+      description: Creates a lead with or without items.
+      tags: [Lead]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_Lead('{Lead}'):
+    parameters:
+    - name: Lead
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the header information of a lead by the key.
+      description: Reads the header information of a lead by the key. It reads information such as lead ID, description, partner functions, and so on.
+      tags: [Lead]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, LeadProcessType, LeadDescription, LeadUUID, LeadOrigin, LeadPriority, StatusActiveSinceDate, LeadGroup, LeadQualificationLevel, LeadEndDateTime, LeadStartDateTime, LeadIsCompleted, DistributionChannel, Division, SalesOrganizationOrgUnitID, SalesOfficeOrgUnitID, SalesGroupOrgUnitID, ResponsibleSalesOrganization, ServiceOrganization, ResponsibleServiceOrganization, SalesRepresentative, ContactPerson, Prospect, to_Item, to_PersonResponsible, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Item, to_PersonResponsible, to_Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the header information of a lead.
+      description: Updates the header information of a lead. It updates the details such as description, partner functions, organizational data, and so on.
+      tags: [Lead]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_LeadType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_Lead('{Lead}')/to_Item:
+    parameters:
+    - name: Lead
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the item information of a lead.
+      description: Reads the item information of a lead.
+      tags: [Lead, Lead Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, Lead desc, LeadItem, LeadItem desc, LeadUUID, LeadUUID desc, LeadItemCategory, LeadItemCategory desc, LeadItemUUID, LeadItemUUID desc, LeadItemDescription, LeadItemDescription desc, Product, Product desc, ProductHierarchy, ProductHierarchy desc, ProductQuantity, ProductQuantity desc, SalesQuantityUnit, SalesQuantityUnit desc, ContactPerson, ContactPerson desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, LeadItem, LeadUUID, LeadItemCategory, LeadItemUUID, LeadItemDescription, Product, ProductHierarchy, ProductQuantity, SalesQuantityUnit, ContactPerson]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_LeadItemType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates a lead item.
+      description: Creates a lead item.
+      tags: [Lead, Lead Items]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadItemType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_Lead('{Lead}')/to_PersonResponsible:
+    parameters:
+    - name: Lead
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the person responsible assigned to a lead.
+      description: Reads the person responsible assigned to a lead.
+      tags: [Lead, Person Responsible for Lead]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, Lead desc, ResponsibleEmployee, ResponsibleEmployee desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, ResponsibleEmployee]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_LeadPersonRespType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates the person responsible for a lead.
+      description: Creates a person responsible assignment to a lead.
+      tags: [Lead, Person Responsible for Lead]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadPersonRespType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_Lead('{Lead}')/to_Text:
+    parameters:
+    - name: Lead
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the texts of a lead.
+      description: Reads the texts of a lead. It reads information such as language, long text ID, and long text.
+      tags: [Lead, Lead Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, Lead desc, TextObjectType, TextObjectType desc, Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, TextObjectType, Language, PlainLongText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_LeadTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates texts for a lead.
+      description: Creates the texts of a lead using the language, long text ID, and long text.
+      tags: [Lead, Lead Text]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_LeadItem:
+    get:
+      summary: Reads all the lead items.
+      description: Reads the details of all lead items. It reads information such as item number, quantity, product, and so on.
+      tags: [Lead Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, Lead desc, LeadItem, LeadItem desc, LeadUUID, LeadUUID desc, LeadItemCategory, LeadItemCategory desc, LeadItemUUID, LeadItemUUID desc, LeadItemDescription, LeadItemDescription desc, Product, Product desc, ProductHierarchy, ProductHierarchy desc, ProductQuantity, ProductQuantity desc, SalesQuantityUnit, SalesQuantityUnit desc, ContactPerson, ContactPerson desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, LeadItem, LeadUUID, LeadItemCategory, LeadItemUUID, LeadItemDescription, Product, ProductHierarchy, ProductQuantity, SalesQuantityUnit, ContactPerson]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_LeadItemType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates a lead item.
+      description: Creates a lead item.
+      tags: [Lead Items]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadItemType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_LeadItem(Lead='{Lead}',LeadItem='{LeadItem}'):
+    parameters:
+    - name: Lead
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    - name: LeadItem
+      in: path
+      required: true
+      description: Shortened Item Number in Document
+      schema: {type: string, maxLength: 6}
+    get:
+      summary: Reads the lead item by the key.
+      description: Reads the details of a lead item by the key. It reads information such as item number, quantity, product, and so on.
+      tags: [Lead Items]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, LeadItem, LeadUUID, LeadItemCategory, LeadItemUUID, LeadItemDescription, Product, ProductHierarchy, ProductQuantity, SalesQuantityUnit, ContactPerson]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadItemType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the lead item.
+      description: Updates the lead item. It updates information such as quantity.
+      tags: [Lead Items]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_LeadItemType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Deletes a lead item.
+      description: Deletes a lead item.
+      tags: [Lead Items]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_LeadPersonResp:
+    get:
+      summary: Reads the persons responsible of all the leads.
+      description: Reads all the persons responsible of all the leads.
+      tags: [Person Responsible for Lead]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, Lead desc, ResponsibleEmployee, ResponsibleEmployee desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, ResponsibleEmployee]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_LeadPersonRespType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates the person responsible for a lead.
+      description: Creates a person responsible assignment to a lead.
+      tags: [Person Responsible for Lead]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadPersonRespType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_LeadPersonResp(Lead='{Lead}',ResponsibleEmployee='{ResponsibleEmployee}'):
+    parameters:
+    - name: Lead
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    - name: ResponsibleEmployee
+      in: path
+      required: true
+      description: Business Partner Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the person responsible of a lead by the key.
+      description: Reads the person responsible assigned to a lead by the key.
+      tags: [Person Responsible for Lead]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, ResponsibleEmployee]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadPersonRespType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the person responsible of a lead.
+      description: Updates the person responsible assignment to a lead.
+      tags: [Person Responsible for Lead]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_LeadPersonRespType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Deletes the person responsible of a lead.
+      description: Deletes the person responsible assignment to a lead.
+      tags: [Person Responsible for Lead]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_LeadText:
+    get:
+      summary: Reads the texts of all the leads.
+      description: Reads all the texts of all the leads. It reads information such as language, long text ID, and long text.
+      tags: [Lead Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, Lead desc, TextObjectType, TextObjectType desc, Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, TextObjectType, Language, PlainLongText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_LeadTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates the texts for a lead.
+      description: Creates the texts of a lead using the language, long text ID, and long text.
+      tags: [Lead Text]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_LeadText(Lead='{Lead}',TextObjectType='{TextObjectType}',Language='{Language}'):
+    parameters:
+    - name: Lead
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    - name: TextObjectType
+      in: path
+      required: true
+      description: Text ID
+      schema: {type: string, maxLength: 4}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Reads the texts of a lead by the key.
+      description: Reads the texts of a lead by the key. It reads information such as language, long text ID, and long text.
+      tags: [Lead Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Lead, TextObjectType, Language, PlainLongText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_LeadTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the texts of a lead.
+      description: Updates the texts of a lead.
+      tags: [Lead Text]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_LeadTextType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Deletes the texts of a lead.
+      description: Deletes the texts of a lead.
+      tags: [Lead Text]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET A_Lead HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_LEAD_SRV.A_LeadType:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        LeadProcessType: {type: string, nullable: true, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        LeadDescription: {type: string, nullable: true, maxLength: 40, title: Transaction Descr., description: Transaction Description}
+        LeadUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadOrigin: {type: string, nullable: true, maxLength: 3, title: Origin, description: Origin of Opportunity/Lead}
+        LeadPriority: {type: string, nullable: true, maxLength: 1, title: Priority, description: Activity Priority}
+        StatusActiveSinceDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Status Since}
+        LeadGroup: {type: string, nullable: true, maxLength: 4, title: Lead Group}
+        LeadQualificationLevel: {type: string, nullable: true, maxLength: 2, title: Q Level, description: Lead Qualification Level}
+        LeadEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date}
+        LeadStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date}
+        LeadIsCompleted: {type: string, nullable: true, maxLength: 1}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SalesOrganizationOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Org. ID, description: Sales Organization ID}
+        SalesOfficeOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Office}
+        SalesGroupOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Group}
+        ResponsibleSalesOrganization: {type: string, nullable: true, maxLength: 14, title: Org. Unit (Sales), description: Organizational Unit (Sales)}
+        ServiceOrganization: {type: string, nullable: true, maxLength: 14, title: Service Organization}
+        ResponsibleServiceOrganization: {type: string, nullable: true, maxLength: 14, title: OU (Service), description: Organizational Unit (Service)}
+        SalesRepresentative: {type: string, nullable: true, maxLength: 10, title: Sales Rep}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+        Prospect: {type: string, nullable: true, maxLength: 10, title: Sales Prospect}
+        to_Item:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType'}
+        to_PersonResponsible:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType'}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType'}
+      title: Lead
+    API_LEAD_SRV.A_LeadType-create:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        LeadProcessType: {type: string, nullable: true, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        LeadDescription: {type: string, nullable: true, maxLength: 40, title: Transaction Descr., description: Transaction Description}
+        LeadUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadOrigin: {type: string, nullable: true, maxLength: 3, title: Origin, description: Origin of Opportunity/Lead}
+        LeadPriority: {type: string, nullable: true, maxLength: 1, title: Priority, description: Activity Priority}
+        StatusActiveSinceDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Status Since}
+        LeadGroup: {type: string, nullable: true, maxLength: 4, title: Lead Group}
+        LeadQualificationLevel: {type: string, nullable: true, maxLength: 2, title: Q Level, description: Lead Qualification Level}
+        LeadEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date}
+        LeadStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date}
+        LeadIsCompleted: {type: string, nullable: true, maxLength: 1}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SalesOrganizationOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Org. ID, description: Sales Organization ID}
+        SalesOfficeOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Office}
+        SalesGroupOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Group}
+        ResponsibleSalesOrganization: {type: string, nullable: true, maxLength: 14, title: Org. Unit (Sales), description: Organizational Unit (Sales)}
+        ServiceOrganization: {type: string, nullable: true, maxLength: 14, title: Service Organization}
+        ResponsibleServiceOrganization: {type: string, nullable: true, maxLength: 14, title: OU (Service), description: Organizational Unit (Service)}
+        SalesRepresentative: {type: string, nullable: true, maxLength: 10, title: Sales Rep}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+        Prospect: {type: string, nullable: true, maxLength: 10, title: Sales Prospect}
+        to_Item:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadItemType-create'}
+        to_PersonResponsible:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadPersonRespType-create'}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_LEAD_SRV.A_LeadTextType-create'}
+      required: [Lead]
+      title: Lead (for create)
+    API_LEAD_SRV.A_LeadType-update:
+      type: object
+      properties:
+        LeadProcessType: {type: string, nullable: true, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        LeadDescription: {type: string, nullable: true, maxLength: 40, title: Transaction Descr., description: Transaction Description}
+        LeadUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadOrigin: {type: string, nullable: true, maxLength: 3, title: Origin, description: Origin of Opportunity/Lead}
+        LeadPriority: {type: string, nullable: true, maxLength: 1, title: Priority, description: Activity Priority}
+        StatusActiveSinceDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Status Since}
+        LeadGroup: {type: string, nullable: true, maxLength: 4, title: Lead Group}
+        LeadQualificationLevel: {type: string, nullable: true, maxLength: 2, title: Q Level, description: Lead Qualification Level}
+        LeadEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date}
+        LeadStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date}
+        LeadIsCompleted: {type: string, nullable: true, maxLength: 1}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SalesOrganizationOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Org. ID, description: Sales Organization ID}
+        SalesOfficeOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Office}
+        SalesGroupOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Group}
+        ResponsibleSalesOrganization: {type: string, nullable: true, maxLength: 14, title: Org. Unit (Sales), description: Organizational Unit (Sales)}
+        ServiceOrganization: {type: string, nullable: true, maxLength: 14, title: Service Organization}
+        ResponsibleServiceOrganization: {type: string, nullable: true, maxLength: 14, title: OU (Service), description: Organizational Unit (Service)}
+        SalesRepresentative: {type: string, nullable: true, maxLength: 10, title: Sales Rep}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+        Prospect: {type: string, nullable: true, maxLength: 10, title: Sales Prospect}
+      title: Lead (for update)
+    API_LEAD_SRV.A_LeadItemType:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        LeadItem: {type: string, maxLength: 6, title: Item Number in Doc., description: Shortened Item Number in Document}
+        LeadUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadItemCategory: {type: string, nullable: true, maxLength: 4, title: Item Category}
+        LeadItemUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadItemDescription: {type: string, nullable: true, maxLength: 40, title: Product Description}
+        Product: {type: string, nullable: true, maxLength: 54, title: Product Name, description: Product Name Entered}
+        ProductHierarchy: {type: string, nullable: true, maxLength: 20, title: Product Category}
+        ProductQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: 'CRM: Order Quantity'}
+        SalesQuantityUnit: {type: string, nullable: true, maxLength: 3, title: Sales Unit, description: Unit of Measure in Which the Product Is Sold}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+      title: Lead Items
+    API_LEAD_SRV.A_LeadItemType-create:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        LeadItem: {type: string, maxLength: 6, title: Item Number in Doc., description: Shortened Item Number in Document}
+        LeadUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadItemCategory: {type: string, nullable: true, maxLength: 4, title: Item Category}
+        LeadItemUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadItemDescription: {type: string, nullable: true, maxLength: 40, title: Product Description}
+        Product: {type: string, nullable: true, maxLength: 54, title: Product Name, description: Product Name Entered}
+        ProductHierarchy: {type: string, nullable: true, maxLength: 20, title: Product Category}
+        ProductQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: 'CRM: Order Quantity'}
+        SalesQuantityUnit: {type: string, nullable: true, maxLength: 3, title: Sales Unit, description: Unit of Measure in Which the Product Is Sold}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+      required: [Lead, LeadItem]
+      title: Lead Items (for create)
+    API_LEAD_SRV.A_LeadItemType-update:
+      type: object
+      properties:
+        LeadUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadItemCategory: {type: string, nullable: true, maxLength: 4, title: Item Category}
+        LeadItemUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        LeadItemDescription: {type: string, nullable: true, maxLength: 40, title: Product Description}
+        Product: {type: string, nullable: true, maxLength: 54, title: Product Name, description: Product Name Entered}
+        ProductHierarchy: {type: string, nullable: true, maxLength: 20, title: Product Category}
+        ProductQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: 'CRM: Order Quantity'}
+        SalesQuantityUnit: {type: string, nullable: true, maxLength: 3, title: Sales Unit, description: Unit of Measure in Which the Product Is Sold}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+      title: Lead Items (for update)
+    API_LEAD_SRV.A_LeadPersonRespType:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        ResponsibleEmployee: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+      title: Person Responsible for Lead
+    API_LEAD_SRV.A_LeadPersonRespType-create:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        ResponsibleEmployee: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+      required: [Lead, ResponsibleEmployee]
+      title: Person Responsible for Lead (for create)
+    API_LEAD_SRV.A_LeadPersonRespType-update: {type: object, title: Person Responsible for Lead (for update)}
+    API_LEAD_SRV.A_LeadTextType:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        TextObjectType: {type: string, maxLength: 4, title: Text ID}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        PlainLongText: {type: string, nullable: true, title: Long Text}
+      title: Lead Text
+    API_LEAD_SRV.A_LeadTextType-create:
+      type: object
+      properties:
+        Lead: {type: string, maxLength: 10, title: Transaction ID}
+        TextObjectType: {type: string, maxLength: 4, title: Text ID}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        PlainLongText: {type: string, nullable: true, title: Long Text}
+      required: [Lead, TextObjectType, Language]
+      title: Lead Text (for create)
+    API_LEAD_SRV.A_LeadTextType-update:
+      type: object
+      properties:
+        PlainLongText: {type: string, nullable: true, title: Long Text}
+      title: Lead Text (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

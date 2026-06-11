@@ -1,0 +1,1370 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Fund",
+    "version": "1.0.2",
+    "description": "This service enables you to read the Fund data from SAP S/4HANA system.\r\nThis service is based on the OData protocol and can be consumed in SAP Fiori apps and other user interfaces."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/51/affdcf4aa747d7b49c5f8875b1b792/frameset.htm"
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "Read Fund master data synchronously using this inbound service",
+  "x-sap-software-min-version": "2025",
+  "x-sap-ext-overview": [
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Fund",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/API_FUND",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "manual",
+    "description": "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* PSM Funds Management Fund (PSM_S4C_FM_FUND)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+  },
+  "tags": [
+    {
+      "name": "Fund"
+    },
+    {
+      "name": "Fund Text"
+    }
+  ],
+  "paths": {
+    "/Fund": {
+      "get": {
+        "summary": "Get entities from Fund",
+        "tags": [
+          "Fund"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FinancialManagementArea",
+                  "FinancialManagementArea desc",
+                  "Fund",
+                  "Fund desc",
+                  "ApplicationOfFunds",
+                  "ApplicationOfFunds desc",
+                  "FundCreatedAt",
+                  "FundCreatedAt desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "FundAuthznGrp",
+                  "FundAuthznGrp desc",
+                  "FundFinMgmtAreaForAuthzn",
+                  "FundFinMgmtAreaForAuthzn desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "FundReversalDate",
+                  "FundReversalDate desc",
+                  "FundExpirationDate",
+                  "FundExpirationDate desc",
+                  "FundType",
+                  "FundType desc",
+                  "FundPeriodicity",
+                  "FundPeriodicity desc",
+                  "FundName",
+                  "FundName desc",
+                  "FundDescription",
+                  "FundDescription desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FinancialManagementArea",
+                  "Fund",
+                  "ApplicationOfFunds",
+                  "FundCreatedAt",
+                  "LastChangeDate",
+                  "FundAuthznGrp",
+                  "FundFinMgmtAreaForAuthzn",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "FundReversalDate",
+                  "FundExpirationDate",
+                  "FundType",
+                  "FundPeriodicity",
+                  "FundName",
+                  "FundDescription",
+                  "to_Text"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of Fund_Type",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/cds_api_fund.Fund_Type"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Fund(FinancialManagementArea='{FinancialManagementArea}',Fund='{Fund}')": {
+      "parameters": [
+        {
+          "name": "FinancialManagementArea",
+          "in": "path",
+          "required": true,
+          "description": "Financial Management Area",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Fund",
+          "in": "path",
+          "required": true,
+          "description": "Fund",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Fund by key",
+        "tags": [
+          "Fund"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FinancialManagementArea",
+                  "Fund",
+                  "ApplicationOfFunds",
+                  "FundCreatedAt",
+                  "LastChangeDate",
+                  "FundAuthznGrp",
+                  "FundFinMgmtAreaForAuthzn",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "FundReversalDate",
+                  "FundExpirationDate",
+                  "FundType",
+                  "FundPeriodicity",
+                  "FundName",
+                  "FundDescription",
+                  "to_Text"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Fund_Type",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/cds_api_fund.Fund_Type"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Fund(FinancialManagementArea='{FinancialManagementArea}',Fund='{Fund}')/to_Text": {
+      "parameters": [
+        {
+          "name": "FinancialManagementArea",
+          "in": "path",
+          "required": true,
+          "description": "Financial Management Area",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Fund",
+          "in": "path",
+          "required": true,
+          "description": "Fund",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related to_Text",
+        "tags": [
+          "Fund",
+          "Fund Text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "Language desc",
+                  "FinancialManagementArea",
+                  "FinancialManagementArea desc",
+                  "Fund",
+                  "Fund desc",
+                  "FundName",
+                  "FundName desc",
+                  "FundDescription",
+                  "FundDescription desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "FinancialManagementArea",
+                  "Fund",
+                  "FundName",
+                  "FundDescription",
+                  "to_Fund"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Fund"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of FundText_Type",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/cds_api_fund.FundText_Type"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/FundText": {
+      "get": {
+        "summary": "Get entities from FundText",
+        "tags": [
+          "Fund Text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "Language desc",
+                  "FinancialManagementArea",
+                  "FinancialManagementArea desc",
+                  "Fund",
+                  "Fund desc",
+                  "FundName",
+                  "FundName desc",
+                  "FundDescription",
+                  "FundDescription desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "FinancialManagementArea",
+                  "Fund",
+                  "FundName",
+                  "FundDescription",
+                  "to_Fund"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Fund"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of FundText_Type",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/cds_api_fund.FundText_Type"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/FundText(Language='{Language}',FinancialManagementArea='{FinancialManagementArea}',Fund='{Fund}')": {
+      "parameters": [
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        },
+        {
+          "name": "FinancialManagementArea",
+          "in": "path",
+          "required": true,
+          "description": "Financial Management Area",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Fund",
+          "in": "path",
+          "required": true,
+          "description": "Fund",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from FundText by key",
+        "tags": [
+          "Fund Text"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Language",
+                  "FinancialManagementArea",
+                  "Fund",
+                  "FundName",
+                  "FundDescription",
+                  "to_Fund"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Fund"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "FundText_Type",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/cds_api_fund.FundText_Type"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/FundText(Language='{Language}',FinancialManagementArea='{FinancialManagementArea}',Fund='{Fund}')/to_Fund": {
+      "parameters": [
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        },
+        {
+          "name": "FinancialManagementArea",
+          "in": "path",
+          "required": true,
+          "description": "Financial Management Area",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Fund",
+          "in": "path",
+          "required": true,
+          "description": "Fund",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related to_Fund",
+        "tags": [
+          "Fund Text",
+          "Fund"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FinancialManagementArea",
+                  "Fund",
+                  "ApplicationOfFunds",
+                  "FundCreatedAt",
+                  "LastChangeDate",
+                  "FundAuthznGrp",
+                  "FundFinMgmtAreaForAuthzn",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "FundReversalDate",
+                  "FundExpirationDate",
+                  "FundType",
+                  "FundPeriodicity",
+                  "FundName",
+                  "FundDescription",
+                  "to_Text"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Fund_Type",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/cds_api_fund.Fund_Type"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET Fund HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "cds_api_fund.Fund_Type": {
+        "type": "object",
+        "properties": {
+          "FinancialManagementArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "FM Area",
+            "description": "Financial Management Area"
+          },
+          "Fund": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Fund"
+          },
+          "ApplicationOfFunds": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 16,
+            "title": "Application of Funds"
+          },
+          "FundCreatedAt": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created on Date",
+            "description": "Fund Created on Date"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on Date",
+            "description": "Fund Last Changed on Date"
+          },
+          "FundAuthznGrp": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Authoriz. Group",
+            "description": "Fund Authorization Group"
+          },
+          "FundFinMgmtAreaForAuthzn": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "FM Area for Auth Grp for Fund"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Valid From",
+            "description": "Fund Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Valid To",
+            "description": "Fund Valid To"
+          },
+          "FundReversalDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Reversal Date",
+            "description": "Fund Reversal Date"
+          },
+          "FundExpirationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Expiration Date",
+            "description": "Fund Expiration Date"
+          },
+          "FundType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 6,
+            "title": "Fund Type",
+            "description": "FM Fund Type"
+          },
+          "FundPeriodicity": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Frequency",
+            "description": "Fund Frequency"
+          },
+          "FundName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Fund Name"
+          },
+          "FundDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Fund Description"
+          },
+          "to_Text": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/cds_api_fund.FundText_Type"
+                }
+              }
+            }
+          }
+        },
+        "title": "Fund"
+      },
+      "cds_api_fund.Fund_Type-create": {
+        "type": "object",
+        "properties": {
+          "FinancialManagementArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "FM Area",
+            "description": "Financial Management Area"
+          },
+          "Fund": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Fund"
+          },
+          "ApplicationOfFunds": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 16,
+            "title": "Application of Funds"
+          },
+          "FundCreatedAt": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created on Date",
+            "description": "Fund Created on Date"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on Date",
+            "description": "Fund Last Changed on Date"
+          },
+          "FundAuthznGrp": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Authoriz. Group",
+            "description": "Fund Authorization Group"
+          },
+          "FundFinMgmtAreaForAuthzn": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "FM Area for Auth Grp for Fund"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Valid From",
+            "description": "Fund Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Valid To",
+            "description": "Fund Valid To"
+          },
+          "FundReversalDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Reversal Date",
+            "description": "Fund Reversal Date"
+          },
+          "FundExpirationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Expiration Date",
+            "description": "Fund Expiration Date"
+          },
+          "FundType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 6,
+            "title": "Fund Type",
+            "description": "FM Fund Type"
+          },
+          "FundPeriodicity": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Frequency",
+            "description": "Fund Frequency"
+          },
+          "FundName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Fund Name"
+          },
+          "FundDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Fund Description"
+          },
+          "to_Text": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/cds_api_fund.FundText_Type-create"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "FinancialManagementArea",
+          "Fund"
+        ],
+        "title": "Fund (for create)"
+      },
+      "cds_api_fund.Fund_Type-update": {
+        "type": "object",
+        "properties": {
+          "ApplicationOfFunds": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 16,
+            "title": "Application of Funds"
+          },
+          "FundCreatedAt": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Created on Date",
+            "description": "Fund Created on Date"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Changed on Date",
+            "description": "Fund Last Changed on Date"
+          },
+          "FundAuthznGrp": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Authoriz. Group",
+            "description": "Fund Authorization Group"
+          },
+          "FundFinMgmtAreaForAuthzn": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "FM Area for Auth Grp for Fund"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Valid From",
+            "description": "Fund Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Valid To",
+            "description": "Fund Valid To"
+          },
+          "FundReversalDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Reversal Date",
+            "description": "Fund Reversal Date"
+          },
+          "FundExpirationDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Expiration Date",
+            "description": "Fund Expiration Date"
+          },
+          "FundType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 6,
+            "title": "Fund Type",
+            "description": "FM Fund Type"
+          },
+          "FundPeriodicity": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Frequency",
+            "description": "Fund Frequency"
+          },
+          "FundName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Fund Name"
+          },
+          "FundDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Fund Description"
+          }
+        },
+        "title": "Fund (for update)"
+      },
+      "cds_api_fund.FundText_Type": {
+        "type": "object",
+        "properties": {
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "FinancialManagementArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "FM Area",
+            "description": "Financial Management Area"
+          },
+          "Fund": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Fund"
+          },
+          "FundName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Fund Name"
+          },
+          "FundDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Fund Description"
+          },
+          "to_Fund": {
+            "$ref": "#/components/schemas/cds_api_fund.Fund_Type"
+          }
+        },
+        "title": "Fund Text"
+      },
+      "cds_api_fund.FundText_Type-create": {
+        "type": "object",
+        "properties": {
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "FinancialManagementArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "FM Area",
+            "description": "Financial Management Area"
+          },
+          "Fund": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Fund"
+          },
+          "FundName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Fund Name"
+          },
+          "FundDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Fund Description"
+          },
+          "to_Fund": {
+            "$ref": "#/components/schemas/cds_api_fund.Fund_Type-create"
+          }
+        },
+        "required": [
+          "Language",
+          "FinancialManagementArea",
+          "Fund"
+        ],
+        "title": "Fund Text (for create)"
+      },
+      "cds_api_fund.FundText_Type-update": {
+        "type": "object",
+        "properties": {
+          "FundName": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "Fund Name"
+          },
+          "FundDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Fund Description"
+          }
+        },
+        "title": "Fund Text (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {},
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": []
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

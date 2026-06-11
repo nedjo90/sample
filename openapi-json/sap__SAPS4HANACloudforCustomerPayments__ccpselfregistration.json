@@ -1,0 +1,330 @@
+{
+   "openapi":"3.0.0",
+   "info":{
+      "title":"Self Registration",
+      "version":"1.0",
+      "description":"This service enables you to read the self registration setting and register the new user."
+   },
+   "externalDocs":{
+      "description":"Business Documentation",
+      "url":"https://help.sap.com/docs/SAP_S4HANA_Cloud_for_Customer_Payments/ff6a9746002a4910824cdf64621d718b/057418a8faaf46e7a5f77be3db86126f.html"
+   },
+   "x-sap-shortText":"Enables the new user to register the user via self registration.",
+   "x-sap-api-type":"ODATAV4",
+   "servers":[
+      {
+         "url":"https://{baseUrl}",
+         "variables":{
+            "baseUrl":{
+               "description":"Base Application URL ",
+               "default":"apiccpservice-ccp-e2e-test-ccp.ccp-e2e-test.cfapps.eu10.hana.ondemand.com/api/ccpselfreg"
+            }
+         }
+      }
+   ],
+   "x-sap-stateInfo": {
+       "state": "Deprecated",
+       "successorApi": "https://api.sap.com/api/sap-s4-CE_EBPPPAYMENTREQUEST_0001-v1",
+       "deprecationDate": "2026-03-12"
+   },
+   "x-sap-extensible":{
+      "supported":"no"
+   },
+   "tags":[
+      {
+         "name":"Cloud for Customer Payment"
+      }
+   ],
+   "paths":{
+      "/SelfRegSettingSet":{
+         "get":{
+            "description":"Reads self-registration setting data, such as customer subdomain, customer number and more.",
+            "summary":"Gets entities for self-registration setting data",
+            "tags":[
+               "Self-Registration Setting Set"
+            ],
+            "parameters":[
+               {
+                  "$ref":"#/components/parameters/top"
+               },
+               {
+                  "$ref":"#/components/parameters/skip"
+               },
+               {
+                  "$ref":"#/components/parameters/search"
+               },
+               {
+                  "$ref":"#/components/parameters/count"
+               },
+               {
+                  "name":"$orderby",
+                  "in":"query",
+                  "description":"Order items by property values, see",
+                  "schema":{
+                     "type":"string",
+                     "uniqueItems":true,
+                     "enum":[
+                        "SubDomain",
+                        "SubDomain desc",
+                        "PostingDateRangeForValidation",
+                        "PostingDateRangeForValidation desc",
+                        "NoOfDocForValidation",
+                        "NoOfDocForValidation desc",
+                        "DeactiveSelfReg",
+                        "DeactiveSelfReg desc"
+                     ]
+                  }
+               },
+               {
+                  "name":"$select",
+                  "in":"query",
+                  "description":"Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)",
+                  "schema":{
+                     "type":"string",
+                     "uniqueItems":true,
+                     "enum":[
+                        "SubDomain",
+                        "PostingDateRangeForValidation",
+                        "NoOfDocForValidation",
+                        "DeactiveSelfReg"
+                     ]
+                  }
+               }
+            ],
+            "responses":{
+               "200":{
+                  "description":"Retrieved entities",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "$ref":"#/components/schemas/CCPAPI.SelfRegSetting"
+                        }
+                     }
+                  }
+               },
+               "4XX":{
+                  "$ref":"#/components/responses/error"
+               }
+            }
+         }
+      },
+      "/RegisteredUserSet":{
+         "post":{
+            "description":"Post registered user data.",
+            "summary":"Post entities for registered user data",
+            "tags":[
+               "Registered User Set"
+            ],
+            "requestBody":{
+               "required":true,
+               "description":"New entity",
+               "content":{
+                  "application/json":{
+                     "schema":{
+                        "$ref":"#/components/schemas/CCPAPI.RegisteredUser"
+                     }
+                  }
+               }
+            },
+            "responses":{
+               "201":{
+                  "description":"Created entity",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "$ref":"#/components/schemas/CCPAPI.RegisteredUser"
+                        }
+                     }
+                  }
+               },
+               "4XX":{
+                  "$ref":"#/components/responses/error"
+               }
+            }
+         }
+      }
+   },
+   "components":{
+      "securitySchemes":{
+         "oauth2PasswordSecurity":{
+            "type":"oauth2",
+            "description":"OAuth client credentials (client ID and secret) are required. These can be requested from SAP BTP cloud cockpit.",
+            "flows":{
+               "password":{
+                  "tokenUrl":"https://ccp-e2e-api-c.authentication.eu10.hana.ondemand.com/oauth/token",
+                  "scopes":{
+                     
+                  }
+               }
+            }
+         },
+         "basicAuthentication":{
+            "type":"http",
+            "scheme":"basic"
+         }
+      },
+      "schemas":{
+         "count":{
+            "anyOf":[
+               {
+                  "type":"number"
+               },
+               {
+                  "type":"string"
+               }
+            ],
+            "description":"The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+         },
+         "error":{
+            "type":"object",
+            "required":[
+               "error"
+            ],
+            "properties":{
+               "error":{
+                  "type":"object",
+                  "required":[
+                     "code",
+                     "message"
+                  ],
+                  "properties":{
+                     "code":{
+                        "type":"string"
+                     },
+                     "message":{
+                        "type":"string"
+                     },
+                     "target":{
+                        "type":"string"
+                     },
+                     "details":{
+                        "type":"array",
+                        "items":{
+                           "type":"object",
+                           "required":[
+                              "code",
+                              "message"
+                           ],
+                           "properties":{
+                              "code":{
+                                 "type":"string"
+                              },
+                              "message":{
+                                 "type":"string"
+                              },
+                              "target":{
+                                 "type":"string"
+                              }
+                           }
+                        }
+                     },
+                     "innererror":{
+                        "type":"object",
+                        "description":"The structure of this object is service-specific"
+                     }
+                  }
+               }
+            }
+         },
+         "CCPAPI.SelfRegSetting":{
+            "type":"object",
+            "properties":{
+               "SubDomain":{
+                  "type":"string"
+               },
+               "PostingDateRangeForValidation":{
+                  "type":"string",
+                  "format":"intergration"
+               },
+               "NoOfDocForValidation":{
+                  "type":"string",
+                  "format":"intergration"
+               },
+               "DeactiveSelfReg":{
+                  "type":"boolean"
+               }
+            }
+         },
+         "CCPAPI.RegisteredUser":{
+            "type":"object",
+            "properties":{
+               "SubDomain":{
+                  "type":"string"
+               },
+               "CustomerNumber":{
+                  "type":"string"
+               },
+               "FirstName":{
+                  "type":"string"
+               },
+               "LastName":{
+                  "type":"string"
+               },
+               "Invoices":{
+                  "type":"string"
+               },
+               "EMail":{
+                  "type":"string"
+               }
+            }
+         }
+      },
+      "parameters":{
+         "top":{
+            "name":"$top",
+            "in":"query",
+            "description":"Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+            "schema":{
+               "type":"integer",
+               "minimum":0
+            },
+            "example":50
+         },
+         "skip":{
+            "name":"$skip",
+            "in":"query",
+            "description":"Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+            "schema":{
+               "type":"integer",
+               "minimum":0
+            }
+         },
+         "count":{
+            "name":"$count",
+            "in":"query",
+            "description":"Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+            "schema":{
+               "type":"boolean"
+            }
+         },
+         "search":{
+            "name":"$search",
+            "in":"query",
+            "description":"Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+            "schema":{
+               "type":"string"
+            }
+         },
+         "filter":{
+            "name":"$filter",
+            "in":"query",
+            "description":"Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema":{
+               "type":"string"
+            }
+         }
+      },
+      "responses":{
+         "error":{
+            "description":"Error",
+            "content":{
+               "application/json":{
+                  "schema":{
+                     "$ref":"#/components/schemas/error"
+                  }
+               }
+            }
+         }
+      }
+   }
+}

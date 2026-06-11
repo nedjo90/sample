@@ -1,0 +1,333 @@
+openapi: 3.0.0
+info: {title: ESPP Product Substitution, version: 1.0.0, description: 'This service enables you to retrieve eSPP product substitution information as well as the predecessor or successor information for a product substitution. On each API call, you can get information about eSPP-relevant product substitutions. You can also get information about the successors and predecessors for each of the eSPP products.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/c4/a668a618484da4a6fb7035b4419a01/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Retrieve eSPP product substitution information as well as the predecessor or successor information for a product substitution using this asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SRVCPRTSMDSUBSTN, format: plain}
+- name: Business Object
+  values:
+  - {text: eSPP Product Substitution, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_srvcprtsmdsubstn/srvd_a2x/sap/srvcprtsmdsubstn/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: ESPP Product Substitution}
+paths:
+  /SrvcPrtsMDSubstn:
+    get:
+      summary: Get entities from SrvcPrtsMDSubstn
+      tags: [ESPP Product Substitution]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MDSubstnUUID, MDSubstnUUID desc, Product, Product desc, ProductDescription, ProductDescription desc, MDSubstnConversionNumerator, MDSubstnConversionNumerator desc, MDSubstnConversionDenominator, MDSubstnConversionDenominator desc, SubstituteProduct, SubstituteProduct desc, SubstituteProductDescription, SubstituteProductDescription desc, SrvcPartsSubstnRelshpCode, SrvcPartsSubstnRelshpCode desc, SrvcPartsSubstnRelshpCodeText, SrvcPartsSubstnRelshpCodeText desc, ValidityStartDate, ValidityStartDate desc, ValidityEndDate, ValidityEndDate desc, MDSubstnValidityStartDateTime, MDSubstnValidityStartDateTime desc, MDSubstnSet, MDSubstnSet desc, SrvcPartsSubstnUseUpStrategy, SrvcPartsSubstnUseUpStrategy desc, SrvcPartsUseUpStrgyText, SrvcPartsUseUpStrgyText desc, SrvcPartsSubstnUseUpDate, SrvcPartsSubstnUseUpDate desc, SrvcPartsIntchgtyGroupType, SrvcPartsIntchgtyGroupType desc, SrvcPartsIntchgtyGroupTypeText, SrvcPartsIntchgtyGroupTypeText desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MDSubstnUUID, Product, ProductDescription, MDSubstnConversionNumerator, MDSubstnConversionDenominator, SubstituteProduct, SubstituteProductDescription, SrvcPartsSubstnRelshpCode, SrvcPartsSubstnRelshpCodeText, ValidityStartDate, ValidityEndDate, MDSubstnValidityStartDateTime, MDSubstnSet, SrvcPartsSubstnUseUpStrategy, SrvcPartsUseUpStrgyText, SrvcPartsSubstnUseUpDate, SrvcPartsIntchgtyGroupType, SrvcPartsIntchgtyGroupTypeText, SrvcPrtsReplacementTypeText, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcPrtsMDSubstn_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SrvcPrtsMDSubstn_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPrtsMDSubstn/{MDSubstnUUID}:
+    parameters:
+    - name: MDSubstnUUID
+      in: path
+      required: true
+      description: Substitution UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from SrvcPrtsMDSubstn by key
+      tags: [ESPP Product Substitution]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MDSubstnUUID, Product, ProductDescription, MDSubstnConversionNumerator, MDSubstnConversionDenominator, SubstituteProduct, SubstituteProductDescription, SrvcPartsSubstnRelshpCode, SrvcPartsSubstnRelshpCodeText, ValidityStartDate, ValidityEndDate, MDSubstnValidityStartDateTime, MDSubstnSet, SrvcPartsSubstnUseUpStrategy, SrvcPartsUseUpStrgyText, SrvcPartsSubstnUseUpDate, SrvcPartsIntchgtyGroupType, SrvcPartsIntchgtyGroupTypeText, SrvcPrtsReplacementTypeText, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SrvcPrtsMDSubstn_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPrtsMDSubstn/{MDSubstnUUID}/SAP__self.GetGraphFromSubstitutionMD():
+    get:
+      summary: Invoke function GetGraphFromSubstitutionMD
+      tags: [ESPP Product Substitution]
+      parameters:
+      - name: MDSubstnUUID
+        in: path
+        required: true
+        description: Substitution UUID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcPrtsMDSubstn_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SrvcPrtsMDSubstn_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SrvcPrtsMDSubstn HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SrvcPrtsMDSubstn_Type:
+      type: object
+      properties:
+        MDSubstnUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Substitution UUID}
+        Product: {type: string, maxLength: 40, title: Product, description: Product Number}
+        ProductDescription: {type: string, maxLength: 40, title: Product Description}
+        MDSubstnConversionNumerator: {type: integer, format: int16, title: Numerator for Conversion, description: 'Quantity Conversion: Numerator'}
+        MDSubstnConversionDenominator: {type: integer, format: int16, title: Denominator for Conversion, description: 'Quantity Conversion: Denominator'}
+        SubstituteProduct: {type: string, maxLength: 40, title: Substitute Product, description: Substitution Substitute}
+        SubstituteProductDescription: {type: string, maxLength: 40, title: Product Description}
+        SrvcPartsSubstnRelshpCode: {type: string, maxLength: 1, title: Direction of Int., description: Direction of Interchangeability}
+        SrvcPartsSubstnRelshpCodeText: {type: string, maxLength: 60, title: Rel.Shp.Type Text, description: Relationship Type Text}
+        ValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13'}
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13'}
+        MDSubstnValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From}
+        MDSubstnSet: {type: string, maxLength: 20, title: Set, description: 'Substitute: Set of Objects'}
+        SrvcPartsSubstnUseUpStrategy: {type: string, maxLength: 1, title: Use-Up Strategy}
+        SrvcPartsUseUpStrgyText: {type: string, maxLength: 60, title: UseUp Strategy Text}
+        SrvcPartsSubstnUseUpDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Use-Up Date}
+        SrvcPartsIntchgtyGroupType: {type: string, maxLength: 3, title: Prod.Substn.Grp.Type, description: Product Substitution Group Type}
+        SrvcPartsIntchgtyGroupTypeText: {type: string, maxLength: 60, title: Int.Grp.Type Text, description: Interchangeability Group Type Text}
+        SrvcPrtsReplacementTypeText: {type: string, maxLength: 40}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SAP__Message'}
+      title: ESPP Product Substitution
+    com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SrvcPrtsMDSubstn_Type-create:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Product, description: Product Number}
+        MDSubstnConversionNumerator: {type: integer, format: int16, title: Numerator for Conversion, description: 'Quantity Conversion: Numerator'}
+        MDSubstnConversionDenominator: {type: integer, format: int16, title: Denominator for Conversion, description: 'Quantity Conversion: Denominator'}
+        SubstituteProduct: {type: string, maxLength: 40, title: Substitute Product, description: Substitution Substitute}
+        ValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13'}
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13'}
+        MDSubstnValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From}
+        MDSubstnSet: {type: string, maxLength: 20, title: Set, description: 'Substitute: Set of Objects'}
+        SrvcPartsSubstnUseUpStrategy: {type: string, maxLength: 1, title: Use-Up Strategy}
+        SrvcPartsSubstnUseUpDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Use-Up Date}
+        SrvcPartsIntchgtyGroupType: {type: string, maxLength: 3, title: Prod.Substn.Grp.Type, description: Product Substitution Group Type}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SAP__Message-create'}
+      title: ESPP Product Substitution (for create)
+    com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SrvcPrtsMDSubstn_Type-update:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Product, description: Product Number}
+        MDSubstnConversionNumerator: {type: integer, format: int16, title: Numerator for Conversion, description: 'Quantity Conversion: Numerator'}
+        MDSubstnConversionDenominator: {type: integer, format: int16, title: Denominator for Conversion, description: 'Quantity Conversion: Denominator'}
+        SubstituteProduct: {type: string, maxLength: 40, title: Substitute Product, description: Substitution Substitute}
+        ValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13'}
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13'}
+        MDSubstnValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From}
+        MDSubstnSet: {type: string, maxLength: 20, title: Set, description: 'Substitute: Set of Objects'}
+        SrvcPartsSubstnUseUpStrategy: {type: string, maxLength: 1, title: Use-Up Strategy}
+        SrvcPartsSubstnUseUpDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Use-Up Date}
+        SrvcPartsIntchgtyGroupType: {type: string, maxLength: 3, title: Prod.Substn.Grp.Type, description: Product Substitution Group Type}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SAP__Message-update'}
+      title: ESPP Product Substitution (for update)
+    com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_srvcprtsmdsubstn.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

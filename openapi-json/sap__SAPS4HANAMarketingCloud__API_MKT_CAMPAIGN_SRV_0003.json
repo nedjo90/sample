@@ -1,0 +1,5002 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Marketing: Campaigns",
+    "version": "3.0.0",
+    "description": "This service can be used by external applications to access the campaigns in SAP Marketing Cloud system. You also use this service to create or update a campaign. It is possible to assign a target group, interest, and team members to a campaign."
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "Create, update, and fetch a list of campaigns",
+  "x-sap-software-min-version": "2408",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Marketing - Campaigns Integration (SAP_COM_0204)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Scope Items",
+      "values": [
+        {
+          "text": "[Segmentation and Campaign Execution by Email and Text Message (JC2)](https://me.sap.com/processnavigator/SolP/JC2 \" Link To BP \")",
+          "format": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Marketing Campaign",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/API_MKT_CAMPAIGN_SRV;v=0003",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "manual",
+    "description": "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Campaign (MKT_INITIATIVE)\r\n* Marketing: Spend Item (MKT_SPENDITEM)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+  },
+  "tags": [
+    {
+      "name": "Campaigns"
+    },
+    {
+      "name": "AssignedTargetGroups"
+    },
+    {
+      "name": "SpendHeaderTimeSplits"
+    },
+    {
+      "name": "SpendItemTimeSplits"
+    },
+    {
+      "name": "ActualSpends"
+    },
+    {
+      "name": "SpendItems"
+    },
+    {
+      "name": "SpendHeaders"
+    },
+    {
+      "name": "TeamMembers"
+    },
+    {
+      "name": "ExternalCampaignReferences"
+    },
+    {
+      "name": "Interests"
+    }
+  ],
+  "paths": {
+    "/Campaigns": {
+      "get": {
+        "summary": "Get entities from Campaigns",
+        "tags": [
+          "Campaigns"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "$ref": "#/components/parameters/search"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignName",
+                  "CampaignName desc",
+                  "MediaType",
+                  "MediaType desc",
+                  "CampaignLifecycleStatus",
+                  "CampaignLifecycleStatus desc",
+                  "MarketingProgramName",
+                  "MarketingProgramName desc",
+                  "CampaignPriority",
+                  "CampaignPriority desc",
+                  "MarketingArea",
+                  "MarketingArea desc",
+                  "CampaignCategory",
+                  "CampaignCategory desc",
+                  "CampaignStartDate",
+                  "CampaignStartDate desc",
+                  "CampaignEndDate",
+                  "CampaignEndDate desc",
+                  "CreationDateTime",
+                  "CreationDateTime desc",
+                  "LastChangeDateTime",
+                  "LastChangeDateTime desc",
+                  "CampaignOwnerName",
+                  "CampaignOwnerName desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignID",
+                  "CampaignUUID",
+                  "CampaignName",
+                  "CampaignDescription",
+                  "CampaignScheduleDateTime",
+                  "CampaignExecutionFrqcyInterval",
+                  "CampaignExecutionFrqcyUnit",
+                  "MediaType",
+                  "MediaTypeName",
+                  "CampaignLifecycleStatus",
+                  "CampaignLifecycleStatusName",
+                  "CommunicationCategoryUUID",
+                  "CommunicationCategoryName",
+                  "MarketingProgramUUID",
+                  "MarketingProgramName",
+                  "CampaignPriority",
+                  "CampaignPriorityName",
+                  "MarketingArea",
+                  "MarketingAreaName",
+                  "CampaignCategory",
+                  "CampaignCategoryName",
+                  "CampaignStartDate",
+                  "CampaignEndDate",
+                  "CreationDateTime",
+                  "LastChangeDateTime",
+                  "CampaignOwner",
+                  "CampaignOwnerName",
+                  "CreatedByUser",
+                  "CreatedByUserName",
+                  "LastChangeByUser",
+                  "LastChangeByUserName",
+                  "CampaignAssignedInterests",
+                  "ExternalCampaignReferences",
+                  "CampaignSpendHeader",
+                  "CampaignActualSpend",
+                  "CampaignAssignedTeamMembers",
+                  "CampaignAssignedTargetGroups"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignAssignedInterests",
+                  "ExternalCampaignReferences",
+                  "CampaignSpendHeader",
+                  "CampaignActualSpend",
+                  "CampaignAssignedTeamMembers",
+                  "CampaignAssignedTargetGroups"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of Campaign",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.Campaign"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to Campaigns",
+        "tags": [
+          "Campaigns"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.Campaign-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Campaign",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.Campaign"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Campaigns(guid'{CampaignUUID}')": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Campaigns by key",
+        "tags": [
+          "Campaigns"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignID",
+                  "CampaignUUID",
+                  "CampaignName",
+                  "CampaignDescription",
+                  "CampaignScheduleDateTime",
+                  "CampaignExecutionFrqcyInterval",
+                  "CampaignExecutionFrqcyUnit",
+                  "MediaType",
+                  "MediaTypeName",
+                  "CampaignLifecycleStatus",
+                  "CampaignLifecycleStatusName",
+                  "CommunicationCategoryUUID",
+                  "CommunicationCategoryName",
+                  "MarketingProgramUUID",
+                  "MarketingProgramName",
+                  "CampaignPriority",
+                  "CampaignPriorityName",
+                  "MarketingArea",
+                  "MarketingAreaName",
+                  "CampaignCategory",
+                  "CampaignCategoryName",
+                  "CampaignStartDate",
+                  "CampaignEndDate",
+                  "CreationDateTime",
+                  "LastChangeDateTime",
+                  "CampaignOwner",
+                  "CampaignOwnerName",
+                  "CreatedByUser",
+                  "CreatedByUserName",
+                  "LastChangeByUser",
+                  "LastChangeByUserName",
+                  "CampaignAssignedInterests",
+                  "ExternalCampaignReferences",
+                  "CampaignSpendHeader",
+                  "CampaignActualSpend",
+                  "CampaignAssignedTeamMembers",
+                  "CampaignAssignedTargetGroups"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignAssignedInterests",
+                  "ExternalCampaignReferences",
+                  "CampaignSpendHeader",
+                  "CampaignActualSpend",
+                  "CampaignAssignedTeamMembers",
+                  "CampaignAssignedTargetGroups"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Campaign",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.Campaign"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in Campaigns",
+        "tags": [
+          "Campaigns"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified Campaign",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.Campaign-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Campaigns(guid'{CampaignUUID}')/CampaignAssignedInterests": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related CampaignAssignedInterests",
+        "tags": [
+          "Campaigns",
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InterestItem",
+                  "InterestItem desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "InterestItem"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of InterestEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related CampaignAssignedInterests",
+        "tags": [
+          "Campaigns",
+          "Interests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "InterestEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Campaigns(guid'{CampaignUUID}')/ExternalCampaignReferences": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related ExternalCampaignReferences",
+        "tags": [
+          "Campaigns",
+          "ExternalCampaignReferences"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ExternalCampaignUUID",
+                  "ExternalCampaignID",
+                  "CampaignUUID",
+                  "ExternalCampaignName",
+                  "ExternalCampaignURL",
+                  "Advertiser",
+                  "AdvertiserName",
+                  "ExternalCmpgnManagingParty",
+                  "ExternalCmpgnManagingPartyName"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ExternalCampaignReferenceEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Campaigns(guid'{CampaignUUID}')/CampaignSpendHeader": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related CampaignSpendHeader",
+        "tags": [
+          "Campaigns",
+          "SpendHeaders"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendStatus",
+                  "CampaignUUID",
+                  "PlannedMktgSpendIsDetailed",
+                  "MarketingSpendPeriodStartYear",
+                  "MarketingSpendPeriodStartMonth",
+                  "MktgSpendPeriodStartMonthName",
+                  "MarketingSpendPeriodEndYear",
+                  "MarketingSpendPeriodEndMonth",
+                  "MktgSpendPeriodEndMonthName",
+                  "PlannedMktgSpendHeaderAmt",
+                  "PlannedMktgSpendHeaderCrcy",
+                  "Item",
+                  "HeaderTimeSplit"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Item",
+                  "HeaderTimeSplit"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendHeader",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related CampaignSpendHeader",
+        "tags": [
+          "Campaigns",
+          "SpendHeaders"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendHeader",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Campaigns(guid'{CampaignUUID}')/CampaignActualSpend": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related CampaignActualSpend",
+        "tags": [
+          "Campaigns",
+          "ActualSpends"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "MarketingProgramUUID",
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendItem",
+                  "MarketingSpendItemName",
+                  "MarketingSpendType",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "ActualMktgSpendCrcy",
+                  "ActualMktgSpendAmt",
+                  "MktgCommitmentAmt"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ActualSpend",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ActualSpend"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Campaigns(guid'{CampaignUUID}')/CampaignAssignedTeamMembers": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related CampaignAssignedTeamMembers",
+        "tags": [
+          "Campaigns",
+          "TeamMembers"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TeamMemberName",
+                  "TeamMemberName desc",
+                  "IsOwner",
+                  "IsOwner desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "TeamMemberName",
+                  "IsOwner"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of TeamMemberEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related CampaignAssignedTeamMembers",
+        "tags": [
+          "Campaigns",
+          "TeamMembers"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "TeamMemberEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Campaigns(guid'{CampaignUUID}')/CampaignAssignedTargetGroups": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related CampaignAssignedTargetGroups",
+        "tags": [
+          "Campaigns",
+          "AssignedTargetGroups"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TargetGroup",
+                  "TargetGroupUUID",
+                  "CampaignUUID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of AssignedTargetGroupEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related CampaignAssignedTargetGroups",
+        "tags": [
+          "Campaigns",
+          "AssignedTargetGroups"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AssignedTargetGroupEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/AssignedTargetGroups": {
+      "get": {
+        "summary": "Get entities from AssignedTargetGroups",
+        "tags": [
+          "AssignedTargetGroups"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TargetGroup",
+                  "TargetGroupUUID",
+                  "CampaignUUID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of AssignedTargetGroupEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to AssignedTargetGroups",
+        "tags": [
+          "AssignedTargetGroups"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AssignedTargetGroupEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/AssignedTargetGroups(TargetGroupUUID=guid'{TargetGroupUUID}',CampaignUUID=guid'{CampaignUUID}')": {
+      "parameters": [
+        {
+          "name": "TargetGroupUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from AssignedTargetGroups by key",
+        "tags": [
+          "AssignedTargetGroups"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TargetGroup",
+                  "TargetGroupUUID",
+                  "CampaignUUID"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "AssignedTargetGroupEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from AssignedTargetGroups",
+        "tags": [
+          "AssignedTargetGroups"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendHeaderTimeSplits": {
+      "get": {
+        "summary": "Get entities from SpendHeaderTimeSplits",
+        "tags": [
+          "SpendHeaderTimeSplits"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendHdrTimeSplitUUID",
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "PlannedMktgSpendHeaderAmt",
+                  "PlannedMktgSpendHeaderCrcy"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendHeaderTimeSplit",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendHeaderTimeSplits(guid'{MarketingSpendHdrTimeSplitUUID}')": {
+      "parameters": [
+        {
+          "name": "MarketingSpendHdrTimeSplitUUID",
+          "in": "path",
+          "required": true,
+          "description": "Time Split Key",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from SpendHeaderTimeSplits by key",
+        "tags": [
+          "SpendHeaderTimeSplits"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendHdrTimeSplitUUID",
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "PlannedMktgSpendHeaderAmt",
+                  "PlannedMktgSpendHeaderCrcy"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendHeaderTimeSplit",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendItemTimeSplits": {
+      "get": {
+        "summary": "Get entities from SpendItemTimeSplits",
+        "tags": [
+          "SpendItemTimeSplits"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendItmTimeSplitUUID",
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "PlannedMktgSpendAmt",
+                  "PlannedMktgSpendCrcy"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendItemTimeSplit",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to SpendItemTimeSplits",
+        "tags": [
+          "SpendItemTimeSplits"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendItemTimeSplit",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendItemTimeSplits(guid'{MarketingSpendItmTimeSplitUUID}')": {
+      "parameters": [
+        {
+          "name": "MarketingSpendItmTimeSplitUUID",
+          "in": "path",
+          "required": true,
+          "description": "Time Split Key",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from SpendItemTimeSplits by key",
+        "tags": [
+          "SpendItemTimeSplits"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendItmTimeSplitUUID",
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "PlannedMktgSpendAmt",
+                  "PlannedMktgSpendCrcy"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendItemTimeSplit",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in SpendItemTimeSplits",
+        "tags": [
+          "SpendItemTimeSplits"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified SpendItemTimeSplit",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from SpendItemTimeSplits",
+        "tags": [
+          "SpendItemTimeSplits"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ActualSpends": {
+      "get": {
+        "summary": "Get entities from ActualSpends",
+        "tags": [
+          "ActualSpends"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "MarketingProgramUUID",
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendItem",
+                  "MarketingSpendItemName",
+                  "MarketingSpendType",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "ActualMktgSpendCrcy",
+                  "ActualMktgSpendAmt",
+                  "MktgCommitmentAmt"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ActualSpend",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ActualSpend"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ActualSpends(guid'{CampaignUUID}')": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "Campaign UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ActualSpends by key",
+        "tags": [
+          "ActualSpends"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "MarketingProgramUUID",
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendItem",
+                  "MarketingSpendItemName",
+                  "MarketingSpendType",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "ActualMktgSpendCrcy",
+                  "ActualMktgSpendAmt",
+                  "MktgCommitmentAmt"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ActualSpend",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ActualSpend"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendItems": {
+      "get": {
+        "summary": "Get entities from SpendItems",
+        "tags": [
+          "SpendItems"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendItem",
+                  "MarketingSpendItemName",
+                  "MarketingSpendType",
+                  "MarketingSpendTypeName",
+                  "MarketingSpendPeriodStartYear",
+                  "MarketingSpendPeriodStartMonth",
+                  "MktgSpendPeriodStartMonthName",
+                  "MarketingSpendPeriodEndYear",
+                  "MarketingSpendPeriodEndMonth",
+                  "MktgSpendPeriodEndMonthName",
+                  "ItemTimeSplit"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ItemTimeSplit"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendItem",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to SpendItems",
+        "tags": [
+          "SpendItems"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendItem",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendItems(guid'{MarketingSpendItemUUID}')": {
+      "parameters": [
+        {
+          "name": "MarketingSpendItemUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from SpendItems by key",
+        "tags": [
+          "SpendItems"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendItem",
+                  "MarketingSpendItemName",
+                  "MarketingSpendType",
+                  "MarketingSpendTypeName",
+                  "MarketingSpendPeriodStartYear",
+                  "MarketingSpendPeriodStartMonth",
+                  "MktgSpendPeriodStartMonthName",
+                  "MarketingSpendPeriodEndYear",
+                  "MarketingSpendPeriodEndMonth",
+                  "MktgSpendPeriodEndMonthName",
+                  "ItemTimeSplit"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ItemTimeSplit"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendItem",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in SpendItems",
+        "tags": [
+          "SpendItems"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified SpendItem",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from SpendItems",
+        "tags": [
+          "SpendItems"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendItems(guid'{MarketingSpendItemUUID}')/ItemTimeSplit": {
+      "parameters": [
+        {
+          "name": "MarketingSpendItemUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related ItemTimeSplit",
+        "tags": [
+          "SpendItems",
+          "SpendItemTimeSplits"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendItmTimeSplitUUID",
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "PlannedMktgSpendAmt",
+                  "PlannedMktgSpendCrcy"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendItemTimeSplit",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related ItemTimeSplit",
+        "tags": [
+          "SpendItems",
+          "SpendItemTimeSplits"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendItemTimeSplit",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendHeaders": {
+      "get": {
+        "summary": "Get entities from SpendHeaders",
+        "tags": [
+          "SpendHeaders"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendStatus",
+                  "CampaignUUID",
+                  "PlannedMktgSpendIsDetailed",
+                  "MarketingSpendPeriodStartYear",
+                  "MarketingSpendPeriodStartMonth",
+                  "MktgSpendPeriodStartMonthName",
+                  "MarketingSpendPeriodEndYear",
+                  "MarketingSpendPeriodEndMonth",
+                  "MktgSpendPeriodEndMonthName",
+                  "PlannedMktgSpendHeaderAmt",
+                  "PlannedMktgSpendHeaderCrcy",
+                  "Item",
+                  "HeaderTimeSplit"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Item",
+                  "HeaderTimeSplit"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendHeader",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to SpendHeaders",
+        "tags": [
+          "SpendHeaders"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendHeader",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendHeaders(guid'{MarketingSpendHeaderUUID}')": {
+      "parameters": [
+        {
+          "name": "MarketingSpendHeaderUUID",
+          "in": "path",
+          "required": true,
+          "description": "Mktg Spend Hdr Key",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from SpendHeaders by key",
+        "tags": [
+          "SpendHeaders"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendStatus",
+                  "CampaignUUID",
+                  "PlannedMktgSpendIsDetailed",
+                  "MarketingSpendPeriodStartYear",
+                  "MarketingSpendPeriodStartMonth",
+                  "MktgSpendPeriodStartMonthName",
+                  "MarketingSpendPeriodEndYear",
+                  "MarketingSpendPeriodEndMonth",
+                  "MktgSpendPeriodEndMonthName",
+                  "PlannedMktgSpendHeaderAmt",
+                  "PlannedMktgSpendHeaderCrcy",
+                  "Item",
+                  "HeaderTimeSplit"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Item",
+                  "HeaderTimeSplit"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendHeader",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in SpendHeaders",
+        "tags": [
+          "SpendHeaders"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified SpendHeader",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendHeaders(guid'{MarketingSpendHeaderUUID}')/Item": {
+      "parameters": [
+        {
+          "name": "MarketingSpendHeaderUUID",
+          "in": "path",
+          "required": true,
+          "description": "Mktg Spend Hdr Key",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related Item",
+        "tags": [
+          "SpendHeaders",
+          "SpendItems"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendItemUUID",
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendItem",
+                  "MarketingSpendItemName",
+                  "MarketingSpendType",
+                  "MarketingSpendTypeName",
+                  "MarketingSpendPeriodStartYear",
+                  "MarketingSpendPeriodStartMonth",
+                  "MktgSpendPeriodStartMonthName",
+                  "MarketingSpendPeriodEndYear",
+                  "MarketingSpendPeriodEndMonth",
+                  "MktgSpendPeriodEndMonthName",
+                  "ItemTimeSplit"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ItemTimeSplit"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendItem",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related Item",
+        "tags": [
+          "SpendHeaders",
+          "SpendItems"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "SpendItem",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SpendHeaders(guid'{MarketingSpendHeaderUUID}')/HeaderTimeSplit": {
+      "parameters": [
+        {
+          "name": "MarketingSpendHeaderUUID",
+          "in": "path",
+          "required": true,
+          "description": "Mktg Spend Hdr Key",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related HeaderTimeSplit",
+        "tags": [
+          "SpendHeaders",
+          "SpendHeaderTimeSplits"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingSpendHdrTimeSplitUUID",
+                  "MarketingSpendHeaderUUID",
+                  "MarketingSpendCalendarYear",
+                  "MarketingSpendCalendarQuarter",
+                  "MarketingSpendCalendarMonth",
+                  "MktgSpendCalendarMonthName",
+                  "PlannedMktgSpendHeaderAmt",
+                  "PlannedMktgSpendHeaderCrcy"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of SpendHeaderTimeSplit",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/TeamMembers": {
+      "get": {
+        "summary": "Get entities from TeamMembers",
+        "tags": [
+          "TeamMembers"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TeamMemberName",
+                  "TeamMemberName desc",
+                  "IsOwner",
+                  "IsOwner desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "TeamMemberName",
+                  "IsOwner"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of TeamMemberEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to TeamMembers",
+        "tags": [
+          "TeamMembers"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "TeamMemberEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/TeamMembers(CampaignUUID=guid'{CampaignUUID}',TeamMemberName='{TeamMemberName}')": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "TeamMemberName",
+          "in": "path",
+          "required": true,
+          "description": "User",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from TeamMembers by key",
+        "tags": [
+          "TeamMembers"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "TeamMemberName",
+                  "IsOwner"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "TeamMemberEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in TeamMembers",
+        "tags": [
+          "TeamMembers"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified TeamMemberEntityType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from TeamMembers",
+        "tags": [
+          "TeamMembers"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExternalCampaignReferences": {
+      "get": {
+        "summary": "Get entities from ExternalCampaignReferences",
+        "tags": [
+          "ExternalCampaignReferences"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ExternalCampaignUUID",
+                  "ExternalCampaignID",
+                  "CampaignUUID",
+                  "ExternalCampaignName",
+                  "ExternalCampaignURL",
+                  "Advertiser",
+                  "AdvertiserName",
+                  "ExternalCmpgnManagingParty",
+                  "ExternalCmpgnManagingPartyName"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ExternalCampaignReferenceEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExternalCampaignReferences(guid'{ExternalCampaignUUID}')": {
+      "parameters": [
+        {
+          "name": "ExternalCampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ExternalCampaignReferences by key",
+        "tags": [
+          "ExternalCampaignReferences"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ExternalCampaignUUID",
+                  "ExternalCampaignID",
+                  "CampaignUUID",
+                  "ExternalCampaignName",
+                  "ExternalCampaignURL",
+                  "Advertiser",
+                  "AdvertiserName",
+                  "ExternalCmpgnManagingParty",
+                  "ExternalCmpgnManagingPartyName"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ExternalCampaignReferenceEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Interests": {
+      "get": {
+        "summary": "Get entities from Interests",
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InterestItem",
+                  "InterestItem desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "InterestItem"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of InterestEntityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to Interests",
+        "tags": [
+          "Interests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "InterestEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Interests(CampaignUUID=guid'{CampaignUUID}',InterestItem='{InterestItem}')": {
+      "parameters": [
+        {
+          "name": "CampaignUUID",
+          "in": "path",
+          "required": true,
+          "description": "NodeID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "InterestItem",
+          "in": "path",
+          "required": true,
+          "description": "Item of Interest",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Interests by key",
+        "tags": [
+          "Interests"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CampaignUUID",
+                  "InterestItem"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "InterestEntityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from Interests",
+        "tags": [
+          "Interests"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CreateCampaignFromTemplate": {
+      "post": {
+        "summary": "Invoke action CreateCampaignFromTemplate",
+        "tags": [
+          "Campaigns"
+        ],
+        "parameters": [
+          {
+            "name": "CampaignName",
+            "in": "query",
+            "required": true,
+            "description": "Value needs to be enclosed in single quotes",
+            "schema": {
+              "type": "string",
+              "maxLength": 42,
+              "pattern": "^'[^']*(''[^']*)*'$"
+            }
+          },
+          {
+            "name": "TemplateID",
+            "in": "query",
+            "required": true,
+            "description": "Value needs to be enclosed in single quotes",
+            "schema": {
+              "type": "string",
+              "maxLength": 12,
+              "pattern": "^'[^']*(''[^']*)*'$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Campaign",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.Campaign"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET Campaigns HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "API_MKT_CAMPAIGN_SRV.Campaign": {
+        "type": "object",
+        "properties": {
+          "CampaignID": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Campaign ID"
+          },
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "CampaignName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Campaign"
+          },
+          "CampaignDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000,
+            "title": "Description"
+          },
+          "CampaignScheduleDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Start Date"
+          },
+          "CampaignExecutionFrqcyInterval": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Interval Value"
+          },
+          "CampaignExecutionFrqcyUnit": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Interval Unit"
+          },
+          "MediaType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Media Type"
+          },
+          "MediaTypeName": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Media Type"
+          },
+          "CampaignLifecycleStatus": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Status"
+          },
+          "CampaignLifecycleStatusName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Short Description"
+          },
+          "CommunicationCategoryUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "CommunicationCategoryName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication Category Name"
+          },
+          "MarketingProgramUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Program GUID"
+          },
+          "MarketingProgramName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Program Name"
+          },
+          "CampaignPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Priority"
+          },
+          "CampaignPriorityName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Short Description"
+          },
+          "MarketingArea": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Marketing Area"
+          },
+          "MarketingAreaName": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Marketing Area"
+          },
+          "CampaignCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Campaign Category"
+          },
+          "CampaignCategoryName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Category Name"
+          },
+          "CampaignStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Start Date"
+          },
+          "CampaignEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "End Date"
+          },
+          "CreationDateTime": {
+            "type": "string",
+            "example": "/Date(1492098664000)/",
+            "title": "Time Stamp"
+          },
+          "LastChangeDateTime": {
+            "type": "string",
+            "example": "/Date(1492098664000)/",
+            "title": "Time Stamp"
+          },
+          "CampaignOwner": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Campaign Owner"
+          },
+          "CampaignOwnerName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Full Name"
+          },
+          "CreatedByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "User Name"
+          },
+          "CreatedByUserName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Full Name"
+          },
+          "LastChangeByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "User Name"
+          },
+          "LastChangeByUserName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Full Name"
+          },
+          "CampaignAssignedInterests": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType"
+                }
+              }
+            }
+          },
+          "ExternalCampaignReferences": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType"
+                }
+              }
+            }
+          },
+          "CampaignSpendHeader": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader"
+                }
+              }
+            }
+          },
+          "CampaignActualSpend": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ActualSpend"
+                }
+              }
+            }
+          },
+          "CampaignAssignedTeamMembers": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType"
+                }
+              }
+            }
+          },
+          "CampaignAssignedTargetGroups": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType"
+                }
+              }
+            }
+          }
+        },
+        "title": "Campaign"
+      },
+      "API_MKT_CAMPAIGN_SRV.Campaign-create": {
+        "type": "object",
+        "properties": {
+          "CampaignName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Campaign"
+          },
+          "CampaignDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000,
+            "title": "Description"
+          },
+          "CampaignScheduleDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Start Date"
+          },
+          "CampaignExecutionFrqcyInterval": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Interval Value"
+          },
+          "CampaignExecutionFrqcyUnit": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Interval Unit"
+          },
+          "MediaType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Media Type"
+          },
+          "CampaignLifecycleStatus": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Status"
+          },
+          "CommunicationCategoryUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "MarketingProgramUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Program GUID"
+          },
+          "CampaignPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Priority"
+          },
+          "MarketingArea": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Marketing Area"
+          },
+          "CampaignCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Campaign Category"
+          },
+          "CampaignStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Start Date"
+          },
+          "CampaignEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "End Date"
+          },
+          "CampaignAssignedInterests": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.InterestEntityType-create"
+                }
+              }
+            }
+          },
+          "ExternalCampaignReferences": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType-create"
+                }
+              }
+            }
+          },
+          "CampaignSpendHeader": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeader-create"
+                }
+              }
+            }
+          },
+          "CampaignActualSpend": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.ActualSpend-create"
+                }
+              }
+            }
+          },
+          "CampaignAssignedTeamMembers": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.TeamMemberEntityType-create"
+                }
+              }
+            }
+          },
+          "CampaignAssignedTargetGroups": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType-create"
+                }
+              }
+            }
+          }
+        },
+        "title": "Campaign (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.Campaign-update": {
+        "type": "object",
+        "properties": {
+          "CampaignName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Campaign"
+          },
+          "CampaignDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000,
+            "title": "Description"
+          },
+          "CampaignScheduleDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Start Date"
+          },
+          "CampaignExecutionFrqcyInterval": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Interval Value"
+          },
+          "CampaignExecutionFrqcyUnit": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Interval Unit"
+          },
+          "MediaType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Media Type"
+          },
+          "CampaignLifecycleStatus": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Status"
+          },
+          "CommunicationCategoryUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "MarketingProgramUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Program GUID"
+          },
+          "CampaignPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Priority"
+          },
+          "CampaignStartDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Start Date"
+          },
+          "CampaignEndDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "End Date"
+          }
+        },
+        "title": "Campaign (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType": {
+        "type": "object",
+        "properties": {
+          "TargetGroup": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "TargetGroupUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          }
+        },
+        "title": "AssignedTargetGroupEntityType"
+      },
+      "API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType-create": {
+        "type": "object",
+        "properties": {
+          "TargetGroupUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          }
+        },
+        "required": [
+          "TargetGroupUUID",
+          "CampaignUUID"
+        ],
+        "title": "AssignedTargetGroupEntityType (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.AssignedTargetGroupEntityType-update": {
+        "type": "object",
+        "title": "AssignedTargetGroupEntityType (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendHdrTimeSplitUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Time Split Key"
+          },
+          "MarketingSpendHeaderUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Mktg Spend Hdr Key"
+          },
+          "MarketingSpendCalendarYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Calendar Year"
+          },
+          "MarketingSpendCalendarQuarter": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Calendar Quarter"
+          },
+          "MarketingSpendCalendarMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Calendar Month"
+          },
+          "MktgSpendCalendarMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "PlannedMktgSpendHeaderAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0",
+            "title": "Plnd Mktg Spend Hdr"
+          },
+          "PlannedMktgSpendHeaderCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Plnd Spend Hdr Crcy"
+          }
+        },
+        "title": "SpendHeaderTimeSplit"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit-create": {
+        "type": "object",
+        "title": "SpendHeaderTimeSplit (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit-update": {
+        "type": "object",
+        "title": "SpendHeaderTimeSplit (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendItmTimeSplitUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Time Split Key"
+          },
+          "MarketingSpendItemUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Spend Item UUID"
+          },
+          "MarketingSpendCalendarYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Calendar Year"
+          },
+          "MarketingSpendCalendarQuarter": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Calendar Quarter"
+          },
+          "MarketingSpendCalendarMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Calendar Month"
+          },
+          "MktgSpendCalendarMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "PlannedMktgSpendAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0",
+            "title": "Planned Mktg Spend"
+          },
+          "PlannedMktgSpendCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Plnd Mktg Spend Crcy"
+          }
+        },
+        "title": "SpendItemTimeSplit"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit-create": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendItemUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Spend Item UUID"
+          },
+          "MarketingSpendCalendarYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Calendar Year"
+          },
+          "MarketingSpendCalendarQuarter": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Calendar Quarter"
+          },
+          "MarketingSpendCalendarMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Calendar Month"
+          },
+          "MktgSpendCalendarMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "PlannedMktgSpendAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0",
+            "title": "Planned Mktg Spend"
+          },
+          "PlannedMktgSpendCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Plnd Mktg Spend Crcy"
+          }
+        },
+        "title": "SpendItemTimeSplit (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit-update": {
+        "type": "object",
+        "properties": {
+          "PlannedMktgSpendAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0",
+            "title": "Planned Mktg Spend"
+          },
+          "PlannedMktgSpendCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Plnd Mktg Spend Crcy"
+          }
+        },
+        "title": "SpendItemTimeSplit (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.ActualSpend": {
+        "type": "object",
+        "properties": {
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Campaign UUID"
+          },
+          "MarketingProgramUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Program Key"
+          },
+          "MarketingSpendItemUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Spend Item UUID"
+          },
+          "MarketingSpendItem": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Spend Item"
+          },
+          "MarketingSpendItemName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Spend Item Name"
+          },
+          "MarketingSpendType": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Spend Type"
+          },
+          "MarketingSpendCalendarYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Calendar Year"
+          },
+          "MarketingSpendCalendarQuarter": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Calendar Quarter"
+          },
+          "MarketingSpendCalendarMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Calendar Month"
+          },
+          "MktgSpendCalendarMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "ActualMktgSpendCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Actl Mktg Spend Crcy"
+          },
+          "ActualMktgSpendAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0"
+          },
+          "MktgCommitmentAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0"
+          }
+        },
+        "title": "ActualSpend"
+      },
+      "API_MKT_CAMPAIGN_SRV.ActualSpend-create": {
+        "type": "object",
+        "title": "ActualSpend (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.ActualSpend-update": {
+        "type": "object",
+        "title": "ActualSpend (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendItem": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendItemUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "MarketingSpendHeaderUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Mktg Spend Hdr Key"
+          },
+          "MarketingSpendItem": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Spend Item"
+          },
+          "MarketingSpendItemName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Spend Item Name"
+          },
+          "MarketingSpendType": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Spend Type"
+          },
+          "MarketingSpendTypeName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Spend Type Name"
+          },
+          "MarketingSpendPeriodStartYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Start Year"
+          },
+          "MarketingSpendPeriodStartMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Start Month"
+          },
+          "MktgSpendPeriodStartMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "MarketingSpendPeriodEndYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "End Year"
+          },
+          "MarketingSpendPeriodEndMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "End Month"
+          },
+          "MktgSpendPeriodEndMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "ItemTimeSplit": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit"
+                }
+              }
+            }
+          }
+        },
+        "title": "SpendItem"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendItem-create": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendHeaderUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Mktg Spend Hdr Key"
+          },
+          "MarketingSpendItemName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Spend Item Name"
+          },
+          "MarketingSpendType": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Spend Type"
+          },
+          "MarketingSpendPeriodStartYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Start Year"
+          },
+          "MarketingSpendPeriodStartMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Start Month"
+          },
+          "MarketingSpendPeriodEndYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "End Year"
+          },
+          "MarketingSpendPeriodEndMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "End Month"
+          },
+          "ItemTimeSplit": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItemTimeSplit-create"
+                }
+              }
+            }
+          }
+        },
+        "title": "SpendItem (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendItem-update": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendItemName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Spend Item Name"
+          },
+          "MarketingSpendType": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Spend Type"
+          },
+          "MarketingSpendPeriodStartYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Start Year"
+          },
+          "MarketingSpendPeriodStartMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Start Month"
+          },
+          "MarketingSpendPeriodEndYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "End Year"
+          },
+          "MarketingSpendPeriodEndMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "End Month"
+          }
+        },
+        "title": "SpendItem (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendHeader": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendHeaderUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Mktg Spend Hdr Key"
+          },
+          "MarketingSpendStatus": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Mktg Spend Status"
+          },
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Campaign UUID"
+          },
+          "PlannedMktgSpendIsDetailed": {
+            "type": "boolean",
+            "title": "Plnd Mktg Spend Det"
+          },
+          "MarketingSpendPeriodStartYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Start Year"
+          },
+          "MarketingSpendPeriodStartMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Start Month"
+          },
+          "MktgSpendPeriodStartMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "MarketingSpendPeriodEndYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "End Year"
+          },
+          "MarketingSpendPeriodEndMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "End Month"
+          },
+          "MktgSpendPeriodEndMonthName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Calendar Month Name"
+          },
+          "PlannedMktgSpendHeaderAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0",
+            "title": "Plnd Mktg Spend Hdr"
+          },
+          "PlannedMktgSpendHeaderCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Plnd Spend Hdr Crcy"
+          },
+          "Item": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem"
+                }
+              }
+            }
+          },
+          "HeaderTimeSplit": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit"
+                }
+              }
+            }
+          }
+        },
+        "title": "SpendHeader"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendHeader-create": {
+        "type": "object",
+        "properties": {
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Campaign UUID"
+          },
+          "MarketingSpendPeriodStartYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Start Year"
+          },
+          "MarketingSpendPeriodStartMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Start Month"
+          },
+          "MarketingSpendPeriodEndYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "End Year"
+          },
+          "MarketingSpendPeriodEndMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "End Month"
+          },
+          "PlannedMktgSpendHeaderAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0",
+            "title": "Plnd Mktg Spend Hdr"
+          },
+          "PlannedMktgSpendHeaderCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Plnd Spend Hdr Crcy"
+          },
+          "Item": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendItem-create"
+                }
+              }
+            }
+          },
+          "HeaderTimeSplit": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_CAMPAIGN_SRV.SpendHeaderTimeSplit-create"
+                }
+              }
+            }
+          }
+        },
+        "title": "SpendHeader (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.SpendHeader-update": {
+        "type": "object",
+        "properties": {
+          "MarketingSpendPeriodStartYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Start Year"
+          },
+          "MarketingSpendPeriodStartMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Start Month"
+          },
+          "MarketingSpendPeriodEndYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "End Year"
+          },
+          "MarketingSpendPeriodEndMonth": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "End Month"
+          },
+          "PlannedMktgSpendHeaderAmt": {
+            "type": "string",
+            "format": "decimal",
+            "x-sap-precision": 16,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "example": "0",
+            "title": "Plnd Mktg Spend Hdr"
+          },
+          "PlannedMktgSpendHeaderCrcy": {
+            "type": "string",
+            "maxLength": 5,
+            "title": "Plnd Spend Hdr Crcy"
+          }
+        },
+        "title": "SpendHeader (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.TeamMemberEntityType": {
+        "type": "object",
+        "properties": {
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "TeamMemberName": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "User"
+          },
+          "IsOwner": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "TRUE"
+          }
+        },
+        "title": "TeamMemberEntityType"
+      },
+      "API_MKT_CAMPAIGN_SRV.TeamMemberEntityType-create": {
+        "type": "object",
+        "properties": {
+          "TeamMemberName": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "User"
+          },
+          "IsOwner": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "TRUE"
+          }
+        },
+        "required": [
+          "TeamMemberName"
+        ],
+        "title": "TeamMemberEntityType (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.TeamMemberEntityType-update": {
+        "type": "object",
+        "properties": {
+          "IsOwner": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "TRUE"
+          }
+        },
+        "title": "TeamMemberEntityType (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType": {
+        "type": "object",
+        "properties": {
+          "ExternalCampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "ExternalCampaignID": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Ext. Campaign ID"
+          },
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "ExternalCampaignName": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Ext. Campaign Name"
+          },
+          "ExternalCampaignURL": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Ext. Campaign URL"
+          },
+          "Advertiser": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Advertiser ID"
+          },
+          "AdvertiserName": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Advertiser Name"
+          },
+          "ExternalCmpgnManagingParty": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Managing Party"
+          },
+          "ExternalCmpgnManagingPartyName": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Managing Party Name"
+          }
+        },
+        "title": "ExternalCampaignReferenceEntityType"
+      },
+      "API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType-create": {
+        "type": "object",
+        "title": "ExternalCampaignReferenceEntityType (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.ExternalCampaignReferenceEntityType-update": {
+        "type": "object",
+        "title": "ExternalCampaignReferenceEntityType (for update)"
+      },
+      "API_MKT_CAMPAIGN_SRV.InterestEntityType": {
+        "type": "object",
+        "properties": {
+          "CampaignUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "NodeID"
+          },
+          "InterestItem": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Item of Interest"
+          }
+        },
+        "title": "InterestEntityType"
+      },
+      "API_MKT_CAMPAIGN_SRV.InterestEntityType-create": {
+        "type": "object",
+        "properties": {
+          "InterestItem": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Item of Interest"
+          }
+        },
+        "required": [
+          "InterestItem"
+        ],
+        "title": "InterestEntityType (for create)"
+      },
+      "API_MKT_CAMPAIGN_SRV.InterestEntityType-update": {
+        "type": "object",
+        "title": "InterestEntityType (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      },
+      "search": {
+        "name": "search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0#SAPAnnotationsforODataVersion2.0-Query_Option_searchQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {
+              "API_MKT_CAMPAIGN_SRV_0003": ""
+            },
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": [
+        "API_MKT_CAMPAIGN_SRV_0003"
+      ]
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

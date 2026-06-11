@@ -1,0 +1,822 @@
+openapi: 3.0.0
+info: {title: Fixed Asset - Revaluation Index, version: 1.0.0, description: 'This service contains the nodes required for revaluation indexes. These include the following nodes: asset revaluation index and asset revaluation index items.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/1b/7f77dd571d4c8facd85db9831a25cd/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Maintain asset revaluation indexes using this inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Finance - Fixed Asset Revaluation Index Integration (SAP_COM_0A97), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Asset Accounting (J62)](https://me.sap.com/processnavigator/SolP/J62 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_ASSETREVALUATIONINDEX, format: plain}
+- name: Business Object
+  values:
+  - {text: Asset Revaluation Index, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_assetrevaluationindex/srvd_a2x/sap/assetrevaluationindex/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_assetrevaluationindex/srvd_a2x/sap/assetrevaluationindex/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Asset Revaluation Index}
+- {name: Asset Revaluation Index Item}
+paths:
+  /AssetRevaluationIndex:
+    get:
+      summary: Get entities from AssetRevaluationIndex
+      tags: [Asset Revaluation Index]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, AssetRevaluationIndex desc, AssetRevaluationIndexName, AssetRevaluationIndexName desc, Country, Country desc, Currency, Currency desc, AssetRevalIdxIsUsingHistCalc, AssetRevalIdxIsUsingHistCalc desc, AstRevalIdxValueUnitOfMeasure, AstRevalIdxValueUnitOfMeasure desc, AstRevalIdxValueUoMName, AstRevalIdxValueUoMName desc, AssetRevaluationIndexType, AssetRevaluationIndexType desc, AssetRevaluationIndexTypeName, AssetRevaluationIndexTypeName desc, AssetRevalIndexLifecycleStatus, AssetRevalIndexLifecycleStatus desc, AstRevalIdxLifecycleStatusName, AstRevalIdxLifecycleStatusName desc, LastChangeDateTime, LastChangeDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, AssetRevaluationIndexName, Country, Currency, AssetRevalIdxIsUsingHistCalc, AstRevalIdxValueUnitOfMeasure, AstRevalIdxValueUoMName, AssetRevaluationIndexType, AssetRevaluationIndexTypeName, AssetRevalIndexLifecycleStatus, AstRevalIdxLifecycleStatusName, LastChangeDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _AssetRevaluationIndexItem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of AssetRevaluationIndex_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndex/SAP__self.CrteYrlyReplacementValueIndex:
+    post:
+      summary: Invoke action CrteYrlyReplacementValueIndex
+      tags: [Asset Revaluation Index]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                AssetRevaluationIndex: {type: string, maxLength: 10}
+                AssetRevaluationIndexName: {type: string, maxLength: 50}
+                Country: {type: string, maxLength: 3}
+                AssetRevalIdxIsUsingHistCalc: {type: boolean}
+                _Item:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrteYrlyRVIdxItmP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndex/SAP__self.CreateMonthlyRplcmtValueIndex:
+    post:
+      summary: Invoke action CreateMonthlyRplcmtValueIndex
+      tags: [Asset Revaluation Index]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                AssetRevaluationIndex: {type: string, maxLength: 10}
+                AssetRevaluationIndexName: {type: string, maxLength: 50}
+                Country: {type: string, maxLength: 3}
+                Currency: {type: string, maxLength: 3}
+                AstRevalIdxValueUnitOfMeasure: {type: string, maxLength: 1}
+                _Item:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrMnthlyRVIdxItmP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndex/{AssetRevaluationIndex}:
+    parameters:
+    - name: AssetRevaluationIndex
+      in: path
+      required: true
+      description: 'Asset Revaluation: Index ID'
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from AssetRevaluationIndex by key
+      tags: [Asset Revaluation Index]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, AssetRevaluationIndexName, Country, Currency, AssetRevalIdxIsUsingHistCalc, AstRevalIdxValueUnitOfMeasure, AstRevalIdxValueUoMName, AssetRevaluationIndexType, AssetRevaluationIndexTypeName, AssetRevalIndexLifecycleStatus, AstRevalIdxLifecycleStatusName, LastChangeDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _AssetRevaluationIndexItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in AssetRevaluationIndex
+      tags: [Asset Revaluation Index]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from AssetRevaluationIndex
+      tags: [Asset Revaluation Index]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndex/{AssetRevaluationIndex}/SAP__self.ExecuteActivation:
+    post:
+      summary: Invoke action ExecuteActivation
+      tags: [Asset Revaluation Index]
+      parameters:
+      - name: AssetRevaluationIndex
+        in: path
+        required: true
+        description: 'Asset Revaluation: Index ID'
+        schema: {type: string, maxLength: 10}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndex/{AssetRevaluationIndex}/SAP__self.ExecuteDeactivation:
+    post:
+      summary: Invoke action ExecuteDeactivation
+      tags: [Asset Revaluation Index]
+      parameters:
+      - name: AssetRevaluationIndex
+        in: path
+        required: true
+        description: 'Asset Revaluation: Index ID'
+        schema: {type: string, maxLength: 10}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndex/{AssetRevaluationIndex}/_AssetRevaluationIndexItem:
+    parameters:
+    - name: AssetRevaluationIndex
+      in: path
+      required: true
+      description: 'Asset Revaluation: Index ID'
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _AssetRevaluationIndexItem
+      tags: [Asset Revaluation Index, Asset Revaluation Index Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, AssetRevaluationIndex desc, ValidityEndDate, ValidityEndDate desc, ValidityStartDate, ValidityStartDate desc, AssetRevaluationIndexValue, AssetRevaluationIndexValue desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, ValidityEndDate, ValidityStartDate, AssetRevaluationIndexValue, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _AssetRevaluationIndex]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of AssetRevaluationIndexItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _AssetRevaluationIndexItem
+      tags: [Asset Revaluation Index, Asset Revaluation Index Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndexItem:
+    get:
+      summary: Get entities from AssetRevaluationIndexItem
+      tags: [Asset Revaluation Index Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, AssetRevaluationIndex desc, ValidityEndDate, ValidityEndDate desc, ValidityStartDate, ValidityStartDate desc, AssetRevaluationIndexValue, AssetRevaluationIndexValue desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, ValidityEndDate, ValidityStartDate, AssetRevaluationIndexValue, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _AssetRevaluationIndex]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of AssetRevaluationIndexItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndexItem/{AssetRevaluationIndex}/{ValidityEndDate}:
+    parameters:
+    - name: AssetRevaluationIndex
+      in: path
+      required: true
+      description: 'Asset Revaluation: Index ID'
+      schema: {type: string, maxLength: 10}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Date Validity Ends
+      schema: {type: string, format: date, example: '2017-04-13'}
+    get:
+      summary: Get entity from AssetRevaluationIndexItem by key
+      tags: [Asset Revaluation Index Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, ValidityEndDate, ValidityStartDate, AssetRevaluationIndexValue, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _AssetRevaluationIndex]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in AssetRevaluationIndexItem
+      tags: [Asset Revaluation Index Item]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from AssetRevaluationIndexItem
+      tags: [Asset Revaluation Index Item]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /AssetRevaluationIndexItem/{AssetRevaluationIndex}/{ValidityEndDate}/_AssetRevaluationIndex:
+    parameters:
+    - name: AssetRevaluationIndex
+      in: path
+      required: true
+      description: 'Asset Revaluation: Index ID'
+      schema: {type: string, maxLength: 10}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Date Validity Ends
+      schema: {type: string, format: date, example: '2017-04-13'}
+    get:
+      summary: Get related _AssetRevaluationIndex
+      tags: [Asset Revaluation Index Item, Asset Revaluation Index]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AssetRevaluationIndex, AssetRevaluationIndexName, Country, Currency, AssetRevalIdxIsUsingHistCalc, AstRevalIdxValueUnitOfMeasure, AstRevalIdxValueUoMName, AssetRevaluationIndexType, AssetRevaluationIndexTypeName, AssetRevalIndexLifecycleStatus, AstRevalIdxLifecycleStatusName, LastChangeDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _AssetRevaluationIndexItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET AssetRevaluationIndex HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type:
+      type: object
+      properties:
+        AssetRevaluationIndex: {type: string, maxLength: 10, title: Revaluation Index ID, description: 'Asset Revaluation: Index ID'}
+        ValidityEndDate: {type: string, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        ValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Date for Beginning of Validity}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message'}
+        _AssetRevaluationIndex: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type'}
+      title: Asset Revaluation Index Item
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type-create:
+      type: object
+      properties:
+        ValidityEndDate: {type: string, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message-create'}
+        _AssetRevaluationIndex: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type-create'}
+      required: [ValidityEndDate]
+      title: Asset Revaluation Index Item (for create)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type-update:
+      type: object
+      properties:
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message-update'}
+      title: Asset Revaluation Index Item (for update)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type:
+      type: object
+      properties:
+        AssetRevaluationIndex: {type: string, maxLength: 10, title: Revaluation Index ID, description: 'Asset Revaluation: Index ID'}
+        AssetRevaluationIndexName: {type: string, maxLength: 50, title: Index Description, description: 'Asset Revaluation: Index Description'}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        Currency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        AssetRevalIdxIsUsingHistCalc: {type: boolean, title: Index Is Using Historical Calculation, description: Index Is Using Historical Calculation Method}
+        AstRevalIdxValueUnitOfMeasure: {type: string, maxLength: 1, title: Unit of Measure, description: Unit of Measure for Asset Revaluation Index Value}
+        AstRevalIdxValueUoMName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        AssetRevaluationIndexType: {type: string, maxLength: 2, title: Index Type, description: 'Asset Revaluation: Index Type'}
+        AssetRevaluationIndexTypeName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        AssetRevalIndexLifecycleStatus: {type: string, maxLength: 1, title: Lifecycle Status, description: 'Asset Revaluation: Index Lifecycle Status'}
+        AstRevalIdxLifecycleStatusName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Local Instance Last Change Date Time}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message'}
+        _AssetRevaluationIndexItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type'}
+      title: Asset Revaluation Index
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type-create:
+      type: object
+      properties:
+        AssetRevaluationIndex: {type: string, maxLength: 10, title: Revaluation Index ID, description: 'Asset Revaluation: Index ID'}
+        AssetRevaluationIndexName: {type: string, maxLength: 50, title: Index Description, description: 'Asset Revaluation: Index Description'}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        Currency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        AssetRevalIdxIsUsingHistCalc: {type: boolean, title: Index Is Using Historical Calculation, description: Index Is Using Historical Calculation Method}
+        AstRevalIdxValueUnitOfMeasure: {type: string, maxLength: 1, title: Unit of Measure, description: Unit of Measure for Asset Revaluation Index Value}
+        AssetRevaluationIndexType: {type: string, maxLength: 2, title: Index Type, description: 'Asset Revaluation: Index Type'}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Local Instance Last Change Date Time}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message-create'}
+        _AssetRevaluationIndexItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndexItem_Type-create'}
+      required: [AssetRevaluationIndex, AssetRevaluationIndexName]
+      title: Asset Revaluation Index (for create)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.AssetRevaluationIndex_Type-update:
+      type: object
+      properties:
+        AssetRevaluationIndexName: {type: string, maxLength: 50, title: Index Description, description: 'Asset Revaluation: Index Description'}
+        Country: {type: string, maxLength: 3, title: Country/Region Key}
+        Currency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        AssetRevalIdxIsUsingHistCalc: {type: boolean, title: Index Is Using Historical Calculation, description: Index Is Using Historical Calculation Method}
+        AstRevalIdxValueUnitOfMeasure: {type: string, maxLength: 1, title: Unit of Measure, description: Unit of Measure for Asset Revaluation Index Value}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Local Instance Last Change Date Time}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message-update'}
+      title: Asset Revaluation Index (for update)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrMnthlyRVIdxItmP:
+      type: object
+      properties:
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+      title: D_AstRevalIdxCrMnthlyRVIdxItmP
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrMnthlyRVIdxItmP-create:
+      type: object
+      properties:
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+      required: [ValidityEndDate]
+      title: D_AstRevalIdxCrMnthlyRVIdxItmP (for create)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrMnthlyRVIdxItmP-update:
+      type: object
+      properties:
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+      title: D_AstRevalIdxCrMnthlyRVIdxItmP (for update)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrteYrlyRVIdxItmP:
+      type: object
+      properties:
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+      title: D_AstRevalIdxCrteYrlyRVIdxItmP
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrteYrlyRVIdxItmP-create:
+      type: object
+      properties:
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+      required: [ValidityEndDate]
+      title: D_AstRevalIdxCrteYrlyRVIdxItmP (for create)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.D_AstRevalIdxCrteYrlyRVIdxItmP-update:
+      type: object
+      properties:
+        ValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Date Validity Ends}
+        AssetRevaluationIndexValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 16
+          x-sap-scale: 5
+          multipleOf: 1.0E-5
+          example: 0
+          title: Index Value
+          description: 'Asset Revaluation: Index Value'
+      title: D_AstRevalIdxCrteYrlyRVIdxItmP (for update)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_assetrevaluationindex.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {'OV4:API_ASSETREVALUATIONINDEX': ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: ['OV4:API_ASSETREVALUATIONINDEX']
+- BasicAuth: []

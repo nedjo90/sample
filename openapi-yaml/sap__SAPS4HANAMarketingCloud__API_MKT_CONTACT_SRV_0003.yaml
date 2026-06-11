@@ -1,0 +1,2918 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Contact', version: 3.0.0, description: 'This service should be used for reading and writing master data about natural persons only. The service must not be used for mass read (GET) operations, for example for extracting millions of contacts from your marketing system.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read and write master data about contacts
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Interaction Contact Integration (SAP_COM_0207), format: plain}
+  - {text: Marketing - CDC Integration (SAP_COM_0264), format: plain}
+  - {text: Marketing - External Landing Page Data Integration (SAP_COM_0342), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Offer and Coupon Management in Marketing (1HQ)](https://me.sap.com/processnavigator/SolP/1HQ " Link To BP ")', format: markdown}
+  - {text: '[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 " Link To BP ")', format: markdown}
+  - {text: '[Product Recommendation (JC3)](https://me.sap.com/processnavigator/SolP/JC3 " Link To BP ")', format: markdown}
+  - {text: '[Permission Marketing (1T1)](https://me.sap.com/processnavigator/SolP/1T1 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Contact, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_CONTACT_SRV;v=0003
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Marketing Attributes for Contacts (MKT_ATTRIBUTES_PERSON)\r\n* Marketing: Contact and Corporate Account (MKT_INTERACTION_CONTACT)\r\n* Marketing: Permission (MKT_PERMISSION)\r\n* Marketing: Contact (MKT_PERSON)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: MarketingPermissions}
+- {name: MarketingAreas}
+- {name: MarketingLocations}
+- {name: Contacts}
+- {name: ContactOriginData}
+- {name: AdditionalIDs}
+- {name: MarketingAttributes}
+- {name: AccountTeamMembers}
+- {name: MarketingSubscriptions}
+paths:
+  /MarketingPermissions:
+    get:
+      summary: Get entities from MarketingPermissions
+      tags: [MarketingPermissions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PermissionUUID, PermissionUUID desc, ContactUUID, ContactUUID desc, ContactPermissionID, ContactPermissionID desc, ContactPermissionOrigin, ContactPermissionOrigin desc, ContactPermissionOriginName, ContactPermissionOriginName desc, MarketingAreaName, MarketingAreaName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, PermissionUTCDateTime, PermissionUTCDateTime desc, PermissionGranted, PermissionGranted desc, PermissionSourceObject, PermissionSourceObject desc, PermissionSourceObjectType, PermissionSourceObjectType desc, PermissionSourceSystem, PermissionSourceSystem desc, PermissionSourceSystemType, PermissionSourceSystemType desc, PermissionSourceCommMedium, PermissionSourceCommMedium desc, PermissionSourceCommMediumName, PermissionSourceCommMediumName desc, PermissionIsImplicit, PermissionIsImplicit desc, LastChangedByUser, LastChangedByUser desc, LastChangeDateTime, LastChangeDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PermissionUUID, ContactUUID, ContactID, ContactOrigin, ContactPermissionID, ContactPermissionOrigin, ContactPermissionOriginName, MarketingArea, MarketingAreaName, CommunicationMedium, CommunicationMediumName, PermissionUTCDateTime, PermissionGranted, PermissionSourceObject, PermissionSourceObjectType, PermissionSourceSystem, PermissionSourceSystemType, PermissionSourceCommMedium, PermissionSourceCommMediumName, PermissionIsImplicit, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, PermissionNoteText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingPermission
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /MarketingPermissions(ContactID='{ContactID}',ContactOrigin='{ContactOrigin}',ContactPermissionID='{ContactPermissionID}',ContactPermissionOrigin='{ContactPermissionOrigin}',MarketingArea='{MarketingArea}',CommunicationMedium='{CommunicationMedium}')
+  : parameters:
+    - name: ContactID
+      in: path
+      required: true
+      description: Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Contact Origin
+      schema: {type: string, maxLength: 20}
+    - name: ContactPermissionID
+      in: path
+      required: true
+      description: 'Contact: Permission ID'
+      schema: {type: string, maxLength: 255}
+    - name: ContactPermissionOrigin
+      in: path
+      required: true
+      description: 'Contact: Permission Origin'
+      schema: {type: string, maxLength: 20}
+    - name: MarketingArea
+      in: path
+      required: true
+      description: Marketing Area
+      schema: {type: string, maxLength: 40}
+    - name: CommunicationMedium
+      in: path
+      required: true
+      description: Communication Medium
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from MarketingPermissions by key
+      tags: [MarketingPermissions]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PermissionUUID, ContactUUID, ContactID, ContactOrigin, ContactPermissionID, ContactPermissionOrigin, ContactPermissionOriginName, MarketingArea, MarketingAreaName, CommunicationMedium, CommunicationMediumName, PermissionUTCDateTime, PermissionGranted, PermissionSourceObject, PermissionSourceObjectType, PermissionSourceSystem, PermissionSourceSystemType, PermissionSourceCommMedium, PermissionSourceCommMediumName, PermissionIsImplicit, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, PermissionNoteText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MarketingPermission
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MarketingPermissions
+      tags: [MarketingPermissions]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MarketingPermission
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingAreas:
+    get:
+      summary: Get entities from MarketingAreas
+      tags: [MarketingAreas]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, InteractionContactMktgArea, InteractionContactMktgArea desc, InteractionContactMktgAreaName, InteractionContactMktgAreaName desc, ContactUUID, ContactUUID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc, InteractionContactMktgAreaUUID, InteractionContactMktgAreaUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactMktgArea, InteractionContactMktgAreaName, ContactUUID, InteractionContactAdditionalOriginUUID, InteractionContactMktgAreaUUID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingArea
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /MarketingAreas(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}',InteractionContactMktgArea='{InteractionContactMktgArea}')
+  : parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: InteractionContactMktgArea
+      in: path
+      required: true
+      description: Marketing Area ID
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from MarketingAreas by key
+      tags: [MarketingAreas]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactMktgArea, InteractionContactMktgAreaName, ContactUUID, InteractionContactAdditionalOriginUUID, InteractionContactMktgAreaUUID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MarketingArea
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MarketingAreas
+      tags: [MarketingAreas]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MarketingArea
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingLocations:
+    get:
+      summary: Get entities from MarketingLocations
+      tags: [MarketingLocations]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, MarketingLocationOrigin, MarketingLocationOrigin desc, MarketingLocationExternalID, MarketingLocationExternalID desc, ContactUUID, ContactUUID desc, InteractionContactMktgLocUUID, InteractionContactMktgLocUUID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingLocationOrigin, MarketingLocationExternalID, ContactUUID, InteractionContactMktgLocUUID, InteractionContactAdditionalOriginUUID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingLocation
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /MarketingLocations(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}',MarketingLocationOrigin='{MarketingLocationOrigin}',MarketingLocationExternalID='{MarketingLocationExternalID}')
+  : parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: MarketingLocationOrigin
+      in: path
+      required: true
+      description: Origin of Location
+      schema: {type: string, maxLength: 30}
+    - name: MarketingLocationExternalID
+      in: path
+      required: true
+      description: Location ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from MarketingLocations by key
+      tags: [MarketingLocations]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingLocationOrigin, MarketingLocationExternalID, ContactUUID, InteractionContactMktgLocUUID, InteractionContactAdditionalOriginUUID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MarketingLocation
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MarketingLocations
+      tags: [MarketingLocations]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MarketingLocation
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts:
+    get:
+      summary: Get entities from Contacts
+      tags: [Contacts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactUUID, ContactUUID desc, IdentityIsRemoved, IdentityIsRemoved desc, BirthDate, BirthDate desc, IsMarkedForDeletion, IsMarkedForDeletion desc, IsConsumer, IsConsumer desc, IsContactPerson, IsContactPerson desc, Latitude, Latitude desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, Longitude, Longitude desc, CreationDateTime, CreationDateTime desc, CreatedByUser, CreatedByUser desc, SpatialReferenceSystem, SpatialReferenceSystem desc, CorporateAccountUUID, CorporateAccountUUID desc, IsMainContact, IsMainContact desc, FullName, FullName desc, FirstName, FirstName desc, LastName, LastName desc, Department, Department desc, DepartmentName, DepartmentName desc, Function, Function desc, ContactFunctionName, ContactFunctionName desc, MaritalStatus, MaritalStatus desc, MaritalStatusName, MaritalStatusName desc, CityName, CityName desc, StreetName, StreetName desc, AddressHouseNumber, AddressHouseNumber desc, Language, Language desc, LanguageName, LanguageName desc, EmailAddress, EmailAddress desc, PhoneNumber, PhoneNumber desc, MobileNumber, MobileNumber desc, FaxNumber, FaxNumber desc, HasMktgPermissionForDirectMail, HasMktgPermissionForDirectMail desc, Country, Country desc, CountryName, CountryName desc, AddressRegion, AddressRegion desc, RegionName, RegionName desc, GenderCode, GenderCode desc, GenderCodeName, GenderCodeName desc, ContactPostalCode, ContactPostalCode desc, FormOfAddress, FormOfAddress desc, FormOfAddressName, FormOfAddressName desc, ValidationStatus, ValidationStatus desc, ValidationStatusName, ValidationStatusName desc, Industry, Industry desc, IndustryName, IndustryName desc, CorporateAccountName, CorporateAccountName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactUUID, IdentityIsRemoved, BirthDate, IsMarkedForDeletion, IsConsumer, IsContactPerson, Latitude, LastChangeDateTime, InteractionContactImageURL, LastChangedByUser, Longitude, CreationDateTime, CreatedByUser, SpatialReferenceSystem, CorporateAccountUUID, IsMainContact, FullName, FirstName, LastName, Department, DepartmentName, Function, ContactFunctionName, MaritalStatus, MaritalStatusName, CityName, StreetName, AddressHouseNumber, Language, LanguageName, EmailAddress, PhoneNumber, MobileNumber, FaxNumber, HasMktgPermissionForDirectMail, Country, CountryName, AddressRegion, RegionName, GenderCode, GenderCodeName, ContactPostalCode, FormOfAddress, FormOfAddressName, WebsiteURL, ValidationStatus, ValidationStatusName, Industry, IndustryName, CorporateAccountName, AccountTeamMembers, ContactOriginData, AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingSubscriptions, MarketingPermissions]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AccountTeamMembers, ContactOriginData, AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingSubscriptions, MarketingPermissions]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Contact
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.Contact'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}'):
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Contacts by key
+      tags: [Contacts]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactUUID, IdentityIsRemoved, BirthDate, IsMarkedForDeletion, IsConsumer, IsContactPerson, Latitude, LastChangeDateTime, InteractionContactImageURL, LastChangedByUser, Longitude, CreationDateTime, CreatedByUser, SpatialReferenceSystem, CorporateAccountUUID, IsMainContact, FullName, FirstName, LastName, Department, DepartmentName, Function, ContactFunctionName, MaritalStatus, MaritalStatusName, CityName, StreetName, AddressHouseNumber, Language, LanguageName, EmailAddress, PhoneNumber, MobileNumber, FaxNumber, HasMktgPermissionForDirectMail, Country, CountryName, AddressRegion, RegionName, GenderCode, GenderCodeName, ContactPostalCode, FormOfAddress, FormOfAddressName, WebsiteURL, ValidationStatus, ValidationStatusName, Industry, IndustryName, CorporateAccountName, AccountTeamMembers, ContactOriginData, AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingSubscriptions, MarketingPermissions]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AccountTeamMembers, ContactOriginData, AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingSubscriptions, MarketingPermissions]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Contact
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.Contact'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/AccountTeamMembers:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related AccountTeamMembers
+      tags: [Contacts, AccountTeamMembers]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, TeamMemberID, TeamMemberID desc, Role, Role desc, TeamMemberUUID, TeamMemberUUID desc, ContactUUID, ContactUUID desc, IsOwner, IsOwner desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, TeamMemberID, Role, TeamMemberUUID, ContactUUID, IsOwner]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AccountTeamMember
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AccountTeamMember'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/ContactOriginData:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related ContactOriginData
+      tags: [Contacts, ContactOriginData]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, ValidationStatus, ValidationStatus desc, ValidationStatusName, ValidationStatusName desc, BirthDate, BirthDate desc, OriginDataLastChgUTCDateTime, OriginDataLastChgUTCDateTime desc, IsConsumer, IsConsumer desc, IsContactPerson, IsContactPerson desc, Latitude, Latitude desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, Longitude, Longitude desc, ContactUUID, ContactUUID desc, CreationDateTime, CreationDateTime desc, CreatedByUser, CreatedByUser desc, SpatialReferenceSystem, SpatialReferenceSystem desc, CorporateAccountUUID, CorporateAccountUUID desc, IsMainContact, IsMainContact desc, FullName, FullName desc, FirstName, FirstName desc, LastName, LastName desc, Department, Department desc, DepartmentName, DepartmentName desc, Function, Function desc, ContactFunctionName, ContactFunctionName desc, MaritalStatus, MaritalStatus desc, MaritalStatusName, MaritalStatusName desc, CityName, CityName desc, StreetName, StreetName desc, AddressHouseNumber, AddressHouseNumber desc, Language, Language desc, LanguageName, LanguageName desc, EmailAddress, EmailAddress desc, PhoneNumber, PhoneNumber desc, MobileNumber, MobileNumber desc, FaxNumber, FaxNumber desc, HasMktgPermissionForDirectMail, HasMktgPermissionForDirectMail desc, Country, Country desc, CountryName, CountryName desc, AddressRegion, AddressRegion desc, RegionName, RegionName desc, GenderCode, GenderCode desc, GenderCodeName, GenderCodeName desc, ContactPostalCode, ContactPostalCode desc, FormOfAddress, FormOfAddress desc, FormOfAddressName, FormOfAddressName desc, Industry, Industry desc, IndustryName, IndustryName desc, CorporateAccountName, CorporateAccountName desc, TrackingID, TrackingID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, ValidationStatus, ValidationStatusName, IsEndOfPurposeBlocked, BirthDate, OriginDataLastChgUTCDateTime, IsConsumer, IsContactPerson, Latitude, LastChangeDateTime, InteractionContactImageURL, LastChangedByUser, Longitude, ContactUUID, CreationDateTime, CreatedByUser, SpatialReferenceSystem, CorporateAccountUUID, IsMainContact, FullName, FirstName, LastName, Department, DepartmentName, Function, ContactFunctionName, MaritalStatus, MaritalStatusName, CityName, StreetName, AddressHouseNumber, Language, LanguageName, EmailAddress, PhoneNumber, MobileNumber, FaxNumber, HasMktgPermissionForDirectMail, Country, CountryName, AddressRegion, RegionName, GenderCode, GenderCodeName, ContactPostalCode, FormOfAddress, FormOfAddressName, WebsiteURL, Industry, IndustryName, CorporateAccountName, CorporateAccountOrigin, CorporateAccountID, IsObsolete, TrackingID, AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingPermissions, MarketingSubscriptions]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingPermissions, MarketingSubscriptions]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContactOriginData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/AdditionalIDs:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related AdditionalIDs
+      tags: [Contacts, AdditionalIDs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, InteractionContactAdditionalOrigin, InteractionContactAdditionalOrigin desc, InteractionContactAdditionalExternalID, InteractionContactAdditionalExternalID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc, ContactUUID, ContactUUID desc, IntactnContactAddlIDIsInvalid, IntactnContactAddlIDIsInvalid desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactAdditionalOrigin, InteractionContactAdditionalExternalID, InteractionContactAdditionalOriginUUID, ContactUUID, IntactnContactAddlIDIsInvalid, MarketingAreas]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingAreas]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AdditionalID
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/MarketingAttributes:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related MarketingAttributes
+      tags: [Contacts, MarketingAttributes]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, MarketingAttributeCategory, MarketingAttributeCategory desc, MarketingAttributeValue, MarketingAttributeValue desc, MarketingAttributeCategoryUUID, MarketingAttributeCategoryUUID desc, MarketingAttributeUUID, MarketingAttributeUUID desc, ContactUUID, ContactUUID desc, MarketingAttributeCategoryName, MarketingAttributeCategoryName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingAttributeCategory, MarketingAttributeValue, MarketingAttributeCategoryUUID, MarketingAttributeUUID, ContactUUID, MarketingAttributeCategoryName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingAttribute
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/MarketingLocations:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related MarketingLocations
+      tags: [Contacts, MarketingLocations]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, MarketingLocationOrigin, MarketingLocationOrigin desc, MarketingLocationExternalID, MarketingLocationExternalID desc, ContactUUID, ContactUUID desc, InteractionContactMktgLocUUID, InteractionContactMktgLocUUID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingLocationOrigin, MarketingLocationExternalID, ContactUUID, InteractionContactMktgLocUUID, InteractionContactAdditionalOriginUUID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingLocation
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/MarketingAreas:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related MarketingAreas
+      tags: [Contacts, MarketingAreas]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, InteractionContactMktgArea, InteractionContactMktgArea desc, InteractionContactMktgAreaName, InteractionContactMktgAreaName desc, ContactUUID, ContactUUID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc, InteractionContactMktgAreaUUID, InteractionContactMktgAreaUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactMktgArea, InteractionContactMktgAreaName, ContactUUID, InteractionContactAdditionalOriginUUID, InteractionContactMktgAreaUUID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingArea
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/MarketingSubscriptions:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related MarketingSubscriptions
+      tags: [Contacts, MarketingSubscriptions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SubscriptionUUID, SubscriptionUUID desc, ContactUUID, ContactUUID desc, ContactSubscriptionID, ContactSubscriptionID desc, ContactSubscriptionOrigin, ContactSubscriptionOrigin desc, ContactSubscriptionOriginName, ContactSubscriptionOriginName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, SubscriptionUTCDateTime, SubscriptionUTCDateTime desc, SubscriptionSignUpExists, SubscriptionSignUpExists desc, SubscriptionTopic, SubscriptionTopic desc, SubscriptionTopicName, SubscriptionTopicName desc, SubscriptionSourceObject, SubscriptionSourceObject desc, SubscriptionSourceObjectType, SubscriptionSourceObjectType desc, SubscriptionSourceSystem, SubscriptionSourceSystem desc, SubscriptionSourceSystemType, SubscriptionSourceSystemType desc, SubscriptionSourceCommMedium, SubscriptionSourceCommMedium desc, SubscriptionSrceCommMediumName, SubscriptionSrceCommMediumName desc, LastChangedByUser, LastChangedByUser desc, LastChangeDateTime, LastChangeDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SubscriptionUUID, ContactUUID, ContactID, ContactOrigin, ContactSubscriptionID, ContactSubscriptionOrigin, ContactSubscriptionOriginName, CommunicationMedium, CommunicationMediumName, SubscriptionUTCDateTime, SubscriptionSignUpExists, SubscriptionTopic, SubscriptionTopicName, SubscriptionSourceObject, SubscriptionSourceObjectType, SubscriptionSourceSystem, SubscriptionSourceSystemType, SubscriptionSourceCommMedium, SubscriptionSrceCommMediumName, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, SubscriptionNoteText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingSubscription
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Contacts(guid'{ContactUUID}')/MarketingPermissions:
+    parameters:
+    - name: ContactUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related MarketingPermissions
+      tags: [Contacts, MarketingPermissions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PermissionUUID, PermissionUUID desc, ContactUUID, ContactUUID desc, ContactPermissionID, ContactPermissionID desc, ContactPermissionOrigin, ContactPermissionOrigin desc, ContactPermissionOriginName, ContactPermissionOriginName desc, MarketingAreaName, MarketingAreaName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, PermissionUTCDateTime, PermissionUTCDateTime desc, PermissionGranted, PermissionGranted desc, PermissionSourceObject, PermissionSourceObject desc, PermissionSourceObjectType, PermissionSourceObjectType desc, PermissionSourceSystem, PermissionSourceSystem desc, PermissionSourceSystemType, PermissionSourceSystemType desc, PermissionSourceCommMedium, PermissionSourceCommMedium desc, PermissionSourceCommMediumName, PermissionSourceCommMediumName desc, PermissionIsImplicit, PermissionIsImplicit desc, LastChangedByUser, LastChangedByUser desc, LastChangeDateTime, LastChangeDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PermissionUUID, ContactUUID, ContactID, ContactOrigin, ContactPermissionID, ContactPermissionOrigin, ContactPermissionOriginName, MarketingArea, MarketingAreaName, CommunicationMedium, CommunicationMediumName, PermissionUTCDateTime, PermissionGranted, PermissionSourceObject, PermissionSourceObjectType, PermissionSourceSystem, PermissionSourceSystemType, PermissionSourceCommMedium, PermissionSourceCommMediumName, PermissionIsImplicit, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, PermissionNoteText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingPermission
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData:
+    get:
+      summary: Get entities from ContactOriginData
+      tags: [ContactOriginData]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, ValidationStatus, ValidationStatus desc, ValidationStatusName, ValidationStatusName desc, BirthDate, BirthDate desc, OriginDataLastChgUTCDateTime, OriginDataLastChgUTCDateTime desc, IsConsumer, IsConsumer desc, IsContactPerson, IsContactPerson desc, Latitude, Latitude desc, LastChangeDateTime, LastChangeDateTime desc, LastChangedByUser, LastChangedByUser desc, Longitude, Longitude desc, ContactUUID, ContactUUID desc, CreationDateTime, CreationDateTime desc, CreatedByUser, CreatedByUser desc, SpatialReferenceSystem, SpatialReferenceSystem desc, CorporateAccountUUID, CorporateAccountUUID desc, IsMainContact, IsMainContact desc, FullName, FullName desc, FirstName, FirstName desc, LastName, LastName desc, Department, Department desc, DepartmentName, DepartmentName desc, Function, Function desc, ContactFunctionName, ContactFunctionName desc, MaritalStatus, MaritalStatus desc, MaritalStatusName, MaritalStatusName desc, CityName, CityName desc, StreetName, StreetName desc, AddressHouseNumber, AddressHouseNumber desc, Language, Language desc, LanguageName, LanguageName desc, EmailAddress, EmailAddress desc, PhoneNumber, PhoneNumber desc, MobileNumber, MobileNumber desc, FaxNumber, FaxNumber desc, HasMktgPermissionForDirectMail, HasMktgPermissionForDirectMail desc, Country, Country desc, CountryName, CountryName desc, AddressRegion, AddressRegion desc, RegionName, RegionName desc, GenderCode, GenderCode desc, GenderCodeName, GenderCodeName desc, ContactPostalCode, ContactPostalCode desc, FormOfAddress, FormOfAddress desc, FormOfAddressName, FormOfAddressName desc, Industry, Industry desc, IndustryName, IndustryName desc, CorporateAccountName, CorporateAccountName desc, TrackingID, TrackingID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, ValidationStatus, ValidationStatusName, IsEndOfPurposeBlocked, BirthDate, OriginDataLastChgUTCDateTime, IsConsumer, IsContactPerson, Latitude, LastChangeDateTime, InteractionContactImageURL, LastChangedByUser, Longitude, ContactUUID, CreationDateTime, CreatedByUser, SpatialReferenceSystem, CorporateAccountUUID, IsMainContact, FullName, FirstName, LastName, Department, DepartmentName, Function, ContactFunctionName, MaritalStatus, MaritalStatusName, CityName, StreetName, AddressHouseNumber, Language, LanguageName, EmailAddress, PhoneNumber, MobileNumber, FaxNumber, HasMktgPermissionForDirectMail, Country, CountryName, AddressRegion, RegionName, GenderCode, GenderCodeName, ContactPostalCode, FormOfAddress, FormOfAddressName, WebsiteURL, Industry, IndustryName, CorporateAccountName, CorporateAccountOrigin, CorporateAccountID, IsObsolete, TrackingID, AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingPermissions, MarketingSubscriptions]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingPermissions, MarketingSubscriptions]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ContactOriginData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}'):
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entity from ContactOriginData by key
+      tags: [ContactOriginData]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, ValidationStatus, ValidationStatusName, IsEndOfPurposeBlocked, BirthDate, OriginDataLastChgUTCDateTime, IsConsumer, IsContactPerson, Latitude, LastChangeDateTime, InteractionContactImageURL, LastChangedByUser, Longitude, ContactUUID, CreationDateTime, CreatedByUser, SpatialReferenceSystem, CorporateAccountUUID, IsMainContact, FullName, FirstName, LastName, Department, DepartmentName, Function, ContactFunctionName, MaritalStatus, MaritalStatusName, CityName, StreetName, AddressHouseNumber, Language, LanguageName, EmailAddress, PhoneNumber, MobileNumber, FaxNumber, HasMktgPermissionForDirectMail, Country, CountryName, AddressRegion, RegionName, GenderCode, GenderCodeName, ContactPostalCode, FormOfAddress, FormOfAddressName, WebsiteURL, Industry, IndustryName, CorporateAccountName, CorporateAccountOrigin, CorporateAccountID, IsObsolete, TrackingID, AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingPermissions, MarketingSubscriptions]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AdditionalIDs, MarketingAttributes, MarketingLocations, MarketingAreas, MarketingPermissions, MarketingSubscriptions]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ContactOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ContactOriginData
+      tags: [ContactOriginData]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified ContactOriginData
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}')/AdditionalIDs:
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related AdditionalIDs
+      tags: [ContactOriginData, AdditionalIDs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, InteractionContactAdditionalOrigin, InteractionContactAdditionalOrigin desc, InteractionContactAdditionalExternalID, InteractionContactAdditionalExternalID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc, ContactUUID, ContactUUID desc, IntactnContactAddlIDIsInvalid, IntactnContactAddlIDIsInvalid desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactAdditionalOrigin, InteractionContactAdditionalExternalID, InteractionContactAdditionalOriginUUID, ContactUUID, IntactnContactAddlIDIsInvalid, MarketingAreas]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingAreas]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AdditionalID
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}')/MarketingAttributes:
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related MarketingAttributes
+      tags: [ContactOriginData, MarketingAttributes]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, MarketingAttributeCategory, MarketingAttributeCategory desc, MarketingAttributeValue, MarketingAttributeValue desc, MarketingAttributeCategoryUUID, MarketingAttributeCategoryUUID desc, MarketingAttributeUUID, MarketingAttributeUUID desc, ContactUUID, ContactUUID desc, MarketingAttributeCategoryName, MarketingAttributeCategoryName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingAttributeCategory, MarketingAttributeValue, MarketingAttributeCategoryUUID, MarketingAttributeUUID, ContactUUID, MarketingAttributeCategoryName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingAttribute
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}')/MarketingLocations:
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related MarketingLocations
+      tags: [ContactOriginData, MarketingLocations]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, MarketingLocationOrigin, MarketingLocationOrigin desc, MarketingLocationExternalID, MarketingLocationExternalID desc, ContactUUID, ContactUUID desc, InteractionContactMktgLocUUID, InteractionContactMktgLocUUID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingLocationOrigin, MarketingLocationExternalID, ContactUUID, InteractionContactMktgLocUUID, InteractionContactAdditionalOriginUUID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingLocation
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}')/MarketingAreas:
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related MarketingAreas
+      tags: [ContactOriginData, MarketingAreas]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, InteractionContactMktgArea, InteractionContactMktgArea desc, InteractionContactMktgAreaName, InteractionContactMktgAreaName desc, ContactUUID, ContactUUID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc, InteractionContactMktgAreaUUID, InteractionContactMktgAreaUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactMktgArea, InteractionContactMktgAreaName, ContactUUID, InteractionContactAdditionalOriginUUID, InteractionContactMktgAreaUUID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingArea
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}')/MarketingPermissions:
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related MarketingPermissions
+      tags: [ContactOriginData, MarketingPermissions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PermissionUUID, PermissionUUID desc, ContactUUID, ContactUUID desc, ContactPermissionID, ContactPermissionID desc, ContactPermissionOrigin, ContactPermissionOrigin desc, ContactPermissionOriginName, ContactPermissionOriginName desc, MarketingAreaName, MarketingAreaName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, PermissionUTCDateTime, PermissionUTCDateTime desc, PermissionGranted, PermissionGranted desc, PermissionSourceObject, PermissionSourceObject desc, PermissionSourceObjectType, PermissionSourceObjectType desc, PermissionSourceSystem, PermissionSourceSystem desc, PermissionSourceSystemType, PermissionSourceSystemType desc, PermissionSourceCommMedium, PermissionSourceCommMedium desc, PermissionSourceCommMediumName, PermissionSourceCommMediumName desc, PermissionIsImplicit, PermissionIsImplicit desc, LastChangedByUser, LastChangedByUser desc, LastChangeDateTime, LastChangeDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PermissionUUID, ContactUUID, ContactID, ContactOrigin, ContactPermissionID, ContactPermissionOrigin, ContactPermissionOriginName, MarketingArea, MarketingAreaName, CommunicationMedium, CommunicationMediumName, PermissionUTCDateTime, PermissionGranted, PermissionSourceObject, PermissionSourceObjectType, PermissionSourceSystem, PermissionSourceSystemType, PermissionSourceCommMedium, PermissionSourceCommMediumName, PermissionIsImplicit, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, PermissionNoteText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingPermission
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginData(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}')/MarketingSubscriptions:
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related MarketingSubscriptions
+      tags: [ContactOriginData, MarketingSubscriptions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SubscriptionUUID, SubscriptionUUID desc, ContactUUID, ContactUUID desc, ContactSubscriptionID, ContactSubscriptionID desc, ContactSubscriptionOrigin, ContactSubscriptionOrigin desc, ContactSubscriptionOriginName, ContactSubscriptionOriginName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, SubscriptionUTCDateTime, SubscriptionUTCDateTime desc, SubscriptionSignUpExists, SubscriptionSignUpExists desc, SubscriptionTopic, SubscriptionTopic desc, SubscriptionTopicName, SubscriptionTopicName desc, SubscriptionSourceObject, SubscriptionSourceObject desc, SubscriptionSourceObjectType, SubscriptionSourceObjectType desc, SubscriptionSourceSystem, SubscriptionSourceSystem desc, SubscriptionSourceSystemType, SubscriptionSourceSystemType desc, SubscriptionSourceCommMedium, SubscriptionSourceCommMedium desc, SubscriptionSrceCommMediumName, SubscriptionSrceCommMediumName desc, LastChangedByUser, LastChangedByUser desc, LastChangeDateTime, LastChangeDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SubscriptionUUID, ContactUUID, ContactID, ContactOrigin, ContactSubscriptionID, ContactSubscriptionOrigin, ContactSubscriptionOriginName, CommunicationMedium, CommunicationMediumName, SubscriptionUTCDateTime, SubscriptionSignUpExists, SubscriptionTopic, SubscriptionTopicName, SubscriptionSourceObject, SubscriptionSourceObjectType, SubscriptionSourceSystem, SubscriptionSourceSystemType, SubscriptionSourceCommMedium, SubscriptionSrceCommMediumName, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, SubscriptionNoteText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingSubscription
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AdditionalIDs:
+    get:
+      summary: Get entities from AdditionalIDs
+      tags: [AdditionalIDs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, InteractionContactAdditionalOrigin, InteractionContactAdditionalOrigin desc, InteractionContactAdditionalExternalID, InteractionContactAdditionalExternalID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc, ContactUUID, ContactUUID desc, IntactnContactAddlIDIsInvalid, IntactnContactAddlIDIsInvalid desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactAdditionalOrigin, InteractionContactAdditionalExternalID, InteractionContactAdditionalOriginUUID, ContactUUID, IntactnContactAddlIDIsInvalid, MarketingAreas]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingAreas]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AdditionalID
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /AdditionalIDs(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}',InteractionContactAdditionalOrigin='{InteractionContactAdditionalOrigin}',InteractionContactAdditionalExternalID='{InteractionContactAdditionalExternalID}')
+  : parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: InteractionContactAdditionalOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: InteractionContactAdditionalExternalID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entity from AdditionalIDs by key
+      tags: [AdditionalIDs]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactAdditionalOrigin, InteractionContactAdditionalExternalID, InteractionContactAdditionalOriginUUID, ContactUUID, IntactnContactAddlIDIsInvalid, MarketingAreas]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingAreas]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: AdditionalID
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in AdditionalIDs
+      tags: [AdditionalIDs]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified AdditionalID
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /AdditionalIDs(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}',InteractionContactAdditionalOrigin='{InteractionContactAdditionalOrigin}',InteractionContactAdditionalExternalID='{InteractionContactAdditionalExternalID}')/MarketingAreas
+  : parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: InteractionContactAdditionalOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: InteractionContactAdditionalExternalID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entities from related MarketingAreas
+      tags: [AdditionalIDs, MarketingAreas]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, InteractionContactMktgArea, InteractionContactMktgArea desc, InteractionContactMktgAreaName, InteractionContactMktgAreaName desc, ContactUUID, ContactUUID desc, InteractionContactAdditionalOriginUUID, InteractionContactAdditionalOriginUUID desc, InteractionContactMktgAreaUUID, InteractionContactMktgAreaUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, InteractionContactMktgArea, InteractionContactMktgAreaName, ContactUUID, InteractionContactAdditionalOriginUUID, InteractionContactMktgAreaUUID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingArea
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingAttributes:
+    get:
+      summary: Get entities from MarketingAttributes
+      tags: [MarketingAttributes]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, MarketingAttributeCategory, MarketingAttributeCategory desc, MarketingAttributeValue, MarketingAttributeValue desc, MarketingAttributeCategoryUUID, MarketingAttributeCategoryUUID desc, MarketingAttributeUUID, MarketingAttributeUUID desc, ContactUUID, ContactUUID desc, MarketingAttributeCategoryName, MarketingAttributeCategoryName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingAttributeCategory, MarketingAttributeValue, MarketingAttributeCategoryUUID, MarketingAttributeUUID, ContactUUID, MarketingAttributeCategoryName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingAttribute
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /MarketingAttributes(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}',MarketingAttributeCategory='{MarketingAttributeCategory}',MarketingAttributeValue='{MarketingAttributeValue}')
+  : parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: MarketingAttributeCategory
+      in: path
+      required: true
+      description: Mkt. Category
+      schema: {type: string, maxLength: 75}
+    - name: MarketingAttributeValue
+      in: path
+      required: true
+      description: Mkt. Value
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entity from MarketingAttributes by key
+      tags: [MarketingAttributes]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, MarketingAttributeCategory, MarketingAttributeValue, MarketingAttributeCategoryUUID, MarketingAttributeUUID, ContactUUID, MarketingAttributeCategoryName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MarketingAttribute
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MarketingAttributes
+      tags: [MarketingAttributes]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MarketingAttribute
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from MarketingAttributes
+      tags: [MarketingAttributes]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /AccountTeamMembers:
+    get:
+      summary: Get entities from AccountTeamMembers
+      tags: [AccountTeamMembers]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactOrigin desc, ContactID, ContactID desc, TeamMemberID, TeamMemberID desc, Role, Role desc, TeamMemberUUID, TeamMemberUUID desc, ContactUUID, ContactUUID desc, IsOwner, IsOwner desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, TeamMemberID, Role, TeamMemberUUID, ContactUUID, IsOwner]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of AccountTeamMember
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AccountTeamMember'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AccountTeamMembers(ContactOrigin='{ContactOrigin}',ContactID='{ContactID}',TeamMemberID='{TeamMemberID}',Role='{Role}'):
+    parameters:
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Origin of Contact
+      schema: {type: string, maxLength: 20}
+    - name: ContactID
+      in: path
+      required: true
+      description: External Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: TeamMemberID
+      in: path
+      required: true
+      description: Team Member ID
+      schema: {type: string, maxLength: 60}
+    - name: Role
+      in: path
+      required: true
+      description: Team Member Role
+      schema: {type: string, maxLength: 4}
+    get:
+      summary: Get entity from AccountTeamMembers by key
+      tags: [AccountTeamMembers]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContactOrigin, ContactID, TeamMemberID, Role, TeamMemberUUID, ContactUUID, IsOwner]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: AccountTeamMember
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AccountTeamMember'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in AccountTeamMembers
+      tags: [AccountTeamMembers]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified AccountTeamMember
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AccountTeamMember-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from AccountTeamMembers
+      tags: [AccountTeamMembers]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /MarketingSubscriptions:
+    get:
+      summary: Get entities from MarketingSubscriptions
+      tags: [MarketingSubscriptions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SubscriptionUUID, SubscriptionUUID desc, ContactUUID, ContactUUID desc, ContactSubscriptionID, ContactSubscriptionID desc, ContactSubscriptionOrigin, ContactSubscriptionOrigin desc, ContactSubscriptionOriginName, ContactSubscriptionOriginName desc, CommunicationMedium, CommunicationMedium desc, CommunicationMediumName, CommunicationMediumName desc, SubscriptionUTCDateTime, SubscriptionUTCDateTime desc, SubscriptionSignUpExists, SubscriptionSignUpExists desc, SubscriptionTopic, SubscriptionTopic desc, SubscriptionTopicName, SubscriptionTopicName desc, SubscriptionSourceObject, SubscriptionSourceObject desc, SubscriptionSourceObjectType, SubscriptionSourceObjectType desc, SubscriptionSourceSystem, SubscriptionSourceSystem desc, SubscriptionSourceSystemType, SubscriptionSourceSystemType desc, SubscriptionSourceCommMedium, SubscriptionSourceCommMedium desc, SubscriptionSrceCommMediumName, SubscriptionSrceCommMediumName desc, LastChangedByUser, LastChangedByUser desc, LastChangeDateTime, LastChangeDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SubscriptionUUID, ContactUUID, ContactID, ContactOrigin, ContactSubscriptionID, ContactSubscriptionOrigin, ContactSubscriptionOriginName, CommunicationMedium, CommunicationMediumName, SubscriptionUTCDateTime, SubscriptionSignUpExists, SubscriptionTopic, SubscriptionTopicName, SubscriptionSourceObject, SubscriptionSourceObjectType, SubscriptionSourceSystem, SubscriptionSourceSystemType, SubscriptionSourceCommMedium, SubscriptionSrceCommMediumName, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, SubscriptionNoteText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingSubscription
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /MarketingSubscriptions(ContactID='{ContactID}',ContactOrigin='{ContactOrigin}',ContactSubscriptionID='{ContactSubscriptionID}',ContactSubscriptionOrigin='{ContactSubscriptionOrigin}',CommunicationMedium='{CommunicationMedium}',SubscriptionTopic='{SubscriptionTopic}')
+  : parameters:
+    - name: ContactID
+      in: path
+      required: true
+      description: Contact ID
+      schema: {type: string, maxLength: 255}
+    - name: ContactOrigin
+      in: path
+      required: true
+      description: Contact Origin
+      schema: {type: string, maxLength: 20}
+    - name: ContactSubscriptionID
+      in: path
+      required: true
+      description: 'Contact: Subscription ID'
+      schema: {type: string, maxLength: 255}
+    - name: ContactSubscriptionOrigin
+      in: path
+      required: true
+      description: 'Contact: Subscription Origin'
+      schema: {type: string, maxLength: 20}
+    - name: CommunicationMedium
+      in: path
+      required: true
+      description: Communication Medium
+      schema: {type: string, maxLength: 20}
+    - name: SubscriptionTopic
+      in: path
+      required: true
+      description: Subscription Topic
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from MarketingSubscriptions by key
+      tags: [MarketingSubscriptions]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SubscriptionUUID, ContactUUID, ContactID, ContactOrigin, ContactSubscriptionID, ContactSubscriptionOrigin, ContactSubscriptionOriginName, CommunicationMedium, CommunicationMediumName, SubscriptionUTCDateTime, SubscriptionSignUpExists, SubscriptionTopic, SubscriptionTopicName, SubscriptionSourceObject, SubscriptionSourceObjectType, SubscriptionSourceSystem, SubscriptionSourceSystemType, SubscriptionSourceCommMedium, SubscriptionSrceCommMediumName, IsConfirmationRequired, LastChangedByUser, LastChangeDateTime, SubscriptionNoteText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MarketingSubscription
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MarketingSubscriptions
+      tags: [MarketingSubscriptions]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MarketingSubscription
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginDeleteAdditionalIDs:
+    post:
+      summary: Invoke action ContactOriginDeleteAdditionalIDs
+      tags: [ContactOriginData]
+      parameters:
+      - name: ContactID
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ContactOrigin
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 22, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: ContactOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginDeleteAllMktgAreas:
+    post:
+      summary: Invoke action ContactOriginDeleteAllMktgAreas
+      tags: [ContactOriginData]
+      parameters:
+      - name: ContactID
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ContactOrigin
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 22, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: ContactOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactDeleteAllAccountTeamMembers:
+    post:
+      summary: Invoke action ContactDeleteAllAccountTeamMembers
+      tags: [Contacts]
+      parameters:
+      - name: ContactID
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ContactOrigin
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 22, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Contact
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.Contact'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginDeleteAllMktgLocations:
+    post:
+      summary: Invoke action ContactOriginDeleteAllMktgLocations
+      tags: [ContactOriginData]
+      parameters:
+      - name: ContactID
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ContactOrigin
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 22, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: ContactOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactOriginDeleteAllMktgAttributes:
+    post:
+      summary: Invoke action ContactOriginDeleteAllMktgAttributes
+      tags: [ContactOriginData]
+      parameters:
+      - name: ContactID
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ContactOrigin
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 22, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: ContactOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContactDeleteMarketingArea:
+    post:
+      summary: Invoke action ContactDeleteMarketingArea
+      tags: [Contacts]
+      parameters:
+      - name: ContactID
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 257, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ContactOrigin
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 22, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: InteractionContactMktgArea
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Contact
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.Contact'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET MarketingPermissions HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_CONTACT_SRV.MarketingPermission:
+      type: object
+      properties:
+        PermissionUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Permission UUID}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contact UUID}
+        ContactID: {type: string, maxLength: 255, title: Contact ID}
+        ContactOrigin: {type: string, maxLength: 20, title: Contact Origin}
+        ContactPermissionID: {type: string, maxLength: 255, title: 'Contact: Permission ID'}
+        ContactPermissionOrigin: {type: string, maxLength: 20, title: 'Contact: Permission Origin'}
+        ContactPermissionOriginName: {type: string, maxLength: 40, title: 'Contact: Permission Origin Name'}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area}
+        MarketingAreaName: {type: string, maxLength: 120, title: Marketing Area Name}
+        CommunicationMedium: {type: string, maxLength: 20, title: Communication Medium}
+        CommunicationMediumName: {type: string, maxLength: 40, title: 'Communication Medium: Name'}
+        PermissionUTCDateTime: {type: string, example: /Date(1492098664000)/, title: 'Permission: UTC Date/Time'}
+        PermissionGranted: {type: string, maxLength: 1, title: Permission Granted}
+        PermissionSourceObject: {type: string, nullable: true, maxLength: 50, title: 'Permission: Source Object'}
+        PermissionSourceObjectType: {type: string, nullable: true, maxLength: 30, title: 'Permission: Source Object Type'}
+        PermissionSourceSystem: {type: string, nullable: true, maxLength: 255, title: 'Permission: Source System'}
+        PermissionSourceSystemType: {type: string, nullable: true, maxLength: 20, title: 'Permission: Source System Type'}
+        PermissionSourceCommMedium: {type: string, nullable: true, maxLength: 20, title: 'Permission: Source Communication Medium'}
+        PermissionSourceCommMediumName: {type: string, maxLength: 40, title: 'Permission: Name of Source Communication Medium'}
+        PermissionIsImplicit: {type: boolean, title: Permission Is Implicit}
+        IsConfirmationRequired: {type: boolean, title: 'Is Confirmation Required?'}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 80, title: Last Changed By User}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Change Date/Time}
+        PermissionNoteText: {type: string, maxLength: 1000, title: 'Permission: Note Text'}
+      title: MarketingPermission
+    API_MKT_CONTACT_SRV.MarketingPermission-create:
+      type: object
+      properties:
+        ContactID: {type: string, maxLength: 255, title: Contact ID}
+        ContactOrigin: {type: string, maxLength: 20, title: Contact Origin}
+        ContactPermissionID: {type: string, maxLength: 255, title: 'Contact: Permission ID'}
+        ContactPermissionOrigin: {type: string, maxLength: 20, title: 'Contact: Permission Origin'}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area}
+        CommunicationMedium: {type: string, maxLength: 20, title: Communication Medium}
+        PermissionUTCDateTime: {type: string, example: /Date(1492098664000)/, title: 'Permission: UTC Date/Time'}
+        PermissionGranted: {type: string, maxLength: 1, title: Permission Granted}
+        PermissionSourceObject: {type: string, nullable: true, maxLength: 50, title: 'Permission: Source Object'}
+        PermissionSourceObjectType: {type: string, nullable: true, maxLength: 30, title: 'Permission: Source Object Type'}
+        PermissionSourceSystem: {type: string, nullable: true, maxLength: 255, title: 'Permission: Source System'}
+        PermissionSourceSystemType: {type: string, nullable: true, maxLength: 20, title: 'Permission: Source System Type'}
+        PermissionSourceCommMedium: {type: string, nullable: true, maxLength: 20, title: 'Permission: Source Communication Medium'}
+        IsConfirmationRequired: {type: boolean, title: 'Is Confirmation Required?'}
+        PermissionNoteText: {type: string, maxLength: 1000, title: 'Permission: Note Text'}
+      required: [ContactID, ContactOrigin, ContactPermissionID, ContactPermissionOrigin, MarketingArea, CommunicationMedium]
+      title: MarketingPermission (for create)
+    API_MKT_CONTACT_SRV.MarketingPermission-update:
+      type: object
+      properties:
+        PermissionUTCDateTime: {type: string, example: /Date(1492098664000)/, title: 'Permission: UTC Date/Time'}
+        PermissionGranted: {type: string, maxLength: 1, title: Permission Granted}
+        PermissionSourceObject: {type: string, nullable: true, maxLength: 50, title: 'Permission: Source Object'}
+        PermissionSourceObjectType: {type: string, nullable: true, maxLength: 30, title: 'Permission: Source Object Type'}
+        PermissionSourceSystem: {type: string, nullable: true, maxLength: 255, title: 'Permission: Source System'}
+        PermissionSourceSystemType: {type: string, nullable: true, maxLength: 20, title: 'Permission: Source System Type'}
+        PermissionSourceCommMedium: {type: string, nullable: true, maxLength: 20, title: 'Permission: Source Communication Medium'}
+        IsConfirmationRequired: {type: boolean, title: 'Is Confirmation Required?'}
+        PermissionNoteText: {type: string, maxLength: 1000, title: 'Permission: Note Text'}
+      title: MarketingPermission (for update)
+    API_MKT_CONTACT_SRV.MarketingArea:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        InteractionContactMktgArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        InteractionContactMktgAreaName: {type: string, maxLength: 120, title: Marketing Area}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        InteractionContactAdditionalOriginUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Additional ID UUID}
+        InteractionContactMktgAreaUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: IC Mktg Area UUID}
+      title: MarketingArea
+    API_MKT_CONTACT_SRV.MarketingArea-create:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        InteractionContactMktgArea: {type: string, maxLength: 40, title: Marketing Area ID}
+      required: [ContactOrigin, ContactID, InteractionContactMktgArea]
+      title: MarketingArea (for create)
+    API_MKT_CONTACT_SRV.MarketingArea-update: {type: object, title: MarketingArea (for update)}
+    API_MKT_CONTACT_SRV.MarketingLocation:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        MarketingLocationOrigin: {type: string, maxLength: 30, title: Origin of Location}
+        MarketingLocationExternalID: {type: string, maxLength: 50, title: Location ID}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        InteractionContactMktgLocUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: IC Mktg Loc UUID}
+        InteractionContactAdditionalOriginUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Additional ID UUID}
+      title: MarketingLocation
+    API_MKT_CONTACT_SRV.MarketingLocation-create:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        MarketingLocationOrigin: {type: string, maxLength: 30, title: Origin of Location}
+        MarketingLocationExternalID: {type: string, maxLength: 50, title: Location ID}
+      required: [ContactOrigin, ContactID, MarketingLocationOrigin, MarketingLocationExternalID]
+      title: MarketingLocation (for create)
+    API_MKT_CONTACT_SRV.MarketingLocation-update: {type: object, title: MarketingLocation (for update)}
+    API_MKT_CONTACT_SRV.Contact:
+      type: object
+      properties:
+        ContactUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        IdentityIsRemoved: {type: boolean, nullable: true, title: Identity Is Removed}
+        BirthDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Date of Birth}
+        IsMarkedForDeletion: {type: boolean, nullable: true, title: Is Marked for Del.}
+        IsConsumer: {type: boolean, nullable: true, title: Is Consumer}
+        IsContactPerson: {type: boolean, nullable: true, title: Is Contact}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Change Date Time}
+        InteractionContactImageURL: {type: string, nullable: true, maxLength: 1000, title: Image URL}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 12, title: Last Changed By User}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Creation Date Time}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By User}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+        CorporateAccountUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Corporate Account}
+        IsMainContact: {type: boolean, nullable: true, title: Is Main Contact}
+        FullName: {type: string, nullable: true, maxLength: 80, title: Name}
+        FirstName: {type: string, nullable: true, maxLength: 40, title: First Name}
+        LastName: {type: string, nullable: true, maxLength: 40, title: Last Name}
+        Department: {type: string, nullable: true, maxLength: 4, title: Department}
+        DepartmentName: {type: string, nullable: true, maxLength: 40, title: Department}
+        Function: {type: string, nullable: true, maxLength: 4, title: Function}
+        ContactFunctionName: {type: string, nullable: true, maxLength: 40, title: Function}
+        MaritalStatus: {type: string, nullable: true, maxLength: 1, title: Marital Status}
+        MaritalStatusName: {type: string, nullable: true, maxLength: 20, title: Marital Status}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        StreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language}
+        LanguageName: {type: string, nullable: true, maxLength: 16, title: Name}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: E-Mail Address}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        MobileNumber: {type: string, nullable: true, maxLength: 30, title: Mobile}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        HasMktgPermissionForDirectMail: {type: string, nullable: true, maxLength: 1, title: Postal Opt-In}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region Name}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 40, title: Region}
+        GenderCode: {type: string, nullable: true, maxLength: 1, title: Gender}
+        GenderCodeName: {type: string, nullable: true, maxLength: 40, title: Gender}
+        ContactPostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        FormOfAddress: {type: string, nullable: true, maxLength: 4, title: Title Key}
+        FormOfAddressName: {type: string, nullable: true, maxLength: 30, title: Title}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1000, title: Website URL}
+        ValidationStatus: {type: string, nullable: true, maxLength: 2, title: Validat. Status}
+        ValidationStatusName: {type: string, nullable: true, maxLength: 20, title: Val. Stat. Dc.}
+        Industry: {type: string, nullable: true, maxLength: 4, title: Industry}
+        IndustryName: {type: string, nullable: true, maxLength: 40, title: Industry}
+        CorporateAccountName: {type: string, nullable: true, maxLength: 40, title: Corp Account Name}
+        AccountTeamMembers:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AccountTeamMember'}
+        ContactOriginData:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData'}
+        AdditionalIDs:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID'}
+        MarketingAttributes:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute'}
+        MarketingLocations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation'}
+        MarketingAreas:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+        MarketingSubscriptions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription'}
+        MarketingPermissions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission'}
+      title: Contact
+    API_MKT_CONTACT_SRV.Contact-create:
+      type: object
+      properties:
+        AccountTeamMembers:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AccountTeamMember-create'}
+        ContactOriginData:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.ContactOriginData-create'}
+        AdditionalIDs:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID-create'}
+        MarketingAttributes:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute-create'}
+        MarketingLocations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation-create'}
+        MarketingAreas:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea-create'}
+        MarketingSubscriptions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription-create'}
+        MarketingPermissions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission-create'}
+      title: Contact (for create)
+    API_MKT_CONTACT_SRV.Contact-update: {type: object, title: Contact (for update)}
+    API_MKT_CONTACT_SRV.ContactOriginData:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        ValidationStatus: {type: string, nullable: true, maxLength: 2, title: Validat. Status}
+        ValidationStatusName: {type: string, nullable: true, maxLength: 20, title: Val. Stat. Dc.}
+        IsEndOfPurposeBlocked: {type: boolean, nullable: true, title: End of Purpose}
+        BirthDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Date of Birth}
+        OriginDataLastChgUTCDateTime: {type: string, example: /Date(1492098664000)/, title: Origin Timestamp}
+        IsConsumer: {type: boolean, nullable: true, title: Is Consumer}
+        IsContactPerson: {type: boolean, nullable: true, title: Is Contact}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Change Date Time}
+        InteractionContactImageURL: {type: string, nullable: true, maxLength: 1000, title: Image URL}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 12, title: Last Changed By User}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Creation Date Time}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By User}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+        CorporateAccountUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Corporate Account}
+        IsMainContact: {type: boolean, nullable: true, title: Is Main Contact}
+        FullName: {type: string, nullable: true, maxLength: 80, title: Name}
+        FirstName: {type: string, nullable: true, maxLength: 40, title: First Name}
+        LastName: {type: string, nullable: true, maxLength: 40, title: Last Name}
+        Department: {type: string, nullable: true, maxLength: 4, title: Department}
+        DepartmentName: {type: string, nullable: true, maxLength: 40, title: Department}
+        Function: {type: string, nullable: true, maxLength: 4, title: Function}
+        ContactFunctionName: {type: string, nullable: true, maxLength: 40, title: Function}
+        MaritalStatus: {type: string, nullable: true, maxLength: 1, title: Marital Status}
+        MaritalStatusName: {type: string, nullable: true, maxLength: 20, title: Marital Status}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        StreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language}
+        LanguageName: {type: string, nullable: true, maxLength: 16, title: Name}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: E-Mail Address}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        MobileNumber: {type: string, nullable: true, maxLength: 30, title: Mobile}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        HasMktgPermissionForDirectMail: {type: string, nullable: true, maxLength: 1, title: Postal Opt-In}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Reg.}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region Name}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 40, title: Region}
+        GenderCode: {type: string, nullable: true, maxLength: 1, title: Gender}
+        GenderCodeName: {type: string, nullable: true, maxLength: 40, title: Gender}
+        ContactPostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        FormOfAddress: {type: string, nullable: true, maxLength: 4, title: Title Key}
+        FormOfAddressName: {type: string, nullable: true, maxLength: 30, title: Title}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1000, title: Website URL}
+        Industry: {type: string, nullable: true, maxLength: 4, title: Industry}
+        IndustryName: {type: string, nullable: true, maxLength: 40, title: Industry}
+        CorporateAccountName: {type: string, nullable: true, maxLength: 40, title: Corp Account Name}
+        CorporateAccountOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact}
+        CorporateAccountID: {type: string, nullable: true, maxLength: 255, title: External Contact ID}
+        IsObsolete: {type: boolean, nullable: true, title: Is Obsolete}
+        TrackingID: {type: string, nullable: true, maxLength: 255, title: Tracking ID}
+        AdditionalIDs:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID'}
+        MarketingAttributes:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute'}
+        MarketingLocations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation'}
+        MarketingAreas:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+        MarketingPermissions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission'}
+        MarketingSubscriptions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription'}
+      title: ContactOriginData
+    API_MKT_CONTACT_SRV.ContactOriginData-create:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        ValidationStatus: {type: string, nullable: true, maxLength: 2, title: Validat. Status}
+        IsEndOfPurposeBlocked: {type: boolean, nullable: true, title: End of Purpose}
+        BirthDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Date of Birth}
+        OriginDataLastChgUTCDateTime: {type: string, example: /Date(1492098664000)/, title: Origin Timestamp}
+        IsConsumer: {type: boolean, nullable: true, title: Is Consumer}
+        IsContactPerson: {type: boolean, nullable: true, title: Is Contact}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        InteractionContactImageURL: {type: string, nullable: true, maxLength: 1000, title: Image URL}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+        IsMainContact: {type: boolean, nullable: true, title: Is Main Contact}
+        FullName: {type: string, nullable: true, maxLength: 80, title: Name}
+        FirstName: {type: string, nullable: true, maxLength: 40, title: First Name}
+        LastName: {type: string, nullable: true, maxLength: 40, title: Last Name}
+        Department: {type: string, nullable: true, maxLength: 4, title: Department}
+        DepartmentName: {type: string, nullable: true, maxLength: 40, title: Department}
+        Function: {type: string, nullable: true, maxLength: 4, title: Function}
+        ContactFunctionName: {type: string, nullable: true, maxLength: 40, title: Function}
+        MaritalStatus: {type: string, nullable: true, maxLength: 1, title: Marital Status}
+        MaritalStatusName: {type: string, nullable: true, maxLength: 20, title: Marital Status}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        StreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language}
+        LanguageName: {type: string, nullable: true, maxLength: 16, title: Name}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: E-Mail Address}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        MobileNumber: {type: string, nullable: true, maxLength: 30, title: Mobile}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        HasMktgPermissionForDirectMail: {type: string, nullable: true, maxLength: 1, title: Postal Opt-In}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Reg.}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region Name}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 40, title: Region}
+        GenderCode: {type: string, nullable: true, maxLength: 1, title: Gender}
+        GenderCodeName: {type: string, nullable: true, maxLength: 40, title: Gender}
+        ContactPostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        FormOfAddress: {type: string, nullable: true, maxLength: 4, title: Title Key}
+        FormOfAddressName: {type: string, nullable: true, maxLength: 30, title: Title}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1000, title: Website URL}
+        Industry: {type: string, nullable: true, maxLength: 4, title: Industry}
+        IndustryName: {type: string, nullable: true, maxLength: 40, title: Industry}
+        CorporateAccountName: {type: string, nullable: true, maxLength: 40, title: Corp Account Name}
+        CorporateAccountOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact}
+        CorporateAccountID: {type: string, nullable: true, maxLength: 255, title: External Contact ID}
+        IsObsolete: {type: boolean, nullable: true, title: Is Obsolete}
+        TrackingID: {type: string, nullable: true, maxLength: 255, title: Tracking ID}
+        AdditionalIDs:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.AdditionalID-create'}
+        MarketingAttributes:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingAttribute-create'}
+        MarketingLocations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingLocation-create'}
+        MarketingAreas:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea-create'}
+        MarketingPermissions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingPermission-create'}
+        MarketingSubscriptions:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingSubscription-create'}
+      required: [ContactOrigin, ContactID]
+      title: ContactOriginData (for create)
+    API_MKT_CONTACT_SRV.ContactOriginData-update:
+      type: object
+      properties:
+        ValidationStatus: {type: string, nullable: true, maxLength: 2, title: Validat. Status}
+        IsEndOfPurposeBlocked: {type: boolean, nullable: true, title: End of Purpose}
+        BirthDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Date of Birth}
+        OriginDataLastChgUTCDateTime: {type: string, example: /Date(1492098664000)/, title: Origin Timestamp}
+        IsConsumer: {type: boolean, nullable: true, title: Is Consumer}
+        IsContactPerson: {type: boolean, nullable: true, title: Is Contact}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        InteractionContactImageURL: {type: string, nullable: true, maxLength: 1000, title: Image URL}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+        IsMainContact: {type: boolean, nullable: true, title: Is Main Contact}
+        FullName: {type: string, nullable: true, maxLength: 80, title: Name}
+        FirstName: {type: string, nullable: true, maxLength: 40, title: First Name}
+        LastName: {type: string, nullable: true, maxLength: 40, title: Last Name}
+        Department: {type: string, nullable: true, maxLength: 4, title: Department}
+        DepartmentName: {type: string, nullable: true, maxLength: 40, title: Department}
+        Function: {type: string, nullable: true, maxLength: 4, title: Function}
+        ContactFunctionName: {type: string, nullable: true, maxLength: 40, title: Function}
+        MaritalStatus: {type: string, nullable: true, maxLength: 1, title: Marital Status}
+        MaritalStatusName: {type: string, nullable: true, maxLength: 20, title: Marital Status}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        StreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language}
+        LanguageName: {type: string, nullable: true, maxLength: 16, title: Name}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: E-Mail Address}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        MobileNumber: {type: string, nullable: true, maxLength: 30, title: Mobile}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        HasMktgPermissionForDirectMail: {type: string, nullable: true, maxLength: 1, title: Postal Opt-In}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Reg.}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region Name}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 40, title: Region}
+        GenderCode: {type: string, nullable: true, maxLength: 1, title: Gender}
+        GenderCodeName: {type: string, nullable: true, maxLength: 40, title: Gender}
+        ContactPostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        FormOfAddress: {type: string, nullable: true, maxLength: 4, title: Title Key}
+        FormOfAddressName: {type: string, nullable: true, maxLength: 30, title: Title}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1000, title: Website URL}
+        Industry: {type: string, nullable: true, maxLength: 4, title: Industry}
+        IndustryName: {type: string, nullable: true, maxLength: 40, title: Industry}
+        CorporateAccountName: {type: string, nullable: true, maxLength: 40, title: Corp Account Name}
+        CorporateAccountOrigin: {type: string, nullable: true, maxLength: 20, title: Origin of Contact}
+        CorporateAccountID: {type: string, nullable: true, maxLength: 255, title: External Contact ID}
+        IsObsolete: {type: boolean, nullable: true, title: Is Obsolete}
+        TrackingID: {type: string, nullable: true, maxLength: 255, title: Tracking ID}
+      title: ContactOriginData (for update)
+    API_MKT_CONTACT_SRV.AdditionalID:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        InteractionContactAdditionalOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        InteractionContactAdditionalExternalID: {type: string, maxLength: 255, title: External Contact ID}
+        InteractionContactAdditionalOriginUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Additional ID UUID}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        IntactnContactAddlIDIsInvalid: {type: boolean, nullable: true, title: Invalid}
+        MarketingAreas:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea'}
+      title: AdditionalID
+    API_MKT_CONTACT_SRV.AdditionalID-create:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        InteractionContactAdditionalOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        InteractionContactAdditionalExternalID: {type: string, maxLength: 255, title: External Contact ID}
+        MarketingAreas:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_CONTACT_SRV.MarketingArea-create'}
+      required: [ContactOrigin, ContactID, InteractionContactAdditionalOrigin, InteractionContactAdditionalExternalID]
+      title: AdditionalID (for create)
+    API_MKT_CONTACT_SRV.AdditionalID-update: {type: object, title: AdditionalID (for update)}
+    API_MKT_CONTACT_SRV.MarketingAttribute:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        MarketingAttributeCategory: {type: string, maxLength: 75, title: Mkt. Category}
+        MarketingAttributeValue: {type: string, maxLength: 255, title: Mkt. Value}
+        MarketingAttributeCategoryUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Attr. Cat}
+        MarketingAttributeUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Attribute}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingAttributeCategoryName: {type: string, nullable: true, maxLength: 40, title: Mkt. Category}
+      title: MarketingAttribute
+    API_MKT_CONTACT_SRV.MarketingAttribute-create:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        MarketingAttributeCategory: {type: string, maxLength: 75, title: Mkt. Category}
+        MarketingAttributeValue: {type: string, maxLength: 255, title: Mkt. Value}
+        MarketingAttributeCategoryName: {type: string, nullable: true, maxLength: 40, title: Mkt. Category}
+      required: [ContactOrigin, ContactID, MarketingAttributeCategory, MarketingAttributeValue]
+      title: MarketingAttribute (for create)
+    API_MKT_CONTACT_SRV.MarketingAttribute-update: {type: object, title: MarketingAttribute (for update)}
+    API_MKT_CONTACT_SRV.AccountTeamMember:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        TeamMemberID: {type: string, maxLength: 60, title: Team Member ID}
+        Role: {type: string, maxLength: 4, title: Team Member Role}
+        TeamMemberUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Account Team Member}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        IsOwner: {type: boolean, nullable: true, title: Is Owner}
+      title: AccountTeamMember
+    API_MKT_CONTACT_SRV.AccountTeamMember-create:
+      type: object
+      properties:
+        ContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+        ContactID: {type: string, maxLength: 255, title: External Contact ID}
+        TeamMemberID: {type: string, maxLength: 60, title: Team Member ID}
+        Role: {type: string, maxLength: 4, title: Team Member Role}
+      required: [ContactOrigin, ContactID, TeamMemberID, Role]
+      title: AccountTeamMember (for create)
+    API_MKT_CONTACT_SRV.AccountTeamMember-update: {type: object, title: AccountTeamMember (for update)}
+    API_MKT_CONTACT_SRV.MarketingSubscription:
+      type: object
+      properties:
+        SubscriptionUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Subscription UUID}
+        ContactUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contact UUID}
+        ContactID: {type: string, maxLength: 255, title: Contact ID}
+        ContactOrigin: {type: string, maxLength: 20, title: Contact Origin}
+        ContactSubscriptionID: {type: string, maxLength: 255, title: 'Contact: Subscription ID'}
+        ContactSubscriptionOrigin: {type: string, maxLength: 20, title: 'Contact: Subscription Origin'}
+        ContactSubscriptionOriginName: {type: string, maxLength: 40, title: 'Contact: Subscription Origin Name'}
+        CommunicationMedium: {type: string, maxLength: 20, title: Communication Medium}
+        CommunicationMediumName: {type: string, maxLength: 20, title: 'Communication Medium: Name'}
+        SubscriptionUTCDateTime: {type: string, example: /Date(1492098664000)/, title: 'Subcription: UTC Date/Time'}
+        SubscriptionSignUpExists: {type: string, maxLength: 1, title: 'Subscription: Sign Up Exists'}
+        SubscriptionTopic: {type: string, maxLength: 10, title: Subscription Topic}
+        SubscriptionTopicName: {type: string, maxLength: 40, title: 'Subscription: Topic Name'}
+        SubscriptionSourceObject: {type: string, nullable: true, maxLength: 50, title: 'Subscription: Source Object'}
+        SubscriptionSourceObjectType: {type: string, nullable: true, maxLength: 30, title: 'Subscription: Source Object Type'}
+        SubscriptionSourceSystem: {type: string, nullable: true, maxLength: 255, title: 'Subscription: Source System'}
+        SubscriptionSourceSystemType: {type: string, nullable: true, maxLength: 20, title: 'Subscription: Source System Type'}
+        SubscriptionSourceCommMedium: {type: string, nullable: true, maxLength: 20, title: 'Subscription: Source Communication Medium'}
+        SubscriptionSrceCommMediumName: {type: string, maxLength: 40, title: 'Subscription: Name of Source Communication Medium'}
+        IsConfirmationRequired: {type: boolean, title: 'Is Confirmation Required?'}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 80, title: Last Changed By User}
+        LastChangeDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Change Date/Time}
+        SubscriptionNoteText: {type: string, maxLength: 1000, title: 'Subscription: Note Text'}
+      title: MarketingSubscription
+    API_MKT_CONTACT_SRV.MarketingSubscription-create:
+      type: object
+      properties:
+        ContactID: {type: string, maxLength: 255, title: Contact ID}
+        ContactOrigin: {type: string, maxLength: 20, title: Contact Origin}
+        ContactSubscriptionID: {type: string, maxLength: 255, title: 'Contact: Subscription ID'}
+        ContactSubscriptionOrigin: {type: string, maxLength: 20, title: 'Contact: Subscription Origin'}
+        CommunicationMedium: {type: string, maxLength: 20, title: Communication Medium}
+        SubscriptionUTCDateTime: {type: string, example: /Date(1492098664000)/, title: 'Subcription: UTC Date/Time'}
+        SubscriptionSignUpExists: {type: string, maxLength: 1, title: 'Subscription: Sign Up Exists'}
+        SubscriptionTopic: {type: string, maxLength: 10, title: Subscription Topic}
+        SubscriptionTopicName: {type: string, maxLength: 40, title: 'Subscription: Topic Name'}
+        SubscriptionSourceObject: {type: string, nullable: true, maxLength: 50, title: 'Subscription: Source Object'}
+        SubscriptionSourceObjectType: {type: string, nullable: true, maxLength: 30, title: 'Subscription: Source Object Type'}
+        SubscriptionSourceSystem: {type: string, nullable: true, maxLength: 255, title: 'Subscription: Source System'}
+        SubscriptionSourceSystemType: {type: string, nullable: true, maxLength: 20, title: 'Subscription: Source System Type'}
+        SubscriptionSourceCommMedium: {type: string, nullable: true, maxLength: 20, title: 'Subscription: Source Communication Medium'}
+        IsConfirmationRequired: {type: boolean, title: 'Is Confirmation Required?'}
+        SubscriptionNoteText: {type: string, maxLength: 1000, title: 'Subscription: Note Text'}
+      required: [ContactID, ContactOrigin, ContactSubscriptionID, ContactSubscriptionOrigin, CommunicationMedium, SubscriptionTopic]
+      title: MarketingSubscription (for create)
+    API_MKT_CONTACT_SRV.MarketingSubscription-update:
+      type: object
+      properties:
+        SubscriptionUTCDateTime: {type: string, example: /Date(1492098664000)/, title: 'Subcription: UTC Date/Time'}
+        SubscriptionSignUpExists: {type: string, maxLength: 1, title: 'Subscription: Sign Up Exists'}
+        SubscriptionTopicName: {type: string, maxLength: 40, title: 'Subscription: Topic Name'}
+        SubscriptionSourceObject: {type: string, nullable: true, maxLength: 50, title: 'Subscription: Source Object'}
+        SubscriptionSourceObjectType: {type: string, nullable: true, maxLength: 30, title: 'Subscription: Source Object Type'}
+        SubscriptionSourceSystem: {type: string, nullable: true, maxLength: 255, title: 'Subscription: Source System'}
+        SubscriptionSourceSystemType: {type: string, nullable: true, maxLength: 20, title: 'Subscription: Source System Type'}
+        SubscriptionSourceCommMedium: {type: string, nullable: true, maxLength: 20, title: 'Subscription: Source Communication Medium'}
+        IsConfirmationRequired: {type: boolean, title: 'Is Confirmation Required?'}
+        SubscriptionNoteText: {type: string, maxLength: 1000, title: 'Subscription: Note Text'}
+      title: MarketingSubscription (for update)
+    API_MKT_CONTACT_SRV.TextCT:
+      type: object
+      properties:
+        Text: {type: string}
+      title: TextCT
+    API_MKT_CONTACT_SRV.TextCT-create: {type: object, title: TextCT (for create)}
+    API_MKT_CONTACT_SRV.TextCT-update: {type: object, title: TextCT (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_CONTACT_SRV_0003: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_CONTACT_SRV_0003]
+- BasicAuth: []

@@ -1,0 +1,367 @@
+openapi: 3.0.0
+info: {title: Utilities Communication Messages, version: 1.0.0, description: 'The service enables you to create, read, and update the business-relevant message data in your SAP system. The service is based on the OData protocol and can be consumed, for example, in custom user interfaces.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_ON-PREMISE/2025.001/EN/7d/be0918c905460aa22b89c5bd9236a1/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Manage the messages that you use for exchanging business data with external systems in utilities communication processes
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: /APE/API_MESSAGE, format: plain}
+- name: Business Object
+  values:
+  - {text: IDE Transfer Document, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/ape/api_message/srvd_a2x/ape/api_message/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Utilities Communication Message}
+paths:
+  /Message:
+    get:
+      summary: Get entities from Message
+      tags: [Utilities Communication Message]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Uuid, Uuid desc, ExternalTransferReference, ExternalTransferReference desc, MiddlewareReference, MiddlewareReference desc, TransferTimestamp, TransferTimestamp desc, SourceSystemUuid, SourceSystemUuid desc, SourceSystemType, SourceSystemType desc, SenderID, SenderID desc, SenderCodeListID, SenderCodeListID desc, ReceiverID, ReceiverID desc, ReceiverCodeListID, ReceiverCodeListID desc, BusinessStatus, BusinessStatus desc, TechnicalMessageID, TechnicalMessageID desc, TechnicalMessageVersion, TechnicalMessageVersion desc, BusinessMessageID, BusinessMessageID desc, CommonAccessReference, CommonAccessReference desc, ExternalBusinessObjectID, ExternalBusinessObjectID desc, ExternalPreBusinessObjectID, ExternalPreBusinessObjectID desc, ResponseCategory, ResponseCategory desc, PayloadType, PayloadType desc, IsPayloadAggregated, IsPayloadAggregated desc, TestTimestamp, TestTimestamp desc, ExecutionPriority, ExecutionPriority desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Uuid, ExternalTransferReference, MiddlewareReference, TransferTimestamp, SourceSystemUuid, SourceSystemType, SenderID, SenderCodeListID, ReceiverID, ReceiverCodeListID, BusinessStatus, TechnicalMessageID, TechnicalMessageVersion, BusinessMessageID, CommonAccessReference, BusinessObjectTags, ExternalBusinessObjectID, ExternalPreBusinessObjectID, ResponseCategory, PayloadType, IsPayloadAggregated, BusinessObjectPayload, TestTimestamp, ExecutionPriority, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of Message_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to Message
+      tags: [Utilities Communication Message]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Message/{Uuid}:
+    parameters:
+    - name: Uuid
+      in: path
+      required: true
+      description: Application Table DB Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Message by key
+      tags: [Utilities Communication Message]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Uuid, ExternalTransferReference, MiddlewareReference, TransferTimestamp, SourceSystemUuid, SourceSystemType, SenderID, SenderCodeListID, ReceiverID, ReceiverCodeListID, BusinessStatus, TechnicalMessageID, TechnicalMessageVersion, BusinessMessageID, CommonAccessReference, BusinessObjectTags, ExternalBusinessObjectID, ExternalPreBusinessObjectID, ResponseCategory, PayloadType, IsPayloadAggregated, BusinessObjectPayload, TestTimestamp, ExecutionPriority, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in Message
+      tags: [Utilities Communication Message]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Message HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type:
+      type: object
+      properties:
+        Uuid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Transfer Document Key, description: Application Table DB Key}
+        ExternalTransferReference: {type: string, maxLength: 70, title: Data Exchange Proc., description: Data Exchange Reference}
+        MiddlewareReference: {type: string, maxLength: 32, title: Correlation ID}
+        TransferTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Transfer Timestamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        SourceSystemUuid: {type: string, maxLength: 70, title: Source System UUID}
+        SourceSystemType: {type: string, maxLength: 20, title: System Type}
+        SenderID: {type: string, maxLength: 40, title: Sender ID}
+        SenderCodeListID: {type: string, maxLength: 3, title: Code List ID}
+        ReceiverID: {type: string, maxLength: 40, title: Receiver ID}
+        ReceiverCodeListID: {type: string, maxLength: 3, title: Code List ID}
+        BusinessStatus: {type: string, maxLength: 10, title: BO Status, description: Business Object Status}
+        TechnicalMessageID: {type: string, maxLength: 70, title: Message Format, description: Message Format}
+        TechnicalMessageVersion: {type: string, maxLength: 70, title: Message Format Version, description: Message Format Version}
+        BusinessMessageID: {type: string, maxLength: 70, title: Business Message ID, description: External Business Message ID}
+        CommonAccessReference: {type: string, maxLength: 70, title: Common Access Ref., description: Common Access Reference}
+        BusinessObjectTags: {type: string, maxLength: 1333, title: Document Tags}
+        ExternalBusinessObjectID: {type: string, maxLength: 70, title: Transaction ID of Business Object, description: External Reference of BO}
+        ExternalPreBusinessObjectID: {type: string, maxLength: 70, title: Transaction ID of Predecessor BO, description: External Reference of Predecessor BO}
+        ResponseCategory: {type: string, maxLength: 1, title: Message Category}
+        PayloadType: {type: string, maxLength: 20, title: Payload Type, description: Business Object Payload Type}
+        IsPayloadAggregated: {type: boolean, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        BusinessObjectPayload: {type: string, title: Payload}
+        TestTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp for Test Execution, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        ExecutionPriority:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 2
+          multipleOf: 1
+          minimum: -99
+          maximum: 99
+          example: 0
+          title: Execution Priority
+          description: Job Execution Priority
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.SAP__Message'}
+      title: Utilities Communication Message
+    com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type-create:
+      type: object
+      properties:
+        ExternalTransferReference: {type: string, maxLength: 70, title: Data Exchange Proc., description: Data Exchange Reference}
+        MiddlewareReference: {type: string, maxLength: 32, title: Correlation ID}
+        TransferTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Transfer Timestamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        SourceSystemUuid: {type: string, maxLength: 70, title: Source System UUID}
+        SourceSystemType: {type: string, maxLength: 20, title: System Type}
+        SenderID: {type: string, maxLength: 40, title: Sender ID}
+        SenderCodeListID: {type: string, maxLength: 3, title: Code List ID}
+        ReceiverID: {type: string, maxLength: 40, title: Receiver ID}
+        ReceiverCodeListID: {type: string, maxLength: 3, title: Code List ID}
+        BusinessStatus: {type: string, maxLength: 10, title: BO Status, description: Business Object Status}
+        TechnicalMessageID: {type: string, maxLength: 70, title: Message Format, description: Message Format}
+        TechnicalMessageVersion: {type: string, maxLength: 70, title: Message Format Version, description: Message Format Version}
+        BusinessMessageID: {type: string, maxLength: 70, title: Business Message ID, description: External Business Message ID}
+        CommonAccessReference: {type: string, maxLength: 70, title: Common Access Ref., description: Common Access Reference}
+        BusinessObjectTags: {type: string, maxLength: 1333, title: Document Tags}
+        ExternalBusinessObjectID: {type: string, maxLength: 70, title: Transaction ID of Business Object, description: External Reference of BO}
+        ExternalPreBusinessObjectID: {type: string, maxLength: 70, title: Transaction ID of Predecessor BO, description: External Reference of Predecessor BO}
+        ResponseCategory: {type: string, maxLength: 1, title: Message Category}
+        PayloadType: {type: string, maxLength: 20, title: Payload Type, description: Business Object Payload Type}
+        IsPayloadAggregated: {type: boolean, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        BusinessObjectPayload: {type: string, title: Payload}
+        TestTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp for Test Execution, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        ExecutionPriority:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 2
+          multipleOf: 1
+          minimum: -99
+          maximum: 99
+          example: 0
+          title: Execution Priority
+          description: Job Execution Priority
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.SAP__Message-create'}
+      title: Utilities Communication Message (for create)
+    com.sap.gateway.srvd_a2x.ape.api_message.v0001.Message_Type-update:
+      type: object
+      properties:
+        TransferTimestamp: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Transfer Timestamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        BusinessStatus: {type: string, maxLength: 10, title: BO Status, description: Business Object Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.ape.api_message.v0001.SAP__Message-update'}
+      title: Utilities Communication Message (for update)
+    com.sap.gateway.srvd_a2x.ape.api_message.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.ape.api_message.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.ape.api_message.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

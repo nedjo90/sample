@@ -1,0 +1,2428 @@
+openapi: 3.0.0
+info:
+  title: Shipment Kits
+  version: 1.1.0
+  description: "You can also stage, drop and issue respective Kit Items.\r\n \r\nAdditionally, we can also perform the following actions with this API:\r\n• Update Location for Staged and Dropped Items\r\n• Undo Kits Items from Dropped and Staged status."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/92/2a99a90dcd41ff81fb2741ae913e60/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Enables external systems and other consumers to read and update Field Logistics shipment Kits using this synchronous inbound OData service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_FLDLOGSMANAGEKITS, format: plain}
+- name: Business Object
+  values:
+  - {text: Field Logistics Shipment Kit, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_fldlogsmanagekits/srvd_a2x/sap/fldlogsshipmentkits/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Field Logistics: Manage Kit Header (FLOG_SHPT_KIT)\r\n* Field Logistics: Manage Kit Item (FLOG_SHPT_KITITEM)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Field Logistics Shipment Kit}
+- {name: Field Logistics Kit Dropped Items}
+- {name: Field Logistics Kit Initial Items}
+- {name: Field Logistics Kit Issued Item}
+- {name: Field Logistics Kit Items}
+- {name: Field Logistics Kit Staged Item}
+paths:
+  /FieldLogisticsKits:
+    get:
+      summary: Get entities from FieldLogisticsKits
+      tags: [Field Logistics Shipment Kit]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, ChangeDocObject, ChangeDocObject desc, FldLogsReferenceDocumentNumber, FldLogsReferenceDocumentNumber desc, FldLogsRefDocItem, FldLogsRefDocItem desc, FieldLogisticsKitIdentifier, FieldLogisticsKitIdentifier desc, FldLogsKitHeaderStatusCode, FldLogsKitHeaderStatusCode desc, EWMConsolidationGroup, EWMConsolidationGroup desc, LastChangeDateTime, LastChangeDateTime desc, MaintenanceOrder, MaintenanceOrder desc, OrderType, OrderType desc, MaintOrdBasicStartDate, MaintOrdBasicStartDate desc, MaintOrdBasicEndDate, MaintOrdBasicEndDate desc, ScheduledBasicStartDate, ScheduledBasicStartDate desc, ScheduledBasicEndDate, ScheduledBasicEndDate desc, MaintOrdProcessPhaseCode, MaintOrdProcessPhaseCode desc, MaintOrdProcessSubPhaseCode, MaintOrdProcessSubPhaseCode desc, MaintenancePlannerGroup, MaintenancePlannerGroup desc, MaintenancePlant, MaintenancePlant desc, WBSElementInternalID, WBSElementInternalID desc, WBSElementExternalID, WBSElementExternalID desc, MainWorkCenter, MainWorkCenter desc, MaintenanceRevision, MaintenanceRevision desc, CreatedByUser, CreatedByUser desc, CreationDate, CreationDate desc, MaintenanceOrderDesc, MaintenanceOrderDesc desc, MaintPriority, MaintPriority desc, MaintPriorityColorCode, MaintPriorityColorCode desc, MaintPriorityType, MaintPriorityType desc, MaintenancePlanningPlant, MaintenancePlanningPlant desc, FldLogsKitHdrTransportStatus, FldLogsKitHdrTransportStatus desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, Plant, Plant desc, FldLogsShptLocationID, FldLogsShptLocationID desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, FldLogsNumberOfKitItem, FldLogsNumberOfKitItem desc, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitStagedItem desc, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitDroppedItem desc, FldLogsNumberOfKitIssuedItem, FldLogsNumberOfKitIssuedItem desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, ChangeDocObject, FldLogsReferenceDocumentNumber, FldLogsRefDocItem, FieldLogisticsKitIdentifier, FldLogsKitHeaderStatusCode, EWMConsolidationGroup, LastChangeDateTime, MaintenanceOrder, OrderType, MaintOrdBasicStartDate, MaintOrdBasicEndDate, ScheduledBasicStartDate, ScheduledBasicEndDate, MaintOrdProcessPhaseCode, MaintOrdProcessSubPhaseCode, MaintenancePlannerGroup, MaintenancePlant, WBSElementInternalID, WBSElementExternalID, MainWorkCenter, MaintenanceRevision, CreatedByUser, CreationDate, MaintenanceOrderDesc, MaintPriority, MaintPriorityColorCode, MaintPriorityType, MaintenancePlanningPlant, FldLogsKitHdrTransportStatus, FldLogsSrcePlnt, Plant, FldLogsShptLocationID, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, FldLogsNumberOfKitItem, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitIssuedItem, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DroppedKitItem, _InitialKitItem, _IssuedKitItem, _ManageKitItem, _StagedKitItem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKits_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKits/{FieldLogisticsKitHeaderUUID}:
+    parameters:
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FieldLogisticsKits by key
+      tags: [Field Logistics Shipment Kit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, ChangeDocObject, FldLogsReferenceDocumentNumber, FldLogsRefDocItem, FieldLogisticsKitIdentifier, FldLogsKitHeaderStatusCode, EWMConsolidationGroup, LastChangeDateTime, MaintenanceOrder, OrderType, MaintOrdBasicStartDate, MaintOrdBasicEndDate, ScheduledBasicStartDate, ScheduledBasicEndDate, MaintOrdProcessPhaseCode, MaintOrdProcessSubPhaseCode, MaintenancePlannerGroup, MaintenancePlant, WBSElementInternalID, WBSElementExternalID, MainWorkCenter, MaintenanceRevision, CreatedByUser, CreationDate, MaintenanceOrderDesc, MaintPriority, MaintPriorityColorCode, MaintPriorityType, MaintenancePlanningPlant, FldLogsKitHdrTransportStatus, FldLogsSrcePlnt, Plant, FldLogsShptLocationID, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, FldLogsNumberOfKitItem, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitIssuedItem, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DroppedKitItem, _InitialKitItem, _IssuedKitItem, _ManageKitItem, _StagedKitItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FieldLogisticsKits
+      tags: [Field Logistics Shipment Kit]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKits/{FieldLogisticsKitHeaderUUID}/_DroppedKitItem:
+    parameters:
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _DroppedKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Dropped Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsDroppedItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _DroppedKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Dropped Items]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKits/{FieldLogisticsKitHeaderUUID}/_InitialKitItem:
+    parameters:
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _InitialKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Initial Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, WarehouseStorageBin, WarehouseStorageBin desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, WarehouseStorageBin, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsInitItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _InitialKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Initial Items]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKits/{FieldLogisticsKitHeaderUUID}/_IssuedKitItem:
+    parameters:
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _IssuedKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Issued Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsIssuedItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _IssuedKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Issued Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKits/{FieldLogisticsKitHeaderUUID}/_ManageKitItem:
+    parameters:
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ManageKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsKitItmRefDocument4, FldLogsKitItmRefDocument4 desc, FldLogsReferenceDocCategory, FldLogsReferenceDocCategory desc, FldLogsKitItmRefDocument1UUID, FldLogsKitItmRefDocument1UUID desc, FldLogsKitItmRefDocument2UUID, FldLogsKitItmRefDocument2UUID desc, ParentObjectUUID, ParentObjectUUID desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, InventoryValuationType, InventoryValuationType desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument4, FldLogsReferenceDocCategory, FldLogsKitItmRefDocument1UUID, FldLogsKitItmRefDocument2UUID, ParentObjectUUID, LastChangeDateTime, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, InventoryValuationType, FldLogsSupplyProcess, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsItem_type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ManageKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Items]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKits/{FieldLogisticsKitHeaderUUID}/_StagedKitItem:
+    parameters:
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _StagedKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Staged Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsStagedItem_type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _StagedKitItem
+      tags: [Field Logistics Shipment Kit, Field Logistics Kit Staged Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsDroppedItem:
+    get:
+      summary: Get entities from FieldLogisticsKitsDroppedItem
+      tags: [Field Logistics Kit Dropped Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsDroppedItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsDroppedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FieldLogisticsKitsDroppedItem by key
+      tags: [Field Logistics Kit Dropped Items]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FieldLogisticsKitsDroppedItem
+      tags: [Field Logistics Kit Dropped Items]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsDroppedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.UndoDropKitItem:
+    post:
+      summary: Invoke action UndoDropKitItem
+      tags: [Field Logistics Kit Dropped Items]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FieldLogisticsKitsDroppedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.IssueKitItemFromDropLocation
+  : post:
+      summary: Invoke action IssueKitItemFromDropLocation
+      tags: [Field Logistics Kit Dropped Items]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsDroppedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.UpdateDropLocation:
+    post:
+      summary: Invoke action UpdateDropLocation
+      tags: [Field Logistics Kit Dropped Items]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                FldLogsShptLocationID: {type: string, maxLength: 60}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsDroppedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/_ManageKitHeader:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ManageKitHeader
+      tags: [Field Logistics Kit Dropped Items, Field Logistics Shipment Kit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, ChangeDocObject, FldLogsReferenceDocumentNumber, FldLogsRefDocItem, FieldLogisticsKitIdentifier, FldLogsKitHeaderStatusCode, EWMConsolidationGroup, LastChangeDateTime, MaintenanceOrder, OrderType, MaintOrdBasicStartDate, MaintOrdBasicEndDate, ScheduledBasicStartDate, ScheduledBasicEndDate, MaintOrdProcessPhaseCode, MaintOrdProcessSubPhaseCode, MaintenancePlannerGroup, MaintenancePlant, WBSElementInternalID, WBSElementExternalID, MainWorkCenter, MaintenanceRevision, CreatedByUser, CreationDate, MaintenanceOrderDesc, MaintPriority, MaintPriorityColorCode, MaintPriorityType, MaintenancePlanningPlant, FldLogsKitHdrTransportStatus, FldLogsSrcePlnt, Plant, FldLogsShptLocationID, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, FldLogsNumberOfKitItem, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitIssuedItem, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DroppedKitItem, _InitialKitItem, _IssuedKitItem, _ManageKitItem, _StagedKitItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsInitItem:
+    get:
+      summary: Get entities from FieldLogisticsKitsInitItem
+      tags: [Field Logistics Kit Initial Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, WarehouseStorageBin, WarehouseStorageBin desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, WarehouseStorageBin, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsInitItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsInitItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FieldLogisticsKitsInitItem by key
+      tags: [Field Logistics Kit Initial Items]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, WarehouseStorageBin, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FieldLogisticsKitsInitItem
+      tags: [Field Logistics Kit Initial Items]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FieldLogisticsKitsInitItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.IssueKitItemFromMainLocation
+  : post:
+      summary: Invoke action IssueKitItemFromMainLocation
+      tags: [Field Logistics Kit Initial Items]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsInitItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.StageKitItem:
+    post:
+      summary: Invoke action StageKitItem
+      tags: [Field Logistics Kit Initial Items]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsInitItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/_ManageKitHeader:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ManageKitHeader
+      tags: [Field Logistics Kit Initial Items, Field Logistics Shipment Kit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, ChangeDocObject, FldLogsReferenceDocumentNumber, FldLogsRefDocItem, FieldLogisticsKitIdentifier, FldLogsKitHeaderStatusCode, EWMConsolidationGroup, LastChangeDateTime, MaintenanceOrder, OrderType, MaintOrdBasicStartDate, MaintOrdBasicEndDate, ScheduledBasicStartDate, ScheduledBasicEndDate, MaintOrdProcessPhaseCode, MaintOrdProcessSubPhaseCode, MaintenancePlannerGroup, MaintenancePlant, WBSElementInternalID, WBSElementExternalID, MainWorkCenter, MaintenanceRevision, CreatedByUser, CreationDate, MaintenanceOrderDesc, MaintPriority, MaintPriorityColorCode, MaintPriorityType, MaintenancePlanningPlant, FldLogsKitHdrTransportStatus, FldLogsSrcePlnt, Plant, FldLogsShptLocationID, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, FldLogsNumberOfKitItem, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitIssuedItem, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DroppedKitItem, _InitialKitItem, _IssuedKitItem, _ManageKitItem, _StagedKitItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsIssuedItem:
+    get:
+      summary: Get entities from FieldLogisticsKitsIssuedItem
+      tags: [Field Logistics Kit Issued Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsIssuedItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsIssuedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FieldLogisticsKitsIssuedItem by key
+      tags: [Field Logistics Kit Issued Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsIssuedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/_ManageKitHeader:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ManageKitHeader
+      tags: [Field Logistics Kit Issued Item, Field Logistics Shipment Kit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, ChangeDocObject, FldLogsReferenceDocumentNumber, FldLogsRefDocItem, FieldLogisticsKitIdentifier, FldLogsKitHeaderStatusCode, EWMConsolidationGroup, LastChangeDateTime, MaintenanceOrder, OrderType, MaintOrdBasicStartDate, MaintOrdBasicEndDate, ScheduledBasicStartDate, ScheduledBasicEndDate, MaintOrdProcessPhaseCode, MaintOrdProcessSubPhaseCode, MaintenancePlannerGroup, MaintenancePlant, WBSElementInternalID, WBSElementExternalID, MainWorkCenter, MaintenanceRevision, CreatedByUser, CreationDate, MaintenanceOrderDesc, MaintPriority, MaintPriorityColorCode, MaintPriorityType, MaintenancePlanningPlant, FldLogsKitHdrTransportStatus, FldLogsSrcePlnt, Plant, FldLogsShptLocationID, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, FldLogsNumberOfKitItem, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitIssuedItem, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DroppedKitItem, _InitialKitItem, _IssuedKitItem, _ManageKitItem, _StagedKitItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsItem:
+    get:
+      summary: Get entities from FieldLogisticsKitsItem
+      tags: [Field Logistics Kit Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsKitItmRefDocument4, FldLogsKitItmRefDocument4 desc, FldLogsReferenceDocCategory, FldLogsReferenceDocCategory desc, FldLogsKitItmRefDocument1UUID, FldLogsKitItmRefDocument1UUID desc, FldLogsKitItmRefDocument2UUID, FldLogsKitItmRefDocument2UUID desc, ParentObjectUUID, ParentObjectUUID desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, InventoryValuationType, InventoryValuationType desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument4, FldLogsReferenceDocCategory, FldLogsKitItmRefDocument1UUID, FldLogsKitItmRefDocument2UUID, ParentObjectUUID, LastChangeDateTime, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, InventoryValuationType, FldLogsSupplyProcess, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsItem_type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FieldLogisticsKitsItem by key
+      tags: [Field Logistics Kit Items]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument4, FldLogsReferenceDocCategory, FldLogsKitItmRefDocument1UUID, FldLogsKitItmRefDocument2UUID, ParentObjectUUID, LastChangeDateTime, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, InventoryValuationType, FldLogsSupplyProcess, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FieldLogisticsKitsItem
+      tags: [Field Logistics Kit Items]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/_ManageKitHeader:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ManageKitHeader
+      tags: [Field Logistics Kit Items, Field Logistics Shipment Kit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, ChangeDocObject, FldLogsReferenceDocumentNumber, FldLogsRefDocItem, FieldLogisticsKitIdentifier, FldLogsKitHeaderStatusCode, EWMConsolidationGroup, LastChangeDateTime, MaintenanceOrder, OrderType, MaintOrdBasicStartDate, MaintOrdBasicEndDate, ScheduledBasicStartDate, ScheduledBasicEndDate, MaintOrdProcessPhaseCode, MaintOrdProcessSubPhaseCode, MaintenancePlannerGroup, MaintenancePlant, WBSElementInternalID, WBSElementExternalID, MainWorkCenter, MaintenanceRevision, CreatedByUser, CreationDate, MaintenanceOrderDesc, MaintPriority, MaintPriorityColorCode, MaintPriorityType, MaintenancePlanningPlant, FldLogsKitHdrTransportStatus, FldLogsSrcePlnt, Plant, FldLogsShptLocationID, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, FldLogsNumberOfKitItem, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitIssuedItem, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DroppedKitItem, _InitialKitItem, _IssuedKitItem, _ManageKitItem, _StagedKitItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsStagedItem:
+    get:
+      summary: Get entities from FieldLogisticsKitsStagedItem
+      tags: [Field Logistics Kit Staged Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitItemUUID desc, FieldLogisticsKitHeaderUUID, FieldLogisticsKitHeaderUUID desc, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument1 desc, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument2 desc, FldLogsKitItmRefDocument3, FldLogsKitItmRefDocument3 desc, FldLogsDrvdRefDocNumber, FldLogsDrvdRefDocNumber desc, FldLogsSrceStorLocID, FldLogsSrceStorLocID desc, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStorLoc desc, FldLogsManageKitItemStatus, FldLogsManageKitItemStatus desc, FldLogsMngKitItmStsCritlty, FldLogsMngKitItmStsCritlty desc, FldLogsShptLocationID, FldLogsShptLocationID desc, FldLogsManageKitItemQty, FldLogsManageKitItemQty desc, OrderQuantityUnit, OrderQuantityUnit desc, PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, FldLogsKitPlannedDeliveryDate, FldLogsKitPlannedDeliveryDate desc, ItemDescription, ItemDescription desc, Material, Material desc, Reservation, Reservation desc, ReservationItem, ReservationItem desc, FldLogsDelivIsHeldOnShore, FldLogsDelivIsHeldOnShore desc, RequirementDate, RequirementDate desc, Quantity, Quantity desc, BaseUnit, BaseUnit desc, OpenQuantity, OpenQuantity desc, ReceivedQuantity, ReceivedQuantity desc, GoodsRecipientName, GoodsRecipientName desc, UnloadingPointName, UnloadingPointName desc, RecipientLocationCode, RecipientLocationCode desc, MaintenanceOrder, MaintenanceOrder desc, LastChangeDateTime, LastChangeDateTime desc, FldLogsSrcePlnt, FldLogsSrcePlnt desc, IsEndOfPurposeBlocked, IsEndOfPurposeBlocked desc, BOMItemCategory, BOMItemCategory desc, GoodsMovementType, GoodsMovementType desc, InventorySpecialStockType, InventorySpecialStockType desc, Plant, Plant desc, FldLogsSupplyProcess, FldLogsSupplyProcess desc, DangerousGoodsIndProfile, DangerousGoodsIndProfile desc, ValuationCategory, ValuationCategory desc, SerialNumberProfile, SerialNumberProfile desc, IsBatchManagementRequired, IsBatchManagementRequired desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, MaterialBaseUnit, MaterialBaseUnit desc, InventoryValuationType, InventoryValuationType desc, SemanticObject, SemanticObject desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FieldLogisticsKitsStagedItem_type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsStagedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FieldLogisticsKitsStagedItem by key
+      tags: [Field Logistics Kit Staged Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitItemUUID, FieldLogisticsKitHeaderUUID, FldLogsKitItmRefDocument1, FldLogsKitItmRefDocument2, FldLogsKitItmRefDocument3, FldLogsDrvdRefDocNumber, FldLogsSrceStorLocID, FldLogsManageKitItemStorLoc, FldLogsManageKitItemStatus, FldLogsMngKitItmStsCritlty, FldLogsShptLocationID, FldLogsManageKitItemQty, OrderQuantityUnit, PurchaseRequisition, PurchaseRequisitionItem, FldLogsKitPlannedDeliveryDate, ItemDescription, Material, Reservation, ReservationItem, FldLogsDelivIsHeldOnShore, RequirementDate, Quantity, BaseUnit, OpenQuantity, ReceivedQuantity, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, MaintenanceOrder, LastChangeDateTime, FldLogsSrcePlnt, IsEndOfPurposeBlocked, BOMItemCategory, GoodsMovementType, InventorySpecialStockType, Plant, FldLogsSupplyProcess, DangerousGoodsIndProfile, ValuationCategory, SerialNumberProfile, IsBatchManagementRequired, PurchaseOrder, PurchaseOrderItem, MaterialBaseUnit, InventoryValuationType, SemanticObject, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ManageKitHeader]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FieldLogisticsKitsStagedItem
+      tags: [Field Logistics Kit Staged Item]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FieldLogisticsKitsStagedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.IssueKitItemFromStageLocation
+  : post:
+      summary: Invoke action IssueKitItemFromStageLocation
+      tags: [Field Logistics Kit Staged Item]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsStagedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.UndoStageKitItem:
+    post:
+      summary: Invoke action UndoStageKitItem
+      tags: [Field Logistics Kit Staged Item]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsStagedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.UpdateStageLocation:
+    post:
+      summary: Invoke action UpdateStageLocation
+      tags: [Field Logistics Kit Staged Item]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                FldLogsShptLocationID: {type: string, maxLength: 60}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsStagedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/SAP__self.DropKitItem:
+    post:
+      summary: Invoke action DropKitItem
+      tags: [Field Logistics Kit Staged Item]
+      parameters:
+      - name: FieldLogisticsKitItemUUID
+        in: path
+        required: true
+        description: kit item unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      - name: FieldLogisticsKitHeaderUUID
+        in: path
+        required: true
+        description: kit header unique identifier
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FieldLogisticsKitsStagedItem/{FieldLogisticsKitItemUUID}/{FieldLogisticsKitHeaderUUID}/_ManageKitHeader:
+    parameters:
+    - name: FieldLogisticsKitItemUUID
+      in: path
+      required: true
+      description: kit item unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FieldLogisticsKitHeaderUUID
+      in: path
+      required: true
+      description: kit header unique identifier
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ManageKitHeader
+      tags: [Field Logistics Kit Staged Item, Field Logistics Shipment Kit]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FieldLogisticsKitHeaderUUID, ChangeDocObject, FldLogsReferenceDocumentNumber, FldLogsRefDocItem, FieldLogisticsKitIdentifier, FldLogsKitHeaderStatusCode, EWMConsolidationGroup, LastChangeDateTime, MaintenanceOrder, OrderType, MaintOrdBasicStartDate, MaintOrdBasicEndDate, ScheduledBasicStartDate, ScheduledBasicEndDate, MaintOrdProcessPhaseCode, MaintOrdProcessSubPhaseCode, MaintenancePlannerGroup, MaintenancePlant, WBSElementInternalID, WBSElementExternalID, MainWorkCenter, MaintenanceRevision, CreatedByUser, CreationDate, MaintenanceOrderDesc, MaintPriority, MaintPriorityColorCode, MaintPriorityType, MaintenancePlanningPlant, FldLogsKitHdrTransportStatus, FldLogsSrcePlnt, Plant, FldLogsShptLocationID, GoodsRecipientName, UnloadingPointName, RecipientLocationCode, FldLogsNumberOfKitItem, FldLogsNumberOfKitStagedItem, FldLogsNumberOfKitDroppedItem, FldLogsNumberOfKitIssuedItem, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _DroppedKitItem, _InitialKitItem, _IssuedKitItem, _ManageKitItem, _StagedKitItem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET FieldLogisticsKits HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type:
+      type: object
+      properties:
+        FieldLogisticsKitItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Kit Item ID, description: kit item unique identifier}
+        FieldLogisticsKitHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit header id, description: kit header unique identifier}
+        FldLogsKitItmRefDocument1: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument2: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument3: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsDrvdRefDocNumber: {type: string, maxLength: 120, title: Reference Douument, description: Field logistics reference document number}
+        FldLogsSrceStorLocID: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStorLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStatus: {type: string, maxLength: 2, title: Kit Item Status, description: Kit Item Status Code}
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        PurchaseRequisition: {type: string, maxLength: 10, title: Purchase Requisition, description: Purchase Requisition Number}
+        PurchaseRequisitionItem: {type: string, maxLength: 5}
+        FldLogsKitPlannedDeliveryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Delivery Date, description: Item Delivery Date}
+        ItemDescription: {type: string, maxLength: 40, title: Material Description}
+        Material: {type: string, maxLength: 40, title: Material 1}
+        Reservation: {type: string, maxLength: 10, title: Reservation, description: Number of reservation/dependent requirements}
+        ReservationItem: {type: string, maxLength: 4, title: Reservation Item, description: Item Number of Reservation / Dependent Requirements}
+        FldLogsDelivIsHeldOnShore: {type: boolean, title: Hold On-Shore}
+        RequirementDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Requirement Date, description: Requirements date for the component}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        OpenQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 14
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.9999999999999E10
+          maximum: 9.9999999999999E10
+          example: 0
+        ReceivedQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Quantity Received
+          description: Received Quantity of Goods/Services
+        GoodsRecipientName: {type: string, maxLength: 12, title: Recipient Name}
+        UnloadingPointName: {type: string, maxLength: 25, title: Unloading Point Name, description: Unloading Point}
+        RecipientLocationCode: {type: string, maxLength: 15, title: Recipient Location, description: Recipient location code}
+        MaintenanceOrder: {type: string, maxLength: 12, title: Network, description: Order Number}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        FldLogsSrcePlnt: {type: string, maxLength: 4, title: Def. Supplying Plant, description: Default Supplying Plant}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        BOMItemCategory: {type: string, maxLength: 1, title: Item Category, description: Item Category (BOM)}
+        GoodsMovementType: {type: string, maxLength: 3, title: Movement Type, description: Movement Type (Inventory Management)}
+        InventorySpecialStockType: {type: string, maxLength: 1, title: Special Stock, description: Special Stock Indicator}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        FldLogsSupplyProcess: {type: string, maxLength: 4, title: Supply Process}
+        DangerousGoodsIndProfile: {type: string, maxLength: 3, title: DG indicator profile, description: Dangerous Goods Indicator Profile}
+        ValuationCategory: {type: string, maxLength: 1, title: Valuation Category}
+        SerialNumberProfile: {type: string, maxLength: 4, title: Serial No. Profile, description: Serial Number Profile}
+        IsBatchManagementRequired: {type: boolean, title: Batch Management, description: Batch Management Requirement Indicator}
+        PurchaseOrder: {type: string, maxLength: 10, title: Purchase Order, description: Purchase Order Number}
+        PurchaseOrderItem: {type: string, maxLength: 5, title: Purchase Order Item, description: Item Number of Purchase Order}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+      title: Field Logistics Kit Dropped Items
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type-create:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-create'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-create'}
+      title: Field Logistics Kit Dropped Items (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type-update:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-update'}
+      title: Field Logistics Kit Dropped Items (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type:
+      type: object
+      properties:
+        FieldLogisticsKitItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Kit Item ID, description: kit item unique identifier}
+        FieldLogisticsKitHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit header id, description: kit header unique identifier}
+        FldLogsKitItmRefDocument1: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument2: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument3: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsDrvdRefDocNumber: {type: string, maxLength: 120, title: Reference Douument, description: Field logistics reference document number}
+        FldLogsSrceStorLocID: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStorLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStatus: {type: string, maxLength: 2, title: Kit Item Status, description: Kit Item Status Code}
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        PurchaseRequisition: {type: string, maxLength: 10, title: Purchase Requisition, description: Purchase Requisition Number}
+        PurchaseRequisitionItem: {type: string, maxLength: 5}
+        FldLogsKitPlannedDeliveryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Delivery Date, description: Item Delivery Date}
+        ItemDescription: {type: string, maxLength: 40, title: Material Description}
+        Material: {type: string, maxLength: 40, title: Material 1}
+        Reservation: {type: string, maxLength: 10, title: Reservation, description: Number of reservation/dependent requirements}
+        ReservationItem: {type: string, maxLength: 4, title: Reservation Item, description: Item Number of Reservation / Dependent Requirements}
+        FldLogsDelivIsHeldOnShore: {type: boolean, title: Hold On-Shore}
+        RequirementDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Requirement Date, description: Requirements date for the component}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        OpenQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 14
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.9999999999999E10
+          maximum: 9.9999999999999E10
+          example: 0
+        ReceivedQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Quantity Received
+          description: Received Quantity of Goods/Services
+        GoodsRecipientName: {type: string, maxLength: 12, title: Recipient Name}
+        UnloadingPointName: {type: string, maxLength: 25, title: Unloading Point Name, description: Unloading Point}
+        RecipientLocationCode: {type: string, maxLength: 15, title: Recipient Location, description: Recipient location code}
+        MaintenanceOrder: {type: string, maxLength: 12, title: Network, description: Order Number}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        FldLogsSrcePlnt: {type: string, maxLength: 4, title: Def. Supplying Plant, description: Default Supplying Plant}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        BOMItemCategory: {type: string, maxLength: 1, title: Item Category, description: Item Category (BOM)}
+        GoodsMovementType: {type: string, maxLength: 3, title: Movement Type, description: Movement Type (Inventory Management)}
+        InventorySpecialStockType: {type: string, maxLength: 1, title: Special Stock, description: Special Stock Indicator}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        FldLogsSupplyProcess: {type: string, maxLength: 4, title: Supply Process}
+        DangerousGoodsIndProfile: {type: string, maxLength: 3, title: DG indicator profile, description: Dangerous Goods Indicator Profile}
+        ValuationCategory: {type: string, maxLength: 1, title: Valuation Category}
+        SerialNumberProfile: {type: string, maxLength: 4, title: Serial No. Profile, description: Serial Number Profile}
+        IsBatchManagementRequired: {type: boolean, title: Batch Management, description: Batch Management Requirement Indicator}
+        PurchaseOrder: {type: string, maxLength: 10, title: Purchase Order, description: Purchase Order Number}
+        PurchaseOrderItem: {type: string, maxLength: 5, title: Purchase Order Item, description: Item Number of Purchase Order}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+      title: Field Logistics Kit Staged Item
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type-create:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-create'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-create'}
+      title: Field Logistics Kit Staged Item (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type-update:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-update'}
+      title: Field Logistics Kit Staged Item (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type:
+      type: object
+      properties:
+        FieldLogisticsKitItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Kit Item ID, description: kit item unique identifier}
+        FieldLogisticsKitHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit header id, description: kit header unique identifier}
+        FldLogsKitItmRefDocument1: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument2: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument3: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsDrvdRefDocNumber: {type: string, maxLength: 120, title: Reference Douument, description: Field logistics reference document number}
+        FldLogsSrceStorLocID: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStorLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStatus: {type: string, maxLength: 2, title: Kit Item Status, description: Kit Item Status Code}
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        PurchaseRequisition: {type: string, maxLength: 10, title: Purchase Requisition, description: Purchase Requisition Number}
+        PurchaseRequisitionItem: {type: string, maxLength: 5}
+        FldLogsKitPlannedDeliveryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Delivery Date, description: Item Delivery Date}
+        ItemDescription: {type: string, maxLength: 40, title: Material Description}
+        Material: {type: string, maxLength: 40, title: Material 1}
+        Reservation: {type: string, maxLength: 10, title: Reservation, description: Number of reservation/dependent requirements}
+        ReservationItem: {type: string, maxLength: 4, title: Reservation Item, description: Item Number of Reservation / Dependent Requirements}
+        FldLogsDelivIsHeldOnShore: {type: boolean, title: Hold On-Shore}
+        RequirementDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Requirement Date, description: Requirements date for the component}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        OpenQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 14
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.9999999999999E10
+          maximum: 9.9999999999999E10
+          example: 0
+        ReceivedQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Quantity Received
+          description: Received Quantity of Goods/Services
+        GoodsRecipientName: {type: string, maxLength: 12, title: Recipient Name}
+        UnloadingPointName: {type: string, maxLength: 25, title: Unloading Point Name, description: Unloading Point}
+        RecipientLocationCode: {type: string, maxLength: 15, title: Recipient Location, description: Recipient location code}
+        MaintenanceOrder: {type: string, maxLength: 12, title: Network, description: Order Number}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        FldLogsSrcePlnt: {type: string, maxLength: 4, title: Def. Supplying Plant, description: Default Supplying Plant}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        BOMItemCategory: {type: string, maxLength: 1, title: Item Category, description: Item Category (BOM)}
+        GoodsMovementType: {type: string, maxLength: 3, title: Movement Type, description: Movement Type (Inventory Management)}
+        InventorySpecialStockType: {type: string, maxLength: 1, title: Special Stock, description: Special Stock Indicator}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        FldLogsSupplyProcess: {type: string, maxLength: 4, title: Supply Process}
+        DangerousGoodsIndProfile: {type: string, maxLength: 3, title: DG indicator profile, description: Dangerous Goods Indicator Profile}
+        ValuationCategory: {type: string, maxLength: 1, title: Valuation Category}
+        SerialNumberProfile: {type: string, maxLength: 4, title: Serial No. Profile, description: Serial Number Profile}
+        IsBatchManagementRequired: {type: boolean, title: Batch Mgmt Rqt(Plnt), description: Batch Management Requirement Indicator for Plant}
+        WarehouseStorageBin: {type: string, maxLength: 10, title: Storage Bin}
+        PurchaseOrder: {type: string, maxLength: 10, title: Purchase Order, description: Purchase Order Number}
+        PurchaseOrderItem: {type: string, maxLength: 5, title: Purchase Order Item, description: Item Number of Purchase Order}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+      title: Field Logistics Kit Initial Items
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type-create:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        WarehouseStorageBin: {type: string, maxLength: 10, title: Storage Bin}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-create'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-create'}
+      title: Field Logistics Kit Initial Items (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type-update:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        WarehouseStorageBin: {type: string, maxLength: 10, title: Storage Bin}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        SemanticObject: {type: string, maxLength: 16}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-update'}
+      title: Field Logistics Kit Initial Items (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type:
+      type: object
+      properties:
+        FieldLogisticsKitHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit header id, description: kit header unique identifier}
+        ChangeDocObject: {type: string, maxLength: 90, title: CHAR90, description: 'SAPconnect/phone: Character 90'}
+        FldLogsReferenceDocumentNumber: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsRefDocItem: {type: string, maxLength: 10, title: FL Reference Item, description: 'Field Logistics: Item number of the Reference Document'}
+        FieldLogisticsKitIdentifier: {type: string, maxLength: 31, title: Kit Identifier}
+        FldLogsKitHeaderStatusCode: {type: string, maxLength: 2, title: Kit Status, description: Kit Status Code}
+        EWMConsolidationGroup: {type: string, maxLength: 10, title: Consolidation Group}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        MaintenanceOrder: {type: string, maxLength: 12, title: Order, description: Order Number}
+        OrderType: {type: string, maxLength: 4, title: Order Type}
+        MaintOrdBasicStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Basic Start Date}
+        MaintOrdBasicEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Basic finish date}
+        ScheduledBasicStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Scheduled start}
+        ScheduledBasicEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Scheduled finish}
+        MaintOrdProcessPhaseCode: {type: string, maxLength: 2, title: Process Phase}
+        MaintOrdProcessSubPhaseCode: {type: string, maxLength: 4, title: Process Subphase}
+        MaintenancePlannerGroup: {type: string, maxLength: 3, title: Maint. Planner Group, description: Planner Group for Customer Service and Plant Maintenance}
+        MaintenancePlant: {type: string, maxLength: 4, title: Location Plant}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS element, description: Work breakdown structure element (WBS element)}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        MainWorkCenter: {type: string, maxLength: 8, title: Main Work Center, description: Main work center for maintenance tasks}
+        MaintenanceRevision: {type: string, maxLength: 8, title: Revision, description: Revision for Plant Maintenance and Customer Service}
+        CreatedByUser: {type: string, maxLength: 12, title: Entered By}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        MaintenanceOrderDesc: {type: string, maxLength: 40, title: Description}
+        MaintPriority: {type: string, maxLength: 1}
+        MaintPriorityColorCode: {type: integer, format: uint8}
+        MaintPriorityType: {type: string, maxLength: 2, title: Priority Type}
+        MaintenancePlanningPlant: {type: string, maxLength: 4}
+        FldLogsKitHdrTransportStatus: {type: string, maxLength: 2, title: Transport Status, description: Kit Header transportation assignment status}
+        FldLogsSrcePlnt: {type: string, maxLength: 4, title: Plant}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        GoodsRecipientName: {type: string, maxLength: 12, title: Recipient Name}
+        UnloadingPointName: {type: string, maxLength: 25, title: Unloading Point Name, description: Unloading Point}
+        RecipientLocationCode: {type: string, maxLength: 15, title: Recipient Location, description: Recipient location code}
+        FldLogsNumberOfKitItem: {type: integer, format: int32}
+        FldLogsNumberOfKitStagedItem: {type: integer, format: int32}
+        FldLogsNumberOfKitDroppedItem: {type: integer, format: int32}
+        FldLogsNumberOfKitIssuedItem: {type: integer, format: int32}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message'}
+        _DroppedKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type'}
+        _InitialKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type'}
+        _IssuedKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type'}
+        _ManageKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type'}
+        _StagedKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type'}
+      title: Field Logistics Shipment Kit
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-create:
+      type: object
+      properties:
+        FieldLogisticsKitHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit header id, description: kit header unique identifier}
+        ChangeDocObject: {type: string, maxLength: 90, title: CHAR90, description: 'SAPconnect/phone: Character 90'}
+        FldLogsReferenceDocumentNumber: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsRefDocItem: {type: string, maxLength: 10, title: FL Reference Item, description: 'Field Logistics: Item number of the Reference Document'}
+        FieldLogisticsKitIdentifier: {type: string, maxLength: 31, title: Kit Identifier}
+        FldLogsKitHeaderStatusCode: {type: string, maxLength: 2, title: Kit Status, description: Kit Status Code}
+        EWMConsolidationGroup: {type: string, maxLength: 10, title: Consolidation Group}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        OrderType: {type: string, maxLength: 4, title: Order Type}
+        MaintOrdBasicEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Basic finish date}
+        ScheduledBasicEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Scheduled finish}
+        MaintOrdProcessPhaseCode: {type: string, maxLength: 2, title: Process Phase}
+        MaintOrdProcessSubPhaseCode: {type: string, maxLength: 4, title: Process Subphase}
+        MaintenancePlannerGroup: {type: string, maxLength: 3, title: Maint. Planner Group, description: Planner Group for Customer Service and Plant Maintenance}
+        MaintenancePlant: {type: string, maxLength: 4, title: Location Plant}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS element, description: Work breakdown structure element (WBS element)}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        MainWorkCenter: {type: string, maxLength: 8, title: Main Work Center, description: Main work center for maintenance tasks}
+        MaintenanceRevision: {type: string, maxLength: 8, title: Revision, description: Revision for Plant Maintenance and Customer Service}
+        CreatedByUser: {type: string, maxLength: 12, title: Entered By}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        MaintenanceOrderDesc: {type: string, maxLength: 40, title: Description}
+        MaintPriorityColorCode: {type: integer, format: uint8}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        GoodsRecipientName: {type: string, maxLength: 12, title: Recipient Name}
+        UnloadingPointName: {type: string, maxLength: 25, title: Unloading Point Name, description: Unloading Point}
+        RecipientLocationCode: {type: string, maxLength: 15, title: Recipient Location, description: Recipient location code}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-create'}
+        _DroppedKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsDroppedItem_Type-create'}
+        _InitialKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsInitItem_Type-create'}
+        _IssuedKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type-create'}
+        _ManageKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type-create'}
+        _StagedKitItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsStagedItem_type-create'}
+      required: [FieldLogisticsKitHeaderUUID]
+      title: Field Logistics Shipment Kit (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-update:
+      type: object
+      properties:
+        ChangeDocObject: {type: string, maxLength: 90, title: CHAR90, description: 'SAPconnect/phone: Character 90'}
+        FldLogsReferenceDocumentNumber: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsRefDocItem: {type: string, maxLength: 10, title: FL Reference Item, description: 'Field Logistics: Item number of the Reference Document'}
+        FieldLogisticsKitIdentifier: {type: string, maxLength: 31, title: Kit Identifier}
+        FldLogsKitHeaderStatusCode: {type: string, maxLength: 2, title: Kit Status, description: Kit Status Code}
+        EWMConsolidationGroup: {type: string, maxLength: 10, title: Consolidation Group}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        OrderType: {type: string, maxLength: 4, title: Order Type}
+        MaintOrdBasicEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Basic finish date}
+        ScheduledBasicEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Scheduled finish}
+        MaintOrdProcessPhaseCode: {type: string, maxLength: 2, title: Process Phase}
+        MaintOrdProcessSubPhaseCode: {type: string, maxLength: 4, title: Process Subphase}
+        MaintenancePlannerGroup: {type: string, maxLength: 3, title: Maint. Planner Group, description: Planner Group for Customer Service and Plant Maintenance}
+        MaintenancePlant: {type: string, maxLength: 4, title: Location Plant}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS element, description: Work breakdown structure element (WBS element)}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        MainWorkCenter: {type: string, maxLength: 8, title: Main Work Center, description: Main work center for maintenance tasks}
+        MaintenanceRevision: {type: string, maxLength: 8, title: Revision, description: Revision for Plant Maintenance and Customer Service}
+        CreatedByUser: {type: string, maxLength: 12, title: Entered By}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        MaintenanceOrderDesc: {type: string, maxLength: 40, title: Description}
+        MaintPriorityColorCode: {type: integer, format: uint8}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        GoodsRecipientName: {type: string, maxLength: 12, title: Recipient Name}
+        UnloadingPointName: {type: string, maxLength: 25, title: Unloading Point Name, description: Unloading Point}
+        RecipientLocationCode: {type: string, maxLength: 15, title: Recipient Location, description: Recipient location code}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-update'}
+      title: Field Logistics Shipment Kit (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type:
+      type: object
+      properties:
+        FieldLogisticsKitItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Kit Item ID, description: kit item unique identifier}
+        FieldLogisticsKitHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit header id, description: kit header unique identifier}
+        FldLogsKitItmRefDocument1: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument2: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument3: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsDrvdRefDocNumber: {type: string, maxLength: 120, title: Reference Douument, description: Field logistics reference document number}
+        FldLogsSrceStorLocID: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStorLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStatus: {type: string, maxLength: 2, title: Kit Item Status, description: Kit Item Status Code}
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        PurchaseRequisition: {type: string, maxLength: 10, title: Purchase Requisition, description: Purchase Requisition Number}
+        PurchaseRequisitionItem: {type: string, maxLength: 5}
+        FldLogsKitPlannedDeliveryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Delivery Date, description: Item Delivery Date}
+        ItemDescription: {type: string, maxLength: 40, title: Material Description}
+        Material: {type: string, maxLength: 40, title: Material 1}
+        Reservation: {type: string, maxLength: 10, title: Reservation, description: Number of reservation/dependent requirements}
+        ReservationItem: {type: string, maxLength: 4, title: Reservation Item, description: Item Number of Reservation / Dependent Requirements}
+        FldLogsDelivIsHeldOnShore: {type: boolean, title: Hold On-Shore}
+        RequirementDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Requirement Date, description: Requirements date for the component}
+        Quantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        OpenQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 14
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.9999999999999E10
+          maximum: 9.9999999999999E10
+          example: 0
+        ReceivedQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Quantity Received
+          description: Received Quantity of Goods/Services
+        GoodsRecipientName: {type: string, maxLength: 12, title: Recipient Name}
+        UnloadingPointName: {type: string, maxLength: 25, title: Unloading Point Name, description: Unloading Point}
+        RecipientLocationCode: {type: string, maxLength: 15, title: Recipient Location, description: Recipient location code}
+        MaintenanceOrder: {type: string, maxLength: 12, title: Network, description: Order Number}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        FldLogsSrcePlnt: {type: string, maxLength: 4, title: Def. Supplying Plant, description: Default Supplying Plant}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        BOMItemCategory: {type: string, maxLength: 1, title: Item Category, description: Item Category (BOM)}
+        GoodsMovementType: {type: string, maxLength: 3, title: Movement Type, description: Movement Type (Inventory Management)}
+        InventorySpecialStockType: {type: string, maxLength: 1, title: Special Stock, description: Special Stock Indicator}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        FldLogsSupplyProcess: {type: string, maxLength: 4, title: Supply Process}
+        DangerousGoodsIndProfile: {type: string, maxLength: 3, title: DG indicator profile, description: Dangerous Goods Indicator Profile}
+        ValuationCategory: {type: string, maxLength: 1, title: Valuation Category}
+        SerialNumberProfile: {type: string, maxLength: 4, title: Serial No. Profile, description: Serial Number Profile}
+        IsBatchManagementRequired: {type: boolean, title: Batch Management, description: Batch Management Requirement Indicator}
+        PurchaseOrder: {type: string, maxLength: 10, title: Purchase Order, description: Purchase Order Number}
+        PurchaseOrderItem: {type: string, maxLength: 5, title: Purchase Order Item, description: Item Number of Purchase Order}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        SemanticObject: {type: string, maxLength: 16}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+      title: Field Logistics Kit Issued Item
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type-create:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SemanticObject: {type: string, maxLength: 16}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-create'}
+      title: Field Logistics Kit Issued Item (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsIssuedItem_Type-update:
+      type: object
+      properties:
+        FldLogsMngKitItmStsCritlty: {type: integer, format: uint8, title: INT1, description: 1 Byte Unsigned Integer}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        IsEndOfPurposeBlocked: {type: boolean, title: Busin. Purp. Cmpltd., description: Business Purpose Completed}
+        MaterialBaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SemanticObject: {type: string, maxLength: 16}
+      title: Field Logistics Kit Issued Item (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type:
+      type: object
+      properties:
+        FieldLogisticsKitItemUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Kit Item ID, description: kit item unique identifier}
+        FieldLogisticsKitHeaderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit header id, description: kit header unique identifier}
+        FldLogsKitItmRefDocument1: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument2: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument3: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument4: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsReferenceDocCategory: {type: string, maxLength: 2, title: Item Doc Type, description: Kit Item Document Type}
+        FldLogsKitItmRefDocument1UUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        FldLogsKitItmRefDocument2UUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        ParentObjectUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        FldLogsSrceStorLocID: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStorLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStatus: {type: string, maxLength: 2, title: Kit Item Status, description: Kit Item Status Code}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        FldLogsSupplyProcess: {type: string, maxLength: 4, title: Supply Process}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type'}
+      title: Field Logistics Kit Items
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type-create:
+      type: object
+      properties:
+        FldLogsKitItmRefDocument1: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument2: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument3: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument4: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsReferenceDocCategory: {type: string, maxLength: 2, title: Item Doc Type, description: Kit Item Document Type}
+        FldLogsKitItmRefDocument1UUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        FldLogsKitItmRefDocument2UUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        ParentObjectUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        FldLogsSrceStorLocID: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStorLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStatus: {type: string, maxLength: 2, title: Kit Item Status, description: Kit Item Status Code}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        FldLogsSupplyProcess: {type: string, maxLength: 4, title: Supply Process}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-create'}
+        _ManageKitHeader: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKits_Type-create'}
+      title: Field Logistics Kit Items (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.FieldLogisticsKitsItem_type-update:
+      type: object
+      properties:
+        FldLogsKitItmRefDocument1: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument2: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument3: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsKitItmRefDocument4: {type: string, maxLength: 20, title: Reference Doc Number, description: Reference Document Number}
+        FldLogsReferenceDocCategory: {type: string, maxLength: 2, title: Item Doc Type, description: Kit Item Document Type}
+        FldLogsKitItmRefDocument1UUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        FldLogsKitItmRefDocument2UUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        ParentObjectUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: kit ref UUID, description: kit reference uuid}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        FldLogsSrceStorLocID: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStorLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsManageKitItemStatus: {type: string, maxLength: 2, title: Kit Item Status, description: Kit Item Status Code}
+        FldLogsShptLocationID: {type: string, maxLength: 60, title: Location Id., description: Shipment Location Identifier}
+        FldLogsManageKitItemQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Item Qty
+          description: Kit Item Qty in Base Unit
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        InventoryValuationType: {type: string, maxLength: 10, title: Valuation Type}
+        FldLogsSupplyProcess: {type: string, maxLength: 4, title: Supply Process}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-update'}
+      title: Field Logistics Kit Items (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsmanagekits.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

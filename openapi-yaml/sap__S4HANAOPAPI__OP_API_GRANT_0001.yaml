@@ -1,0 +1,580 @@
+openapi: 3.0.0
+info:
+  title: Grant
+  version: 1.2.0
+  description: "This service enables you to read the Grant data from SAP S/4HANA system.\r\n\r\nThis service is based on the OData protocol and can be consumed in SAP Fiori apps and other user interfaces."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/58/c1f026a10a47bbb67fda49284d642c/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read Grant master data synchronously using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Grant, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_GRANT
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Grant (PSM_S4C_GM_GRANT)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Grant}
+- {name: Grant Text}
+paths:
+  /Grant:
+    get:
+      summary: Get entities from Grant
+      tags: [Grant]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, GrantID desc, ValidityStartDate, ValidityStartDate desc, ValidityEndDate, ValidityEndDate desc, GranteeMgmtSponsor, GranteeMgmtSponsor desc, GrantAuthznGrp, GrantAuthznGrp desc, GrantLfcycStatusForAuthzn, GrantLfcycStatusForAuthzn desc, GrantType, GrantType desc, CompanyCode, CompanyCode desc, GrantIsBlockedForPosting, GrantIsBlockedForPosting desc, GrantCurrency, GrantCurrency desc, GrantTotalAmountInGrantCrcy, GrantTotalAmountInGrantCrcy desc, GteeMIndrctCostShrngRule, GteeMIndrctCostShrngRule desc, GrantLifecycleStatus, GrantLifecycleStatus desc, GrantStatusProfile, GrantStatusProfile desc, GrantUserStatus, GrantUserStatus desc, GranteeMgmtCostSharingRule, GranteeMgmtCostSharingRule desc, GteeMCostSharingOverallRate, GteeMCostSharingOverallRate desc, GranteeMgmtBillingRule, GranteeMgmtBillingRule desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, PreAwardPstgIsAllowedForGrant, PreAwardPstgIsAllowedForGrant desc, GrantFiscalYearVariant, GrantFiscalYearVariant desc, GrantIsNotRelevantGrant, GrantIsNotRelevantGrant desc, GteeMTimeSliceSplittingRule, GteeMTimeSliceSplittingRule desc, GrantName, GrantName desc, GrantDescription, GrantDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, ValidityStartDate, ValidityEndDate, GranteeMgmtSponsor, GrantAuthznGrp, GrantLfcycStatusForAuthzn, GrantType, CompanyCode, GrantIsBlockedForPosting, GrantCurrency, GrantTotalAmountInGrantCrcy, GteeMIndrctCostShrngRule, GrantLifecycleStatus, GrantStatusProfile, GrantUserStatus, GranteeMgmtCostSharingRule, GteeMCostSharingOverallRate, GranteeMgmtBillingRule, CreationDate, CreationTime, LastChangeDate, LastChangeTime, PreAwardPstgIsAllowedForGrant, GrantFiscalYearVariant, GrantIsNotRelevantGrant, GteeMTimeSliceSplittingRule, GrantName, GrantDescription, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Text]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Grant_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_grant.Grant_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Grant('{GrantID}'):
+    parameters:
+    - name: GrantID
+      in: path
+      required: true
+      description: Grant
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from Grant by key
+      tags: [Grant]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, ValidityStartDate, ValidityEndDate, GranteeMgmtSponsor, GrantAuthznGrp, GrantLfcycStatusForAuthzn, GrantType, CompanyCode, GrantIsBlockedForPosting, GrantCurrency, GrantTotalAmountInGrantCrcy, GteeMIndrctCostShrngRule, GrantLifecycleStatus, GrantStatusProfile, GrantUserStatus, GranteeMgmtCostSharingRule, GteeMCostSharingOverallRate, GranteeMgmtBillingRule, CreationDate, CreationTime, LastChangeDate, LastChangeTime, PreAwardPstgIsAllowedForGrant, GrantFiscalYearVariant, GrantIsNotRelevantGrant, GteeMTimeSliceSplittingRule, GrantName, GrantDescription, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Grant_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_grant.Grant_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Grant('{GrantID}')/to_Text:
+    parameters:
+    - name: GrantID
+      in: path
+      required: true
+      description: Grant
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entities from related to_Text
+      tags: [Grant, Grant Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, GrantID desc, Language, Language desc, GrantName, GrantName desc, GrantDescription, GrantDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, Language, GrantName, GrantDescription, to_Grant]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Grant]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of GrantText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_grant.GrantText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GrantText:
+    get:
+      summary: Get entities from GrantText
+      tags: [Grant Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, GrantID desc, Language, Language desc, GrantName, GrantName desc, GrantDescription, GrantDescription desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, Language, GrantName, GrantDescription, to_Grant]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Grant]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of GrantText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_grant.GrantText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GrantText(GrantID='{GrantID}',Language='{Language}'):
+    parameters:
+    - name: GrantID
+      in: path
+      required: true
+      description: Grant
+      schema: {type: string, maxLength: 20}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from GrantText by key
+      tags: [Grant Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, Language, GrantName, GrantDescription, to_Grant]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Grant]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: GrantText_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_grant.GrantText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /GrantText(GrantID='{GrantID}',Language='{Language}')/to_Grant:
+    parameters:
+    - name: GrantID
+      in: path
+      required: true
+      description: Grant
+      schema: {type: string, maxLength: 20}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related to_Grant
+      tags: [Grant Text, Grant]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [GrantID, ValidityStartDate, ValidityEndDate, GranteeMgmtSponsor, GrantAuthznGrp, GrantLfcycStatusForAuthzn, GrantType, CompanyCode, GrantIsBlockedForPosting, GrantCurrency, GrantTotalAmountInGrantCrcy, GteeMIndrctCostShrngRule, GrantLifecycleStatus, GrantStatusProfile, GrantUserStatus, GranteeMgmtCostSharingRule, GteeMCostSharingOverallRate, GranteeMgmtBillingRule, CreationDate, CreationTime, LastChangeDate, LastChangeTime, PreAwardPstgIsAllowedForGrant, GrantFiscalYearVariant, GrantIsNotRelevantGrant, GteeMTimeSliceSplittingRule, GrantName, GrantDescription, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Grant_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_grant.Grant_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Grant HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_grant.Grant_Type:
+      type: object
+      properties:
+        GrantID: {type: string, maxLength: 20, title: Grant}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid from Date, description: Valid-from Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid to Date, description: Valid-to Date}
+        GranteeMgmtSponsor: {type: string, nullable: true, maxLength: 10, title: Sponsor, description: Grant Sponsor}
+        GrantAuthznGrp: {type: string, nullable: true, maxLength: 10, title: Authorization Group, description: 'Grants Management: Authorization Groups'}
+        GrantLfcycStatusForAuthzn: {type: string, nullable: true, maxLength: 5, title: Lifecycle Status for Auth Grp, description: GM Lifecycle Status for Auth Grp}
+        GrantType: {type: string, nullable: true, maxLength: 2, title: Grant Type}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        GrantIsBlockedForPosting: {type: boolean, nullable: true, title: Block All Postings, description: Blocking Indicator}
+        GrantCurrency: {type: string, nullable: true, maxLength: 5, title: Grant Currency, description: Grant currency}
+        GrantTotalAmountInGrantCrcy: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Grant Value, description: Total Grant Value in Sponsor Currency}
+        GteeMIndrctCostShrngRule: {type: string, nullable: true, maxLength: 4, title: IDC Rule, description: Rule for Determining Indirect Costs}
+        GrantLifecycleStatus: {type: string, nullable: true, maxLength: 5, title: Lifecycle Status}
+        GrantStatusProfile: {type: string, nullable: true, maxLength: 8, title: Status Profile, description: Status profile for the user states attached to system states}
+        GrantUserStatus: {type: string, nullable: true, maxLength: 5, title: User Status}
+        GranteeMgmtCostSharingRule: {type: string, nullable: true, maxLength: 4, title: Cost Sharing Rule, description: Rule for Determining Cost Sharing Requirements}
+        GteeMCostSharingOverallRate: {type: string, nullable: true, format: decimal, x-sap-precision: 7, x-sap-scale: 3, multipleOf: 0.001, minimum: -9999.999, maximum: 9999.999, example: '0', title: Cost Sharing Rate, description: Overall Cost Sharing Rate for Grant}
+        GranteeMgmtBillingRule: {type: string, nullable: true, maxLength: 4, title: Billing Rule, description: Rule Used as a Basis for Billing}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On, description: Created on}
+        CreationTime: {type: string, nullable: true, example: PT15H51M04S, title: Created At, description: Created at}
+        LastChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Last Modified On, description: Date last modified}
+        LastChangeTime: {type: string, nullable: true, example: PT15H51M04S, title: Last Modified At, description: Last Modified Time}
+        PreAwardPstgIsAllowedForGrant: {type: boolean, nullable: true, title: Pre-Award Postings, description: Pre-award cost control}
+        GrantFiscalYearVariant: {type: string, nullable: true, maxLength: 2, title: Grant FY variant, description: Fiscal year variant of grant}
+        GrantIsNotRelevantGrant: {type: boolean, nullable: true, title: Not Relevant Grant, description: Identify the Not Relevant Grant}
+        GteeMTimeSliceSplittingRule: {type: string, nullable: true, maxLength: 4, title: Splitting Rule, description: Rule Used to Split Time Intervals Between Fiscal Years}
+        GrantName: {type: string, nullable: true, maxLength: 20, title: Name, description: Short Description of the Grant}
+        GrantDescription: {type: string, nullable: true, maxLength: 80, title: Description, description: Descriptive Text}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_grant.GrantText_Type'}
+      title: Grant
+    cds_api_grant.Grant_Type-create:
+      type: object
+      properties:
+        GrantID: {type: string, maxLength: 20, title: Grant}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid from Date, description: Valid-from Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid to Date, description: Valid-to Date}
+        GranteeMgmtSponsor: {type: string, nullable: true, maxLength: 10, title: Sponsor, description: Grant Sponsor}
+        GrantAuthznGrp: {type: string, nullable: true, maxLength: 10, title: Authorization Group, description: 'Grants Management: Authorization Groups'}
+        GrantLfcycStatusForAuthzn: {type: string, nullable: true, maxLength: 5, title: Lifecycle Status for Auth Grp, description: GM Lifecycle Status for Auth Grp}
+        GrantType: {type: string, nullable: true, maxLength: 2, title: Grant Type}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        GrantIsBlockedForPosting: {type: boolean, nullable: true, title: Block All Postings, description: Blocking Indicator}
+        GrantCurrency: {type: string, nullable: true, maxLength: 5, title: Grant Currency, description: Grant currency}
+        GrantTotalAmountInGrantCrcy: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Grant Value, description: Total Grant Value in Sponsor Currency}
+        GteeMIndrctCostShrngRule: {type: string, nullable: true, maxLength: 4, title: IDC Rule, description: Rule for Determining Indirect Costs}
+        GrantLifecycleStatus: {type: string, nullable: true, maxLength: 5, title: Lifecycle Status}
+        GrantStatusProfile: {type: string, nullable: true, maxLength: 8, title: Status Profile, description: Status profile for the user states attached to system states}
+        GrantUserStatus: {type: string, nullable: true, maxLength: 5, title: User Status}
+        GranteeMgmtCostSharingRule: {type: string, nullable: true, maxLength: 4, title: Cost Sharing Rule, description: Rule for Determining Cost Sharing Requirements}
+        GteeMCostSharingOverallRate: {type: string, nullable: true, format: decimal, x-sap-precision: 7, x-sap-scale: 3, multipleOf: 0.001, minimum: -9999.999, maximum: 9999.999, example: '0', title: Cost Sharing Rate, description: Overall Cost Sharing Rate for Grant}
+        GranteeMgmtBillingRule: {type: string, nullable: true, maxLength: 4, title: Billing Rule, description: Rule Used as a Basis for Billing}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On, description: Created on}
+        CreationTime: {type: string, nullable: true, example: PT15H51M04S, title: Created At, description: Created at}
+        LastChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Last Modified On, description: Date last modified}
+        LastChangeTime: {type: string, nullable: true, example: PT15H51M04S, title: Last Modified At, description: Last Modified Time}
+        PreAwardPstgIsAllowedForGrant: {type: boolean, nullable: true, title: Pre-Award Postings, description: Pre-award cost control}
+        GrantFiscalYearVariant: {type: string, nullable: true, maxLength: 2, title: Grant FY variant, description: Fiscal year variant of grant}
+        GrantIsNotRelevantGrant: {type: boolean, nullable: true, title: Not Relevant Grant, description: Identify the Not Relevant Grant}
+        GteeMTimeSliceSplittingRule: {type: string, nullable: true, maxLength: 4, title: Splitting Rule, description: Rule Used to Split Time Intervals Between Fiscal Years}
+        GrantName: {type: string, nullable: true, maxLength: 20, title: Name, description: Short Description of the Grant}
+        GrantDescription: {type: string, nullable: true, maxLength: 80, title: Description, description: Descriptive Text}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_grant.GrantText_Type-create'}
+      required: [GrantID]
+      title: Grant (for create)
+    cds_api_grant.Grant_Type-update:
+      type: object
+      properties:
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid from Date, description: Valid-from Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid to Date, description: Valid-to Date}
+        GranteeMgmtSponsor: {type: string, nullable: true, maxLength: 10, title: Sponsor, description: Grant Sponsor}
+        GrantAuthznGrp: {type: string, nullable: true, maxLength: 10, title: Authorization Group, description: 'Grants Management: Authorization Groups'}
+        GrantLfcycStatusForAuthzn: {type: string, nullable: true, maxLength: 5, title: Lifecycle Status for Auth Grp, description: GM Lifecycle Status for Auth Grp}
+        GrantType: {type: string, nullable: true, maxLength: 2, title: Grant Type}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        GrantIsBlockedForPosting: {type: boolean, nullable: true, title: Block All Postings, description: Blocking Indicator}
+        GrantCurrency: {type: string, nullable: true, maxLength: 5, title: Grant Currency, description: Grant currency}
+        GrantTotalAmountInGrantCrcy: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Grant Value, description: Total Grant Value in Sponsor Currency}
+        GteeMIndrctCostShrngRule: {type: string, nullable: true, maxLength: 4, title: IDC Rule, description: Rule for Determining Indirect Costs}
+        GrantLifecycleStatus: {type: string, nullable: true, maxLength: 5, title: Lifecycle Status}
+        GrantStatusProfile: {type: string, nullable: true, maxLength: 8, title: Status Profile, description: Status profile for the user states attached to system states}
+        GrantUserStatus: {type: string, nullable: true, maxLength: 5, title: User Status}
+        GranteeMgmtCostSharingRule: {type: string, nullable: true, maxLength: 4, title: Cost Sharing Rule, description: Rule for Determining Cost Sharing Requirements}
+        GteeMCostSharingOverallRate: {type: string, nullable: true, format: decimal, x-sap-precision: 7, x-sap-scale: 3, multipleOf: 0.001, minimum: -9999.999, maximum: 9999.999, example: '0', title: Cost Sharing Rate, description: Overall Cost Sharing Rate for Grant}
+        GranteeMgmtBillingRule: {type: string, nullable: true, maxLength: 4, title: Billing Rule, description: Rule Used as a Basis for Billing}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created On, description: Created on}
+        CreationTime: {type: string, nullable: true, example: PT15H51M04S, title: Created At, description: Created at}
+        LastChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Last Modified On, description: Date last modified}
+        LastChangeTime: {type: string, nullable: true, example: PT15H51M04S, title: Last Modified At, description: Last Modified Time}
+        PreAwardPstgIsAllowedForGrant: {type: boolean, nullable: true, title: Pre-Award Postings, description: Pre-award cost control}
+        GrantFiscalYearVariant: {type: string, nullable: true, maxLength: 2, title: Grant FY variant, description: Fiscal year variant of grant}
+        GrantIsNotRelevantGrant: {type: boolean, nullable: true, title: Not Relevant Grant, description: Identify the Not Relevant Grant}
+        GteeMTimeSliceSplittingRule: {type: string, nullable: true, maxLength: 4, title: Splitting Rule, description: Rule Used to Split Time Intervals Between Fiscal Years}
+        GrantName: {type: string, nullable: true, maxLength: 20, title: Name, description: Short Description of the Grant}
+        GrantDescription: {type: string, nullable: true, maxLength: 80, title: Description, description: Descriptive Text}
+      title: Grant (for update)
+    cds_api_grant.GrantText_Type:
+      type: object
+      properties:
+        GrantID: {type: string, maxLength: 20, title: Grant}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        GrantName: {type: string, nullable: true, maxLength: 20, title: Name, description: Short Description of the Grant}
+        GrantDescription: {type: string, nullable: true, maxLength: 80, title: Description, description: Descriptive Text}
+        to_Grant: {$ref: '#/components/schemas/cds_api_grant.Grant_Type'}
+      title: Grant Text
+    cds_api_grant.GrantText_Type-create:
+      type: object
+      properties:
+        GrantID: {type: string, maxLength: 20, title: Grant}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        GrantName: {type: string, nullable: true, maxLength: 20, title: Name, description: Short Description of the Grant}
+        GrantDescription: {type: string, nullable: true, maxLength: 80, title: Description, description: Descriptive Text}
+        to_Grant: {$ref: '#/components/schemas/cds_api_grant.Grant_Type-create'}
+      required: [GrantID, Language]
+      title: Grant Text (for create)
+    cds_api_grant.GrantText_Type-update:
+      type: object
+      properties:
+        GrantName: {type: string, nullable: true, maxLength: 20, title: Name, description: Short Description of the Grant}
+        GrantDescription: {type: string, nullable: true, maxLength: 80, title: Description, description: Descriptive Text}
+      title: Grant Text (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

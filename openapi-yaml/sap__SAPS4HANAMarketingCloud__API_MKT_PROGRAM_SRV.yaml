@@ -1,0 +1,1196 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Programs', version: 1.0.0, description: This service can be used to return or have external applications return information regarding the programs maintained in SAP Marketing Cloud. You can also use this service to create and update programs and their proposed spend amounts in SAP Marketing Cloud.}
+x-sap-api-type: ODATA
+x-sap-shortText: This service enables external applications to access marketing program information from SAP Marketing Cloud
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Program Integration (SAP_COM_0320), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Marketing Planning (JC5)](https://me.sap.com/processnavigator/SolP/JC5 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Program, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_PROGRAM_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Program (MKT_PROGRAM)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: Programs}
+- {name: MediaTypeSpends}
+- {name: MediaTypeTimeSplits}
+- {name: ProgramPhases}
+- {name: HeaderProposedSpends}
+paths:
+  /Programs:
+    get:
+      summary: Get entities from Programs
+      tags: [Programs]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramUUID, MarketingProgramUUID desc, MarketingProgramID, MarketingProgramID desc, MarketingProgramName, MarketingProgramName desc, MarketingProgramDescription, MarketingProgramDescription desc, MarketingProgramMarketingArea, MarketingProgramMarketingArea desc, MktgProgramMktgAreaName, MktgProgramMktgAreaName desc, MarketingProgramValidFromDate, MarketingProgramValidFromDate desc, MarketingProgramValidToDate, MarketingProgramValidToDate desc, MarketingPlanUUID, MarketingPlanUUID desc, MktgProgramCreationDateTime, MktgProgramCreationDateTime desc, MktgProgramCreatedByUser, MktgProgramCreatedByUser desc, MktgProgramLastChgdDateTime, MktgProgramLastChgdDateTime desc, MktgProgramLastChgdByUser, MktgProgramLastChgdByUser desc, MktgProgramCreatedByUserName, MktgProgramCreatedByUserName desc, MarketingPlanName, MarketingPlanName desc, MarketingProgramCurrency, MarketingProgramCurrency desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramUUID, MarketingProgramID, MarketingProgramName, MarketingProgramDescription, MarketingProgramMarketingArea, MktgProgramMktgAreaName, MarketingProgramValidFromDate, MarketingProgramValidToDate, MarketingPlanUUID, MktgProgramDetailDimension, MktgProgramTimeDimension, MktgProgramCreationDateTime, MktgProgramCreatedByUser, MktgProgramLastChgdDateTime, MktgProgramLastChgdByUser, MktgProgramCreatedByUserName, MarketingPlanName, MarketingProgramCurrency, Phase, ProgramHeaderProposedSpend, ProgramMediaTypeSpend]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Phase, ProgramHeaderProposedSpend, ProgramMediaTypeSpend]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Program
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.Program'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to Programs
+      tags: [Programs]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.Program-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: Program
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.Program'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Programs(guid'{MarketingProgramUUID}'):
+    parameters:
+    - name: MarketingProgramUUID
+      in: path
+      required: true
+      description: Program Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Programs by key
+      tags: [Programs]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramUUID, MarketingProgramID, MarketingProgramName, MarketingProgramDescription, MarketingProgramMarketingArea, MktgProgramMktgAreaName, MarketingProgramValidFromDate, MarketingProgramValidToDate, MarketingPlanUUID, MktgProgramDetailDimension, MktgProgramTimeDimension, MktgProgramCreationDateTime, MktgProgramCreatedByUser, MktgProgramLastChgdDateTime, MktgProgramLastChgdByUser, MktgProgramCreatedByUserName, MarketingPlanName, MarketingProgramCurrency, Phase, ProgramHeaderProposedSpend, ProgramMediaTypeSpend]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Phase, ProgramHeaderProposedSpend, ProgramMediaTypeSpend]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Program
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.Program'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in Programs
+      tags: [Programs]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified Program
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.Program-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /Programs(guid'{MarketingProgramUUID}')/Phase:
+    parameters:
+    - name: MarketingProgramUUID
+      in: path
+      required: true
+      description: Program Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related Phase
+      tags: [Programs, ProgramPhases]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPhaseUUID, MarketingProgramPhaseUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, MarketingProgramPhaseName, MarketingProgramPhaseName desc, MarketingProgramPhaseStartDate, MarketingProgramPhaseStartDate desc, MarketingProgramPhaseEndDate, MarketingProgramPhaseEndDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPhaseUUID, MarketingProgramUUID, MarketingProgramPhaseName, MarketingProgramPhaseStartDate, MarketingProgramPhaseEndDate, PhaseMediaTypeSpend]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PhaseMediaTypeSpend]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProgramPhase
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.ProgramPhase'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Programs(guid'{MarketingProgramUUID}')/ProgramHeaderProposedSpend:
+    parameters:
+    - name: MarketingProgramUUID
+      in: path
+      required: true
+      description: Program Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related ProgramHeaderProposedSpend
+      tags: [Programs, HeaderProposedSpends]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPlngDataUUID, MarketingProgramUUID, ProposedMktgSpendAmt, MarketingProgramCurrency]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: HeaderProposedSpend
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.HeaderProposedSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Programs(guid'{MarketingProgramUUID}')/ProgramMediaTypeSpend:
+    parameters:
+    - name: MarketingProgramUUID
+      in: path
+      required: true
+      description: Program Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related ProgramMediaTypeSpend
+      tags: [Programs, MediaTypeSpends]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramMediaTypeUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, MarketingProgramMediaType, MarketingProgramMediaType desc, MediaTypeName, MediaTypeName desc, MktgProgramMediaTypeStartDate, MktgProgramMediaTypeStartDate desc, MktgProgramMediaTypeEndDate, MktgProgramMediaTypeEndDate desc, MarketingProgramPhaseUUID, MarketingProgramPhaseUUID desc, MarketingProgramPhaseName, MarketingProgramPhaseName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramUUID, MarketingProgramMediaType, MediaTypeName, MktgProgramMediaTypeStartDate, MktgProgramMediaTypeEndDate, MarketingProgramPhaseUUID, MarketingProgramPhaseName, TimeSplit]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TimeSplit]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MediaTypeSpend
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related ProgramMediaTypeSpend
+      tags: [Programs, MediaTypeSpends]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: MediaTypeSpend
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MediaTypeSpends:
+    get:
+      summary: Get entities from MediaTypeSpends
+      tags: [MediaTypeSpends]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramMediaTypeUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, MarketingProgramMediaType, MarketingProgramMediaType desc, MediaTypeName, MediaTypeName desc, MktgProgramMediaTypeStartDate, MktgProgramMediaTypeStartDate desc, MktgProgramMediaTypeEndDate, MktgProgramMediaTypeEndDate desc, MarketingProgramPhaseUUID, MarketingProgramPhaseUUID desc, MarketingProgramPhaseName, MarketingProgramPhaseName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramUUID, MarketingProgramMediaType, MediaTypeName, MktgProgramMediaTypeStartDate, MktgProgramMediaTypeEndDate, MarketingProgramPhaseUUID, MarketingProgramPhaseName, TimeSplit]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TimeSplit]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MediaTypeSpend
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to MediaTypeSpends
+      tags: [MediaTypeSpends]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: MediaTypeSpend
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MediaTypeSpends(guid'{MarketingProgramMediaTypeUUID}'):
+    parameters:
+    - name: MarketingProgramMediaTypeUUID
+      in: path
+      required: true
+      description: Media Type Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from MediaTypeSpends by key
+      tags: [MediaTypeSpends]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramUUID, MarketingProgramMediaType, MediaTypeName, MktgProgramMediaTypeStartDate, MktgProgramMediaTypeEndDate, MarketingProgramPhaseUUID, MarketingProgramPhaseName, TimeSplit]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TimeSplit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MediaTypeSpend
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MediaTypeSpends
+      tags: [MediaTypeSpends]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MediaTypeSpend
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /MediaTypeSpends(guid'{MarketingProgramMediaTypeUUID}')/TimeSplit:
+    parameters:
+    - name: MarketingProgramMediaTypeUUID
+      in: path
+      required: true
+      description: Media Type Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related TimeSplit
+      tags: [MediaTypeSpends, MediaTypeTimeSplits]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramMediaTypeUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, CalendarYear, CalendarYear desc, CalendarMonth, CalendarMonth desc, MktgSpendCalendarMonthName, MktgSpendCalendarMonthName desc, MarketingProgramCurrency, MarketingProgramCurrency desc, ProposedMktgSpendAmt, ProposedMktgSpendAmt desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramUUID, CalendarYear, CalendarMonth, MktgSpendCalendarMonthName, MarketingProgramCurrency, ProposedMktgSpendAmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MediaTypeSpendTimeSplit
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MediaTypeTimeSplits:
+    get:
+      summary: Get entities from MediaTypeTimeSplits
+      tags: [MediaTypeTimeSplits]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramMediaTypeUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, CalendarYear, CalendarYear desc, CalendarMonth, CalendarMonth desc, MktgSpendCalendarMonthName, MktgSpendCalendarMonthName desc, MarketingProgramCurrency, MarketingProgramCurrency desc, ProposedMktgSpendAmt, ProposedMktgSpendAmt desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramUUID, CalendarYear, CalendarMonth, MktgSpendCalendarMonthName, MarketingProgramCurrency, ProposedMktgSpendAmt]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MediaTypeSpendTimeSplit
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /MediaTypeTimeSplits(MarketingProgramMediaTypeUUID=guid'{MarketingProgramMediaTypeUUID}',CalendarYear='{CalendarYear}',CalendarMonth='{CalendarMonth}')
+  : parameters:
+    - name: MarketingProgramMediaTypeUUID
+      in: path
+      required: true
+      description: Media Type Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: CalendarYear
+      in: path
+      required: true
+      description: Calendar Year
+      schema: {type: string, maxLength: 4}
+    - name: CalendarMonth
+      in: path
+      required: true
+      description: Calendar Month
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from MediaTypeTimeSplits by key
+      tags: [MediaTypeTimeSplits]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramUUID, CalendarYear, CalendarMonth, MktgSpendCalendarMonthName, MarketingProgramCurrency, ProposedMktgSpendAmt]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: MediaTypeSpendTimeSplit
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MediaTypeTimeSplits
+      tags: [MediaTypeTimeSplits]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified MediaTypeSpendTimeSplit
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProgramPhases:
+    get:
+      summary: Get entities from ProgramPhases
+      tags: [ProgramPhases]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPhaseUUID, MarketingProgramPhaseUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, MarketingProgramPhaseName, MarketingProgramPhaseName desc, MarketingProgramPhaseStartDate, MarketingProgramPhaseStartDate desc, MarketingProgramPhaseEndDate, MarketingProgramPhaseEndDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPhaseUUID, MarketingProgramUUID, MarketingProgramPhaseName, MarketingProgramPhaseStartDate, MarketingProgramPhaseEndDate, PhaseMediaTypeSpend]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PhaseMediaTypeSpend]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProgramPhase
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.ProgramPhase'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProgramPhases(guid'{MarketingProgramPhaseUUID}'):
+    parameters:
+    - name: MarketingProgramPhaseUUID
+      in: path
+      required: true
+      description: Phase Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ProgramPhases by key
+      tags: [ProgramPhases]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPhaseUUID, MarketingProgramUUID, MarketingProgramPhaseName, MarketingProgramPhaseStartDate, MarketingProgramPhaseEndDate, PhaseMediaTypeSpend]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PhaseMediaTypeSpend]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProgramPhase
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.ProgramPhase'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProgramPhases(guid'{MarketingProgramPhaseUUID}')/PhaseMediaTypeSpend:
+    parameters:
+    - name: MarketingProgramPhaseUUID
+      in: path
+      required: true
+      description: Phase Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related PhaseMediaTypeSpend
+      tags: [ProgramPhases, MediaTypeSpends]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramMediaTypeUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, MarketingProgramMediaType, MarketingProgramMediaType desc, MediaTypeName, MediaTypeName desc, MktgProgramMediaTypeStartDate, MktgProgramMediaTypeStartDate desc, MktgProgramMediaTypeEndDate, MktgProgramMediaTypeEndDate desc, MarketingProgramPhaseUUID, MarketingProgramPhaseUUID desc, MarketingProgramPhaseName, MarketingProgramPhaseName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramMediaTypeUUID, MarketingProgramUUID, MarketingProgramMediaType, MediaTypeName, MktgProgramMediaTypeStartDate, MktgProgramMediaTypeEndDate, MarketingProgramPhaseUUID, MarketingProgramPhaseName, TimeSplit]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TimeSplit]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MediaTypeSpend
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related PhaseMediaTypeSpend
+      tags: [ProgramPhases, MediaTypeSpends]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: MediaTypeSpend
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+  /HeaderProposedSpends:
+    get:
+      summary: Get entities from HeaderProposedSpends
+      tags: [HeaderProposedSpends]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPlngDataUUID, MarketingProgramPlngDataUUID desc, MarketingProgramUUID, MarketingProgramUUID desc, ProposedMktgSpendAmt, ProposedMktgSpendAmt desc, MarketingProgramCurrency, MarketingProgramCurrency desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPlngDataUUID, MarketingProgramUUID, ProposedMktgSpendAmt, MarketingProgramCurrency]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of HeaderProposedSpend
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.HeaderProposedSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+  /HeaderProposedSpends(guid'{MarketingProgramPlngDataUUID}'):
+    parameters:
+    - name: MarketingProgramPlngDataUUID
+      in: path
+      required: true
+      description: Mktg Prog Plng Key
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from HeaderProposedSpends by key
+      tags: [HeaderProposedSpends]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingProgramPlngDataUUID, MarketingProgramUUID, ProposedMktgSpendAmt, MarketingProgramCurrency]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: HeaderProposedSpend
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.HeaderProposedSpend'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in HeaderProposedSpends
+      tags: [HeaderProposedSpends]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified HeaderProposedSpend
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.HeaderProposedSpend-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Programs HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_PROGRAM_SRV.Program:
+      type: object
+      properties:
+        MarketingProgramUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Program Key}
+        MarketingProgramID: {type: string, maxLength: 10, title: Program}
+        MarketingProgramName: {type: string, nullable: true, maxLength: 60, title: Program Name}
+        MarketingProgramDescription: {type: string, nullable: true, maxLength: 1000, title: Program Description}
+        MarketingProgramMarketingArea: {type: string, maxLength: 40, title: Mktg Area of Program}
+        MktgProgramMktgAreaName: {type: string, maxLength: 120, title: Mktg Area of Program}
+        MarketingProgramValidFromDate: {type: string, example: /Date(1492098664000)/, title: Start Date Mktg Prog}
+        MarketingProgramValidToDate: {type: string, example: /Date(1492098664000)/, title: End Date Mktg Prog.}
+        MarketingPlanUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Plan Key}
+        MktgProgramDetailDimension: {type: string, maxLength: 1, title: Det.Dimension}
+        MktgProgramTimeDimension: {type: string, maxLength: 1, title: Time Dimension}
+        MktgProgramCreationDateTime: {type: string, example: /Date(1492098664000)/, title: Mktg Pgm Crtd On}
+        MktgProgramCreatedByUser: {type: string, maxLength: 12, title: User Name}
+        MktgProgramLastChgdDateTime: {type: string, example: /Date(1492098664000)/, title: Mktg Pgm Chgd On}
+        MktgProgramLastChgdByUser: {type: string, maxLength: 12, title: User Name}
+        MktgProgramCreatedByUserName: {type: string, maxLength: 80, title: Mktg Pgm Created By}
+        MarketingPlanName: {type: string, maxLength: 125, title: Marketing Plan}
+        MarketingProgramCurrency: {type: string, maxLength: 5, title: Mkgt Program Crcy}
+        Phase:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.ProgramPhase'}
+        ProgramHeaderProposedSpend: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.HeaderProposedSpend'}
+        ProgramMediaTypeSpend:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+      title: Program
+    API_MKT_PROGRAM_SRV.Program-create:
+      type: object
+      properties:
+        MarketingProgramName: {type: string, nullable: true, maxLength: 60, title: Program Name}
+        MarketingProgramDescription: {type: string, nullable: true, maxLength: 1000, title: Program Description}
+        MarketingProgramMarketingArea: {type: string, maxLength: 40, title: Mktg Area of Program}
+        MarketingProgramValidFromDate: {type: string, example: /Date(1492098664000)/, title: Start Date Mktg Prog}
+        MarketingProgramValidToDate: {type: string, example: /Date(1492098664000)/, title: End Date Mktg Prog.}
+        MarketingPlanUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Plan Key}
+        MarketingProgramCurrency: {type: string, maxLength: 5, title: Mkgt Program Crcy}
+        Phase:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.ProgramPhase-create'}
+        ProgramHeaderProposedSpend: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.HeaderProposedSpend-create'}
+        ProgramMediaTypeSpend:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend-create'}
+      title: Program (for create)
+    API_MKT_PROGRAM_SRV.Program-update:
+      type: object
+      properties:
+        MarketingProgramName: {type: string, nullable: true, maxLength: 60, title: Program Name}
+        MarketingProgramDescription: {type: string, nullable: true, maxLength: 1000, title: Program Description}
+        MarketingProgramValidFromDate: {type: string, example: /Date(1492098664000)/, title: Start Date Mktg Prog}
+        MarketingProgramValidToDate: {type: string, example: /Date(1492098664000)/, title: End Date Mktg Prog.}
+        MarketingPlanUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Marketing Plan Key}
+      title: Program (for update)
+    API_MKT_PROGRAM_SRV.MediaTypeSpend:
+      type: object
+      properties:
+        MarketingProgramMediaTypeUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Media Type Key}
+        MarketingProgramUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Program Key}
+        MarketingProgramMediaType: {type: string, maxLength: 40, title: Media Type}
+        MediaTypeName: {type: string, maxLength: 120, title: Media Type}
+        MktgProgramMediaTypeStartDate: {type: string, example: /Date(1492098664000)/, title: Start Date}
+        MktgProgramMediaTypeEndDate: {type: string, example: /Date(1492098664000)/, title: End Date}
+        MarketingProgramPhaseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Phase Key}
+        MarketingProgramPhaseName: {type: string, maxLength: 60, title: Phase Name}
+        TimeSplit:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit'}
+      title: MediaTypeSpend
+    API_MKT_PROGRAM_SRV.MediaTypeSpend-create:
+      type: object
+      properties:
+        MarketingProgramMediaType: {type: string, maxLength: 40, title: Media Type}
+        MktgProgramMediaTypeStartDate: {type: string, example: /Date(1492098664000)/, title: Start Date}
+        MktgProgramMediaTypeEndDate: {type: string, example: /Date(1492098664000)/, title: End Date}
+        MarketingProgramPhaseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Phase Key}
+        TimeSplit:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit-create'}
+      title: MediaTypeSpend (for create)
+    API_MKT_PROGRAM_SRV.MediaTypeSpend-update:
+      type: object
+      properties:
+        MarketingProgramMediaType: {type: string, maxLength: 40, title: Media Type}
+        MktgProgramMediaTypeStartDate: {type: string, example: /Date(1492098664000)/, title: Start Date}
+        MktgProgramMediaTypeEndDate: {type: string, example: /Date(1492098664000)/, title: End Date}
+      title: MediaTypeSpend (for update)
+    API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit:
+      type: object
+      properties:
+        MarketingProgramMediaTypeUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Media Type Key}
+        MarketingProgramUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Program Key}
+        CalendarYear: {type: string, maxLength: 4, title: Calendar Year}
+        CalendarMonth: {type: string, maxLength: 2, title: Calendar Month}
+        MktgSpendCalendarMonthName: {type: string, maxLength: 60, title: Calendar Month Name}
+        MarketingProgramCurrency: {type: string, maxLength: 5, title: Mkgt Program Crcy}
+        ProposedMktgSpendAmt: {type: string, nullable: true, format: decimal, x-sap-precision: 16, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Proposed Mktg Spend}
+      title: MediaTypeSpendTimeSplit
+    API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit-create:
+      type: object
+      properties:
+        MarketingProgramCurrency: {type: string, maxLength: 5, title: Mkgt Program Crcy}
+        ProposedMktgSpendAmt: {type: string, nullable: true, format: decimal, x-sap-precision: 16, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Proposed Mktg Spend}
+      title: MediaTypeSpendTimeSplit (for create)
+    API_MKT_PROGRAM_SRV.MediaTypeSpendTimeSplit-update:
+      type: object
+      properties:
+        MarketingProgramCurrency: {type: string, maxLength: 5, title: Mkgt Program Crcy}
+        ProposedMktgSpendAmt: {type: string, nullable: true, format: decimal, x-sap-precision: 16, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Proposed Mktg Spend}
+      title: MediaTypeSpendTimeSplit (for update)
+    API_MKT_PROGRAM_SRV.ProgramPhase:
+      type: object
+      properties:
+        MarketingProgramPhaseUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Phase Key}
+        MarketingProgramUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Program Key}
+        MarketingProgramPhaseName: {type: string, maxLength: 60, title: Phase}
+        MarketingProgramPhaseStartDate: {type: string, example: /Date(1492098664000)/, title: Start Date of Phase}
+        MarketingProgramPhaseEndDate: {type: string, example: /Date(1492098664000)/, title: End Date of Phase}
+        PhaseMediaTypeSpend:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend'}
+      title: ProgramPhase
+    API_MKT_PROGRAM_SRV.ProgramPhase-create:
+      type: object
+      properties:
+        PhaseMediaTypeSpend:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PROGRAM_SRV.MediaTypeSpend-create'}
+      title: ProgramPhase (for create)
+    API_MKT_PROGRAM_SRV.ProgramPhase-update: {type: object, title: ProgramPhase (for update)}
+    API_MKT_PROGRAM_SRV.HeaderProposedSpend:
+      type: object
+      properties:
+        MarketingProgramPlngDataUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Mktg Prog Plng Key}
+        MarketingProgramUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Program Key}
+        ProposedMktgSpendAmt: {type: string, format: decimal, x-sap-precision: 16, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Proposed Mktg Spend}
+        MarketingProgramCurrency: {type: string, maxLength: 5, title: Mkgt Program Crcy}
+      title: HeaderProposedSpend
+    API_MKT_PROGRAM_SRV.HeaderProposedSpend-create:
+      type: object
+      properties:
+        ProposedMktgSpendAmt: {type: string, format: decimal, x-sap-precision: 16, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Proposed Mktg Spend}
+      title: HeaderProposedSpend (for create)
+    API_MKT_PROGRAM_SRV.HeaderProposedSpend-update:
+      type: object
+      properties:
+        ProposedMktgSpendAmt: {type: string, format: decimal, x-sap-precision: 16, x-sap-scale: 3, multipleOf: 0.001, example: '0', title: Proposed Mktg Spend}
+      title: HeaderProposedSpend (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_PROGRAM_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_PROGRAM_SRV_0001]
+- BasicAuth: []

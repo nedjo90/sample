@@ -1,0 +1,898 @@
+openapi: 3.0.0
+info:
+  title: Funds Center Hierarchy
+  version: 1.0.2
+  description: "This service enables you to read the Funds Center Hierarchy data from SAP S/4HANA system.\r\n\r\nThis service is based on the OData protocol and can be consumed in SAP Fiori apps and other user interfaces."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/35/24fd33b6d745569e23378ef4ddbd14/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read Funds Center Hierarchy master data synchronously using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Funds Center, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_FUNDSCENTERHIERARCHY
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Funds Center Hierarchy}
+- {name: Funds Center Hierarchy Text}
+- {name: Funds Center Hierarchy Node}
+- {name: Funds Center Hierarchy Node Text}
+paths:
+  /FundsCenterHierarchy:
+    get:
+      summary: Get entities from FundsCenterHierarchy
+      tags: [Funds Center Hierarchy]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FundsCenterHierarchy, FundsCenterHierarchy desc, FinancialManagementArea, FinancialManagementArea desc, ValidityEndDate, ValidityEndDate desc, ValidityStartDate, ValidityStartDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FundsCenterHierarchy, FinancialManagementArea, ValidityEndDate, ValidityStartDate, to_FundsCenterHierarchyNode, to_FundsCenterHierarchyText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsCenterHierarchyNode, to_FundsCenterHierarchyText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of FundsCenterHierarchy_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FundsCenterHierarchy(FundsCenterHierarchy='{FundsCenterHierarchy}',FinancialManagementArea='{FinancialManagementArea}',ValidityEndDate=datetime'{ValidityEndDate}')
+  : parameters:
+    - name: FundsCenterHierarchy
+      in: path
+      required: true
+      description: Funds Center Hierarchy
+      schema: {type: string, maxLength: 40}
+    - name: FinancialManagementArea
+      in: path
+      required: true
+      description: Financial Management Area
+      schema: {type: string, maxLength: 4}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Funds Center Validity End Date
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00$', example: '2017-04-13T00:00'}
+    get:
+      summary: Get entity from FundsCenterHierarchy by key
+      tags: [Funds Center Hierarchy]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FundsCenterHierarchy, FinancialManagementArea, ValidityEndDate, ValidityStartDate, to_FundsCenterHierarchyNode, to_FundsCenterHierarchyText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsCenterHierarchyNode, to_FundsCenterHierarchyText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: FundsCenterHierarchy_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FundsCenterHierarchy(FundsCenterHierarchy='{FundsCenterHierarchy}',FinancialManagementArea='{FinancialManagementArea}',ValidityEndDate=datetime'{ValidityEndDate}')/to_FundsCenterHierarchyNode
+  : parameters:
+    - name: FundsCenterHierarchy
+      in: path
+      required: true
+      description: Funds Center Hierarchy
+      schema: {type: string, maxLength: 40}
+    - name: FinancialManagementArea
+      in: path
+      required: true
+      description: Financial Management Area
+      schema: {type: string, maxLength: 4}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Funds Center Validity End Date
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00$', example: '2017-04-13T00:00'}
+    get:
+      summary: Get entities from related to_FundsCenterHierarchyNode
+      tags: [Funds Center Hierarchy, Funds Center Hierarchy Node]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FinancialManagementArea desc, FundsCenterHierarchy, FundsCenterHierarchy desc, HierarchyNode, HierarchyNode desc, ValidityEndDate, ValidityEndDate desc, ParentNode, ParentNode desc, HierarchyVersion, HierarchyVersion desc, ValidityStartDate, ValidityStartDate desc, FundsCenter, FundsCenter desc, HierarchyNodeLevel, HierarchyNodeLevel desc, NodeType, NodeType desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, HierarchyNode, ValidityEndDate, ParentNode, HierarchyVersion, ValidityStartDate, FundsCenter, HierarchyNodeLevel, NodeType, to_FundsCenterHierarchy]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsCenterHierarchy]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_FundsCenterHierNode_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FundsCenterHierarchy(FundsCenterHierarchy='{FundsCenterHierarchy}',FinancialManagementArea='{FinancialManagementArea}',ValidityEndDate=datetime'{ValidityEndDate}')/to_FundsCenterHierarchyText
+  : parameters:
+    - name: FundsCenterHierarchy
+      in: path
+      required: true
+      description: Funds Center Hierarchy
+      schema: {type: string, maxLength: 40}
+    - name: FinancialManagementArea
+      in: path
+      required: true
+      description: Financial Management Area
+      schema: {type: string, maxLength: 4}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Funds Center Validity End Date
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00$', example: '2017-04-13T00:00'}
+    get:
+      summary: Get entities from related to_FundsCenterHierarchyText
+      tags: [Funds Center Hierarchy, Funds Center Hierarchy Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FinancialManagementArea desc, FundsCenterHierarchy, FundsCenterHierarchy desc, ValidityEndDate, ValidityEndDate desc, Language, Language desc, ValidityStartDate, ValidityStartDate desc, FundsCenterHierarchyName, FundsCenterHierarchyName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, ValidityEndDate, Language, ValidityStartDate, FundsCenterHierarchyName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_FundsCenterHierarchyText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsCenterHierarchyText:
+    get:
+      summary: Get entities from FundsCenterHierarchyText
+      tags: [Funds Center Hierarchy Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FinancialManagementArea desc, FundsCenterHierarchy, FundsCenterHierarchy desc, ValidityEndDate, ValidityEndDate desc, Language, Language desc, ValidityStartDate, ValidityStartDate desc, FundsCenterHierarchyName, FundsCenterHierarchyName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, ValidityEndDate, Language, ValidityStartDate, FundsCenterHierarchyName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_FundsCenterHierarchyText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FundsCenterHierarchyText(FinancialManagementArea='{FinancialManagementArea}',FundsCenterHierarchy='{FundsCenterHierarchy}',ValidityEndDate=datetime'{ValidityEndDate}',Language='{Language}')
+  : parameters:
+    - name: FinancialManagementArea
+      in: path
+      required: true
+      description: Financial Management Area
+      schema: {type: string, maxLength: 4}
+    - name: FundsCenterHierarchy
+      in: path
+      required: true
+      description: Funds Center Hierarchy
+      schema: {type: string, maxLength: 40}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Valid To Date
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00$', example: '2017-04-13T00:00'}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from FundsCenterHierarchyText by key
+      tags: [Funds Center Hierarchy Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, ValidityEndDate, Language, ValidityStartDate, FundsCenterHierarchyName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_FundsCenterHierarchyText_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsCenterHierarchyNode:
+    get:
+      summary: Get entities from FundsCenterHierarchyNode
+      tags: [Funds Center Hierarchy Node]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FinancialManagementArea desc, FundsCenterHierarchy, FundsCenterHierarchy desc, HierarchyNode, HierarchyNode desc, ValidityEndDate, ValidityEndDate desc, ParentNode, ParentNode desc, HierarchyVersion, HierarchyVersion desc, ValidityStartDate, ValidityStartDate desc, FundsCenter, FundsCenter desc, HierarchyNodeLevel, HierarchyNodeLevel desc, NodeType, NodeType desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, HierarchyNode, ValidityEndDate, ParentNode, HierarchyVersion, ValidityStartDate, FundsCenter, HierarchyNodeLevel, NodeType, to_FundsCenterHierarchy]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsCenterHierarchy]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_FundsCenterHierNode_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FundsCenterHierarchyNode(FinancialManagementArea='{FinancialManagementArea}',FundsCenterHierarchy='{FundsCenterHierarchy}',HierarchyNode='{HierarchyNode}',ValidityEndDate=datetime'{ValidityEndDate}')
+  : parameters:
+    - name: FinancialManagementArea
+      in: path
+      required: true
+      description: Financial Management Area
+      schema: {type: string, maxLength: 4}
+    - name: FundsCenterHierarchy
+      in: path
+      required: true
+      description: Funds Center Hierarchy
+      schema: {type: string, maxLength: 40}
+    - name: HierarchyNode
+      in: path
+      required: true
+      description: Hierarchy node
+      schema: {type: string, maxLength: 50}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Funds Center Validity End Date
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00$', example: '2017-04-13T00:00'}
+    get:
+      summary: Get entity from FundsCenterHierarchyNode by key
+      tags: [Funds Center Hierarchy Node]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, HierarchyNode, ValidityEndDate, ParentNode, HierarchyVersion, ValidityStartDate, FundsCenter, HierarchyNodeLevel, NodeType, to_FundsCenterHierarchy]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsCenterHierarchy]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_FundsCenterHierNode_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FundsCenterHierarchyNode(FinancialManagementArea='{FinancialManagementArea}',FundsCenterHierarchy='{FundsCenterHierarchy}',HierarchyNode='{HierarchyNode}',ValidityEndDate=datetime'{ValidityEndDate}')/to_FundsCenterHierarchy
+  : parameters:
+    - name: FinancialManagementArea
+      in: path
+      required: true
+      description: Financial Management Area
+      schema: {type: string, maxLength: 4}
+    - name: FundsCenterHierarchy
+      in: path
+      required: true
+      description: Funds Center Hierarchy
+      schema: {type: string, maxLength: 40}
+    - name: HierarchyNode
+      in: path
+      required: true
+      description: Hierarchy node
+      schema: {type: string, maxLength: 50}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Funds Center Validity End Date
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00$', example: '2017-04-13T00:00'}
+    get:
+      summary: Get related to_FundsCenterHierarchy
+      tags: [Funds Center Hierarchy Node, Funds Center Hierarchy]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FundsCenterHierarchy, FinancialManagementArea, ValidityEndDate, ValidityStartDate, to_FundsCenterHierarchyNode, to_FundsCenterHierarchyText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsCenterHierarchyNode, to_FundsCenterHierarchyText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: FundsCenterHierarchy_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsCenterHierarchyNodeText:
+    get:
+      summary: Get entities from FundsCenterHierarchyNodeText
+      tags: [Funds Center Hierarchy Node Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FinancialManagementArea desc, FundsCenterHierarchy, FundsCenterHierarchy desc, HierarchyNode, HierarchyNode desc, ValidityEndDate, ValidityEndDate desc, Language, Language desc, HierarchyNodeText, HierarchyNodeText desc, HierarchyNodeShortText, HierarchyNodeShortText desc, ValidityStartDate, ValidityStartDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, HierarchyNode, ValidityEndDate, Language, HierarchyNodeText, HierarchyNodeShortText, ValidityStartDate]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_FundsCenterHierarchyNodeText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierarchyNodeText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /FundsCenterHierarchyNodeText(FinancialManagementArea='{FinancialManagementArea}',FundsCenterHierarchy='{FundsCenterHierarchy}',HierarchyNode='{HierarchyNode}',ValidityEndDate=datetime'{ValidityEndDate}',Language='{Language}')
+  : parameters:
+    - name: FinancialManagementArea
+      in: path
+      required: true
+      description: Financial Management Area
+      schema: {type: string, maxLength: 4}
+    - name: FundsCenterHierarchy
+      in: path
+      required: true
+      description: Funds Center Hierarchy
+      schema: {type: string, maxLength: 40}
+    - name: HierarchyNode
+      in: path
+      required: true
+      description: Hierarchy node
+      schema: {type: string, maxLength: 50}
+    - name: ValidityEndDate
+      in: path
+      required: true
+      description: Valid To Date
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00$', example: '2017-04-13T00:00'}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from FundsCenterHierarchyNodeText by key
+      tags: [Funds Center Hierarchy Node Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FinancialManagementArea, FundsCenterHierarchy, HierarchyNode, ValidityEndDate, Language, HierarchyNodeText, HierarchyNodeShortText, ValidityStartDate]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_FundsCenterHierarchyNodeText_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierarchyNodeText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET FundsCenterHierarchy HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type:
+      type: object
+      properties:
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Validity End Date, description: Funds Center Validity End Date}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Funds Center Validity Start Date}
+        to_FundsCenterHierarchyNode:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type'}
+        to_FundsCenterHierarchyText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type'}
+      title: Funds Center Hierarchy
+    cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type-create:
+      type: object
+      properties:
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Validity End Date, description: Funds Center Validity End Date}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Funds Center Validity Start Date}
+        to_FundsCenterHierarchyNode:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type-create'}
+        to_FundsCenterHierarchyText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type-create'}
+      required: [FundsCenterHierarchy, FinancialManagementArea, ValidityEndDate]
+      title: Funds Center Hierarchy (for create)
+    cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type-update:
+      type: object
+      properties:
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Funds Center Validity Start Date}
+      title: Funds Center Hierarchy (for update)
+    cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type:
+      type: object
+      properties:
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Valid To, description: Valid To Date}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid From, description: Valid-From Date}
+        FundsCenterHierarchyName: {type: string, nullable: true, maxLength: 50, title: Description, description: Hierarchy description}
+      title: Funds Center Hierarchy Text
+    cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type-create:
+      type: object
+      properties:
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Valid To, description: Valid To Date}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid From, description: Valid-From Date}
+        FundsCenterHierarchyName: {type: string, nullable: true, maxLength: 50, title: Description, description: Hierarchy description}
+      required: [FinancialManagementArea, FundsCenterHierarchy, ValidityEndDate, Language]
+      title: Funds Center Hierarchy Text (for create)
+    cds_api_fundscenterhierarchy.A_FundsCenterHierarchyText_Type-update:
+      type: object
+      properties:
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid From, description: Valid-From Date}
+        FundsCenterHierarchyName: {type: string, nullable: true, maxLength: 50, title: Description, description: Hierarchy description}
+      title: Funds Center Hierarchy Text (for update)
+    cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type:
+      type: object
+      properties:
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        HierarchyNode: {type: string, maxLength: 50, title: Node, description: Hierarchy node}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Validity End Date, description: Funds Center Validity End Date}
+        ParentNode: {type: string, nullable: true, maxLength: 50, title: Par. Node, description: Hierarchy parent node}
+        HierarchyVersion: {type: string, nullable: true, maxLength: 15, title: Version, description: Hierarchy version}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Funds Center Validity Start Date}
+        FundsCenter: {type: string, nullable: true, maxLength: 16, title: Funds Center}
+        HierarchyNodeLevel: {type: string, nullable: true, maxLength: 6, title: Hierarchy Level}
+        NodeType: {type: string, nullable: true, maxLength: 1, title: Node Type, description: Hierarchy node type}
+        to_FundsCenterHierarchy: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type'}
+      title: Funds Center Hierarchy Node
+    cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type-create:
+      type: object
+      properties:
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        HierarchyNode: {type: string, maxLength: 50, title: Node, description: Hierarchy node}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Validity End Date, description: Funds Center Validity End Date}
+        ParentNode: {type: string, nullable: true, maxLength: 50, title: Par. Node, description: Hierarchy parent node}
+        HierarchyVersion: {type: string, nullable: true, maxLength: 15, title: Version, description: Hierarchy version}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Funds Center Validity Start Date}
+        FundsCenter: {type: string, nullable: true, maxLength: 16, title: Funds Center}
+        HierarchyNodeLevel: {type: string, nullable: true, maxLength: 6, title: Hierarchy Level}
+        NodeType: {type: string, nullable: true, maxLength: 1, title: Node Type, description: Hierarchy node type}
+        to_FundsCenterHierarchy: {$ref: '#/components/schemas/cds_api_fundscenterhierarchy.FundsCenterHierarchy_Type-create'}
+      required: [FinancialManagementArea, FundsCenterHierarchy, HierarchyNode, ValidityEndDate]
+      title: Funds Center Hierarchy Node (for create)
+    cds_api_fundscenterhierarchy.A_FundsCenterHierNode_Type-update:
+      type: object
+      properties:
+        ParentNode: {type: string, nullable: true, maxLength: 50, title: Par. Node, description: Hierarchy parent node}
+        HierarchyVersion: {type: string, nullable: true, maxLength: 15, title: Version, description: Hierarchy version}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Funds Center Validity Start Date}
+        FundsCenter: {type: string, nullable: true, maxLength: 16, title: Funds Center}
+        HierarchyNodeLevel: {type: string, nullable: true, maxLength: 6, title: Hierarchy Level}
+        NodeType: {type: string, nullable: true, maxLength: 1, title: Node Type, description: Hierarchy node type}
+      title: Funds Center Hierarchy Node (for update)
+    cds_api_fundscenterhierarchy.A_FundsCenterHierarchyNodeText_Type:
+      type: object
+      properties:
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        HierarchyNode: {type: string, maxLength: 50, title: Node, description: Hierarchy node}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Valid To, description: Valid To Date}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        HierarchyNodeText: {type: string, nullable: true, maxLength: 50, title: Description, description: Hierarchy node description}
+        HierarchyNodeShortText: {type: string, nullable: true, maxLength: 20}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid From, description: Valid-From Date}
+      title: Funds Center Hierarchy Node Text
+    cds_api_fundscenterhierarchy.A_FundsCenterHierarchyNodeText_Type-create:
+      type: object
+      properties:
+        FinancialManagementArea: {type: string, maxLength: 4, title: FM Area, description: Financial Management Area}
+        FundsCenterHierarchy: {type: string, maxLength: 40, title: Funds Center Hier., description: Funds Center Hierarchy}
+        HierarchyNode: {type: string, maxLength: 50, title: Node, description: Hierarchy node}
+        ValidityEndDate: {type: string, example: /Date(1492041600000)/, title: Valid To, description: Valid To Date}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        HierarchyNodeText: {type: string, nullable: true, maxLength: 50, title: Description, description: Hierarchy node description}
+        HierarchyNodeShortText: {type: string, nullable: true, maxLength: 20}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid From, description: Valid-From Date}
+      required: [FinancialManagementArea, FundsCenterHierarchy, HierarchyNode, ValidityEndDate, Language]
+      title: Funds Center Hierarchy Node Text (for create)
+    cds_api_fundscenterhierarchy.A_FundsCenterHierarchyNodeText_Type-update:
+      type: object
+      properties:
+        HierarchyNodeText: {type: string, nullable: true, maxLength: 50, title: Description, description: Hierarchy node description}
+        HierarchyNodeShortText: {type: string, nullable: true, maxLength: 20}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Valid From, description: Valid-From Date}
+      title: Funds Center Hierarchy Node Text (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

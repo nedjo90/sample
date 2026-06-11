@@ -1,0 +1,456 @@
+openapi: 3.0.0
+info: {title: Memo Record, version: 1.1.1, description: 'The service can be consumed by external applications to manage memo records in cash management. Memo records are used to record planned or expected cash flows for purposes such as cash positioning, planning, and cash flow reconciliation. A memo record contains information such as the transaction date, amount, bank account ID, and account assignment information like profit center, fund, grant, and so on. With this service, you can perform actions such as create, update, activate and deactivate memo records, and mark memo records for deletion.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/56/618010fb614aabb1a10d80d7289884/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Manage memo records using this asynchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Finance - Memo Records 2.0 Integration (SAP_COM_0A62), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Basic Cash Operations (BFB)](https://me.sap.com/processnavigator/SolP/BFB " Link To BP ")', format: markdown}
+  - {text: '[Basic Cash Operations (OFB)](https://me.sap.com/processnavigator/SolP/OFB " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_MEMORECORD, format: plain}
+- name: Business Object
+  values:
+  - {text: A memo record is an incoming or outgoing payment, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_memorecord/srvd_a2x/sap/memorecord/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_memorecord/srvd_a2x/sap/memorecord/0001'}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Memo Record (MEMORECORD)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\n-------------------\r\n\r\nIf you are working with RAP developer extensibility, the API can be extended on the following OData entities:\r\n* MEMORECORD (CDS View Entity A_MEMORECORD2TP)\r\n  * Data Model Extensions\r\n  * Behavior Extensions\r\n\r\n[How to develop RAP extensions](https://help.sap.com/docs/SAP_S4HANA_CLOUD/e5522a8a7b174979913c99268bc03f1a/492d88ed89f640e5b18dd1c57f6817b1.html)"
+tags:
+- {name: Memo Record}
+paths:
+  /MemoRecord:
+    get:
+      summary: Get entities from MemoRecord
+      tags: [Memo Record]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MemoRecord, MemoRecord desc, MemoRecordDescription, MemoRecordDescription desc, CompanyCode, CompanyCode desc, MemoRecordCategory, MemoRecordCategory desc, MemoRecordType, MemoRecordType desc, MemoRecordExpirationDateTime, MemoRecordExpirationDateTime desc, PlanningLevel, PlanningLevel desc, TransactionDate, TransactionDate desc, BankAccountInternalID, BankAccountInternalID desc, AmountInTransactionCurrency, AmountInTransactionCurrency desc, TransactionCurrency, TransactionCurrency desc, AmountInCompanyCodeCurrency, AmountInCompanyCodeCurrency desc, CompanyCodeCurrency, CompanyCodeCurrency desc, MemoRecordStatus, MemoRecordStatus desc, CashPlanningGroup, CashPlanningGroup desc, LiquidityItem, LiquidityItem desc, GLAccount, GLAccount desc, PostingDate, PostingDate desc, ProfitCenter, ProfitCenter desc, Fund, Fund desc, GrantID, GrantID desc, MemoRecordCharacteristic, MemoRecordCharacteristic desc, MemoRecordInternalReference, MemoRecordInternalReference desc, HouseBank, HouseBank desc, HouseBankAccount, HouseBankAccount desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MemoRecord, MemoRecordDescription, CompanyCode, MemoRecordCategory, MemoRecordType, MemoRecordExpirationDateTime, PlanningLevel, TransactionDate, BankAccountInternalID, AmountInTransactionCurrency, TransactionCurrency, AmountInCompanyCodeCurrency, CompanyCodeCurrency, MemoRecordStatus, CashPlanningGroup, LiquidityItem, GLAccount, PostingDate, ProfitCenter, Fund, GrantID, MemoRecordCharacteristic, MemoRecordInternalReference, HouseBank, HouseBankAccount, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of MemoRecord_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to MemoRecord
+      tags: [Memo Record]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MemoRecord/{MemoRecord}:
+    parameters:
+    - name: MemoRecord
+      in: path
+      required: true
+      description: Memo Record Document ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from MemoRecord by key
+      tags: [Memo Record]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MemoRecord, MemoRecordDescription, CompanyCode, MemoRecordCategory, MemoRecordType, MemoRecordExpirationDateTime, PlanningLevel, TransactionDate, BankAccountInternalID, AmountInTransactionCurrency, TransactionCurrency, AmountInCompanyCodeCurrency, CompanyCodeCurrency, MemoRecordStatus, CashPlanningGroup, LiquidityItem, GLAccount, PostingDate, ProfitCenter, Fund, GrantID, MemoRecordCharacteristic, MemoRecordInternalReference, HouseBank, HouseBankAccount, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in MemoRecord
+      tags: [Memo Record]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /MemoRecord/{MemoRecord}/SAP__self.SetMemoRecordToDeleted:
+    post:
+      summary: Invoke action SetMemoRecordToDeleted
+      tags: [Memo Record]
+      parameters:
+      - name: MemoRecord
+        in: path
+        required: true
+        description: Memo Record Document ID
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MemoRecord/{MemoRecord}/SAP__self.ActivateMemoRecord:
+    post:
+      summary: Invoke action ActivateMemoRecord
+      tags: [Memo Record]
+      parameters:
+      - name: MemoRecord
+        in: path
+        required: true
+        description: Memo Record Document ID
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MemoRecord/{MemoRecord}/SAP__self.DeactivateMemoRecord:
+    post:
+      summary: Invoke action DeactivateMemoRecord
+      tags: [Memo Record]
+      parameters:
+      - name: MemoRecord
+        in: path
+        required: true
+        description: Memo Record Document ID
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET MemoRecord HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type:
+      type: object
+      properties:
+        MemoRecord: {type: string, maxLength: 10, title: Memo Record, description: Memo Record Document ID}
+        MemoRecordDescription: {type: string, maxLength: 50, title: Description, description: Memo Record Description}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        MemoRecordCategory: {type: string, maxLength: 6, title: Memo Record Category}
+        MemoRecordType: {type: string, maxLength: 2, title: Memo Record Type}
+        MemoRecordExpirationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Expiration Time}
+        PlanningLevel: {type: string, maxLength: 2, title: Planning Level}
+        TransactionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date, description: Memo Record Value Date}
+        BankAccountInternalID: {type: string, maxLength: 10, title: Bank Account ID, description: Bank Account Technical ID}
+        AmountInTransactionCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount in Transaction Currency
+        TransactionCurrency: {type: string, maxLength: 3, title: Transaction Currency}
+        AmountInCompanyCodeCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount in Company Code Currency
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Company Code Currency}
+        MemoRecordStatus: {type: string, maxLength: 1, title: Memo Record Status}
+        CashPlanningGroup: {type: string, maxLength: 10, title: Planning Group}
+        LiquidityItem: {type: string, maxLength: 16, title: Liquidity Item}
+        GLAccount: {type: string, maxLength: 10, title: G/L Account}
+        PostingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Posting Date}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        Fund: {type: string, maxLength: 10, title: Fund}
+        GrantID: {type: string, maxLength: 20, title: Grant}
+        MemoRecordCharacteristic: {type: string, maxLength: 25, title: Characteristics}
+        MemoRecordInternalReference: {type: string, maxLength: 16, title: Reference}
+        HouseBank: {type: string, maxLength: 5, title: House Bank, description: House Bank Key}
+        HouseBankAccount: {type: string, maxLength: 5, title: House Bank Account}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.SAP__Message'}
+      title: Memo Record
+    com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type-create:
+      type: object
+      properties:
+        MemoRecordDescription: {type: string, maxLength: 50, title: Description, description: Memo Record Description}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        MemoRecordType: {type: string, maxLength: 2, title: Memo Record Type}
+        MemoRecordExpirationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Expiration Time}
+        TransactionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date, description: Memo Record Value Date}
+        BankAccountInternalID: {type: string, maxLength: 10, title: Bank Account ID, description: Bank Account Technical ID}
+        AmountInTransactionCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount in Transaction Currency
+        TransactionCurrency: {type: string, maxLength: 3, title: Transaction Currency}
+        AmountInCompanyCodeCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount in Company Code Currency
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Company Code Currency}
+        CashPlanningGroup: {type: string, maxLength: 10, title: Planning Group}
+        LiquidityItem: {type: string, maxLength: 16, title: Liquidity Item}
+        GLAccount: {type: string, maxLength: 10, title: G/L Account}
+        PostingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Posting Date}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        Fund: {type: string, maxLength: 10, title: Fund}
+        GrantID: {type: string, maxLength: 20, title: Grant}
+        MemoRecordCharacteristic: {type: string, maxLength: 25, title: Characteristics}
+        MemoRecordInternalReference: {type: string, maxLength: 16, title: Reference}
+        HouseBank: {type: string, maxLength: 5, title: House Bank, description: House Bank Key}
+        HouseBankAccount: {type: string, maxLength: 5, title: House Bank Account}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.SAP__Message-create'}
+      title: Memo Record (for create)
+    com.sap.gateway.srvd_a2x.api_memorecord.v0001.MemoRecord_Type-update:
+      type: object
+      properties:
+        MemoRecordDescription: {type: string, maxLength: 50, title: Description, description: Memo Record Description}
+        MemoRecordExpirationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Expiration Time}
+        TransactionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Value Date, description: Memo Record Value Date}
+        BankAccountInternalID: {type: string, maxLength: 10, title: Bank Account ID, description: Bank Account Technical ID}
+        AmountInTransactionCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount in Transaction Currency
+        TransactionCurrency: {type: string, maxLength: 3, title: Transaction Currency}
+        AmountInCompanyCodeCurrency:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 23
+          example: 0
+          title: Amount in Company Code Currency
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Company Code Currency}
+        CashPlanningGroup: {type: string, maxLength: 10, title: Planning Group}
+        LiquidityItem: {type: string, maxLength: 16, title: Liquidity Item}
+        GLAccount: {type: string, maxLength: 10, title: G/L Account}
+        PostingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Posting Date}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        Fund: {type: string, maxLength: 10, title: Fund}
+        GrantID: {type: string, maxLength: 20, title: Grant}
+        MemoRecordCharacteristic: {type: string, maxLength: 25, title: Characteristics}
+        MemoRecordInternalReference: {type: string, maxLength: 16, title: Reference}
+        HouseBank: {type: string, maxLength: 5, title: House Bank, description: House Bank Key}
+        HouseBankAccount: {type: string, maxLength: 5, title: House Bank Account}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_memorecord.v0001.SAP__Message-update'}
+      title: Memo Record (for update)
+    com.sap.gateway.srvd_a2x.api_memorecord.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_memorecord.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_memorecord.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

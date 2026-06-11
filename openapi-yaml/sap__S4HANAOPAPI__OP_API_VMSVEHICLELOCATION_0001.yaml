@@ -1,0 +1,352 @@
+openapi: 3.0.0
+info: {title: Vehicle Management System for Vehicle Location - Read, version: 1.0.0, description: 'This service enables you to read the vehicle location that is configured as per the business process of vehicle management system. It can be accessed from outside SAP S/4HANA system. It retrieves information such as vehicle location, vehicle location description and vehicle address.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/a7/de4ebdbb0d4c43a288ff33edfa6176/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read vehicle location details using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: VMS Vehicle, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_VMSVEHICLELOCATION
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Vehicle Location}
+- {name: Vehicle Location Description}
+paths:
+  /A_VMSVehicleLocation:
+    get:
+      summary: Get entities from A_VMSVehicleLocation
+      tags: [Vehicle Location]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleLocation, VMSVehicleLocation desc, VMSVehicleLocation_Text, VMSVehicleLocation_Text desc, AddressNumber, AddressNumber desc, BusinessPartnerName1, BusinessPartnerName1 desc, CityName, CityName desc, PostalCode, PostalCode desc, HouseNumber, HouseNumber desc, StreetName, StreetName desc, Country, Country desc, Region, Region desc, LogicalSystem, LogicalSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleLocation, VMSVehicleLocation_Text, AddressNumber, BusinessPartnerName1, CityName, PostalCode, HouseNumber, StreetName, Country, Region, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleLocationType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehiclelocation.A_VMSVehicleLocationType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleLocation('{VMSVehicleLocation}'):
+    parameters:
+    - name: VMSVehicleLocation
+      in: path
+      required: true
+      description: VMS-Vehicle Location
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from A_VMSVehicleLocation by key
+      tags: [Vehicle Location]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleLocation, VMSVehicleLocation_Text, AddressNumber, BusinessPartnerName1, CityName, PostalCode, HouseNumber, StreetName, Country, Region, LogicalSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehicleLocationType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehiclelocation.A_VMSVehicleLocationType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleLocationText:
+    get:
+      summary: Get entities from A_VMSVehicleLocationText
+      tags: [Vehicle Location Description]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, VMSVehicleLocation, VMSVehicleLocation desc, VMSVehLocationDesc, VMSVehLocationDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, VMSVehicleLocation, VMSVehLocationDesc]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_VMSVehicleLocationTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_vmsvehiclelocation.A_VMSVehicleLocationTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleLocationText(Language='{Language}',VMSVehicleLocation='{VMSVehicleLocation}'):
+    parameters:
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: VMSVehicleLocation
+      in: path
+      required: true
+      description: VMS-Vehicle Location
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from A_VMSVehicleLocationText by key
+      tags: [Vehicle Location Description]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, VMSVehicleLocation, VMSVehLocationDesc]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_VMSVehicleLocationTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_vmsvehiclelocation.A_VMSVehicleLocationTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET A_VMSVehicleLocation HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_vmsvehiclelocation.A_VMSVehicleLocationType:
+      type: object
+      properties:
+        VMSVehicleLocation: {type: string, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehicleLocation_Text: {type: string, nullable: true, maxLength: 30, title: Descript.Vehicle Loc, description: Description of VMS Vehicle Location}
+        AddressNumber: {type: string, nullable: true, maxLength: 10, title: Address}
+        BusinessPartnerName1: {type: string, nullable: true, maxLength: 40, title: Name, description: Name 1}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        PostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code, description: City postal code}
+        HouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        StreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region Key}
+        Region: {type: string, nullable: true, maxLength: 3, title: Region, description: 'Region (State, Province, County)'}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Location
+    cds_api_vmsvehiclelocation.A_VMSVehicleLocationType-create:
+      type: object
+      properties:
+        VMSVehicleLocation: {type: string, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        AddressNumber: {type: string, nullable: true, maxLength: 10, title: Address}
+        BusinessPartnerName1: {type: string, nullable: true, maxLength: 40, title: Name, description: Name 1}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        PostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code, description: City postal code}
+        HouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        StreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region Key}
+        Region: {type: string, nullable: true, maxLength: 3, title: Region, description: 'Region (State, Province, County)'}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      required: [VMSVehicleLocation]
+      title: Vehicle Location (for create)
+    cds_api_vmsvehiclelocation.A_VMSVehicleLocationType-update:
+      type: object
+      properties:
+        AddressNumber: {type: string, nullable: true, maxLength: 10, title: Address}
+        BusinessPartnerName1: {type: string, nullable: true, maxLength: 40, title: Name, description: Name 1}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        PostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code, description: City postal code}
+        HouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        StreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region Key}
+        Region: {type: string, nullable: true, maxLength: 3, title: Region, description: 'Region (State, Province, County)'}
+        LogicalSystem: {type: string, nullable: true, maxLength: 10, title: Logical system}
+      title: Vehicle Location (for update)
+    cds_api_vmsvehiclelocation.A_VMSVehicleLocationTextType:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        VMSVehicleLocation: {type: string, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehLocationDesc: {type: string, nullable: true, maxLength: 30, title: Descript.Vehicle Loc, description: Description of VMS Vehicle Location}
+      title: Vehicle Location Description
+    cds_api_vmsvehiclelocation.A_VMSVehicleLocationTextType-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        VMSVehicleLocation: {type: string, maxLength: 10, title: Vehicle Location, description: VMS-Vehicle Location}
+        VMSVehLocationDesc: {type: string, nullable: true, maxLength: 30, title: Descript.Vehicle Loc, description: Description of VMS Vehicle Location}
+      required: [Language, VMSVehicleLocation]
+      title: Vehicle Location Description (for create)
+    cds_api_vmsvehiclelocation.A_VMSVehicleLocationTextType-update:
+      type: object
+      properties:
+        VMSVehLocationDesc: {type: string, nullable: true, maxLength: 30, title: Descript.Vehicle Loc, description: Description of VMS Vehicle Location}
+      title: Vehicle Location Description (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

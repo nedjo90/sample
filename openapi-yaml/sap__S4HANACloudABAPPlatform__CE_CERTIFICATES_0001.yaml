@@ -1,0 +1,1882 @@
+openapi: 3.0.0
+info: {title: Certificate - Read, version: 1.0.3, description: 'The service provides certificate details. Moreover, you can read client certificates, certificate trust lists and signing certificates.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/10/010aed8eac402184a84c222ebe75f2/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read the client certificates and certificate trust lists using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Certificate Read Integration (SAP_COM_0A13), format: plain}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: APS_SEC_API_CERT_READ, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/aps_sec_api_cert_read/srvd_a2x/sap/certificates/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/aps_sec_api_cert_read/srvd_a2x/sap/certificates/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Automatic Update Certificate Trust List}
+- {name: Certificates Trust List}
+- {name: Certificates Trust List Issuer}
+- {name: Certificates Trust List Subject}
+- {name: Client Certificates}
+- {name: Client Certificates of Communication Systems}
+- {name: Client Certificates Issuer}
+- {name: Client Certificates Subject}
+- {name: Signing Certificates}
+- {name: Signing Certificates of Communication Systems}
+- {name: Signing Certificates Issuer}
+- {name: Signing Certificates Subject}
+paths:
+  /AutomaticTrustListUpdates:
+    get:
+      summary: Get entities from AutomaticTrustListUpdates
+      tags: [Automatic Update Certificate Trust List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AutoTrustListUpdate, AutoTrustListUpdate desc, TrustListUpdateMode, TrustListUpdateMode desc, LastChangedDateTime, LastChangedDateTime desc, LastChangedByUserID, LastChangedByUserID desc, LastChangedByUserName, LastChangedByUserName desc, LastChangedByUserDescription, LastChangedByUserDescription desc, LastChangedByEMailAddress, LastChangedByEMailAddress desc, LastChangedByGlobalUserID, LastChangedByGlobalUserID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AutoTrustListUpdate, TrustListUpdateMode, LastChangedDateTime, LastChangedByUserID, LastChangedByUserName, LastChangedByUserDescription, LastChangedByEMailAddress, LastChangedByGlobalUserID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of AutomaticTrustListUpdatesType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.AutomaticTrustListUpdatesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /AutomaticTrustListUpdates/{AutoTrustListUpdate}:
+    parameters:
+    - name: AutoTrustListUpdate
+      in: path
+      required: true
+      description: Automatic Trust List Update
+      schema: {type: boolean}
+    get:
+      summary: Get entity from AutomaticTrustListUpdates by key
+      tags: [Automatic Update Certificate Trust List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AutoTrustListUpdate, TrustListUpdateMode, LastChangedDateTime, LastChangedByUserID, LastChangedByUserName, LastChangedByUserDescription, LastChangedByEMailAddress, LastChangedByGlobalUserID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.AutomaticTrustListUpdatesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustList:
+    get:
+      summary: Get entities from CertificateTrustList
+      tags: [Certificates Trust List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, TrustListKey desc, ManagedBy, ManagedBy desc, IssuedTo, IssuedTo desc, IssuedBy, IssuedBy desc, PublicKey, PublicKey desc, PublicKeyAlgorithm, PublicKeyAlgorithm desc, FingerPrint, FingerPrint desc, SerialNumber, SerialNumber desc, SignatureAlgorithm, SignatureAlgorithm desc, IsValid, IsValid desc, ValidFromDateTime, ValidFromDateTime desc, ValidToDateTime, ValidToDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, ManagedBy, IssuedTo, IssuedBy, PublicKey, PublicKeyAlgorithm, FingerPrint, SerialNumber, SignatureAlgorithm, IsValid, ValidFromDateTime, ValidToDateTime]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', Issuer, Subject]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CertificateTrustListType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustList/{TrustListKey}:
+    parameters:
+    - name: TrustListKey
+      in: path
+      required: true
+      description: Trust List Key
+      schema: {type: string, maxLength: 122}
+    get:
+      summary: Get entity from CertificateTrustList by key
+      tags: [Certificates Trust List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, ManagedBy, IssuedTo, IssuedBy, PublicKey, PublicKeyAlgorithm, FingerPrint, SerialNumber, SignatureAlgorithm, IsValid, ValidFromDateTime, ValidToDateTime]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', Issuer, Subject]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustList/{TrustListKey}/Issuer:
+    parameters:
+    - name: TrustListKey
+      in: path
+      required: true
+      description: Trust List Key
+      schema: {type: string, maxLength: 122}
+    get:
+      summary: Get related Issuer
+      tags: [Certificates Trust List, Certificates Trust List Issuer]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustList/{TrustListKey}/Subject:
+    parameters:
+    - name: TrustListKey
+      in: path
+      required: true
+      description: Trust List Key
+      schema: {type: string, maxLength: 122}
+    get:
+      summary: Get related Subject
+      tags: [Certificates Trust List, Certificates Trust List Subject]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustListIssuer:
+    get:
+      summary: Get entities from CertificateTrustListIssuer
+      tags: [Certificates Trust List Issuer]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, TrustListKey desc, IssuedBy, IssuedBy desc, OrganizationUnit, OrganizationUnit desc, Organization, Organization desc, Country, Country desc, City, City desc, State, State desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CertificateTrustListIssuerType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustListIssuer/{TrustListKey}/{IssuedBy}:
+    parameters:
+    - name: TrustListKey
+      in: path
+      required: true
+      description: Trust List Key
+      schema: {type: string, maxLength: 122}
+    - name: IssuedBy
+      in: path
+      required: true
+      description: Issued By
+      schema: {type: string, maxLength: 300}
+    get:
+      summary: Get entity from CertificateTrustListIssuer by key
+      tags: [Certificates Trust List Issuer]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustListSubject:
+    get:
+      summary: Get entities from CertificateTrustListSubject
+      tags: [Certificates Trust List Subject]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, TrustListKey desc, IssuedTo, IssuedTo desc, OrganizationUnit, OrganizationUnit desc, Organization, Organization desc, Country, Country desc, City, City desc, State, State desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CertificateTrustListSubjectType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CertificateTrustListSubject/{TrustListKey}/{IssuedTo}:
+    parameters:
+    - name: TrustListKey
+      in: path
+      required: true
+      description: Trust List Key
+      schema: {type: string, maxLength: 122}
+    - name: IssuedTo
+      in: path
+      required: true
+      description: Issued To
+      schema: {type: string, maxLength: 300}
+    get:
+      summary: Get entity from CertificateTrustListSubject by key
+      tags: [Certificates Trust List Subject]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TrustListKey, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificates:
+    get:
+      summary: Get entities from ClientCertificates
+      tags: [Client Certificates]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, Certificate desc, Description, Description desc, ManagedBy, ManagedBy desc, IssuedTo, IssuedTo desc, IssuedBy, IssuedBy desc, PublicKey, PublicKey desc, PublicKeyAlgorithm, PublicKeyAlgorithm desc, FingerPrint, FingerPrint desc, SerialNumber, SerialNumber desc, SignatureAlgorithm, SignatureAlgorithm desc, Status, Status desc, StatusText, StatusText desc, IsValid, IsValid desc, ValidFromDateTime, ValidFromDateTime desc, ValidToDateTime, ValidToDateTime desc, LastChangedDateTime, LastChangedDateTime desc, LastChangedByUserID, LastChangedByUserID desc, LastChangedByUserName, LastChangedByUserName desc, LastChangedByUserDescription, LastChangedByUserDescription desc, LastChangedByEMailAddress, LastChangedByEMailAddress desc, LastChangedByGlobalUserID, LastChangedByGlobalUserID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, Description, ManagedBy, IssuedTo, IssuedBy, PublicKey, PublicKeyAlgorithm, FingerPrint, SerialNumber, SignatureAlgorithm, Status, StatusText, IsValid, ValidFromDateTime, ValidToDateTime, LastChangedDateTime, LastChangedByUserID, LastChangedByUserName, LastChangedByUserDescription, LastChangedByEMailAddress, LastChangedByGlobalUserID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', CommunicationSystems, Issuer, Subject]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ClientCertificatesType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificates/{Certificate}:
+    parameters:
+    - name: Certificate
+      in: path
+      required: true
+      description: Certificate
+      schema: {type: string, maxLength: 6}
+    get:
+      summary: Get entity from ClientCertificates by key
+      tags: [Client Certificates]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, Description, ManagedBy, IssuedTo, IssuedBy, PublicKey, PublicKeyAlgorithm, FingerPrint, SerialNumber, SignatureAlgorithm, Status, StatusText, IsValid, ValidFromDateTime, ValidToDateTime, LastChangedDateTime, LastChangedByUserID, LastChangedByUserName, LastChangedByUserDescription, LastChangedByEMailAddress, LastChangedByGlobalUserID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', CommunicationSystems, Issuer, Subject]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificates/{Certificate}/CommunicationSystems:
+    parameters:
+    - name: Certificate
+      in: path
+      required: true
+      description: Certificate
+      schema: {type: string, maxLength: 6}
+    get:
+      summary: Get entities from related CommunicationSystems
+      tags: [Client Certificates, Client Certificates of Communication Systems]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, Certificate desc, CommunicationSystemID, CommunicationSystemID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, CommunicationSystemID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ClientCertificatesCommSystemsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificates/{Certificate}/Issuer:
+    parameters:
+    - name: Certificate
+      in: path
+      required: true
+      description: Certificate
+      schema: {type: string, maxLength: 6}
+    get:
+      summary: Get related Issuer
+      tags: [Client Certificates, Client Certificates Issuer]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificates/{Certificate}/Subject:
+    parameters:
+    - name: Certificate
+      in: path
+      required: true
+      description: Certificate
+      schema: {type: string, maxLength: 6}
+    get:
+      summary: Get related Subject
+      tags: [Client Certificates, Client Certificates Subject]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificatesCommSystems:
+    get:
+      summary: Get entities from ClientCertificatesCommSystems
+      tags: [Client Certificates of Communication Systems]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, Certificate desc, CommunicationSystemID, CommunicationSystemID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, CommunicationSystemID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ClientCertificatesCommSystemsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificatesCommSystems/{Certificate}/{CommunicationSystemID}:
+    parameters:
+    - name: Certificate
+      in: path
+      required: true
+      description: Certificate
+      schema: {type: string, maxLength: 6}
+    - name: CommunicationSystemID
+      in: path
+      required: true
+      description: Communication System ID
+      schema: {type: string, maxLength: 60}
+    get:
+      summary: Get entity from ClientCertificatesCommSystems by key
+      tags: [Client Certificates of Communication Systems]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, CommunicationSystemID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificatesIssuer:
+    get:
+      summary: Get entities from ClientCertificatesIssuer
+      tags: [Client Certificates Issuer]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, Certificate desc, IssuedBy, IssuedBy desc, OrganizationUnit, OrganizationUnit desc, Organization, Organization desc, Country, Country desc, City, City desc, State, State desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ClientCertificatesIssuerType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificatesIssuer/{Certificate}/{IssuedBy}:
+    parameters:
+    - name: Certificate
+      in: path
+      required: true
+      description: Certificate
+      schema: {type: string, maxLength: 6}
+    - name: IssuedBy
+      in: path
+      required: true
+      description: Issued By
+      schema: {type: string, maxLength: 300}
+    get:
+      summary: Get entity from ClientCertificatesIssuer by key
+      tags: [Client Certificates Issuer]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificatesSubject:
+    get:
+      summary: Get entities from ClientCertificatesSubject
+      tags: [Client Certificates Subject]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, Certificate desc, IssuedTo, IssuedTo desc, OrganizationUnit, OrganizationUnit desc, Organization, Organization desc, Country, Country desc, City, City desc, State, State desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ClientCertificatesSubjectType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ClientCertificatesSubject/{Certificate}/{IssuedTo}:
+    parameters:
+    - name: Certificate
+      in: path
+      required: true
+      description: Certificate
+      schema: {type: string, maxLength: 6}
+    - name: IssuedTo
+      in: path
+      required: true
+      description: Issued To
+      schema: {type: string, maxLength: 300}
+    get:
+      summary: Get entity from ClientCertificatesSubject by key
+      tags: [Client Certificates Subject]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Certificate, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificates:
+    get:
+      summary: Get entities from SigningCertificates
+      tags: [Signing Certificates]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, SigningKey desc, CertificateType, CertificateType desc, ManagedBy, ManagedBy desc, IssuedTo, IssuedTo desc, IssuedBy, IssuedBy desc, PublicKey, PublicKey desc, PublicKeyAlgorithm, PublicKeyAlgorithm desc, FingerPrint, FingerPrint desc, SerialNumber, SerialNumber desc, SignatureAlgorithm, SignatureAlgorithm desc, IsValid, IsValid desc, ValidFromDateTime, ValidFromDateTime desc, ValidToDateTime, ValidToDateTime desc, TypeName, TypeName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, CertificateType, ManagedBy, IssuedTo, IssuedBy, PublicKey, PublicKeyAlgorithm, FingerPrint, SerialNumber, SignatureAlgorithm, IsValid, ValidFromDateTime, ValidToDateTime, TypeName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', CommunicationSystems, Issuer, Subject]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SigningCertificatesType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificates/{SigningKey}:
+    parameters:
+    - name: SigningKey
+      in: path
+      required: true
+      description: Signing Key
+      schema: {type: string, maxLength: 122}
+    get:
+      summary: Get entity from SigningCertificates by key
+      tags: [Signing Certificates]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, CertificateType, ManagedBy, IssuedTo, IssuedBy, PublicKey, PublicKeyAlgorithm, FingerPrint, SerialNumber, SignatureAlgorithm, IsValid, ValidFromDateTime, ValidToDateTime, TypeName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', CommunicationSystems, Issuer, Subject]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificates/{SigningKey}/CommunicationSystems:
+    parameters:
+    - name: SigningKey
+      in: path
+      required: true
+      description: Signing Key
+      schema: {type: string, maxLength: 122}
+    get:
+      summary: Get entities from related CommunicationSystems
+      tags: [Signing Certificates, Signing Certificates of Communication Systems]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, SigningKey desc, CommunicationSystemID, CommunicationSystemID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, CommunicationSystemID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SigningCertificatesCommSystemsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificates/{SigningKey}/Issuer:
+    parameters:
+    - name: SigningKey
+      in: path
+      required: true
+      description: Signing Key
+      schema: {type: string, maxLength: 122}
+    get:
+      summary: Get related Issuer
+      tags: [Signing Certificates, Signing Certificates Issuer]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificates/{SigningKey}/Subject:
+    parameters:
+    - name: SigningKey
+      in: path
+      required: true
+      description: Signing Key
+      schema: {type: string, maxLength: 122}
+    get:
+      summary: Get related Subject
+      tags: [Signing Certificates, Signing Certificates Subject]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificatesCommSystems:
+    get:
+      summary: Get entities from SigningCertificatesCommSystems
+      tags: [Signing Certificates of Communication Systems]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, SigningKey desc, CommunicationSystemID, CommunicationSystemID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, CommunicationSystemID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SigningCertificatesCommSystemsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificatesCommSystems/{SigningKey}/{CommunicationSystemID}:
+    parameters:
+    - name: SigningKey
+      in: path
+      required: true
+      description: Signing Key
+      schema: {type: string, maxLength: 122}
+    - name: CommunicationSystemID
+      in: path
+      required: true
+      description: Communication System ID
+      schema: {type: string, maxLength: 300}
+    get:
+      summary: Get entity from SigningCertificatesCommSystems by key
+      tags: [Signing Certificates of Communication Systems]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, CommunicationSystemID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificatesIssuer:
+    get:
+      summary: Get entities from SigningCertificatesIssuer
+      tags: [Signing Certificates Issuer]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, SigningKey desc, IssuedBy, IssuedBy desc, OrganizationUnit, OrganizationUnit desc, Organization, Organization desc, Country, Country desc, City, City desc, State, State desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SigningCertificatesIssuerType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificatesIssuer/{SigningKey}/{IssuedBy}:
+    parameters:
+    - name: SigningKey
+      in: path
+      required: true
+      description: Signing Key
+      schema: {type: string, maxLength: 122}
+    - name: IssuedBy
+      in: path
+      required: true
+      description: Issued By
+      schema: {type: string, maxLength: 300}
+    get:
+      summary: Get entity from SigningCertificatesIssuer by key
+      tags: [Signing Certificates Issuer]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, IssuedBy, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificatesSubject:
+    get:
+      summary: Get entities from SigningCertificatesSubject
+      tags: [Signing Certificates Subject]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, SigningKey desc, IssuedTo, IssuedTo desc, OrganizationUnit, OrganizationUnit desc, Organization, Organization desc, Country, Country desc, City, City desc, State, State desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SigningCertificatesSubjectType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SigningCertificatesSubject/{SigningKey}/{IssuedTo}:
+    parameters:
+    - name: SigningKey
+      in: path
+      required: true
+      description: Signing Key
+      schema: {type: string, maxLength: 122}
+    - name: IssuedTo
+      in: path
+      required: true
+      description: Issued To
+      schema: {type: string, maxLength: 300}
+    get:
+      summary: Get entity from SigningCertificatesSubject by key
+      tags: [Signing Certificates Subject]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SigningKey, IssuedTo, OrganizationUnit, Organization, Country, City, State]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET AutomaticTrustListUpdates HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListType:
+      type: object
+      properties:
+        TrustListKey: {type: string, maxLength: 122, title: Trust List Key, description: Trust List Key}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        Issuer:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType'}
+        Subject:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType'}
+      title: Certificates Trust List
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListType-create:
+      type: object
+      properties:
+        TrustListKey: {type: string, maxLength: 122, title: Trust List Key, description: Trust List Key}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        Issuer:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType-create'}
+        Subject:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType-create'}
+      required: [TrustListKey]
+      title: Certificates Trust List (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListType-update:
+      type: object
+      properties:
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+      title: Certificates Trust List (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType:
+      type: object
+      properties:
+        TrustListKey: {type: string, maxLength: 122, title: Trust List Key, description: Trust List Key}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Certificates Trust List Issuer
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType-create:
+      type: object
+      properties:
+        TrustListKey: {type: string, maxLength: 122, title: Trust List Key, description: Trust List Key}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      required: [TrustListKey, IssuedBy]
+      title: Certificates Trust List Issuer (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListIssuerType-update:
+      type: object
+      properties:
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Certificates Trust List Issuer (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.AutomaticTrustListUpdatesType:
+      type: object
+      properties:
+        AutoTrustListUpdate: {type: boolean, title: Automatic Trust List Update, description: Automatic Trust List Update}
+        TrustListUpdateMode: {type: string, maxLength: 30, title: Trust List Update Mode, description: Trust List Update Mode}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+      title: Automatic Update Certificate Trust List
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.AutomaticTrustListUpdatesType-create:
+      type: object
+      properties:
+        AutoTrustListUpdate: {type: boolean, title: Automatic Trust List Update, description: Automatic Trust List Update}
+        TrustListUpdateMode: {type: string, maxLength: 30, title: Trust List Update Mode, description: Trust List Update Mode}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+      required: [AutoTrustListUpdate]
+      title: Automatic Update Certificate Trust List (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.AutomaticTrustListUpdatesType-update:
+      type: object
+      properties:
+        TrustListUpdateMode: {type: string, maxLength: 30, title: Trust List Update Mode, description: Trust List Update Mode}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+      title: Automatic Update Certificate Trust List (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesType:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        CertificateType: {type: string, maxLength: 4, title: Certificate Type, description: Certificate Type}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        TypeName: {type: string, maxLength: 255, title: Certificate Type Name, description: Certificate Type Name}
+        CommunicationSystems:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType'}
+        Issuer:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType'}
+        Subject:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType'}
+      title: Signing Certificates
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesType-create:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        CertificateType: {type: string, maxLength: 4, title: Certificate Type, description: Certificate Type}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        TypeName: {type: string, maxLength: 255, title: Certificate Type Name, description: Certificate Type Name}
+        CommunicationSystems:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType-create'}
+        Issuer:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType-create'}
+        Subject:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType-create'}
+      required: [SigningKey]
+      title: Signing Certificates (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesType-update:
+      type: object
+      properties:
+        CertificateType: {type: string, maxLength: 4, title: Certificate Type, description: Certificate Type}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        TypeName: {type: string, maxLength: 255, title: Certificate Type Name, description: Certificate Type Name}
+      title: Signing Certificates (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Client Certificates Subject
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType-create:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      required: [Certificate, IssuedTo]
+      title: Client Certificates Subject (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType-update:
+      type: object
+      properties:
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Client Certificates Subject (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Client Certificates Issuer
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType-create:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      required: [Certificate, IssuedBy]
+      title: Client Certificates Issuer (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType-update:
+      type: object
+      properties:
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Client Certificates Issuer (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Signing Certificates Issuer
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType-create:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      required: [SigningKey, IssuedBy]
+      title: Signing Certificates Issuer (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesIssuerType-update:
+      type: object
+      properties:
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Signing Certificates Issuer (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesType:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        Description: {type: string, maxLength: 100, title: Certificate Description, description: Certificate Description}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        Status: {type: string, maxLength: 4, title: Certificate Status, description: Certificate Status}
+        StatusText: {type: string, maxLength: 30, title: Certificate Status Text, description: Certificate Status Text}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+        CommunicationSystems:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType'}
+        Issuer:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType'}
+        Subject:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType'}
+      title: Client Certificates
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesType-create:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        Description: {type: string, maxLength: 100, title: Certificate Description, description: Certificate Description}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        Status: {type: string, maxLength: 4, title: Certificate Status, description: Certificate Status}
+        StatusText: {type: string, maxLength: 30, title: Certificate Status Text, description: Certificate Status Text}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+        CommunicationSystems:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType-create'}
+        Issuer:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesIssuerType-create'}
+        Subject:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesSubjectType-create'}
+      required: [Certificate]
+      title: Client Certificates (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesType-update:
+      type: object
+      properties:
+        Description: {type: string, maxLength: 100, title: Certificate Description, description: Certificate Description}
+        ManagedBy: {type: string, maxLength: 1, title: Managed By, description: Managed By}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        IssuedBy: {type: string, maxLength: 300, title: Issued By, description: Issued By}
+        PublicKey: {type: string, maxLength: 1333, title: Public Key, description: Public Key}
+        PublicKeyAlgorithm: {type: string, maxLength: 100, title: Public Key Algorithm, description: Public Key Algorithm}
+        FingerPrint: {type: string, maxLength: 100, title: Finger Print, description: Finger Print}
+        SerialNumber: {type: string, maxLength: 100, title: Serial Number, description: Serial Number}
+        SignatureAlgorithm: {type: string, maxLength: 100, title: Signature Algorithm, description: Signature Algorithm}
+        Status: {type: string, maxLength: 4, title: Certificate Status, description: Certificate Status}
+        StatusText: {type: string, maxLength: 30, title: Certificate Status Text, description: Certificate Status Text}
+        IsValid: {type: boolean, title: Is Valid, description: Is Valid}
+        ValidFromDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From DateTime, description: Valid From DateTime}
+        ValidToDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To DateTime, description: Valid To DateTime}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+      title: Client Certificates (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Signing Certificates Subject
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType-create:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      required: [SigningKey, IssuedTo]
+      title: Signing Certificates Subject (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesSubjectType-update:
+      type: object
+      properties:
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Signing Certificates Subject (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType:
+      type: object
+      properties:
+        TrustListKey: {type: string, maxLength: 122, title: Trust List Key, description: Trust List Key}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Certificates Trust List Subject
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType-create:
+      type: object
+      properties:
+        TrustListKey: {type: string, maxLength: 122, title: Trust List Key, description: Trust List Key}
+        IssuedTo: {type: string, maxLength: 300, title: Issued To, description: Issued To}
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      required: [TrustListKey, IssuedTo]
+      title: Certificates Trust List Subject (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.CertificateTrustListSubjectType-update:
+      type: object
+      properties:
+        OrganizationUnit: {type: string, maxLength: 100, title: Organization Unit, description: Organization Unit}
+        Organization: {type: string, maxLength: 100, title: Organization, description: Organization}
+        Country: {type: string, maxLength: 100, title: Country, description: Country}
+        City: {type: string, maxLength: 100, title: City, description: City}
+        State: {type: string, maxLength: 100, title: State, description: State}
+      title: Certificates Trust List Subject (for update)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        CommunicationSystemID: {type: string, maxLength: 300, title: Communication System ID, description: Communication System ID}
+      title: Signing Certificates of Communication Systems
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType-create:
+      type: object
+      properties:
+        SigningKey: {type: string, maxLength: 122, title: Signing Key, description: Signing Key}
+        CommunicationSystemID: {type: string, maxLength: 300, title: Communication System ID, description: Communication System ID}
+      required: [SigningKey, CommunicationSystemID]
+      title: Signing Certificates of Communication Systems (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.SigningCertificatesCommSystemsType-update: {type: object, title: Signing Certificates of Communication Systems (for update)}
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        CommunicationSystemID: {type: string, maxLength: 60, title: Communication System ID, description: Communication System ID}
+      title: Client Certificates of Communication Systems
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType-create:
+      type: object
+      properties:
+        Certificate: {type: string, maxLength: 6, title: Certificate, description: Certificate}
+        CommunicationSystemID: {type: string, maxLength: 60, title: Communication System ID, description: Communication System ID}
+      required: [Certificate, CommunicationSystemID]
+      title: Client Certificates of Communication Systems (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_cert_read.v0001.ClientCertificatesCommSystemsType-update: {type: object, title: Client Certificates of Communication Systems (for update)}
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

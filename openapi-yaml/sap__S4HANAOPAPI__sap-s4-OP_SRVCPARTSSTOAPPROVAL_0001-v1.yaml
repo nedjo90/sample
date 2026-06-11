@@ -1,0 +1,448 @@
+openapi: 3.0.0
+info: {title: Stock Transfer Order Approval, version: 1.1.0, description: 'This service enables you to manage and approve unprocessed VMI Stock Transfer Orders. On each API call, you can retrieve all VMI Stock Transfer Order offers. You can retrieve a single VMI Stock Transfer Order offer by key. You can approve VMI Stock Transfer Orders. You can reject VMI Stock Transfer Orders. You can change VMI Stock Transfer Orders with a new quantity.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/e4/d014e5e28c4b7d83745760d1da2a97/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Manage and approve Vendor Managed Inventory (VMI) Stock Transfer Orders using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SRVCPARTSSTOAPPROVAL, format: plain}
+- name: Business Object
+  values:
+  - {text: Srvc Parts Stock Transfer Order Approval, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_srvcpartsstoapproval/srvd_a2x/sap/srvcpartsstoapproval/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Stock Transfer Order Approval}
+paths:
+  /SrvcPartsStkTransfOrdApprvl:
+    get:
+      summary: Get entities from SrvcPartsStkTransfOrdApprvl
+      tags: [Stock Transfer Order Approval]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SrvcPartsStkTransferOrderUUID, SrvcPartsStkTransferOrderUUID desc, ProductUUID, ProductUUID desc, Product, Product desc, ProductName, ProductName desc, ServicePartsLocationFromUUID, ServicePartsLocationFromUUID desc, ServicePartsLocationFrom, ServicePartsLocationFrom desc, SourceLocationName, SourceLocationName desc, ServicePartsLocationToUUID, ServicePartsLocationToUUID desc, ServicePartsLocationTo, ServicePartsLocationTo desc, DestinationLocationName, DestinationLocationName desc, RequestedActyStrtDteTme, RequestedActyStrtDteTme desc, SrvcPartsTranspStartDateTime, SrvcPartsTranspStartDateTime desc, SrvcPartsTranspEndDateTime, SrvcPartsTranspEndDateTime desc, RequestedActyEndDteTme, RequestedActyEndDteTme desc, OrderedQuantity, OrderedQuantity desc, TranspMeansOfTransport, TranspMeansOfTransport desc, TranspMeansOfTransportText, TranspMeansOfTransportText desc, SrvcPartsStkTransferOrderType, SrvcPartsStkTransferOrderType desc, SrvcPartsStkTransfOrdTypeText, SrvcPartsStkTransfOrdTypeText desc, BaseUnit, BaseUnit desc, SrvcPartsCustApprvlReplnmtOrd, SrvcPartsCustApprvlReplnmtOrd desc, SrvcPartsCustApprvlReplnmtName, SrvcPartsCustApprvlReplnmtName desc, Customer, Customer desc, SrvcPartsDRPPlanner, SrvcPartsDRPPlanner desc, BusinessPartner, BusinessPartner desc, PurposeCompleteFlag, PurposeCompleteFlag desc, AuthorizationGroup, AuthorizationGroup desc, ServicePartsLastChangeDateTime, ServicePartsLastChangeDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SrvcPartsStkTransferOrderUUID, ProductUUID, Product, ProductName, ServicePartsLocationFromUUID, ServicePartsLocationFrom, SourceLocationName, ServicePartsLocationToUUID, ServicePartsLocationTo, DestinationLocationName, RequestedActyStrtDteTme, SrvcPartsTranspStartDateTime, SrvcPartsTranspEndDateTime, RequestedActyEndDteTme, OrderedQuantity, TranspMeansOfTransport, TranspMeansOfTransportText, SrvcPartsStkTransferOrderType, SrvcPartsStkTransfOrdTypeText, BaseUnit, SrvcPartsCustApprvlReplnmtOrd, SrvcPartsCustApprvlReplnmtName, Customer, SrvcPartsDRPPlanner, BusinessPartner, PurposeCompleteFlag, AuthorizationGroup, ServicePartsLastChangeDateTime, Criticality, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcPartsStkTransfOrdApprvl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SrvcPartsStkTransfOrdApprvl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPartsStkTransfOrdApprvl/SAP__self.Approve:
+    post:
+      summary: Invoke action Approve
+      tags: [Stock Transfer Order Approval]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ServicePartsExternalUserName: {type: string, maxLength: 40}
+                _List:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.D_SrvcPartsSTOApproveRejectIDP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcPartsStkTransfOrdApprvl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SrvcPartsStkTransfOrdApprvl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPartsStkTransfOrdApprvl/SAP__self.Reject:
+    post:
+      summary: Invoke action Reject
+      tags: [Stock Transfer Order Approval]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ServicePartsExternalUserName: {type: string, maxLength: 40}
+                _List:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.D_SrvcPartsSTOApproveRejectIDP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of SrvcPartsStkTransfOrdApprvl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SrvcPartsStkTransfOrdApprvl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPartsStkTransfOrdApprvl/{SrvcPartsStkTransferOrderUUID}:
+    parameters:
+    - name: SrvcPartsStkTransferOrderUUID
+      in: path
+      required: true
+      description: 'TDL: Order GUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from SrvcPartsStkTransfOrdApprvl by key
+      tags: [Stock Transfer Order Approval]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [SrvcPartsStkTransferOrderUUID, ProductUUID, Product, ProductName, ServicePartsLocationFromUUID, ServicePartsLocationFrom, SourceLocationName, ServicePartsLocationToUUID, ServicePartsLocationTo, DestinationLocationName, RequestedActyStrtDteTme, SrvcPartsTranspStartDateTime, SrvcPartsTranspEndDateTime, RequestedActyEndDteTme, OrderedQuantity, TranspMeansOfTransport, TranspMeansOfTransportText, SrvcPartsStkTransferOrderType, SrvcPartsStkTransfOrdTypeText, BaseUnit, SrvcPartsCustApprvlReplnmtOrd, SrvcPartsCustApprvlReplnmtName, Customer, SrvcPartsDRPPlanner, BusinessPartner, PurposeCompleteFlag, AuthorizationGroup, ServicePartsLastChangeDateTime, Criticality, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SrvcPartsStkTransfOrdApprvl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SrvcPartsStkTransfOrdApprvl/{SrvcPartsStkTransferOrderUUID}/SAP__self.UpdateTargetQuantity:
+    post:
+      summary: Invoke action UpdateTargetQuantity
+      tags: [Stock Transfer Order Approval]
+      parameters:
+      - name: SrvcPartsStkTransferOrderUUID
+        in: path
+        required: true
+        description: 'TDL: Order GUID'
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Quantity:
+                  anyOf:
+                  - {type: number}
+                  - {type: string}
+                  format: decimal
+                  x-sap-precision: 15
+                  multipleOf: 1
+                  minimum: -999999999999999
+                  maximum: 999999999999999
+                  example: 0
+                ServicePartsExternalUserName: {type: string, maxLength: 40}
+                ServicePartsLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SrvcPartsStkTransfOrdApprvl HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SrvcPartsStkTransfOrdApprvl_Type:
+      type: object
+      properties:
+        SrvcPartsStkTransferOrderUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Order ID, description: 'TDL: Order GUID'}
+        ProductUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Product, description: Internal Key for Product}
+        Product: {type: string, maxLength: 40, title: Product, description: Product Number}
+        ProductName: {type: string, maxLength: 40, title: Product Description}
+        ServicePartsLocationFromUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Location, description: Location GUID}
+        ServicePartsLocationFrom: {type: string, maxLength: 20, title: Location}
+        SourceLocationName: {type: string, maxLength: 40, title: Loc. Description, description: Location Description}
+        ServicePartsLocationToUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Location, description: Location GUID}
+        ServicePartsLocationTo: {type: string, maxLength: 20, title: Location}
+        DestinationLocationName: {type: string, maxLength: 40, title: Loc. Description, description: Location Description}
+        RequestedActyStrtDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Act Start Datetime, description: Activity Start Datetime}
+        SrvcPartsTranspStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Transportation Start, description: Transportation Start Datetime}
+        SrvcPartsTranspEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Transportation End, description: Transportation End Datetime}
+        RequestedActyEndDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Act End Datetime, description: Activity End Datetime}
+        OrderedQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          multipleOf: 1
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Rounded Demand Qnty
+          description: Rounded Demand Quantity
+        TranspMeansOfTransport: {type: string, maxLength: 10, title: Means of Transport}
+        TranspMeansOfTransportText: {type: string, maxLength: 40, title: MTr Description, description: Means of Transport Description}
+        SrvcPartsStkTransferOrderType: {type: string, maxLength: 4, title: STO Type}
+        SrvcPartsStkTransfOrdTypeText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        BaseUnit: {type: string, maxLength: 3, title: Base Unit of Measure}
+        SrvcPartsCustApprvlReplnmtOrd: {type: string, maxLength: 1, title: Dlr.Apprvl RplOrd., description: Dealer Approval for Dealer Replenishment Orders}
+        SrvcPartsCustApprvlReplnmtName: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        Customer: {type: string, maxLength: 10, title: Customer, description: Customer Number}
+        SrvcPartsDRPPlanner: {type: string, maxLength: 3, title: DRP Planner}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        PurposeCompleteFlag: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        AuthorizationGroup: {type: string, maxLength: 4, title: Authorization Group}
+        ServicePartsLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created, description: 'Version Created: Date + Time'}
+        Criticality: {type: integer, format: int16, title: Criticality}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SAP__Message'}
+      title: Stock Transfer Order Approval
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SrvcPartsStkTransfOrdApprvl_Type-create:
+      type: object
+      properties:
+        OrderedQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          multipleOf: 1
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Rounded Demand Qnty
+          description: Rounded Demand Quantity
+        SrvcPartsDRPPlanner: {type: string, maxLength: 3, title: DRP Planner}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        PurposeCompleteFlag: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        AuthorizationGroup: {type: string, maxLength: 4, title: Authorization Group}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SAP__Message-create'}
+      title: Stock Transfer Order Approval (for create)
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SrvcPartsStkTransfOrdApprvl_Type-update:
+      type: object
+      properties:
+        OrderedQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          multipleOf: 1
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Rounded Demand Qnty
+          description: Rounded Demand Quantity
+        SrvcPartsDRPPlanner: {type: string, maxLength: 3, title: DRP Planner}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        PurposeCompleteFlag: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        AuthorizationGroup: {type: string, maxLength: 4, title: Authorization Group}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SAP__Message-update'}
+      title: Stock Transfer Order Approval (for update)
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.D_SrvcPartsSTOApproveRejectIDP:
+      type: object
+      properties:
+        SrvcPartsStkTransferOrderUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Order ID, description: 'TDL: Order GUID'}
+        ServicePartsLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+      title: D_SrvcPartsSTOApproveRejectIDP
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.D_SrvcPartsSTOApproveRejectIDP-create:
+      type: object
+      properties:
+        SrvcPartsStkTransferOrderUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Order ID, description: 'TDL: Order GUID'}
+        ServicePartsLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+      title: D_SrvcPartsSTOApproveRejectIDP (for create)
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.D_SrvcPartsSTOApproveRejectIDP-update:
+      type: object
+      properties:
+        SrvcPartsStkTransferOrderUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Order ID, description: 'TDL: Order GUID'}
+        ServicePartsLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+      title: D_SrvcPartsSTOApproveRejectIDP (for update)
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_srvcpartsstoapproval.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

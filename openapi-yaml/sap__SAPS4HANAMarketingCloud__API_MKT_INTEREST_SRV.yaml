@@ -1,0 +1,915 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Items of Interest', version: 1.0.0, description: This service can be consumed by external applications for read (GET) and write (POST) operations.}
+x-sap-api-type: ODATA
+x-sap-shortText: Read and write master data about Items of Interests
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Interest Integration (SAP_COM_0340), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Item of Interest, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_INTEREST_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: InterestItems}
+- {name: InterestItemTexts}
+- {name: InterestItemProdCats}
+- {name: InterestItemTags}
+paths:
+  /InterestItems:
+    get:
+      summary: Get entities from InterestItems
+      tags: [InterestItems]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, ItemOfInterest desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, InterestItemTexts, InterestItemProdCats, InterestItemTags]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [InterestItemTexts, InterestItemProdCats, InterestItemTags]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of InterestItem
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItem'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to InterestItems
+      tags: [InterestItems]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItem-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: InterestItem
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItem'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItems('{ItemOfInterest}'):
+    parameters:
+    - name: ItemOfInterest
+      in: path
+      required: true
+      description: Item of Interest
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from InterestItems by key
+      tags: [InterestItems]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, InterestItemTexts, InterestItemProdCats, InterestItemTags]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [InterestItemTexts, InterestItemProdCats, InterestItemTags]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: InterestItem
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItem'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItems('{ItemOfInterest}')/InterestItemTexts:
+    parameters:
+    - name: ItemOfInterest
+      in: path
+      required: true
+      description: Item of Interest
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entities from related InterestItemTexts
+      tags: [InterestItems, InterestItemTexts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, ItemOfInterest, ItemOfInterest desc, ItemOfInterestName, ItemOfInterestName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ItemOfInterest, ItemOfInterestName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of InterestItemText
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related InterestItemTexts
+      tags: [InterestItems, InterestItemTexts]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemText
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItems('{ItemOfInterest}')/InterestItemProdCats:
+    parameters:
+    - name: ItemOfInterest
+      in: path
+      required: true
+      description: Item of Interest
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entities from related InterestItemProdCats
+      tags: [InterestItems, InterestItemProdCats]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, ItemOfInterest desc, ProductCategoryUUID, ProductCategoryUUID desc, ProductCategoryHierarchy, ProductCategoryHierarchy desc, ProductCategory, ProductCategory desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, ProductCategoryUUID, ProductCategoryHierarchy, ProductCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of InterestItemProdCat
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related InterestItemProdCats
+      tags: [InterestItems, InterestItemProdCats]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemProdCat
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItems('{ItemOfInterest}')/InterestItemTags:
+    parameters:
+    - name: ItemOfInterest
+      in: path
+      required: true
+      description: Item of Interest
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entities from related InterestItemTags
+      tags: [InterestItems, InterestItemTags]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TagName, TagName desc, ItemOfInterest, ItemOfInterest desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TagName, ItemOfInterest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of InterestItemTag
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related InterestItemTags
+      tags: [InterestItems, InterestItemTags]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemTag
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItemTexts:
+    get:
+      summary: Get entities from InterestItemTexts
+      tags: [InterestItemTexts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, ItemOfInterest, ItemOfInterest desc, ItemOfInterestName, ItemOfInterestName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ItemOfInterest, ItemOfInterestName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of InterestItemText
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to InterestItemTexts
+      tags: [InterestItemTexts]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemText
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItemTexts(Language='{Language}',ItemOfInterest='{ItemOfInterest}'):
+    parameters:
+    - name: Language
+      in: path
+      required: true
+      description: Language
+      schema: {type: string, maxLength: 2}
+    - name: ItemOfInterest
+      in: path
+      required: true
+      description: Item of Interest
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from InterestItemTexts by key
+      tags: [InterestItemTexts]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ItemOfInterest, ItemOfInterestName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemText
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItemProdCats:
+    get:
+      summary: Get entities from InterestItemProdCats
+      tags: [InterestItemProdCats]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, ItemOfInterest desc, ProductCategoryUUID, ProductCategoryUUID desc, ProductCategoryHierarchy, ProductCategoryHierarchy desc, ProductCategory, ProductCategory desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, ProductCategoryUUID, ProductCategoryHierarchy, ProductCategory]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of InterestItemProdCat
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to InterestItemProdCats
+      tags: [InterestItemProdCats]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemProdCat
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /InterestItemProdCats(ItemOfInterest='{ItemOfInterest}',ProductCategoryHierarchy='{ProductCategoryHierarchy}',ProductCategory='{ProductCategory}')
+  : parameters:
+    - name: ItemOfInterest
+      in: path
+      required: true
+      description: Item of Interest
+      schema: {type: string, maxLength: 40}
+    - name: ProductCategoryHierarchy
+      in: path
+      required: true
+      description: Product Category Hierarchy ID
+      schema: {type: string, maxLength: 50}
+    - name: ProductCategory
+      in: path
+      required: true
+      description: Product Category ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from InterestItemProdCats by key
+      tags: [InterestItemProdCats]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ItemOfInterest, ProductCategoryUUID, ProductCategoryHierarchy, ProductCategory]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemProdCat
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItemTags:
+    get:
+      summary: Get entities from InterestItemTags
+      tags: [InterestItemTags]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TagName, TagName desc, ItemOfInterest, ItemOfInterest desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TagName, ItemOfInterest]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of InterestItemTag
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to InterestItemTags
+      tags: [InterestItemTags]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemTag
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag'}
+        4XX: {$ref: '#/components/responses/error'}
+  /InterestItemTags(TagName='{TagName}',ItemOfInterest='{ItemOfInterest}'):
+    parameters:
+    - name: TagName
+      in: path
+      required: true
+      description: Tag Name
+      schema: {type: string, maxLength: 200}
+    - name: ItemOfInterest
+      in: path
+      required: true
+      description: Item of Interest
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from InterestItemTags by key
+      tags: [InterestItemTags]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TagName, ItemOfInterest]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: InterestItemTag
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET InterestItems HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_INTEREST_SRV.InterestItem:
+      type: object
+      properties:
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+        InterestItemTexts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText'}
+        InterestItemProdCats:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat'}
+        InterestItemTags:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag'}
+      title: InterestItem
+    API_MKT_INTEREST_SRV.InterestItem-create:
+      type: object
+      properties:
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+        InterestItemTexts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemText-create'}
+        InterestItemProdCats:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemProdCat-create'}
+        InterestItemTags:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_INTEREST_SRV.InterestItemTag-create'}
+      required: [ItemOfInterest]
+      title: InterestItem (for create)
+    API_MKT_INTEREST_SRV.InterestItem-update: {type: object, title: InterestItem (for update)}
+    API_MKT_INTEREST_SRV.InterestItemText:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language}
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+        ItemOfInterestName: {type: string, maxLength: 120, title: Interest Name}
+      title: InterestItemText
+    API_MKT_INTEREST_SRV.InterestItemText-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language}
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+        ItemOfInterestName: {type: string, maxLength: 120, title: Interest Name}
+      required: [Language, ItemOfInterest]
+      title: InterestItemText (for create)
+    API_MKT_INTEREST_SRV.InterestItemText-update:
+      type: object
+      properties:
+        ItemOfInterestName: {type: string, maxLength: 120, title: Interest Name}
+      title: InterestItemText (for update)
+    API_MKT_INTEREST_SRV.InterestItemProdCat:
+      type: object
+      properties:
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+        ProductCategoryUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        ProductCategoryHierarchy: {type: string, maxLength: 50, title: Product Category Hierarchy ID}
+        ProductCategory: {type: string, maxLength: 50, title: Product Category ID}
+      title: InterestItemProdCat
+    API_MKT_INTEREST_SRV.InterestItemProdCat-create:
+      type: object
+      properties:
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+        ProductCategoryUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        ProductCategoryHierarchy: {type: string, maxLength: 50, title: Product Category Hierarchy ID}
+        ProductCategory: {type: string, maxLength: 50, title: Product Category ID}
+      required: [ItemOfInterest, ProductCategoryHierarchy, ProductCategory]
+      title: InterestItemProdCat (for create)
+    API_MKT_INTEREST_SRV.InterestItemProdCat-update: {type: object, title: InterestItemProdCat (for update)}
+    API_MKT_INTEREST_SRV.InterestItemTag:
+      type: object
+      properties:
+        TagName: {type: string, maxLength: 200, title: Tag Name}
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+      title: InterestItemTag
+    API_MKT_INTEREST_SRV.InterestItemTag-create:
+      type: object
+      properties:
+        TagName: {type: string, maxLength: 200, title: Tag Name}
+        ItemOfInterest: {type: string, maxLength: 40, title: Item of Interest}
+      required: [TagName, ItemOfInterest]
+      title: InterestItemTag (for create)
+    API_MKT_INTEREST_SRV.InterestItemTag-update: {type: object, title: InterestItemTag (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+    search:
+      name: search
+      in: query
+      description: Search items by search phrases, see [Searching](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0#SAPAnnotationsforODataVersion2.0-Query_Option_searchQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_INTEREST_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_INTEREST_SRV_0001]
+- BasicAuth: []

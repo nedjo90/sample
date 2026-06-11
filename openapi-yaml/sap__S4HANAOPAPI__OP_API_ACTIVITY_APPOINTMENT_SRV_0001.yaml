@@ -1,0 +1,1073 @@
+openapi: 3.0.0
+info:
+  title: Appointment Activity (A2X)
+  version: 1.0.0
+  description: "The service contains header, attendee, person responsible, and text entities. The information is sent in the request as a payload. All information is used when creating, updating or deleting an appointment activity data, including appropriate checks for restricted values and authorizations. Once the appointment activity has been created or updated, the appointment activity number is sent in the response. If there are any issues when the appointment activity is created or updated, the system returns error messages. In each API call, you can use the following operations:\r\n - Retrieve appointment activities.\r\n - Create appointment activities. Note: You must use “deep insert” requests (a header plus the following entities: person responsible, text, and attendee).\r\n - Create new attendee, person responsible, text for existing appointment activities.\r\n - Update the header, person responsible, text, and attendee for existing appointment activities.\r\n - Delete the person responsible, text, and attendee for existing appointment activities."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/75/359c8918234d47ad17d157e723b45b/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Maintain appointment activities using this asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Appointment Activity, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_ACTIVITY_APPOINTMENT_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Activity Header (CRMS4_ACTV_H)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Appointment Activity}
+- {name: Appointment Activity Text}
+- {name: Attendee for Appointment Activity}
+- {name: Person Responsible for Appointment Activity}
+paths:
+  /A_AppointmentActivity:
+    get:
+      summary: Reads the header information of all appointment activities in the system.
+      description: Reads the header information of all appointment activities in the system. It reads information such as appointment activity ID, description, partner functions, and so on.
+      tags: [Appointment Activity]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivity desc, AppointmentActivityType, AppointmentActivityType desc, AppointmentActivityUUID, AppointmentActivityUUID desc, AppointmentActivityDescription, AppointmentActivityDescription desc, CustMgmtActivityCategory, CustMgmtActivityCategory desc, CustMgmtActivityPriority, CustMgmtActivityPriority desc, CustMgmtActivityIsPrivate, CustMgmtActivityIsPrivate desc, CustMgmtActyIsDspdInCalendar, CustMgmtActyIsDspdInCalendar desc, ApptActivityLocationText, ApptActivityLocationText desc, Account, Account desc, ContactPerson, ContactPerson desc, AppointmentActivityIsCompleted, AppointmentActivityIsCompleted desc, AppointmentActivityIsRejected, AppointmentActivityIsRejected desc, CustMgmtActivityStartDateTime, CustMgmtActivityStartDateTime desc, CustMgmtActivityEndDateTime, CustMgmtActivityEndDateTime desc, ResponsibleSalesOrganization, ResponsibleSalesOrganization desc, ServiceOrganization, ServiceOrganization desc, ResponsibleServiceOrganization, ResponsibleServiceOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SalesOrganizationOrgUnitID, SalesOrganizationOrgUnitID desc, SalesOfficeOrgUnitID, SalesOfficeOrgUnitID desc, SalesGroupOrgUnitID, SalesGroupOrgUnitID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivityType, AppointmentActivityUUID, AppointmentActivityDescription, CustMgmtActivityCategory, CustMgmtActivityPriority, CustMgmtActivityIsPrivate, CustMgmtActyIsDspdInCalendar, ApptActivityLocationText, Account, ContactPerson, AppointmentActivityIsCompleted, AppointmentActivityIsRejected, CustMgmtActivityStartDateTime, CustMgmtActivityEndDateTime, ResponsibleSalesOrganization, ServiceOrganization, ResponsibleServiceOrganization, DistributionChannel, Division, SalesOrganizationOrgUnitID, SalesOfficeOrgUnitID, SalesGroupOrgUnitID, to_AppointmentActivityAttendee, to_PersonResponsible, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_AppointmentActivityAttendee, to_PersonResponsible, to_Text]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_AppointmentActivityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates an appointment activity.
+      description: Creates an appointment activity.
+      tags: [Appointment Activity]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActivityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActivity('{AppointmentActivity}'):
+    parameters:
+    - name: AppointmentActivity
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the header information of an appointment activity by the key.
+      description: Reads the header information of an appointment activity by the key. It reads information such as appointment activity ID, description, partner functions, and so on.
+      tags: [Appointment Activity]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivityType, AppointmentActivityUUID, AppointmentActivityDescription, CustMgmtActivityCategory, CustMgmtActivityPriority, CustMgmtActivityIsPrivate, CustMgmtActyIsDspdInCalendar, ApptActivityLocationText, Account, ContactPerson, AppointmentActivityIsCompleted, AppointmentActivityIsRejected, CustMgmtActivityStartDateTime, CustMgmtActivityEndDateTime, ResponsibleSalesOrganization, ServiceOrganization, ResponsibleServiceOrganization, DistributionChannel, Division, SalesOrganizationOrgUnitID, SalesOfficeOrgUnitID, SalesGroupOrgUnitID, to_AppointmentActivityAttendee, to_PersonResponsible, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_AppointmentActivityAttendee, to_PersonResponsible, to_Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActivityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the header information of an appointment activity.
+      description: Updates the header information of an appointment activity. It updates the details such as description, partner functions, organizational data, and so on.
+      tags: [Appointment Activity]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_AppointmentActivityType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActivity('{AppointmentActivity}')/to_AppointmentActivityAttendee:
+    parameters:
+    - name: AppointmentActivity
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads attendees of an appointment activity.
+      description: Reads attendees of an appointment activity.
+      tags: [Appointment Activity, Attendee for Appointment Activity]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivity desc, AppointmentActivityAttendee, AppointmentActivityAttendee desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivityAttendee]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_AppointmentActyAttendeeType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates an attendee for an appointment activity.
+      description: Creates an attendee for an appointment activity.
+      tags: [Appointment Activity, Attendee for Appointment Activity]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActyAttendeeType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActivity('{AppointmentActivity}')/to_PersonResponsible:
+    parameters:
+    - name: AppointmentActivity
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the person responsible assigned to an appointment activity.
+      description: Reads the person responsible assigned to an appointment activity.
+      tags: [Appointment Activity, Person Responsible for Appointment Activity]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivity desc, ResponsibleEmployee, ResponsibleEmployee desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, ResponsibleEmployee]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_AppointmentActyPersonRespType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates the person responsible for an appointment activity.
+      description: Creates a person responsible assignment to an appointment activity.
+      tags: [Appointment Activity, Person Responsible for Appointment Activity]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActyPersonRespType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActivity('{AppointmentActivity}')/to_Text:
+    parameters:
+    - name: AppointmentActivity
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the texts of an appointment activity.
+      description: Reads the texts of an appointment activity. It reads information such as language, long text ID, and long text.
+      tags: [Appointment Activity, Appointment Activity Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivity desc, TextObjectType, TextObjectType desc, Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, TextObjectType, Language, PlainLongText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_AppointmentActivityTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates the texts for an appointment activity.
+      description: Creates the texts of an appointment activity using the language, long text ID, and long text.
+      tags: [Appointment Activity, Appointment Activity Text]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActivityTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActivityText:
+    get:
+      summary: Reads the texts of all the appointment activities.
+      description: Reads the texts of all the appointment activities. It reads information such as language, long text ID, and long text.
+      tags: [Appointment Activity Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivity desc, TextObjectType, TextObjectType desc, Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, TextObjectType, Language, PlainLongText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_AppointmentActivityTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates the texts for an appointment activity.
+      description: Creates the texts of an appointment activity using the language, long text ID, and long text.
+      tags: [Appointment Activity Text]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActivityTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActivityText(AppointmentActivity='{AppointmentActivity}',TextObjectType='{TextObjectType}'):
+    parameters:
+    - name: AppointmentActivity
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    - name: TextObjectType
+      in: path
+      required: true
+      description: Text ID
+      schema: {type: string, maxLength: 4}
+    get:
+      summary: Reads the texts of an appointment activity by the key.
+      description: Reads the texts of an appointment activity by the key. It reads information such as language, long text ID, and long text.
+      tags: [Appointment Activity Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, TextObjectType, Language, PlainLongText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActivityTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the texts of an appointment activity.
+      description: Updates the texts of an appointment activity.
+      tags: [Appointment Activity Text]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_AppointmentActivityTextType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Deletes the texts of an appointment activity.
+      description: Deletes the texts of an appointment activity.
+      tags: [Appointment Activity Text]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActyAttendee:
+    get:
+      summary: Reads all the attendees of all appointment activities.
+      description: Reads the details of all attendees of all appointment activities.
+      tags: [Attendee for Appointment Activity]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivity desc, AppointmentActivityAttendee, AppointmentActivityAttendee desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivityAttendee]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_AppointmentActyAttendeeType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates an attendee for an appointment activity.
+      description: Creates an attendee for an appointment activity.
+      tags: [Attendee for Appointment Activity]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActyAttendeeType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /A_AppointmentActyAttendee(AppointmentActivity='{AppointmentActivity}',AppointmentActivityAttendee='{AppointmentActivityAttendee}')
+  : parameters:
+    - name: AppointmentActivity
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    - name: AppointmentActivityAttendee
+      in: path
+      required: true
+      description: Business Partner Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the attendee by the key.
+      description: Reads the details of an attendee by the key.
+      tags: [Attendee for Appointment Activity]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivityAttendee]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActyAttendeeType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the attendee of an appointment activity.
+      description: Updates the attendee of an appointment activity.
+      tags: [Attendee for Appointment Activity]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_AppointmentActyAttendeeType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Deletes an attendee of an appointment activity.
+      description: Deletes an attendee of an appointment activity.
+      tags: [Attendee for Appointment Activity]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActyPersonResp:
+    get:
+      summary: Reads the persons responsible of all the appointment activities.
+      description: Reads all the persons responsible of all the appointment activities.
+      tags: [Person Responsible for Appointment Activity]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, AppointmentActivity desc, ResponsibleEmployee, ResponsibleEmployee desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, ResponsibleEmployee]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_AppointmentActyPersonRespType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Creates the person responsible for an appointment activity.
+      description: Creates a person responsible assignment to an appointment activity.
+      tags: [Person Responsible for Appointment Activity]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActyPersonRespType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_AppointmentActyPersonResp(AppointmentActivity='{AppointmentActivity}',ResponsibleEmployee='{ResponsibleEmployee}'):
+    parameters:
+    - name: AppointmentActivity
+      in: path
+      required: true
+      description: Transaction ID
+      schema: {type: string, maxLength: 10}
+    - name: ResponsibleEmployee
+      in: path
+      required: true
+      description: Business Partner Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Reads the person responsible of an appointment activity by the key.
+      description: Reads the person responsible assigned to an appointment activity by the key.
+      tags: [Person Responsible for Appointment Activity]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AppointmentActivity, ResponsibleEmployee]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_AppointmentActyPersonRespType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Updates the person responsible of an appointment activity.
+      description: Updates the person responsible assignment to an appointment activity.
+      tags: [Person Responsible for Appointment Activity]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified A_AppointmentActyPersonRespType
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Deletes the person responsible of an appointment activity.
+      description: Deletes the person responsible assignment to an appointment activity.
+      tags: [Person Responsible for Appointment Activity]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET A_AppointmentActivity HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        AppointmentActivityType: {type: string, nullable: true, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        AppointmentActivityUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        AppointmentActivityDescription: {type: string, nullable: true, maxLength: 40, title: Transaction Descr., description: Transaction Description}
+        CustMgmtActivityCategory: {type: string, nullable: true, maxLength: 3, title: Category, description: Activity Category (Communication Type)}
+        CustMgmtActivityPriority: {type: string, nullable: true, maxLength: 1, title: Priority, description: Activity Priority}
+        CustMgmtActivityIsPrivate: {type: boolean, nullable: true, title: Private, description: 'Indicator: Task is Private'}
+        CustMgmtActyIsDspdInCalendar: {type: boolean, nullable: true, title: Calendar, description: Include Activity in Calendar}
+        ApptActivityLocationText: {type: string, nullable: true, maxLength: 100, title: Location}
+        Account: {type: string, nullable: true, maxLength: 10, title: Activity Partner}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+        AppointmentActivityIsCompleted: {type: string, nullable: true, maxLength: 1}
+        AppointmentActivityIsRejected: {type: string, nullable: true, maxLength: 1, title: Cancellation Status}
+        CustMgmtActivityStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date}
+        CustMgmtActivityEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date}
+        ResponsibleSalesOrganization: {type: string, nullable: true, maxLength: 14, title: Org. Unit (Sales), description: Organizational Unit (Sales)}
+        ServiceOrganization: {type: string, nullable: true, maxLength: 14, title: Service Organization}
+        ResponsibleServiceOrganization: {type: string, nullable: true, maxLength: 14, title: OU (Service), description: Organizational Unit (Service)}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SalesOrganizationOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Org. ID, description: Sales Organization ID}
+        SalesOfficeOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Office}
+        SalesGroupOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Group}
+        to_AppointmentActivityAttendee:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType'}
+        to_PersonResponsible:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType'}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType'}
+      title: Appointment Activity
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType-create:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        AppointmentActivityType: {type: string, nullable: true, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        AppointmentActivityUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        AppointmentActivityDescription: {type: string, nullable: true, maxLength: 40, title: Transaction Descr., description: Transaction Description}
+        CustMgmtActivityCategory: {type: string, nullable: true, maxLength: 3, title: Category, description: Activity Category (Communication Type)}
+        CustMgmtActivityPriority: {type: string, nullable: true, maxLength: 1, title: Priority, description: Activity Priority}
+        CustMgmtActivityIsPrivate: {type: boolean, nullable: true, title: Private, description: 'Indicator: Task is Private'}
+        CustMgmtActyIsDspdInCalendar: {type: boolean, nullable: true, title: Calendar, description: Include Activity in Calendar}
+        ApptActivityLocationText: {type: string, nullable: true, maxLength: 100, title: Location}
+        Account: {type: string, nullable: true, maxLength: 10, title: Activity Partner}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+        AppointmentActivityIsCompleted: {type: string, nullable: true, maxLength: 1}
+        AppointmentActivityIsRejected: {type: string, nullable: true, maxLength: 1, title: Cancellation Status}
+        CustMgmtActivityStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date}
+        CustMgmtActivityEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date}
+        ResponsibleSalesOrganization: {type: string, nullable: true, maxLength: 14, title: Org. Unit (Sales), description: Organizational Unit (Sales)}
+        ServiceOrganization: {type: string, nullable: true, maxLength: 14, title: Service Organization}
+        ResponsibleServiceOrganization: {type: string, nullable: true, maxLength: 14, title: OU (Service), description: Organizational Unit (Service)}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SalesOrganizationOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Org. ID, description: Sales Organization ID}
+        SalesOfficeOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Office}
+        SalesGroupOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Group}
+        to_AppointmentActivityAttendee:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType-create'}
+        to_PersonResponsible:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType-create'}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType-create'}
+      required: [AppointmentActivity]
+      title: Appointment Activity (for create)
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityType-update:
+      type: object
+      properties:
+        AppointmentActivityType: {type: string, nullable: true, maxLength: 4, title: Transaction Type, description: Business Transaction Type}
+        AppointmentActivityUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Object GUID, description: GUID of a CRM Order Object}
+        AppointmentActivityDescription: {type: string, nullable: true, maxLength: 40, title: Transaction Descr., description: Transaction Description}
+        CustMgmtActivityCategory: {type: string, nullable: true, maxLength: 3, title: Category, description: Activity Category (Communication Type)}
+        CustMgmtActivityPriority: {type: string, nullable: true, maxLength: 1, title: Priority, description: Activity Priority}
+        CustMgmtActivityIsPrivate: {type: boolean, nullable: true, title: Private, description: 'Indicator: Task is Private'}
+        CustMgmtActyIsDspdInCalendar: {type: boolean, nullable: true, title: Calendar, description: Include Activity in Calendar}
+        ApptActivityLocationText: {type: string, nullable: true, maxLength: 100, title: Location}
+        Account: {type: string, nullable: true, maxLength: 10, title: Activity Partner}
+        ContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact Person, description: Customer Contact Person}
+        AppointmentActivityIsCompleted: {type: string, nullable: true, maxLength: 1}
+        AppointmentActivityIsRejected: {type: string, nullable: true, maxLength: 1, title: Cancellation Status}
+        CustMgmtActivityStartDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Start Date}
+        CustMgmtActivityEndDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: End Date}
+        ResponsibleSalesOrganization: {type: string, nullable: true, maxLength: 14, title: Org. Unit (Sales), description: Organizational Unit (Sales)}
+        ServiceOrganization: {type: string, nullable: true, maxLength: 14, title: Service Organization}
+        ResponsibleServiceOrganization: {type: string, nullable: true, maxLength: 14, title: OU (Service), description: Organizational Unit (Service)}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SalesOrganizationOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Org. ID, description: Sales Organization ID}
+        SalesOfficeOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Office}
+        SalesGroupOrgUnitID: {type: string, nullable: true, maxLength: 14, title: Sales Group}
+      title: Appointment Activity (for update)
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        TextObjectType: {type: string, maxLength: 4, title: Text ID}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language Key}
+        PlainLongText: {type: string, nullable: true, title: Long Text}
+      title: Appointment Activity Text
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType-create:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        TextObjectType: {type: string, maxLength: 4, title: Text ID}
+        Language: {type: string, nullable: true, maxLength: 2, title: Language Key}
+        PlainLongText: {type: string, nullable: true, title: Long Text}
+      required: [AppointmentActivity, TextObjectType]
+      title: Appointment Activity Text (for create)
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActivityTextType-update:
+      type: object
+      properties:
+        Language: {type: string, nullable: true, maxLength: 2, title: Language Key}
+        PlainLongText: {type: string, nullable: true, title: Long Text}
+      title: Appointment Activity Text (for update)
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        AppointmentActivityAttendee: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+      title: Attendee for Appointment Activity
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType-create:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        AppointmentActivityAttendee: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+      required: [AppointmentActivity, AppointmentActivityAttendee]
+      title: Attendee for Appointment Activity (for create)
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyAttendeeType-update: {type: object, title: Attendee for Appointment Activity (for update)}
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        ResponsibleEmployee: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+      title: Person Responsible for Appointment Activity
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType-create:
+      type: object
+      properties:
+        AppointmentActivity: {type: string, maxLength: 10, title: Transaction ID}
+        ResponsibleEmployee: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+      required: [AppointmentActivity, ResponsibleEmployee]
+      title: Person Responsible for Appointment Activity (for create)
+    API_ACTIVITY_APPOINTMENT_SRV.A_AppointmentActyPersonRespType-update: {type: object, title: Person Responsible for Appointment Activity (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

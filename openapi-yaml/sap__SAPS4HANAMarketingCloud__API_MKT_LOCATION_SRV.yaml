@@ -1,0 +1,1045 @@
+openapi: 3.0.0
+info:
+  title: 'Marketing: Marketing Location'
+  version: 1.0.0
+  description: "This service can be used maintain marketing locations in SAP Marketing Cloud. It is possible to read, write, update, and delete marketing locations from external applications.\r\n\r\nA marketing location is defined as any physical or virtual location where a marketing activity can be conducted. It can be a brick and mortar store, a mall, a kiosk, a Web store, or even a beach area where marketers can distribute their coupons."
+x-sap-api-type: ODATA
+x-sap-shortText: Access and edit marketing locations using this service
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Marketing Location Integration (SAP_COM_0305), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 " Link To BP ")', format: markdown}
+  - {text: '[Offer and Coupon Management in Marketing (1HQ)](https://me.sap.com/processnavigator/SolP/1HQ " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Location, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_LOCATION_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Marketing Location (MKT_LOCATION)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: Locations}
+- {name: LocationsOriginData}
+- {name: LocationsInfo}
+- {name: LocationsOriginDataInfo}
+paths:
+  /Locations:
+    get:
+      summary: Get entities from Locations
+      tags: [Locations]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingLocationUUID desc, OccupancyType, OccupancyType desc, MarketingLocationName, MarketingLocationName desc, CompanyName, CompanyName desc, MarketingLocationMallName, MarketingLocationMallName desc, MarketingArea, MarketingArea desc, MarketingAreaName, MarketingAreaName desc, MarketingLocationType, MarketingLocationType desc, MarketingLocationTypeName, MarketingLocationTypeName desc, Country, Country desc, CountryName, CountryName desc, CityName, CityName desc, AddressRegion, AddressRegion desc, RegionName, RegionName desc, PostalCode, PostalCode desc, AddressStreetName, AddressStreetName desc, AddressHouseNumber, AddressHouseNumber desc, Building, Building desc, Floor, Floor desc, RoomNumber, RoomNumber desc, PhoneNumber, PhoneNumber desc, FaxNumber, FaxNumber desc, EmailAddress, EmailAddress desc, ValidityStartDate, ValidityStartDate desc, ValidityEndDate, ValidityEndDate desc, Latitude, Latitude desc, Longitude, Longitude desc, SpatialReferenceSystem, SpatialReferenceSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, OccupancyType, MarketingLocationName, CompanyName, MarketingLocationMallName, MarketingArea, MarketingAreaName, MarketingLocationType, MarketingLocationTypeName, Country, CountryName, CityName, AddressRegion, RegionName, PostalCode, AddressStreetName, AddressHouseNumber, Building, Floor, RoomNumber, PhoneNumber, FaxNumber, EmailAddress, WebsiteURL, ImageURL, ValidityStartDate, ValidityEndDate, Latitude, Longitude, SpatialReferenceSystem, LocationLocationsOriginData, LocationsLocationInfo]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LocationLocationsOriginData, LocationsLocationInfo]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Location
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.Location'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Locations(guid'{MarketingLocationUUID}'):
+    parameters:
+    - name: MarketingLocationUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Locations by key
+      tags: [Locations]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, OccupancyType, MarketingLocationName, CompanyName, MarketingLocationMallName, MarketingArea, MarketingAreaName, MarketingLocationType, MarketingLocationTypeName, Country, CountryName, CityName, AddressRegion, RegionName, PostalCode, AddressStreetName, AddressHouseNumber, Building, Floor, RoomNumber, PhoneNumber, FaxNumber, EmailAddress, WebsiteURL, ImageURL, ValidityStartDate, ValidityEndDate, Latitude, Longitude, SpatialReferenceSystem, LocationLocationsOriginData, LocationsLocationInfo]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LocationLocationsOriginData, LocationsLocationInfo]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Location
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.Location'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Locations(guid'{MarketingLocationUUID}')/LocationLocationsOriginData:
+    parameters:
+    - name: MarketingLocationUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related LocationLocationsOriginData
+      tags: [Locations, LocationsOriginData]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingLocationUUID desc, OccupancyType, OccupancyType desc, MarketingLocationID, MarketingLocationID desc, MarketingLocationOrigin, MarketingLocationOrigin desc, MarketingLocationName, MarketingLocationName desc, CompanyName, CompanyName desc, MarketingLocationMallName, MarketingLocationMallName desc, MarketingArea, MarketingArea desc, MarketingAreaName, MarketingAreaName desc, MarketingLocationType, MarketingLocationType desc, MarketingLocationTypeName, MarketingLocationTypeName desc, Country, Country desc, CountryName, CountryName desc, CityName, CityName desc, AddressRegion, AddressRegion desc, RegionName, RegionName desc, PostalCode, PostalCode desc, AddressStreetName, AddressStreetName desc, AddressHouseNumber, AddressHouseNumber desc, Building, Building desc, Floor, Floor desc, RoomNumber, RoomNumber desc, PhoneNumber, PhoneNumber desc, FaxNumber, FaxNumber desc, EmailAddress, EmailAddress desc, ValidityStartDate, ValidityStartDate desc, ValidityEndDate, ValidityEndDate desc, Latitude, Latitude desc, Longitude, Longitude desc, SpatialReferenceSystem, SpatialReferenceSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, OccupancyType, MarketingLocationID, MarketingLocationOrigin, MarketingLocationName, CompanyName, MarketingLocationMallName, MarketingArea, MarketingAreaName, MarketingLocationType, MarketingLocationTypeName, Country, CountryName, CityName, AddressRegion, RegionName, PostalCode, AddressStreetName, AddressHouseNumber, Building, Floor, RoomNumber, PhoneNumber, FaxNumber, EmailAddress, WebsiteURL, ImageURL, ValidityStartDate, ValidityEndDate, Latitude, Longitude, SpatialReferenceSystem, LocationOriginDataLocationOriginDataInfo]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LocationOriginDataLocationOriginDataInfo]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LocationOriginData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related LocationLocationsOriginData
+      tags: [Locations, LocationsOriginData]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: LocationOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Locations(guid'{MarketingLocationUUID}')/LocationsLocationInfo:
+    parameters:
+    - name: MarketingLocationUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related LocationsLocationInfo
+      tags: [Locations, LocationsInfo]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, Language, MarketingLocationCategories, MarketingLocationIntroduction, MarketingLocationAdditionalinformation, MarketingLocationSpecials, MarketingLocationOpeningHours]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LocationInfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationsOriginData:
+    get:
+      summary: Get entities from LocationsOriginData
+      tags: [LocationsOriginData]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, MarketingLocationUUID desc, OccupancyType, OccupancyType desc, MarketingLocationID, MarketingLocationID desc, MarketingLocationOrigin, MarketingLocationOrigin desc, MarketingLocationName, MarketingLocationName desc, CompanyName, CompanyName desc, MarketingLocationMallName, MarketingLocationMallName desc, MarketingArea, MarketingArea desc, MarketingAreaName, MarketingAreaName desc, MarketingLocationType, MarketingLocationType desc, MarketingLocationTypeName, MarketingLocationTypeName desc, Country, Country desc, CountryName, CountryName desc, CityName, CityName desc, AddressRegion, AddressRegion desc, RegionName, RegionName desc, PostalCode, PostalCode desc, AddressStreetName, AddressStreetName desc, AddressHouseNumber, AddressHouseNumber desc, Building, Building desc, Floor, Floor desc, RoomNumber, RoomNumber desc, PhoneNumber, PhoneNumber desc, FaxNumber, FaxNumber desc, EmailAddress, EmailAddress desc, ValidityStartDate, ValidityStartDate desc, ValidityEndDate, ValidityEndDate desc, Latitude, Latitude desc, Longitude, Longitude desc, SpatialReferenceSystem, SpatialReferenceSystem desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, OccupancyType, MarketingLocationID, MarketingLocationOrigin, MarketingLocationName, CompanyName, MarketingLocationMallName, MarketingArea, MarketingAreaName, MarketingLocationType, MarketingLocationTypeName, Country, CountryName, CityName, AddressRegion, RegionName, PostalCode, AddressStreetName, AddressHouseNumber, Building, Floor, RoomNumber, PhoneNumber, FaxNumber, EmailAddress, WebsiteURL, ImageURL, ValidityStartDate, ValidityEndDate, Latitude, Longitude, SpatialReferenceSystem, LocationOriginDataLocationOriginDataInfo]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LocationOriginDataLocationOriginDataInfo]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LocationOriginData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to LocationsOriginData
+      tags: [LocationsOriginData]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: LocationOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationsOriginData(MarketingLocationID='{MarketingLocationID}',MarketingLocationOrigin='{MarketingLocationOrigin}'):
+    parameters:
+    - name: MarketingLocationID
+      in: path
+      required: true
+      description: Location ID
+      schema: {type: string, maxLength: 50}
+    - name: MarketingLocationOrigin
+      in: path
+      required: true
+      description: Origin of Location
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entity from LocationsOriginData by key
+      tags: [LocationsOriginData]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, OccupancyType, MarketingLocationID, MarketingLocationOrigin, MarketingLocationName, CompanyName, MarketingLocationMallName, MarketingArea, MarketingAreaName, MarketingLocationType, MarketingLocationTypeName, Country, CountryName, CityName, AddressRegion, RegionName, PostalCode, AddressStreetName, AddressHouseNumber, Building, Floor, RoomNumber, PhoneNumber, FaxNumber, EmailAddress, WebsiteURL, ImageURL, ValidityStartDate, ValidityEndDate, Latitude, Longitude, SpatialReferenceSystem, LocationOriginDataLocationOriginDataInfo]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [LocationOriginDataLocationOriginDataInfo]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: LocationOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in LocationsOriginData
+      tags: [LocationsOriginData]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified LocationOriginData
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from LocationsOriginData
+      tags: [LocationsOriginData]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /LocationsOriginData(MarketingLocationID='{MarketingLocationID}',MarketingLocationOrigin='{MarketingLocationOrigin}')/LocationOriginDataLocationOriginDataInfo
+  : parameters:
+    - name: MarketingLocationID
+      in: path
+      required: true
+      description: Location ID
+      schema: {type: string, maxLength: 50}
+    - name: MarketingLocationOrigin
+      in: path
+      required: true
+      description: Origin of Location
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entities from related LocationOriginDataLocationOriginDataInfo
+      tags: [LocationsOriginData, LocationsOriginDataInfo]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationOrigin, MarketingLocationOrigin desc, Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationID, MarketingLocationOrigin, Language, MarketingLocationCategories, MarketingLocationIntroduction, MarketingLocAdditionalInfo, MarketingLocationSpecials, MarketingLocationOpeningHours]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LocationOriginDataInfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related LocationOriginDataLocationOriginDataInfo
+      tags: [LocationsOriginData, LocationsOriginDataInfo]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: LocationOriginDataInfo
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationsInfo:
+    get:
+      summary: Get entities from LocationsInfo
+      tags: [LocationsInfo]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, Language, MarketingLocationCategories, MarketingLocationIntroduction, MarketingLocationAdditionalinformation, MarketingLocationSpecials, MarketingLocationOpeningHours]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LocationInfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationsInfo(MarketingLocationUUID=guid'{MarketingLocationUUID}',Language='{Language}'):
+    parameters:
+    - name: MarketingLocationUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: Language
+      in: path
+      required: true
+      description: Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from LocationsInfo by key
+      tags: [LocationsInfo]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationUUID, Language, MarketingLocationCategories, MarketingLocationIntroduction, MarketingLocationAdditionalinformation, MarketingLocationSpecials, MarketingLocationOpeningHours]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: LocationInfo
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationsOriginDataInfo:
+    get:
+      summary: Get entities from LocationsOriginDataInfo
+      tags: [LocationsOriginDataInfo]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationOrigin, MarketingLocationOrigin desc, Language, Language desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationID, MarketingLocationOrigin, Language, MarketingLocationCategories, MarketingLocationIntroduction, MarketingLocAdditionalInfo, MarketingLocationSpecials, MarketingLocationOpeningHours]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of LocationOriginDataInfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to LocationsOriginDataInfo
+      tags: [LocationsOriginDataInfo]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: LocationOriginDataInfo
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /LocationsOriginDataInfo(MarketingLocationID='{MarketingLocationID}',MarketingLocationOrigin='{MarketingLocationOrigin}',Language='{Language}')
+  : parameters:
+    - name: MarketingLocationID
+      in: path
+      required: true
+      description: Location ID
+      schema: {type: string, maxLength: 50}
+    - name: MarketingLocationOrigin
+      in: path
+      required: true
+      description: Origin of Location
+      schema: {type: string, maxLength: 30}
+    - name: Language
+      in: path
+      required: true
+      description: Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from LocationsOriginDataInfo by key
+      tags: [LocationsOriginDataInfo]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingLocationID, MarketingLocationOrigin, Language, MarketingLocationCategories, MarketingLocationIntroduction, MarketingLocAdditionalInfo, MarketingLocationSpecials, MarketingLocationOpeningHours]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: LocationOriginDataInfo
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in LocationsOriginDataInfo
+      tags: [LocationsOriginDataInfo]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema:
+              title: Modified LocationOriginDataInfo
+              type: object
+              properties:
+                d: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Locations HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_LOCATION_SRV.Location:
+      type: object
+      properties:
+        MarketingLocationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        OccupancyType: {type: string, nullable: true, maxLength: 2, title: Occupancy Type}
+        MarketingLocationName: {type: string, nullable: true, maxLength: 80, title: Marketing Loc. Name}
+        CompanyName: {type: string, nullable: true, maxLength: 40, title: Company Name}
+        MarketingLocationMallName: {type: string, nullable: true, maxLength: 40, title: Mall ID}
+        MarketingArea: {type: string, nullable: true, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, nullable: true, maxLength: 120, title: Marketing Area}
+        MarketingLocationType: {type: string, nullable: true, maxLength: 20, title: Loc. Type}
+        MarketingLocationTypeName: {type: string, nullable: true, maxLength: 100, title: Type Description}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region Name}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 20, title: Region Desc.}
+        PostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        AddressStreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Building: {type: string, nullable: true, maxLength: 20, title: Building Code}
+        Floor: {type: string, nullable: true, maxLength: 10, title: Floor}
+        RoomNumber: {type: string, nullable: true, maxLength: 10, title: Room Number}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: Email Address}
+        WebsiteURL: {type: string, nullable: true, title: Website URL}
+        ImageURL: {type: string, nullable: true, title: Image URL}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Loc. Valid From Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To Date}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+        LocationLocationsOriginData:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData'}
+        LocationsLocationInfo:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationInfo'}
+      title: Location
+    API_MKT_LOCATION_SRV.Location-create:
+      type: object
+      properties:
+        LocationLocationsOriginData:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginData-create'}
+        LocationsLocationInfo:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationInfo-create'}
+      title: Location (for create)
+    API_MKT_LOCATION_SRV.Location-update: {type: object, title: Location (for update)}
+    API_MKT_LOCATION_SRV.LocationOriginData:
+      type: object
+      properties:
+        MarketingLocationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        OccupancyType: {type: string, nullable: true, maxLength: 2, title: Occupancy Type}
+        MarketingLocationID: {type: string, maxLength: 50, title: Location ID}
+        MarketingLocationOrigin: {type: string, maxLength: 30, title: Origin of Location}
+        MarketingLocationName: {type: string, nullable: true, maxLength: 80, title: Marketing Loc. Name}
+        CompanyName: {type: string, nullable: true, maxLength: 40, title: Company Name}
+        MarketingLocationMallName: {type: string, nullable: true, maxLength: 40, title: Mall ID}
+        MarketingArea: {type: string, nullable: true, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, nullable: true, maxLength: 120, title: Marketing Area}
+        MarketingLocationType: {type: string, nullable: true, maxLength: 20, title: Loc. Type}
+        MarketingLocationTypeName: {type: string, nullable: true, maxLength: 100, title: Type Description}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 20, title: Description}
+        PostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        AddressStreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Building: {type: string, nullable: true, maxLength: 20, title: Building Code}
+        Floor: {type: string, nullable: true, maxLength: 10, title: Floor}
+        RoomNumber: {type: string, nullable: true, maxLength: 10, title: Room Number}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: Email Address}
+        WebsiteURL: {type: string, nullable: true, title: Website URL}
+        ImageURL: {type: string, nullable: true, title: Image URL}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Loc. Valid From Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To Date}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+        LocationOriginDataLocationOriginDataInfo:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo'}
+      title: LocationOriginData
+    API_MKT_LOCATION_SRV.LocationOriginData-create:
+      type: object
+      properties:
+        OccupancyType: {type: string, nullable: true, maxLength: 2, title: Occupancy Type}
+        MarketingLocationID: {type: string, maxLength: 50, title: Location ID}
+        MarketingLocationOrigin: {type: string, maxLength: 30, title: Origin of Location}
+        MarketingLocationName: {type: string, nullable: true, maxLength: 80, title: Marketing Loc. Name}
+        CompanyName: {type: string, nullable: true, maxLength: 40, title: Company Name}
+        MarketingLocationMallName: {type: string, nullable: true, maxLength: 40, title: Mall ID}
+        MarketingArea: {type: string, nullable: true, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, nullable: true, maxLength: 120, title: Marketing Area}
+        MarketingLocationType: {type: string, nullable: true, maxLength: 20, title: Loc. Type}
+        MarketingLocationTypeName: {type: string, nullable: true, maxLength: 100, title: Type Description}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 20, title: Description}
+        PostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        AddressStreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Building: {type: string, nullable: true, maxLength: 20, title: Building Code}
+        Floor: {type: string, nullable: true, maxLength: 10, title: Floor}
+        RoomNumber: {type: string, nullable: true, maxLength: 10, title: Room Number}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: Email Address}
+        WebsiteURL: {type: string, nullable: true, title: Website URL}
+        ImageURL: {type: string, nullable: true, title: Image URL}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Loc. Valid From Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To Date}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+        LocationOriginDataLocationOriginDataInfo:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_LOCATION_SRV.LocationOriginDataInfo-create'}
+      required: [MarketingLocationID, MarketingLocationOrigin]
+      title: LocationOriginData (for create)
+    API_MKT_LOCATION_SRV.LocationOriginData-update:
+      type: object
+      properties:
+        OccupancyType: {type: string, nullable: true, maxLength: 2, title: Occupancy Type}
+        MarketingLocationName: {type: string, nullable: true, maxLength: 80, title: Marketing Loc. Name}
+        CompanyName: {type: string, nullable: true, maxLength: 40, title: Company Name}
+        MarketingLocationMallName: {type: string, nullable: true, maxLength: 40, title: Mall ID}
+        MarketingArea: {type: string, nullable: true, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, nullable: true, maxLength: 120, title: Marketing Area}
+        MarketingLocationType: {type: string, nullable: true, maxLength: 20, title: Loc. Type}
+        MarketingLocationTypeName: {type: string, nullable: true, maxLength: 100, title: Type Description}
+        Country: {type: string, nullable: true, maxLength: 3, title: Country/Region}
+        CountryName: {type: string, nullable: true, maxLength: 50, title: Country/Region}
+        CityName: {type: string, nullable: true, maxLength: 40, title: City}
+        AddressRegion: {type: string, nullable: true, maxLength: 3, title: Region}
+        RegionName: {type: string, nullable: true, maxLength: 20, title: Description}
+        PostalCode: {type: string, nullable: true, maxLength: 10, title: Postal Code}
+        AddressStreetName: {type: string, nullable: true, maxLength: 60, title: Street}
+        AddressHouseNumber: {type: string, nullable: true, maxLength: 10, title: House Number}
+        Building: {type: string, nullable: true, maxLength: 20, title: Building Code}
+        Floor: {type: string, nullable: true, maxLength: 10, title: Floor}
+        RoomNumber: {type: string, nullable: true, maxLength: 10, title: Room Number}
+        PhoneNumber: {type: string, nullable: true, maxLength: 30, title: Phone}
+        FaxNumber: {type: string, nullable: true, maxLength: 30, title: Fax}
+        EmailAddress: {type: string, nullable: true, maxLength: 241, title: Email Address}
+        WebsiteURL: {type: string, nullable: true, title: Website URL}
+        ImageURL: {type: string, nullable: true, title: Image URL}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Loc. Valid From Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To Date}
+        Latitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Latitude}
+        Longitude: {type: string, nullable: true, format: decimal, x-sap-precision: 20, x-sap-scale: 10, multipleOf: 1.0E-10, example: '0', title: Longitude}
+        SpatialReferenceSystem: {type: string, nullable: true, maxLength: 10, title: Spatial Ref ID}
+      title: LocationOriginData (for update)
+    API_MKT_LOCATION_SRV.LocationInfo:
+      type: object
+      properties:
+        MarketingLocationUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        Language: {type: string, maxLength: 2, title: Language}
+        MarketingLocationCategories: {type: string, nullable: true, title: Location Categories}
+        MarketingLocationIntroduction: {type: string, nullable: true, title: Location Intro.}
+        MarketingLocationAdditionalinformation: {type: string, nullable: true, title: Loc. Addntl Info.}
+        MarketingLocationSpecials: {type: string, nullable: true, title: Location Special}
+        MarketingLocationOpeningHours: {type: string, nullable: true, title: Location Open Hours}
+      title: LocationInfo
+    API_MKT_LOCATION_SRV.LocationInfo-create: {type: object, title: LocationInfo (for create)}
+    API_MKT_LOCATION_SRV.LocationInfo-update: {type: object, title: LocationInfo (for update)}
+    API_MKT_LOCATION_SRV.LocationOriginDataInfo:
+      type: object
+      properties:
+        MarketingLocationID: {type: string, maxLength: 50, title: Location ID}
+        MarketingLocationOrigin: {type: string, maxLength: 30, title: Origin of Location}
+        Language: {type: string, maxLength: 2, title: Language}
+        MarketingLocationCategories: {type: string, nullable: true, title: Location Categories}
+        MarketingLocationIntroduction: {type: string, nullable: true, title: Location Intro.}
+        MarketingLocAdditionalInfo: {type: string, nullable: true, title: Loc. Addntl Info.}
+        MarketingLocationSpecials: {type: string, nullable: true, title: Location Special}
+        MarketingLocationOpeningHours: {type: string, nullable: true, title: Location Open Hours}
+      title: LocationOriginDataInfo
+    API_MKT_LOCATION_SRV.LocationOriginDataInfo-create:
+      type: object
+      properties:
+        MarketingLocationCategories: {type: string, nullable: true, title: Location Categories}
+        MarketingLocationIntroduction: {type: string, nullable: true, title: Location Intro.}
+        MarketingLocAdditionalInfo: {type: string, nullable: true, title: Loc. Addntl Info.}
+        MarketingLocationSpecials: {type: string, nullable: true, title: Location Special}
+        MarketingLocationOpeningHours: {type: string, nullable: true, title: Location Open Hours}
+      title: LocationOriginDataInfo (for create)
+    API_MKT_LOCATION_SRV.LocationOriginDataInfo-update:
+      type: object
+      properties:
+        MarketingLocationCategories: {type: string, nullable: true, title: Location Categories}
+        MarketingLocationIntroduction: {type: string, nullable: true, title: Location Intro.}
+        MarketingLocAdditionalInfo: {type: string, nullable: true, title: Loc. Addntl Info.}
+        MarketingLocationSpecials: {type: string, nullable: true, title: Location Special}
+        MarketingLocationOpeningHours: {type: string, nullable: true, title: Location Open Hours}
+      title: LocationOriginDataInfo (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_LOCATION_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_LOCATION_SRV_0001]
+- BasicAuth: []

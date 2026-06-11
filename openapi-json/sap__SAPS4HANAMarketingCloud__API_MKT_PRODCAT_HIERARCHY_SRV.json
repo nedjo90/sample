@@ -1,0 +1,1765 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Marketing: Product Category and Product Hierarchy Integration",
+    "version": "1.0.0",
+    "description": "Handle $batch requests for import product hierarchies and its descriptions in multiple languages via http operation POST. Handle $batch requests for import product categories via http operation PATCH/MERGE. Handle $batch requests for import descriptions of the product categories via http operation POST.\r\n\r\n#"
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "The service can be consumed by external applications to import product hierarchies and product categories",
+  "x-sap-software-min-version": "2408",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Marketing - Commerce Data Integration (SAP_COM_0082)",
+          "format": "plain"
+        },
+        {
+          "text": "Marketing - Product Category and Product Hierarchy Integration (SAP_COM_0172)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Scope Items",
+      "values": [
+        {
+          "text": "[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[Trigger-Based Campaigns (JC8)](https://me.sap.com/processnavigator/SolP/JC8 \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[Offer Recommendation (1SW)](https://me.sap.com/processnavigator/SolP/1SW \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[Product Recommendation (JC3)](https://me.sap.com/processnavigator/SolP/JC3 \" Link To BP \")",
+          "format": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Marketing Product Category",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/API_MKT_PRODCAT_HIERARCHY_SRV",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "manual",
+    "description": "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Product Category (MKT_PRODUCT_CATEGORY_HIER)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+  },
+  "tags": [
+    {
+      "name": "ProductHierarchies"
+    },
+    {
+      "name": "ProductHierarchyNames"
+    },
+    {
+      "name": "ProductCategories"
+    },
+    {
+      "name": "ProductCategoryNames"
+    }
+  ],
+  "paths": {
+    "/ProductHierarchies": {
+      "get": {
+        "summary": "Get entities from ProductHierarchies",
+        "tags": [
+          "ProductHierarchies"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductHierarchyID desc",
+                  "SourceSystemType",
+                  "SourceSystemType desc",
+                  "ProductHierarchyUsage",
+                  "ProductHierarchyUsage desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "SourceSystemType",
+                  "ProductHierarchyUsage",
+                  "ProductHierarchyNames",
+                  "ProductCategories"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyNames",
+                  "ProductCategories"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ProductHierarchy",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchy"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductHierarchies('{ProductHierarchyID}')": {
+      "parameters": [
+        {
+          "name": "ProductHierarchyID",
+          "in": "path",
+          "required": true,
+          "description": "Hierarchy ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ProductHierarchies by key",
+        "tags": [
+          "ProductHierarchies"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "SourceSystemType",
+                  "ProductHierarchyUsage",
+                  "ProductHierarchyNames",
+                  "ProductCategories"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyNames",
+                  "ProductCategories"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ProductHierarchy",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchy"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductHierarchies('{ProductHierarchyID}')/ProductHierarchyNames": {
+      "parameters": [
+        {
+          "name": "ProductHierarchyID",
+          "in": "path",
+          "required": true,
+          "description": "Hierarchy ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related ProductHierarchyNames",
+        "tags": [
+          "ProductHierarchies",
+          "ProductHierarchyNames"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductHierarchyID desc",
+                  "Language",
+                  "Language desc",
+                  "Name",
+                  "Name desc",
+                  "Description",
+                  "Description desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "Language",
+                  "Name",
+                  "Description"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ProductHierarchyName",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductHierarchies('{ProductHierarchyID}')/ProductCategories": {
+      "parameters": [
+        {
+          "name": "ProductHierarchyID",
+          "in": "path",
+          "required": true,
+          "description": "Hierarchy ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related ProductCategories",
+        "tags": [
+          "ProductHierarchies",
+          "ProductCategories"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductHierarchyID desc",
+                  "ProductCategoryID",
+                  "ProductCategoryID desc",
+                  "ParentProductCategoryID",
+                  "ParentProductCategoryID desc",
+                  "ProductCategoryType",
+                  "ProductCategoryType desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductCategoryID",
+                  "ParentProductCategoryID",
+                  "ProductCategoryType",
+                  "ProductCategoryNames"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductCategoryNames"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ProductCategory",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductHierarchyNames": {
+      "get": {
+        "summary": "Get entities from ProductHierarchyNames",
+        "tags": [
+          "ProductHierarchyNames"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductHierarchyID desc",
+                  "Language",
+                  "Language desc",
+                  "Name",
+                  "Name desc",
+                  "Description",
+                  "Description desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "Language",
+                  "Name",
+                  "Description"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ProductHierarchyName",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductHierarchyNames(ProductHierarchyID='{ProductHierarchyID}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "ProductHierarchyID",
+          "in": "path",
+          "required": true,
+          "description": "Hierarchy ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ProductHierarchyNames by key",
+        "tags": [
+          "ProductHierarchyNames"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "Language",
+                  "Name",
+                  "Description"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ProductHierarchyName",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductCategories": {
+      "get": {
+        "summary": "Get entities from ProductCategories",
+        "tags": [
+          "ProductCategories"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductHierarchyID desc",
+                  "ProductCategoryID",
+                  "ProductCategoryID desc",
+                  "ParentProductCategoryID",
+                  "ParentProductCategoryID desc",
+                  "ProductCategoryType",
+                  "ProductCategoryType desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductCategoryID",
+                  "ParentProductCategoryID",
+                  "ProductCategoryType",
+                  "ProductCategoryNames"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductCategoryNames"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ProductCategory",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductCategories(ProductHierarchyID='{ProductHierarchyID}',ProductCategoryID='{ProductCategoryID}')": {
+      "parameters": [
+        {
+          "name": "ProductHierarchyID",
+          "in": "path",
+          "required": true,
+          "description": "Hierarchy ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        {
+          "name": "ProductCategoryID",
+          "in": "path",
+          "required": true,
+          "description": "Category ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ProductCategories by key",
+        "tags": [
+          "ProductCategories"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductCategoryID",
+                  "ParentProductCategoryID",
+                  "ProductCategoryType",
+                  "ProductCategoryNames"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductCategoryNames"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ProductCategory",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductCategories(ProductHierarchyID='{ProductHierarchyID}',ProductCategoryID='{ProductCategoryID}')/ProductCategoryNames": {
+      "parameters": [
+        {
+          "name": "ProductHierarchyID",
+          "in": "path",
+          "required": true,
+          "description": "Hierarchy ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        {
+          "name": "ProductCategoryID",
+          "in": "path",
+          "required": true,
+          "description": "Category ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related ProductCategoryNames",
+        "tags": [
+          "ProductCategories",
+          "ProductCategoryNames"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductHierarchyID desc",
+                  "Language",
+                  "Language desc",
+                  "ProductCategoryID",
+                  "ProductCategoryID desc",
+                  "Name",
+                  "Name desc",
+                  "Description",
+                  "Description desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "Language",
+                  "ProductCategoryID",
+                  "Name",
+                  "Description"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ProductCategoryName",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductCategoryNames": {
+      "get": {
+        "summary": "Get entities from ProductCategoryNames",
+        "tags": [
+          "ProductCategoryNames"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "ProductHierarchyID desc",
+                  "Language",
+                  "Language desc",
+                  "ProductCategoryID",
+                  "ProductCategoryID desc",
+                  "Name",
+                  "Name desc",
+                  "Description",
+                  "Description desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "Language",
+                  "ProductCategoryID",
+                  "Name",
+                  "Description"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ProductCategoryName",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductCategoryNames(ProductHierarchyID='{ProductHierarchyID}',Language='{Language}',ProductCategoryID='{ProductCategoryID}')": {
+      "parameters": [
+        {
+          "name": "ProductHierarchyID",
+          "in": "path",
+          "required": true,
+          "description": "Hierarchy ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        },
+        {
+          "name": "ProductCategoryID",
+          "in": "path",
+          "required": true,
+          "description": "Category ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 50
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ProductCategoryNames by key",
+        "tags": [
+          "ProductCategoryNames"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ProductHierarchyID",
+                  "Language",
+                  "ProductCategoryID",
+                  "Name",
+                  "Description"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ProductCategoryName",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET ProductHierarchies HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchy": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "SourceSystemType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Source System"
+          },
+          "ProductHierarchyUsage": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Hierarchy Usage"
+          },
+          "ProductHierarchyNames": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName"
+                }
+              }
+            }
+          },
+          "ProductCategories": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory"
+                }
+              }
+            }
+          }
+        },
+        "title": "ProductHierarchy"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchy-create": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "SourceSystemType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Source System"
+          },
+          "ProductHierarchyUsage": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Hierarchy Usage"
+          },
+          "ProductHierarchyNames": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName-create"
+                }
+              }
+            }
+          },
+          "ProductCategories": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory-create"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "ProductHierarchyID"
+        ],
+        "title": "ProductHierarchy (for create)"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchy-update": {
+        "type": "object",
+        "properties": {
+          "SourceSystemType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Source System"
+          },
+          "ProductHierarchyUsage": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Hierarchy Usage"
+          }
+        },
+        "title": "ProductHierarchy (for update)"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "title": "Prod Hier Name"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512,
+            "title": "Prod. Cat. Desc."
+          }
+        },
+        "title": "ProductHierarchyName"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName-create": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "title": "Prod Hier Name"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512,
+            "title": "Prod. Cat. Desc."
+          }
+        },
+        "required": [
+          "ProductHierarchyID",
+          "Language"
+        ],
+        "title": "ProductHierarchyName (for create)"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductHierarchyName-update": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "title": "Prod Hier Name"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512,
+            "title": "Prod. Cat. Desc."
+          }
+        },
+        "title": "ProductHierarchyName (for update)"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "ProductCategoryID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Category ID"
+          },
+          "ParentProductCategoryID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Parent Cat. ID"
+          },
+          "ProductCategoryType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Category Type"
+          },
+          "ProductCategoryNames": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName"
+                }
+              }
+            }
+          }
+        },
+        "title": "ProductCategory"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory-create": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "ProductCategoryID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Category ID"
+          },
+          "ParentProductCategoryID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Parent Cat. ID"
+          },
+          "ProductCategoryType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Category Type"
+          },
+          "ProductCategoryNames": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName-create"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "ProductHierarchyID",
+          "ProductCategoryID"
+        ],
+        "title": "ProductCategory (for create)"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategory-update": {
+        "type": "object",
+        "properties": {
+          "ParentProductCategoryID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Parent Cat. ID"
+          },
+          "ProductCategoryType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Category Type"
+          }
+        },
+        "title": "ProductCategory (for update)"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          },
+          "ProductCategoryID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Category ID"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "title": "Prod. Cat. Name"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512,
+            "title": "Prod. Cat. Desc."
+          }
+        },
+        "title": "ProductCategoryName"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName-create": {
+        "type": "object",
+        "properties": {
+          "ProductHierarchyID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Hierarchy ID"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          },
+          "ProductCategoryID": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Category ID"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "title": "Prod. Cat. Name"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512,
+            "title": "Prod. Cat. Desc."
+          }
+        },
+        "required": [
+          "ProductHierarchyID",
+          "Language",
+          "ProductCategoryID"
+        ],
+        "title": "ProductCategoryName (for create)"
+      },
+      "API_MKT_PRODCAT_HIERARCHY_SRV.ProductCategoryName-update": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120,
+            "title": "Prod. Cat. Name"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512,
+            "title": "Prod. Cat. Desc."
+          }
+        },
+        "title": "ProductCategoryName (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {
+              "API_MKT_PRODCAT_HIERARCHY_SRV_0001": ""
+            },
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": [
+        "API_MKT_PRODCAT_HIERARCHY_SRV_0001"
+      ]
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+openapi: 3.0.0
+info: {title: Print Queue Item - Read (A2X), version: 1.0.0, description: This service enables you to retrieve print queue items of all print queues of a specified user. The status of the print queue items can be modified according to the performed processing in the external application.}
+x-sap-api-type: ODATA
+x-sap-shortText: Integrate external applications into the SAP S/4HANA Cloud "Maintain Print Queues" app using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Printing - Pull Integration (SAP_COM_0466), format: plain}
+  - {text: Printing - Notification Integration (SAP_COM_0467), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Output Management (1LQ)](https://me.sap.com/processnavigator/SolP/1LQ " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_CLOUD_PRINT_PULL_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_CLOUD_PRINT_PULL_SRV'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Cache Result}
+- {name: Item Result}
+- {name: Print Queue Info}
+- {name: Print Document}
+- {name: Print Options}
+- {name: Function Return Code}
+- {name: Print Queue Parameters}
+- {name: Number of New Items}
+- {name: Print Item Documents}
+- {name: Print Queue Info Extended}
+- {name: Print Item Status}
+paths:
+  /PrintQueueParamsSet:
+    post:
+      summary: Add new entity to PrintQueueParamsSet
+      tags: [Print Queue Parameters]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintQueueParams-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: PrintQueueParams
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintQueueParams'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PrintItemStatusSet:
+    post:
+      summary: Add new entity to PrintItemStatusSet
+      tags: [Print Item Status]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintItemStatus-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: PrintItemStatus
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintItemStatus'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetrieveNextQueueItem:
+    get:
+      summary: Invoke function RetrieveNextQueueItem
+      tags: [Item Result]
+      parameters:
+      - name: Language
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 42, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: Qname
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: RetrieveNextItemResult
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.RetrieveNextItemResult'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Get_IcmCache:
+    get:
+      summary: Invoke function Get_IcmCache
+      tags: [Cache Result]
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: IcmCacheResult
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.IcmCacheResult'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Get_PrintQueuesOfUser:
+    get:
+      summary: Invoke function Get_PrintQueuesOfUser
+      tags: [Print Queue Info]
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of PrintQueueInfo
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintQueueInfo'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Set_QItem_Status:
+    get:
+      summary: Invoke function Set_QItem_Status
+      tags: [Function Return Code]
+      parameters:
+      - name: status_desc
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 82, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: item_status
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 12, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: item_id
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 66, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: qname
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 66, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: FuncImpReturn
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.FuncImpReturn'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Get_QItem_Document:
+    get:
+      summary: Invoke function Get_QItem_Document
+      tags: [Print Document]
+      parameters:
+      - name: attachments
+        in: query
+        required: true
+        description: Indicator
+        schema: {type: boolean}
+      - name: main_doc
+        in: query
+        required: true
+        description: Indicator
+        schema: {type: boolean}
+      - name: item_id
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: qname
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of PrintDocumentBlob
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintDocumentBlob'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Get_PrintOptions:
+    get:
+      summary: Invoke function Get_PrintOptions
+      tags: [Print Options]
+      parameters:
+      - name: qname
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: item_id
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: PrintOptions
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintOptions'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Set_PrintParameter:
+    get:
+      summary: Invoke function Set_PrintParameter
+      tags: [Function Return Code]
+      parameters:
+      - name: PrintParams
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: Qname
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: FuncImpReturn
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.FuncImpReturn'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Set_QItems_LastErrorExt:
+    get:
+      summary: Invoke function Set_QItems_LastErrorExt
+      tags: [Function Return Code]
+      parameters:
+      - name: Qname
+        in: query
+        required: true
+        description: "Queue Name  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ResetToStatus
+        in: query
+        required: true
+        description: "Reset to New/Failed  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 12, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: NumberOfItems
+        in: query
+        required: true
+        description: Reset number of items
+        schema: {type: integer, format: int32}
+      - name: ResetToStatusDesc
+        in: query
+        required: true
+        description: "Reset Status Description  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 82, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: FuncImpReturn
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.FuncImpReturn'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Get_NumberOfQItemsExt:
+    get:
+      summary: Invoke function Get_NumberOfQItemsExt
+      tags: [Number of New Items]
+      parameters:
+      - name: Qname
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: NrOfNewQItems
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.NrOfNewQItems'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Get_PrintQueuesOfUserExt:
+    get:
+      summary: Invoke function Get_PrintQueuesOfUserExt
+      tags: [Print Queue Info Extended]
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of PrintQueueInfoExt
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintQueueInfoExt'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Get_Next_QItemsExt:
+    get:
+      summary: Invoke function Get_Next_QItemsExt
+      tags: [Print Item Documents]
+      parameters:
+      - name: Qname
+        in: query
+        required: true
+        description: Value needs to be enclosed in single quotes
+        schema: {type: string, maxLength: 34, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: NumberOfItems
+        in: query
+        required: true
+        schema: {type: integer, format: int32}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of PrintItemDocuments
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_CLOUD_PRINT_PULL_SRV.PrintItemDocuments'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET IcmCacheResultSet HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_CLOUD_PRINT_PULL_SRV.IcmCacheResult:
+      type: object
+      properties:
+        url: {type: string}
+        content: {type: string}
+      title: Cache Result
+    API_CLOUD_PRINT_PULL_SRV.IcmCacheResult-create: {type: object, title: Cache Result (for create)}
+    API_CLOUD_PRINT_PULL_SRV.IcmCacheResult-update: {type: object, title: Cache Result (for update)}
+    API_CLOUD_PRINT_PULL_SRV.RetrieveNextItemResult:
+      type: object
+      properties:
+        item_id: {type: string}
+        number_of_copies: {type: integer, format: int16, title: Signed INT2 / int16}
+        has_more_items: {type: boolean, title: Indicator}
+      title: Item Result
+    API_CLOUD_PRINT_PULL_SRV.RetrieveNextItemResult-create: {type: object, title: Item Result (for create)}
+    API_CLOUD_PRINT_PULL_SRV.RetrieveNextItemResult-update: {type: object, title: Item Result (for update)}
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueInfo:
+      type: object
+      properties:
+        Mandt: {type: string, maxLength: 3, title: Client}
+        Qname: {type: string, maxLength: 32, title: Unique ID of a Queue}
+        Qdescription: {type: string, maxLength: 80, title: Description}
+        Qformat: {type: string, maxLength: 51, title: Technical Format ID}
+        QformatDescript: {type: string, maxLength: 40, title: Queue Format}
+        TechUserName: {type: string, maxLength: 12, title: Technical User}
+        Qstatus: {type: string, maxLength: 1, title: Queue Status}
+        CreateTime: {type: string, example: /Date(1492098664000)/, title: Create time}
+        LastRetrieveTime: {type: string, example: /Date(1492098664000)/, title: Time of last retr.}
+        CleanupPrd: {type: integer, format: uint8, title: Cleanup Queue Items}
+        LocationID: {type: string, maxLength: 60, title: Location ID}
+        LocationIDType: {type: string, maxLength: 3, title: Location ID Type}
+        OMSType: {type: integer, format: int16, title: OMS Type}
+        Qparams: {type: string, title: Print Parameter}
+        NrOfNewItems: {type: integer, format: int16, title: Number of Item}
+      title: Print Queue Info
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueInfo-create: {type: object, title: Print Queue Info (for create)}
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueInfo-update: {type: object, title: Print Queue Info (for update)}
+    API_CLOUD_PRINT_PULL_SRV.PrintDocumentBlob:
+      type: object
+      properties:
+        CountId: {type: integer, format: uint8, title: Attachment counter}
+        DocumentName: {type: string, maxLength: 120, title: Documen Name}
+        Filesize: {type: string, maxLength: 12, title: Document Size}
+        Url: {type: string, maxLength: 1333, title: Document URL}
+        Blob: {type: string, format: base64url}
+        QItemParams: {type: string, title: Print Parameter}
+        Metadata: {type: string, title: Item metadata}
+      title: Print Document
+    API_CLOUD_PRINT_PULL_SRV.PrintDocumentBlob-create: {type: object, title: Print Document (for create)}
+    API_CLOUD_PRINT_PULL_SRV.PrintDocumentBlob-update: {type: object, title: Print Document (for update)}
+    API_CLOUD_PRINT_PULL_SRV.PrintOptions:
+      type: object
+      properties:
+        Options: {type: string}
+      title: Print Options
+    API_CLOUD_PRINT_PULL_SRV.PrintOptions-create: {type: object, title: Print Options (for create)}
+    API_CLOUD_PRINT_PULL_SRV.PrintOptions-update: {type: object, title: Print Options (for update)}
+    API_CLOUD_PRINT_PULL_SRV.FuncImpReturn:
+      type: object
+      properties:
+        ReturnCode: {type: integer, format: int16, title: Signed INT2 / int16}
+      title: Function Return Code
+    API_CLOUD_PRINT_PULL_SRV.FuncImpReturn-create: {type: object, title: Function Return Code (for create)}
+    API_CLOUD_PRINT_PULL_SRV.FuncImpReturn-update: {type: object, title: Function Return Code (for update)}
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueParams:
+      type: object
+      properties:
+        Qname: {type: string, maxLength: 32}
+        PrintParams: {type: string}
+      title: Print Queue Parameters
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueParams-create: {type: object, title: Print Queue Parameters (for create)}
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueParams-update: {type: object, title: Print Queue Parameters (for update)}
+    API_CLOUD_PRINT_PULL_SRV.NrOfNewQItems:
+      type: object
+      properties:
+        NrOfNewItems: {type: integer, format: int32}
+      title: Number of New Items
+    API_CLOUD_PRINT_PULL_SRV.NrOfNewQItems-create: {type: object, title: Number of New Items (for create)}
+    API_CLOUD_PRINT_PULL_SRV.NrOfNewQItems-update: {type: object, title: Number of New Items (for update)}
+    API_CLOUD_PRINT_PULL_SRV.PrintItemDocuments:
+      type: object
+      properties:
+        QItemId: {type: string, maxLength: 32, title: Print Queue Item ID}
+        Documents: {type: string, title: Type PrintDocumentBlob}
+        QItemParams: {type: string, title: Print Parameter}
+        Metadata: {type: string, title: Item metadata}
+      title: Print Item Documents
+    API_CLOUD_PRINT_PULL_SRV.PrintItemDocuments-create: {type: object, title: Print Item Documents (for create)}
+    API_CLOUD_PRINT_PULL_SRV.PrintItemDocuments-update: {type: object, title: Print Item Documents (for update)}
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueInfoExt:
+      type: object
+      properties:
+        Mandt: {type: string, maxLength: 3, title: Client}
+        Qname: {type: string, maxLength: 32, title: Unique ID of a Queue}
+        Qdescription: {type: string, maxLength: 80, title: Description}
+        Qformat: {type: string, maxLength: 51, title: Technical Format ID}
+        QformatDescript: {type: string, maxLength: 40, title: Queue Format}
+        TechUserName: {type: string, maxLength: 12, title: Technical User}
+        Qstatus: {type: string, maxLength: 1, title: Queue Status}
+        CreateTime: {type: string, example: /Date(1492098664000)/, title: Create time}
+        LastRetrieveTime: {type: string, example: /Date(1492098664000)/, title: Time of last retr.}
+        CleanupPrd: {type: integer, format: uint8, title: Cleanup Queue Items}
+        LocationID: {type: string, maxLength: 60, title: Location ID}
+        LocationIDType: {type: string, maxLength: 3, title: Location ID Type}
+        OMSType: {type: integer, format: int16, title: OMS Type}
+        Qparams: {type: string, title: Print Parameter}
+        NrOfNewItems: {type: integer, format: int32, title: Number of Items}
+      title: Print Queue Info Extended
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueInfoExt-create: {type: object, title: Print Queue Info Extended (for create)}
+    API_CLOUD_PRINT_PULL_SRV.PrintQueueInfoExt-update: {type: object, title: Print Queue Info Extended (for update)}
+    API_CLOUD_PRINT_PULL_SRV.PrintItemStatus:
+      type: object
+      properties:
+        Qname: {type: string, maxLength: 32}
+        ItemsStatus: {type: string}
+      title: Print Item Status
+    API_CLOUD_PRINT_PULL_SRV.PrintItemStatus-create: {type: object, title: Print Item Status (for create)}
+    API_CLOUD_PRINT_PULL_SRV.PrintItemStatus-update: {type: object, title: Print Item Status (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

@@ -1,0 +1,275 @@
+openapi: 3.0.0
+info:
+  title: Alignment - Purchase Requisition to Purchase Order
+  version: 1.0.0
+  description: "This service enables you to align or nullify alignment of account assigned third-party order (TPO) or individual purchase order (PTO) purchase requisition items with existing purchase order items. The service contains only the item node.\r\n\r\nNote: You can use the functionality of this service only by activating the business function ISR_RETAILSYSTEM."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/5f/dc3663bb454b8f94430c58b8f4fa26/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read and update purchase requisitions during alignment or nullification of alignment with existing purchase order items using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Purchase Requisition, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_ALIGN_PURREQN_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Item}
+paths:
+  /A_PurReqnAlgnmt:
+    get:
+      summary: Reads all purchase requisition item details including the associated purchase order item
+      description: Reads all purchase requisition item details including the associated purchase order item in the system. You can use this operation only by activating the business function ISR_RETAILSYSTEM.
+      tags: [Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseRequisition, PurchaseRequisition desc, PurchaseRequisitionItem, PurchaseRequisitionItem desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, PurReqnItemAlignmentQtyUoM, PurReqnItemAlignmentQtyUoM desc, PurReqnItemAlignmentReqdQty, PurReqnItemAlignmentReqdQty desc, PurReqnItemAlgnmtQtyTolType, PurReqnItemAlgnmtQtyTolType desc, OrderQuantity, OrderQuantity desc, PurchaseOrderQuantityUnit, PurchaseOrderQuantityUnit desc, QtyMtchOptmznIsReqd, QtyMtchOptmznIsReqd desc, NullifyAlignmentIsRequested, NullifyAlignmentIsRequested desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseRequisition, PurchaseRequisitionItem, PurchaseOrder, PurchaseOrderItem, PurReqnItemAlignmentQtyUoM, PurReqnItemAlignmentReqdQty, PurReqnItemAlgnmtQtyTolType, OrderQuantity, PurchaseOrderQuantityUnit, QtyMtchOptmznIsReqd, NullifyAlignmentIsRequested]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of A_PurReqnAlgnmtType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_ALIGN_PURREQN_SRV.A_PurReqnAlgnmtType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Aligns or nullifies alignment of an account assigned purchase requisition item to with an existing purchase order item
+      description: Aligns purchase requisition items with existing purchase order items using purchase requisition, purchase requisition item, purchase order and purchase order item. Result is the purchase requisition and purchase order details are retrieved along with alignment quantity, alignment quantity unit of measure, purchase order quantity and purchase order quantity unit of measure. Nullify alignment of several purchase order items using purchase requisition, purchase requisition item, purchase order and purchase order item. You can use this operation only by activating the business function ISR_RETAILSYSTEM.
+      tags: [Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_ALIGN_PURREQN_SRV.A_PurReqnAlgnmtType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: A_PurReqnAlgnmtType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ALIGN_PURREQN_SRV.A_PurReqnAlgnmtType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_PurReqnAlgnmt(PurchaseRequisition='{PurchaseRequisition}',PurchaseRequisitionItem='{PurchaseRequisitionItem}'):
+    parameters:
+    - name: PurchaseRequisition
+      in: path
+      required: true
+      description: Purchase Requisition Number
+      schema: {type: string, maxLength: 10}
+    - name: PurchaseRequisitionItem
+      in: path
+      required: true
+      description: Item number of purchase requisition
+      schema: {type: string, maxLength: 5}
+    get:
+      summary: Reads specific purchase requisition item details including the associated purchase order item
+      description: Reads a specific purchase requisition item details including the associated purchase order item using the purchase requisition number and purchase requisition item number. You can use this operation only by activating the business function ISR_RETAILSYSTEM.
+      tags: [Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseRequisition, PurchaseRequisitionItem, PurchaseOrder, PurchaseOrderItem, PurReqnItemAlignmentQtyUoM, PurReqnItemAlignmentReqdQty, PurReqnItemAlgnmtQtyTolType, OrderQuantity, PurchaseOrderQuantityUnit, QtyMtchOptmznIsReqd, NullifyAlignmentIsRequested]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: A_PurReqnAlgnmtType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_ALIGN_PURREQN_SRV.A_PurReqnAlgnmtType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET A_PurReqnAlgnmt HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_ALIGN_PURREQN_SRV.A_PurReqnAlgnmtType:
+      type: object
+      properties:
+        PurchaseRequisition: {type: string, maxLength: 10, title: Purchase Requisition, description: Purchase Requisition Number}
+        PurchaseRequisitionItem: {type: string, maxLength: 5, title: Purchase Requisition Items, description: Item number of purchase requisition}
+        PurchaseOrder: {type: string, nullable: true, maxLength: 10, title: Purchase Order, description: Purchase Order Number}
+        PurchaseOrderItem: {type: string, nullable: true, maxLength: 5, title: Purchase Order Item, description: Item Number of Purchase Order}
+        PurReqnItemAlignmentQtyUoM: {type: string, nullable: true, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        PurReqnItemAlignmentReqdQty: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: Purchase Order Quantity}
+        PurReqnItemAlgnmtQtyTolType: {type: string, nullable: true, maxLength: 2, title: Align Tol Type, description: Alignment Tolerance Type}
+        OrderQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: Purchase Order Quantity}
+        PurchaseOrderQuantityUnit: {type: string, nullable: true, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        QtyMtchOptmznIsReqd: {type: boolean, nullable: true, title: Qty. Mtch. Optmzn., description: Quantity Match Optimization}
+        NullifyAlignmentIsRequested: {type: boolean, nullable: true, title: Nullify Alignment, description: Nullify Alignment from Purchase Order Item}
+      title: Item
+    API_ALIGN_PURREQN_SRV.A_PurReqnAlgnmtType-create:
+      type: object
+      properties:
+        PurchaseRequisitionItem: {type: string, maxLength: 5, title: Purchase Requisition Items, description: Item number of purchase requisition}
+        PurchaseOrder: {type: string, nullable: true, maxLength: 10, title: Purchase Order, description: Purchase Order Number}
+        PurchaseOrderItem: {type: string, nullable: true, maxLength: 5, title: Purchase Order Item, description: Item Number of Purchase Order}
+        PurReqnItemAlignmentQtyUoM: {type: string, nullable: true, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        PurReqnItemAlignmentReqdQty: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: Purchase Order Quantity}
+        PurReqnItemAlgnmtQtyTolType: {type: string, nullable: true, maxLength: 2, title: Align Tol Type, description: Alignment Tolerance Type}
+        OrderQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: Purchase Order Quantity}
+        PurchaseOrderQuantityUnit: {type: string, nullable: true, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        QtyMtchOptmznIsReqd: {type: boolean, nullable: true, title: Qty. Mtch. Optmzn., description: Quantity Match Optimization}
+        NullifyAlignmentIsRequested: {type: boolean, nullable: true, title: Nullify Alignment, description: Nullify Alignment from Purchase Order Item}
+      required: [PurchaseRequisitionItem]
+      title: Item (for create)
+    API_ALIGN_PURREQN_SRV.A_PurReqnAlgnmtType-update:
+      type: object
+      properties:
+        PurchaseOrder: {type: string, nullable: true, maxLength: 10, title: Purchase Order, description: Purchase Order Number}
+        PurchaseOrderItem: {type: string, nullable: true, maxLength: 5, title: Purchase Order Item, description: Item Number of Purchase Order}
+        PurReqnItemAlignmentQtyUoM: {type: string, nullable: true, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        PurReqnItemAlignmentReqdQty: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: Purchase Order Quantity}
+        PurReqnItemAlgnmtQtyTolType: {type: string, nullable: true, maxLength: 2, title: Align Tol Type, description: Alignment Tolerance Type}
+        OrderQuantity: {type: string, nullable: true, format: decimal, x-sap-precision: 13, x-sap-scale: 3, multipleOf: 0.001, minimum: -9.999999999999E9, maximum: 9.999999999999E9, example: '0', title: Order Quantity, description: Purchase Order Quantity}
+        PurchaseOrderQuantityUnit: {type: string, nullable: true, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        QtyMtchOptmznIsReqd: {type: boolean, nullable: true, title: Qty. Mtch. Optmzn., description: Quantity Match Optimization}
+        NullifyAlignmentIsRequested: {type: boolean, nullable: true, title: Nullify Alignment, description: Nullify Alignment from Purchase Order Item}
+      title: Item (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

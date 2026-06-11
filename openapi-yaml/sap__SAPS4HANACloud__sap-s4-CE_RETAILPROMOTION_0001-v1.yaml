@@ -1,0 +1,2277 @@
+openapi: 3.0.0
+info: {title: Retail Promotion (A2X), version: 1.1.2, description: 'This service enables you to create, read, update, and delete retail promotion data such as retail promotion description, article for retail promotion, and plant (store) group for category 1 and 3. You can assign or unassign an article and plant (store) group to a retail promotion'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/08/f22ea7e88a4ea1bc0ae415a1f7cb17/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create and manage retail promotion data using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: RFM - Retail Promotion Integration (SAP_COM_0913), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Retail Promotions (637)](https://me.sap.com/processnavigator/SolP/637 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_RETAILPROMOTION, format: plain}
+- name: Business Object
+  values:
+  - {text: Retail Promotion, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_retailpromotion/srvd_a2x/sap/retailpromotion/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_retailpromotion/srvd_a2x/sap/retailpromotion/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Retail Promotion Document}
+- {name: Retail Promotion Item}
+- {name: Retail Promotion Text}
+- {name: Global Store Group}
+- {name: Local Store Group}
+- {name: Local Store Group Text}
+- {name: Local Store Group Store}
+paths:
+  /RetailPromotion:
+    get:
+      summary: Get entities from RetailPromotion
+      tags: [Retail Promotion Document]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, RetailPromotionSalesFromDate, RetailPromotionSalesFromDate desc, RetailPromotionSalesToDate, RetailPromotionSalesToDate desc, RetailPromotionType, RetailPromotionType desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, PurchasingOrganization, PurchasingOrganization desc, PromotionProcessingStatus, PromotionProcessingStatus desc, RtlPromnAllocTableStatus, RtlPromnAllocTableStatus desc, SalesPriceActivationStatus, SalesPriceActivationStatus desc, PurchasingGroup, PurchasingGroup desc, PromnPlnHdrCurrency, PromnPlnHdrCurrency desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RetailPromotion_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to RetailPromotion
+      tags: [Retail Promotion Document]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotion/{RetailPromotion}:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from RetailPromotion by key
+      tags: [Retail Promotion Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in RetailPromotion
+      tags: [Retail Promotion Document]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from RetailPromotion
+      tags: [Retail Promotion Document]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotion/{RetailPromotion}/_RetailPromotionItem:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _RetailPromotionItem
+      tags: [Retail Promotion Document, Retail Promotion Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Product, Product desc, SalesQuantityUnit, SalesQuantityUnit desc, PromnPlnItmCurrency, PromnPlnItmCurrency desc, PromnPlnItmSalesPrice, PromnPlnItmSalesPrice desc, RtlPromotionItemSalesPriceQty, RtlPromotionItemSalesPriceQty desc, PromnPlnItmSalesQuantity, PromnPlnItmSalesQuantity desc, AllocationUnit, AllocationUnit desc, AllocationTableQty, AllocationTableQty desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Product, SalesQuantityUnit, PromnPlnItmCurrency, PromnPlnItmSalesPrice, RtlPromotionItemSalesPriceQty, PromnPlnItmSalesQuantity, AllocationUnit, AllocationTableQty, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RetailPromotionItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _RetailPromotionItem
+      tags: [Retail Promotion Document, Retail Promotion Item]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotion/{RetailPromotion}/_RetailPromotionT:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _RetailPromotionT
+      tags: [Retail Promotion Document, Retail Promotion Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Language, Language desc, RetailPromotionName, RetailPromotionName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Language, RetailPromotionName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RetailPromotionText_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _RetailPromotionT
+      tags: [Retail Promotion Document, Retail Promotion Text]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotion/{RetailPromotion}/_RtlPromnGlobalStoreGroup:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _RtlPromnGlobalStoreGroup
+      tags: [Retail Promotion Document, Global Store Group]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc, RetailPromotionSalesFromDate, RetailPromotionSalesFromDate desc, RetailPromotionSalesToDate, RetailPromotionSalesToDate desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RtlPromnGlobalStoreGroup_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _RtlPromnGlobalStoreGroup
+      tags: [Retail Promotion Document, Global Store Group]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotion/{RetailPromotion}/_RtlPromnLoclStoreGroup:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _RtlPromnLoclStoreGroup
+      tags: [Retail Promotion Document, Local Store Group]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroupStore, _RtlPromnLoclStoreGroupText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RtlPromnLocalStoreGroup_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _RtlPromnLoclStoreGroup
+      tags: [Retail Promotion Document, Local Store Group]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotionItem:
+    get:
+      summary: Get entities from RetailPromotionItem
+      tags: [Retail Promotion Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Product, Product desc, SalesQuantityUnit, SalesQuantityUnit desc, PromnPlnItmCurrency, PromnPlnItmCurrency desc, PromnPlnItmSalesPrice, PromnPlnItmSalesPrice desc, RtlPromotionItemSalesPriceQty, RtlPromotionItemSalesPriceQty desc, PromnPlnItmSalesQuantity, PromnPlnItmSalesQuantity desc, AllocationUnit, AllocationUnit desc, AllocationTableQty, AllocationTableQty desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Product, SalesQuantityUnit, PromnPlnItmCurrency, PromnPlnItmSalesPrice, RtlPromotionItemSalesPriceQty, PromnPlnItmSalesQuantity, AllocationUnit, AllocationTableQty, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RetailPromotionItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotionItem/{RetailPromotion}/{Product}/{SalesQuantityUnit}:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Product
+      in: path
+      required: true
+      description: Product
+      schema: {type: string, maxLength: 40}
+    - name: SalesQuantityUnit
+      in: path
+      required: true
+      description: Sales unit
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get entity from RetailPromotionItem by key
+      tags: [Retail Promotion Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Product, SalesQuantityUnit, PromnPlnItmCurrency, PromnPlnItmSalesPrice, RtlPromotionItemSalesPriceQty, PromnPlnItmSalesQuantity, AllocationUnit, AllocationTableQty, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in RetailPromotionItem
+      tags: [Retail Promotion Item]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from RetailPromotionItem
+      tags: [Retail Promotion Item]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotionItem/{RetailPromotion}/{Product}/{SalesQuantityUnit}/_RetailPromotion:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Product
+      in: path
+      required: true
+      description: Product
+      schema: {type: string, maxLength: 40}
+    - name: SalesQuantityUnit
+      in: path
+      required: true
+      description: Sales unit
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get related _RetailPromotion
+      tags: [Retail Promotion Item, Retail Promotion Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotionText:
+    get:
+      summary: Get entities from RetailPromotionText
+      tags: [Retail Promotion Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Language, Language desc, RetailPromotionName, RetailPromotionName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Language, RetailPromotionName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RetailPromotionText_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotionText/{RetailPromotion}/{Language}:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from RetailPromotionText by key
+      tags: [Retail Promotion Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Language, RetailPromotionName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RetailPromotionText/{RetailPromotion}/{Language}/_RetailPromotion:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related _RetailPromotion
+      tags: [Retail Promotion Text, Retail Promotion Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnGlobalStoreGroup:
+    get:
+      summary: Get entities from RtlPromnGlobalStoreGroup
+      tags: [Global Store Group]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc, RetailPromotionSalesFromDate, RetailPromotionSalesFromDate desc, RetailPromotionSalesToDate, RetailPromotionSalesToDate desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RtlPromnGlobalStoreGroup_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnGlobalStoreGroup/{RetailPromotion}/{RetailPromotionStoreGroup}:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Class number
+      schema: {type: string, maxLength: 18}
+    get:
+      summary: Get entity from RtlPromnGlobalStoreGroup by key
+      tags: [Global Store Group]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in RtlPromnGlobalStoreGroup
+      tags: [Global Store Group]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from RtlPromnGlobalStoreGroup
+      tags: [Global Store Group]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnGlobalStoreGroup/{RetailPromotion}/{RetailPromotionStoreGroup}/_RetailPromotion:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Class number
+      schema: {type: string, maxLength: 18}
+    get:
+      summary: Get related _RetailPromotion
+      tags: [Global Store Group, Retail Promotion Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGroup:
+    get:
+      summary: Get entities from RtlPromnLocalStoreGroup
+      tags: [Local Store Group]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroupStore, _RtlPromnLoclStoreGroupText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RtlPromnLocalStoreGroup_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGroup/{RetailPromotion}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from RtlPromnLocalStoreGroup by key
+      tags: [Local Store Group]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroupStore, _RtlPromnLoclStoreGroupText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in RtlPromnLocalStoreGroup
+      tags: [Local Store Group]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from RtlPromnLocalStoreGroup
+      tags: [Local Store Group]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGroup/{RetailPromotion}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}/_RetailPromotion:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _RetailPromotion
+      tags: [Local Store Group, Retail Promotion Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGroup/{RetailPromotion}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}/_RtlPromnLoclStoreGroupStore:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _RtlPromnLoclStoreGroupStore
+      tags: [Local Store Group, Local Store Group Store]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Store, Store desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Store, RetailPromotionStoreGroup, StoreGroupInternalID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RtlPromnLoclStoreGrpStore_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _RtlPromnLoclStoreGroupStore
+      tags: [Local Store Group, Local Store Group Store]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGroup/{RetailPromotion}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}/_RtlPromnLoclStoreGroupText:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _RtlPromnLoclStoreGroupText
+      tags: [Local Store Group, Local Store Group Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Language, Language desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc, RetailPromotionStoreGroupName, RetailPromotionStoreGroupName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Language, RetailPromotionStoreGroup, StoreGroupInternalID, RetailPromotionStoreGroupName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RetailPromotionLocalStoreGroupT_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _RtlPromnLoclStoreGroupText
+      tags: [Local Store Group, Local Store Group Text]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGrpTxt:
+    get:
+      summary: Get entities from RtlPromnLocalStoreGrpTxt
+      tags: [Local Store Group Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Language, Language desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc, RetailPromotionStoreGroupName, RetailPromotionStoreGroupName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Language, RetailPromotionStoreGroup, StoreGroupInternalID, RetailPromotionStoreGroupName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RetailPromotionLocalStoreGroupT_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGrpTxt/{RetailPromotion}/{Language}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from RtlPromnLocalStoreGrpTxt by key
+      tags: [Local Store Group Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Language, RetailPromotionStoreGroup, StoreGroupInternalID, RetailPromotionStoreGroupName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLocalStoreGrpTxt/{RetailPromotion}/{Language}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}/_RetailPromotion:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _RetailPromotion
+      tags: [Local Store Group Text, Retail Promotion Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /RtlPromnLocalStoreGrpTxt/{RetailPromotion}/{Language}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}/_RtlPromnLoclStoreGroup
+  : parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _RtlPromnLoclStoreGroup
+      tags: [Local Store Group Text, Local Store Group]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroupStore, _RtlPromnLoclStoreGroupText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLoclStoreGrpStore:
+    get:
+      summary: Get entities from RtlPromnLoclStoreGrpStore
+      tags: [Local Store Group Store]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotion desc, Store, Store desc, RetailPromotionStoreGroup, RetailPromotionStoreGroup desc, StoreGroupInternalID, StoreGroupInternalID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Store, RetailPromotionStoreGroup, StoreGroupInternalID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_RtlPromnLoclStoreGrpStore_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLoclStoreGrpStore/{RetailPromotion}/{Store}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Store
+      in: path
+      required: true
+      description: Plant
+      schema: {type: string, maxLength: 4}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from RtlPromnLoclStoreGrpStore by key
+      tags: [Local Store Group Store]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, Store, RetailPromotionStoreGroup, StoreGroupInternalID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RtlPromnLoclStoreGrpStore/{RetailPromotion}/{Store}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}/_RetailPromotion:
+    parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Store
+      in: path
+      required: true
+      description: Plant
+      schema: {type: string, maxLength: 4}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _RetailPromotion
+      tags: [Local Store Group Store, Retail Promotion Document]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionSalesFromDate, RetailPromotionSalesToDate, RetailPromotionType, SalesOrganization, DistributionChannel, PurchasingOrganization, PromotionProcessingStatus, RtlPromnAllocTableStatus, SalesPriceActivationStatus, PurchasingGroup, PromnPlnHdrCurrency, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotionItem, _RetailPromotionT, _RtlPromnGlobalStoreGroup, _RtlPromnLoclStoreGroup]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /RtlPromnLoclStoreGrpStore/{RetailPromotion}/{Store}/{RetailPromotionStoreGroup}/{StoreGroupInternalID}/_RtlPromnLoclStoreGroup
+  : parameters:
+    - name: RetailPromotion
+      in: path
+      required: true
+      description: Retail Promotion
+      schema: {type: string, maxLength: 10}
+    - name: Store
+      in: path
+      required: true
+      description: Plant
+      schema: {type: string, maxLength: 4}
+    - name: RetailPromotionStoreGroup
+      in: path
+      required: true
+      description: Plant grouping, sales promotion
+      schema: {type: string, maxLength: 18}
+    - name: StoreGroupInternalID
+      in: path
+      required: true
+      description: Intra-Promotional Site Group Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _RtlPromnLoclStoreGroup
+      tags: [Local Store Group Store, Local Store Group]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [RetailPromotion, RetailPromotionStoreGroup, StoreGroupInternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _RetailPromotion, _RtlPromnLoclStoreGroupStore, _RtlPromnLoclStoreGroupText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET RetailPromotion HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        RetailPromotionSalesFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale from, description: On Sale to Consumers From}
+        RetailPromotionSalesToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale to, description: On Sale To Consumers To}
+        RetailPromotionType: {type: string, maxLength: 4, title: Promotion Type}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        PurchasingOrganization: {type: string, maxLength: 4, title: Purch. Organization, description: Purchasing Organization}
+        PromotionProcessingStatus: {type: string, maxLength: 1, title: Subseq. processing, description: Processing status of the promotion}
+        RtlPromnAllocTableStatus: {type: string, maxLength: 1, title: Alloc. table status, description: Allocation table status of the promotion}
+        SalesPriceActivationStatus: {type: string, maxLength: 1, title: Sales Price Activation Status}
+        PurchasingGroup: {type: string, maxLength: 3, title: Purch. Group, description: Purchasing Group}
+        PromnPlnHdrCurrency: {type: string, maxLength: 3, title: Plnd crrncy, description: Currency Current Promotion - Planning}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message'}
+        _RetailPromotionItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type'}
+        _RetailPromotionT:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type'}
+        _RtlPromnGlobalStoreGroup:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type'}
+        _RtlPromnLoclStoreGroup:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+      title: Retail Promotion Document
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        RetailPromotionSalesFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale from, description: On Sale to Consumers From}
+        RetailPromotionSalesToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale to, description: On Sale To Consumers To}
+        RetailPromotionType: {type: string, maxLength: 4, title: Promotion Type}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        PurchasingOrganization: {type: string, maxLength: 4, title: Purch. Organization, description: Purchasing Organization}
+        PromotionProcessingStatus: {type: string, maxLength: 1, title: Subseq. processing, description: Processing status of the promotion}
+        RtlPromnAllocTableStatus: {type: string, maxLength: 1, title: Alloc. table status, description: Allocation table status of the promotion}
+        SalesPriceActivationStatus: {type: string, maxLength: 1, title: Sales Price Activation Status}
+        PurchasingGroup: {type: string, maxLength: 3, title: Purch. Group, description: Purchasing Group}
+        PromnPlnHdrCurrency: {type: string, maxLength: 3, title: Plnd crrncy, description: Currency Current Promotion - Planning}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-create'}
+        _RetailPromotionItem:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type-create'}
+        _RetailPromotionT:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type-create'}
+        _RtlPromnGlobalStoreGroup:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type-create'}
+        _RtlPromnLoclStoreGroup:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type-create'}
+      required: [RetailPromotion]
+      title: Retail Promotion Document (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-update:
+      type: object
+      properties:
+        RetailPromotionSalesFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale from, description: On Sale to Consumers From}
+        RetailPromotionSalesToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale to, description: On Sale To Consumers To}
+        RetailPromotionType: {type: string, maxLength: 4, title: Promotion Type}
+        SalesOrganization: {type: string, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, maxLength: 2, title: Distribution Channel}
+        PurchasingOrganization: {type: string, maxLength: 4, title: Purch. Organization, description: Purchasing Organization}
+        PromotionProcessingStatus: {type: string, maxLength: 1, title: Subseq. processing, description: Processing status of the promotion}
+        RtlPromnAllocTableStatus: {type: string, maxLength: 1, title: Alloc. table status, description: Allocation table status of the promotion}
+        SalesPriceActivationStatus: {type: string, maxLength: 1, title: Sales Price Activation Status}
+        PurchasingGroup: {type: string, maxLength: 3, title: Purch. Group, description: Purchasing Group}
+        PromnPlnHdrCurrency: {type: string, maxLength: 3, title: Plnd crrncy, description: Currency Current Promotion - Planning}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-update'}
+      title: Retail Promotion Document (for update)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        Store: {type: string, maxLength: 4, title: Plant}
+        RetailPromotionStoreGroup: {type: string, maxLength: 18, title: Plant group, description: 'Plant grouping, sales promotion'}
+        StoreGroupInternalID: {type: string, maxLength: 10, title: Site Group No., description: Intra-Promotional Site Group Number}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        _RtlPromnLoclStoreGroup: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+      title: Local Store Group Store
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type-create:
+      type: object
+      properties:
+        Store: {type: string, maxLength: 4, title: Plant}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create'}
+        _RtlPromnLoclStoreGroup: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type-create'}
+      required: [Store]
+      title: Local Store Group Store (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type-update: {type: object, title: Local Store Group Store (for update)}
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        RetailPromotionName: {type: string, maxLength: 40, title: Description, description: Promotion Description}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+      title: Retail Promotion Text
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        RetailPromotionName: {type: string, maxLength: 40, title: Description, description: Promotion Description}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create'}
+      required: [Language]
+      title: Retail Promotion Text (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionText_Type-update:
+      type: object
+      properties:
+        RetailPromotionName: {type: string, maxLength: 40, title: Description, description: Promotion Description}
+      title: Retail Promotion Text (for update)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        Product: {type: string, maxLength: 40, title: Product}
+        SalesQuantityUnit: {type: string, maxLength: 3, title: Sales unit}
+        PromnPlnItmCurrency: {type: string, maxLength: 3, title: Plnd crrncy, description: Currency Current Promotion - Planning}
+        PromnPlnItmSalesPrice:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          minimum: -99999999999
+          maximum: 99999999999
+          example: 0
+          title: Promotion sls price
+          description: Sales price for promotion item
+        RtlPromotionItemSalesPriceQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          multipleOf: 1
+          minimum: -99999
+          maximum: 99999
+          example: 0
+          title: Sales price unit
+        PromnPlnItmSalesQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Planned sales qty
+          description: Planned Sales Qty. of Promotion Material in Sales Units
+        AllocationUnit: {type: string, maxLength: 3, title: Allocation tble unit, description: Allocation table unit}
+        AllocationTableQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Alloc. table qnty
+          description: 'Promotion plan: Material allocation table quantity'
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message'}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+      title: Retail Promotion Item
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type-create:
+      type: object
+      properties:
+        Product: {type: string, maxLength: 40, title: Product}
+        SalesQuantityUnit: {type: string, maxLength: 3, title: Sales unit}
+        PromnPlnItmCurrency: {type: string, maxLength: 3, title: Plnd crrncy, description: Currency Current Promotion - Planning}
+        PromnPlnItmSalesPrice:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          minimum: -99999999999
+          maximum: 99999999999
+          example: 0
+          title: Promotion sls price
+          description: Sales price for promotion item
+        RtlPromotionItemSalesPriceQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          multipleOf: 1
+          minimum: -99999
+          maximum: 99999
+          example: 0
+          title: Sales price unit
+        PromnPlnItmSalesQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Planned sales qty
+          description: Planned Sales Qty. of Promotion Material in Sales Units
+        AllocationUnit: {type: string, maxLength: 3, title: Allocation tble unit, description: Allocation table unit}
+        AllocationTableQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Alloc. table qnty
+          description: 'Promotion plan: Material allocation table quantity'
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-create'}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create'}
+      required: [Product, SalesQuantityUnit]
+      title: Retail Promotion Item (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionItem_Type-update:
+      type: object
+      properties:
+        PromnPlnItmCurrency: {type: string, maxLength: 3, title: Plnd crrncy, description: Currency Current Promotion - Planning}
+        PromnPlnItmSalesPrice:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          minimum: -99999999999
+          maximum: 99999999999
+          example: 0
+          title: Promotion sls price
+          description: Sales price for promotion item
+        RtlPromotionItemSalesPriceQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          multipleOf: 1
+          minimum: -99999
+          maximum: 99999
+          example: 0
+          title: Sales price unit
+        PromnPlnItmSalesQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Planned sales qty
+          description: Planned Sales Qty. of Promotion Material in Sales Units
+        AllocationUnit: {type: string, maxLength: 3, title: Allocation tble unit, description: Allocation table unit}
+        AllocationTableQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Alloc. table qnty
+          description: 'Promotion plan: Material allocation table quantity'
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-update'}
+      title: Retail Promotion Item (for update)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        RetailPromotionStoreGroup: {type: string, maxLength: 18, title: Class, description: Class number}
+        StoreGroupInternalID: {type: string, maxLength: 10, title: Int. Class No., description: Internal Class Number}
+        RetailPromotionSalesFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Sale from, description: Start of promotion sales}
+        RetailPromotionSalesToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale to, description: End of promotion sales - IS-R}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message'}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+      title: Global Store Group
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type-create:
+      type: object
+      properties:
+        RetailPromotionStoreGroup: {type: string, maxLength: 18, title: Class, description: Class number}
+        StoreGroupInternalID: {type: string, maxLength: 10, title: Int. Class No., description: Internal Class Number}
+        RetailPromotionSalesFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Sale from, description: Start of promotion sales}
+        RetailPromotionSalesToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale to, description: End of promotion sales - IS-R}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-create'}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create'}
+      required: [RetailPromotionStoreGroup]
+      title: Global Store Group (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnGlobalStoreGroup_Type-update:
+      type: object
+      properties:
+        StoreGroupInternalID: {type: string, maxLength: 10, title: Int. Class No., description: Internal Class Number}
+        RetailPromotionSalesFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Sale from, description: Start of promotion sales}
+        RetailPromotionSalesToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: On sale to, description: End of promotion sales - IS-R}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-update'}
+      title: Global Store Group (for update)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        RetailPromotionStoreGroup: {type: string, maxLength: 18, title: Plant group, description: 'Plant grouping, sales promotion'}
+        StoreGroupInternalID: {type: string, maxLength: 10, title: Site Group No., description: Intra-Promotional Site Group Number}
+        RetailPromotionStoreGroupName: {type: string, maxLength: 40, title: Description}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        _RtlPromnLoclStoreGroup: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type'}
+      title: Local Store Group Text
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        RetailPromotionStoreGroupName: {type: string, maxLength: 40, title: Description}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create'}
+        _RtlPromnLoclStoreGroup: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type-create'}
+      required: [Language]
+      title: Local Store Group Text (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type-update:
+      type: object
+      properties:
+        RetailPromotionStoreGroupName: {type: string, maxLength: 40, title: Description}
+      title: Local Store Group Text (for update)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type:
+      type: object
+      properties:
+        RetailPromotion: {type: string, maxLength: 10, title: Retail Promotion}
+        RetailPromotionStoreGroup: {type: string, maxLength: 18, title: Plant group, description: 'Plant grouping, sales promotion'}
+        StoreGroupInternalID: {type: string, maxLength: 10, title: Site Group No., description: Intra-Promotional Site Group Number}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message'}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type'}
+        _RtlPromnLoclStoreGroupStore:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type'}
+        _RtlPromnLoclStoreGroupText:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type'}
+      title: Local Store Group
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type-create:
+      type: object
+      properties:
+        RetailPromotionStoreGroup: {type: string, maxLength: 18, title: Plant group, description: 'Plant grouping, sales promotion'}
+        StoreGroupInternalID: {type: string, maxLength: 10, title: Site Group No., description: Intra-Promotional Site Group Number}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-create'}
+        _RetailPromotion: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotion_Type-create'}
+        _RtlPromnLoclStoreGroupStore:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLoclStoreGrpStore_Type-create'}
+        _RtlPromnLoclStoreGroupText:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RetailPromotionLocalStoreGroupT_Type-create'}
+      required: [RetailPromotionStoreGroup, StoreGroupInternalID]
+      title: Local Store Group (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.A_RtlPromnLocalStoreGroup_Type-update:
+      type: object
+      properties:
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-update'}
+      title: Local Store Group (for update)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_retailpromotion.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {'OV4:API_RETAILPROMOTION': ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: ['OV4:API_RETAILPROMOTION']
+- BasicAuth: []

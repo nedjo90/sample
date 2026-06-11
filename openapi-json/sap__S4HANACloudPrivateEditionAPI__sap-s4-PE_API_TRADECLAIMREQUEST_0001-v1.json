@@ -1,0 +1,3483 @@
+{
+	"openapi": "3.0.0",
+	"info": {
+		"title": "Revenue Growth Management Claim Request",
+		"version": "1.0.0",
+		"description": "This service enables the integration of external applications with Revenue Growth Management claims processing. It allows you to read claim requests, headers, item, items (with tax information), notes, and other references. You can also create new claim requests using deep insert (a header with items, tax, and other reference entities). Additionally, the service supports management of existing claims through creation of items, items (with tax information), notes, and other references, as well as updates to headers, items, and other references."
+	},
+	"externalDocs": {
+		"description": "Business Documentation",
+		"url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/12/8626228720428ca29242f540a66f04/frameset.htm"
+	},
+	"x-sap-api-type": "ODATAV4",
+	"x-sap-shortText": "Create, read, and update Revenue Growth Management Claims using this synchronous inbound service",
+	"x-sap-software-min-version": "2025",
+	"x-sap-ext-overview": [
+		{
+			"name": "Authentication Methods",
+			"values": [
+				{
+					"text": "x509",
+					"format": "plain"
+				}
+			]
+		},
+		{
+			"name": "Service Group Name",
+			"values": [
+				{
+					"text": "API_TRADECLAIMREQUEST",
+					"format": "plain"
+				}
+			]
+		},
+		{
+			"name": "Business Object",
+			"values": [
+				{
+					"text": "Trade Claim Request",
+					"format": "plain"
+				}
+			]
+		}
+	],
+	"x-sap-hub-capabilities": {
+		"try-out": false
+	},
+	"servers": [
+		{
+			"url": "https://{host}:{port}/sap/opu/odata4/sap/api_tradeclaimrequest/srvd_a2x/sap/api_tradeclaimrequest/0001",
+			"variables": {
+				"host": {
+					"default": ""
+				},
+				"port": {
+					"default": ""
+				}
+			}
+		}
+	],
+	"x-sap-extensible": {
+		"supported": "manual",
+		"description": "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Trade Claim Request Doc Ref Basic (TRADECLAIMREQDOCREF)\r\n* Trade Claim Request Item Basic (TRADECLAIMREQITEM)\r\n* Trade Claim Request Header Basic (TRADECLAIMREQUESTHDR)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+	},
+	"tags": [
+		{
+			"name": "Header"
+		},
+		{
+			"name": "Other Reference Document"
+		},
+		{
+			"name": "Items"
+		},
+		{
+			"name": "Item Tax"
+		}
+	],
+	"paths": {
+		"/TradeClaimRequest": {
+			"get": {
+				"summary": "Get entities from TradeClaimRequest",
+				"tags": [
+					"Header"
+				],
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/top"
+					},
+					{
+						"$ref": "#/components/parameters/skip"
+					},
+					{
+						"name": "$filter",
+						"in": "query",
+						"description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/count"
+					},
+					{
+						"name": "$orderby",
+						"in": "query",
+						"description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequest desc",
+									"TrdClmReqDocumentType",
+									"TrdClmReqDocumentType desc",
+									"TrdClmReqDocumentCategory",
+									"TrdClmReqDocumentCategory desc",
+									"TradeClaimRequestStatus",
+									"TradeClaimRequestStatus desc",
+									"DocumentReferenceID",
+									"DocumentReferenceID desc",
+									"TrdClmReqExecutionStartDate",
+									"TrdClmReqExecutionStartDate desc",
+									"TrdClmReqExecutionEndDate",
+									"TrdClmReqExecutionEndDate desc",
+									"DisputeCaseUUID",
+									"DisputeCaseUUID desc",
+									"DisputeCase",
+									"DisputeCase desc",
+									"DisputeCaseType",
+									"DisputeCaseType desc",
+									"AssignmentReference",
+									"AssignmentReference desc",
+									"CompanyCode",
+									"CompanyCode desc",
+									"SalesOrganization",
+									"SalesOrganization desc",
+									"DistributionChannel",
+									"DistributionChannel desc",
+									"Division",
+									"Division desc",
+									"PostingDate",
+									"PostingDate desc",
+									"TrdClmReqCurrency",
+									"TrdClmReqCurrency desc",
+									"PaymentMethod",
+									"PaymentMethod desc",
+									"Country",
+									"Country desc",
+									"PaymentTerms",
+									"PaymentTerms desc",
+									"PaymentReference",
+									"PaymentReference desc",
+									"TrdClmReqDocumentDate",
+									"TrdClmReqDocumentDate desc",
+									"BillToParty",
+									"BillToParty desc",
+									"TradeClaimRequestUUIDHex",
+									"TradeClaimRequestUUIDHex desc",
+									"SAP__Messages",
+									"SAP__Messages desc"
+								]
+							}
+						}
+					},
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TrdClmReqDocumentType",
+									"TrdClmReqDocumentCategory",
+									"TradeClaimRequestStatus",
+									"DocumentReferenceID",
+									"TrdClmReqExecutionStartDate",
+									"TrdClmReqExecutionEndDate",
+									"DisputeCaseUUID",
+									"DisputeCase",
+									"DisputeCaseType",
+									"AssignmentReference",
+									"CompanyCode",
+									"SalesOrganization",
+									"DistributionChannel",
+									"Division",
+									"PostingDate",
+									"TrdClmReqCurrency",
+									"PaymentMethod",
+									"Country",
+									"PaymentTerms",
+									"PaymentReference",
+									"TrdClmReqDocumentDate",
+									"BillToParty",
+									"TradeClaimRequestUUIDHex",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequestDocRef",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entities",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequest_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"post": {
+				"summary": "Add new entity to TradeClaimRequest",
+				"tags": [
+					"Header"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New entity",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type-create"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Created entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequest/{TradeClaimRequest}": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				}
+			],
+			"get": {
+				"summary": "Get entity from TradeClaimRequest by key",
+				"tags": [
+					"Header"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TrdClmReqDocumentType",
+									"TrdClmReqDocumentCategory",
+									"TradeClaimRequestStatus",
+									"DocumentReferenceID",
+									"TrdClmReqExecutionStartDate",
+									"TrdClmReqExecutionEndDate",
+									"DisputeCaseUUID",
+									"DisputeCase",
+									"DisputeCaseType",
+									"AssignmentReference",
+									"CompanyCode",
+									"SalesOrganization",
+									"DistributionChannel",
+									"Division",
+									"PostingDate",
+									"TrdClmReqCurrency",
+									"PaymentMethod",
+									"Country",
+									"PaymentTerms",
+									"PaymentReference",
+									"TrdClmReqDocumentDate",
+									"BillToParty",
+									"TradeClaimRequestUUIDHex",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequestDocRef",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"patch": {
+				"summary": "Update entity in TradeClaimRequest",
+				"tags": [
+					"Header"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New property values",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type-update"
+							}
+						}
+					}
+				},
+				"responses": {
+					"204": {
+						"description": "Success"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequest/{TradeClaimRequest}/SAP__self.GetNotes()": {
+			"get": {
+				"summary": "Invoke function GetNotes",
+				"tags": [
+					"Header"
+				],
+				"parameters": [
+					{
+						"name": "TradeClaimRequest",
+						"in": "path",
+						"required": true,
+						"description": "RGM Claims Request ID",
+						"schema": {
+							"type": "string",
+							"maxLength": 10
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequestGetNotesResult_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestGetNotesResult_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequest/{TradeClaimRequest}/SAP__self.CreateNote": {
+			"post": {
+				"summary": "Invoke action CreateNote",
+				"tags": [
+					"Header"
+				],
+				"parameters": [
+					{
+						"name": "TradeClaimRequest",
+						"in": "path",
+						"required": true,
+						"description": "RGM Claims Request ID",
+						"schema": {
+							"type": "string",
+							"maxLength": 10
+						}
+					}
+				],
+				"requestBody": {
+					"description": "Action parameters",
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"NoteBasicTitle": {
+										"type": "string",
+										"maxLength": 255
+									},
+									"NoteBasicContent": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestCreateNoteResult_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequest/{TradeClaimRequest}/_TradeClaimRequestDocRef": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				}
+			],
+			"get": {
+				"summary": "Get entities from related _TradeClaimRequestDocRef",
+				"tags": [
+					"Header",
+					"Other Reference Document"
+				],
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/top"
+					},
+					{
+						"$ref": "#/components/parameters/skip"
+					},
+					{
+						"name": "$filter",
+						"in": "query",
+						"description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/count"
+					},
+					{
+						"name": "$orderby",
+						"in": "query",
+						"description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequest desc",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestItem desc",
+									"TrdClmReqSourceDocumentType",
+									"TrdClmReqSourceDocumentType desc",
+									"TrdClmReqSourceDocument",
+									"TrdClmReqSourceDocument desc",
+									"SAP__Messages",
+									"SAP__Messages desc"
+								]
+							}
+						}
+					},
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TrdClmReqSourceDocumentType",
+									"TrdClmReqSourceDocument",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entities",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequestDocRef_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"post": {
+				"summary": "Add new entity to related _TradeClaimRequestDocRef",
+				"tags": [
+					"Header",
+					"Other Reference Document"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New entity",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type-create"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Created entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequest/{TradeClaimRequest}/_TradeClaimRequestItem": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				}
+			],
+			"get": {
+				"summary": "Get entities from related _TradeClaimRequestItem",
+				"tags": [
+					"Header",
+					"Items"
+				],
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/top"
+					},
+					{
+						"$ref": "#/components/parameters/skip"
+					},
+					{
+						"name": "$filter",
+						"in": "query",
+						"description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/count"
+					},
+					{
+						"name": "$orderby",
+						"in": "query",
+						"description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequest desc",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestItem desc",
+									"TrdClmReqCurrency",
+									"TrdClmReqCurrency desc",
+									"TrdClmReqNetAmount",
+									"TrdClmReqNetAmount desc",
+									"TrdClmReqGrossAmount",
+									"TrdClmReqGrossAmount desc",
+									"Product",
+									"Product desc",
+									"InternationalArticleNumber",
+									"InternationalArticleNumber desc",
+									"SupplierProduct",
+									"SupplierProduct desc",
+									"TradeClaimRequestItemDesc",
+									"TradeClaimRequestItemDesc desc",
+									"TradeClaimRequestItemStatus",
+									"TradeClaimRequestItemStatus desc",
+									"SAP__Messages",
+									"SAP__Messages desc"
+								]
+							}
+						}
+					},
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TrdClmReqCurrency",
+									"TrdClmReqNetAmount",
+									"TrdClmReqGrossAmount",
+									"Product",
+									"InternationalArticleNumber",
+									"SupplierProduct",
+									"TradeClaimRequestItemDesc",
+									"TradeClaimRequestItemStatus",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest",
+									"_TradeClaimRequestTaxItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entities",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequestItem_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"post": {
+				"summary": "Add new entity to related _TradeClaimRequestItem",
+				"tags": [
+					"Header",
+					"Items"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New entity",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type-create"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Created entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestDocRef": {
+			"get": {
+				"summary": "Get entities from TradeClaimRequestDocRef",
+				"tags": [
+					"Other Reference Document"
+				],
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/top"
+					},
+					{
+						"$ref": "#/components/parameters/skip"
+					},
+					{
+						"name": "$filter",
+						"in": "query",
+						"description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/count"
+					},
+					{
+						"name": "$orderby",
+						"in": "query",
+						"description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequest desc",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestItem desc",
+									"TrdClmReqSourceDocumentType",
+									"TrdClmReqSourceDocumentType desc",
+									"TrdClmReqSourceDocument",
+									"TrdClmReqSourceDocument desc",
+									"SAP__Messages",
+									"SAP__Messages desc"
+								]
+							}
+						}
+					},
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TrdClmReqSourceDocumentType",
+									"TrdClmReqSourceDocument",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entities",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequestDocRef_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestDocRef/{TradeClaimRequest}/{TradeClaimRequestItem}/{TrdClmReqSourceDocumentType}": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				},
+				{
+					"name": "TrdClmReqSourceDocumentType",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Document Type",
+					"schema": {
+						"type": "string",
+						"maxLength": 4
+					}
+				}
+			],
+			"get": {
+				"summary": "Get entity from TradeClaimRequestDocRef by key",
+				"tags": [
+					"Other Reference Document"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TrdClmReqSourceDocumentType",
+									"TrdClmReqSourceDocument",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"patch": {
+				"summary": "Update entity in TradeClaimRequestDocRef",
+				"tags": [
+					"Other Reference Document"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New property values",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type-update"
+							}
+						}
+					}
+				},
+				"responses": {
+					"204": {
+						"description": "Success"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestDocRef/{TradeClaimRequest}/{TradeClaimRequestItem}/{TrdClmReqSourceDocumentType}/_TradeClaimRequest": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				},
+				{
+					"name": "TrdClmReqSourceDocumentType",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Document Type",
+					"schema": {
+						"type": "string",
+						"maxLength": 4
+					}
+				}
+			],
+			"get": {
+				"summary": "Get related _TradeClaimRequest",
+				"tags": [
+					"Other Reference Document",
+					"Header"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TrdClmReqDocumentType",
+									"TrdClmReqDocumentCategory",
+									"TradeClaimRequestStatus",
+									"DocumentReferenceID",
+									"TrdClmReqExecutionStartDate",
+									"TrdClmReqExecutionEndDate",
+									"DisputeCaseUUID",
+									"DisputeCase",
+									"DisputeCaseType",
+									"AssignmentReference",
+									"CompanyCode",
+									"SalesOrganization",
+									"DistributionChannel",
+									"Division",
+									"PostingDate",
+									"TrdClmReqCurrency",
+									"PaymentMethod",
+									"Country",
+									"PaymentTerms",
+									"PaymentReference",
+									"TrdClmReqDocumentDate",
+									"BillToParty",
+									"TradeClaimRequestUUIDHex",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequestDocRef",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestItem": {
+			"get": {
+				"summary": "Get entities from TradeClaimRequestItem",
+				"tags": [
+					"Items"
+				],
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/top"
+					},
+					{
+						"$ref": "#/components/parameters/skip"
+					},
+					{
+						"name": "$filter",
+						"in": "query",
+						"description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/count"
+					},
+					{
+						"name": "$orderby",
+						"in": "query",
+						"description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequest desc",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestItem desc",
+									"TrdClmReqCurrency",
+									"TrdClmReqCurrency desc",
+									"TrdClmReqNetAmount",
+									"TrdClmReqNetAmount desc",
+									"TrdClmReqGrossAmount",
+									"TrdClmReqGrossAmount desc",
+									"Product",
+									"Product desc",
+									"InternationalArticleNumber",
+									"InternationalArticleNumber desc",
+									"SupplierProduct",
+									"SupplierProduct desc",
+									"TradeClaimRequestItemDesc",
+									"TradeClaimRequestItemDesc desc",
+									"TradeClaimRequestItemStatus",
+									"TradeClaimRequestItemStatus desc",
+									"SAP__Messages",
+									"SAP__Messages desc"
+								]
+							}
+						}
+					},
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TrdClmReqCurrency",
+									"TrdClmReqNetAmount",
+									"TrdClmReqGrossAmount",
+									"Product",
+									"InternationalArticleNumber",
+									"SupplierProduct",
+									"TradeClaimRequestItemDesc",
+									"TradeClaimRequestItemStatus",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest",
+									"_TradeClaimRequestTaxItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entities",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequestItem_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestItem/{TradeClaimRequest}/{TradeClaimRequestItem}": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				}
+			],
+			"get": {
+				"summary": "Get entity from TradeClaimRequestItem by key",
+				"tags": [
+					"Items"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TrdClmReqCurrency",
+									"TrdClmReqNetAmount",
+									"TrdClmReqGrossAmount",
+									"Product",
+									"InternationalArticleNumber",
+									"SupplierProduct",
+									"TradeClaimRequestItemDesc",
+									"TradeClaimRequestItemStatus",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest",
+									"_TradeClaimRequestTaxItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"patch": {
+				"summary": "Update entity in TradeClaimRequestItem",
+				"tags": [
+					"Items"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New property values",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type-update"
+							}
+						}
+					}
+				},
+				"responses": {
+					"204": {
+						"description": "Success"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestItem/{TradeClaimRequest}/{TradeClaimRequestItem}/_TradeClaimRequest": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				}
+			],
+			"get": {
+				"summary": "Get related _TradeClaimRequest",
+				"tags": [
+					"Items",
+					"Header"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TrdClmReqDocumentType",
+									"TrdClmReqDocumentCategory",
+									"TradeClaimRequestStatus",
+									"DocumentReferenceID",
+									"TrdClmReqExecutionStartDate",
+									"TrdClmReqExecutionEndDate",
+									"DisputeCaseUUID",
+									"DisputeCase",
+									"DisputeCaseType",
+									"AssignmentReference",
+									"CompanyCode",
+									"SalesOrganization",
+									"DistributionChannel",
+									"Division",
+									"PostingDate",
+									"TrdClmReqCurrency",
+									"PaymentMethod",
+									"Country",
+									"PaymentTerms",
+									"PaymentReference",
+									"TrdClmReqDocumentDate",
+									"BillToParty",
+									"TradeClaimRequestUUIDHex",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequestDocRef",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestItem/{TradeClaimRequest}/{TradeClaimRequestItem}/_TradeClaimRequestTaxItem": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				}
+			],
+			"get": {
+				"summary": "Get entities from related _TradeClaimRequestTaxItem",
+				"tags": [
+					"Items",
+					"Item Tax"
+				],
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/top"
+					},
+					{
+						"$ref": "#/components/parameters/skip"
+					},
+					{
+						"name": "$filter",
+						"in": "query",
+						"description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/count"
+					},
+					{
+						"name": "$orderby",
+						"in": "query",
+						"description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequest desc",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestItem desc",
+									"TradeClaimRequestTaxItemUUID",
+									"TradeClaimRequestTaxItemUUID desc",
+									"TaxCode",
+									"TaxCode desc",
+									"TaxAmount",
+									"TaxAmount desc",
+									"TrdClmReqCurrency",
+									"TrdClmReqCurrency desc",
+									"SAP__Messages",
+									"SAP__Messages desc"
+								]
+							}
+						}
+					},
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestTaxItemUUID",
+									"TaxCode",
+									"TaxAmount",
+									"TrdClmReqCurrency",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entities",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequestTaxItem_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"post": {
+				"summary": "Add new entity to related _TradeClaimRequestTaxItem",
+				"tags": [
+					"Items",
+					"Item Tax"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New entity",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type-create"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"description": "Created entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestTaxItem": {
+			"get": {
+				"summary": "Get entities from TradeClaimRequestTaxItem",
+				"tags": [
+					"Item Tax"
+				],
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/top"
+					},
+					{
+						"$ref": "#/components/parameters/skip"
+					},
+					{
+						"name": "$filter",
+						"in": "query",
+						"description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"$ref": "#/components/parameters/count"
+					},
+					{
+						"name": "$orderby",
+						"in": "query",
+						"description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequest desc",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestItem desc",
+									"TradeClaimRequestTaxItemUUID",
+									"TradeClaimRequestTaxItemUUID desc",
+									"TaxCode",
+									"TaxCode desc",
+									"TaxAmount",
+									"TaxAmount desc",
+									"TrdClmReqCurrency",
+									"TrdClmReqCurrency desc",
+									"SAP__Messages",
+									"SAP__Messages desc"
+								]
+							}
+						}
+					},
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestTaxItemUUID",
+									"TaxCode",
+									"TaxAmount",
+									"TrdClmReqCurrency",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entities",
+						"content": {
+							"application/json": {
+								"schema": {
+									"title": "Collection of TradeClaimRequestTaxItem_Type",
+									"type": "object",
+									"properties": {
+										"@odata.count": {
+											"$ref": "#/components/schemas/count"
+										},
+										"value": {
+											"type": "array",
+											"items": {
+												"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestTaxItem/{TradeClaimRequest}/{TradeClaimRequestItem}/{TradeClaimRequestTaxItemUUID}": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				},
+				{
+					"name": "TradeClaimRequestTaxItemUUID",
+					"in": "path",
+					"required": true,
+					"description": "Global Unique ID for table",
+					"schema": {
+						"type": "string",
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef"
+					}
+				}
+			],
+			"get": {
+				"summary": "Get entity from TradeClaimRequestTaxItem by key",
+				"tags": [
+					"Item Tax"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TradeClaimRequestTaxItemUUID",
+									"TaxCode",
+									"TaxAmount",
+									"TrdClmReqCurrency",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			},
+			"patch": {
+				"summary": "Update entity in TradeClaimRequestTaxItem",
+				"tags": [
+					"Item Tax"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "New property values",
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type-update"
+							}
+						}
+					}
+				},
+				"responses": {
+					"204": {
+						"description": "Success"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestTaxItem/{TradeClaimRequest}/{TradeClaimRequestItem}/{TradeClaimRequestTaxItemUUID}/_TradeClaimRequest": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				},
+				{
+					"name": "TradeClaimRequestTaxItemUUID",
+					"in": "path",
+					"required": true,
+					"description": "Global Unique ID for table",
+					"schema": {
+						"type": "string",
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef"
+					}
+				}
+			],
+			"get": {
+				"summary": "Get related _TradeClaimRequest",
+				"tags": [
+					"Item Tax",
+					"Header"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TrdClmReqDocumentType",
+									"TrdClmReqDocumentCategory",
+									"TradeClaimRequestStatus",
+									"DocumentReferenceID",
+									"TrdClmReqExecutionStartDate",
+									"TrdClmReqExecutionEndDate",
+									"DisputeCaseUUID",
+									"DisputeCase",
+									"DisputeCaseType",
+									"AssignmentReference",
+									"CompanyCode",
+									"SalesOrganization",
+									"DistributionChannel",
+									"Division",
+									"PostingDate",
+									"TrdClmReqCurrency",
+									"PaymentMethod",
+									"Country",
+									"PaymentTerms",
+									"PaymentReference",
+									"TrdClmReqDocumentDate",
+									"BillToParty",
+									"TradeClaimRequestUUIDHex",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequestDocRef",
+									"_TradeClaimRequestItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/TradeClaimRequestTaxItem/{TradeClaimRequest}/{TradeClaimRequestItem}/{TradeClaimRequestTaxItemUUID}/_TradeClaimRequestItem": {
+			"parameters": [
+				{
+					"name": "TradeClaimRequest",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request ID",
+					"schema": {
+						"type": "string",
+						"maxLength": 10
+					}
+				},
+				{
+					"name": "TradeClaimRequestItem",
+					"in": "path",
+					"required": true,
+					"description": "RGM Claims Request Item Number",
+					"schema": {
+						"type": "string",
+						"maxLength": 6
+					}
+				},
+				{
+					"name": "TradeClaimRequestTaxItemUUID",
+					"in": "path",
+					"required": true,
+					"description": "Global Unique ID for table",
+					"schema": {
+						"type": "string",
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef"
+					}
+				}
+			],
+			"get": {
+				"summary": "Get related _TradeClaimRequestItem",
+				"tags": [
+					"Item Tax",
+					"Items"
+				],
+				"parameters": [
+					{
+						"name": "$select",
+						"in": "query",
+						"description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"TradeClaimRequest",
+									"TradeClaimRequestItem",
+									"TrdClmReqCurrency",
+									"TrdClmReqNetAmount",
+									"TrdClmReqGrossAmount",
+									"Product",
+									"InternationalArticleNumber",
+									"SupplierProduct",
+									"TradeClaimRequestItemDesc",
+									"TradeClaimRequestItemStatus",
+									"SAP__Messages"
+								]
+							}
+						}
+					},
+					{
+						"name": "$expand",
+						"in": "query",
+						"description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+						"explode": false,
+						"schema": {
+							"type": "array",
+							"uniqueItems": true,
+							"items": {
+								"type": "string",
+								"enum": [
+									"*",
+									"_TradeClaimRequest",
+									"_TradeClaimRequestTaxItem"
+								]
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Retrieved entity",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type"
+								}
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		},
+		"/$batch": {
+			"post": {
+				"summary": "Send a group of requests",
+				"description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+				"tags": [
+					"Batch Requests"
+				],
+				"requestBody": {
+					"required": true,
+					"description": "Batch request",
+					"content": {
+						"multipart/mixed;boundary=request-separator": {
+							"schema": {
+								"type": "string"
+							},
+							"example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET TradeClaimRequest HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Batch response",
+						"content": {
+							"multipart/mixed": {
+								"schema": {
+									"type": "string"
+								},
+								"example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+							}
+						}
+					},
+					"4XX": {
+						"$ref": "#/components/responses/error"
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type": {
+				"type": "object",
+				"properties": {
+					"TradeClaimRequest": {
+						"type": "string",
+						"maxLength": 10,
+						"title": "Claim ID",
+						"description": "RGM Claims Request ID"
+					},
+					"TradeClaimRequestItem": {
+						"type": "string",
+						"maxLength": 6,
+						"title": "Item Number",
+						"description": "RGM Claims Request Item Number"
+					},
+					"TrdClmReqCurrency": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Currency",
+						"description": "Currency Key"
+					},
+					"TrdClmReqNetAmount": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "string"
+							}
+						],
+						"format": "decimal",
+						"x-sap-precision": 15,
+						"minimum": -999999999999999,
+						"maximum": 999999999999999,
+						"example": 0,
+						"title": "Net Amount",
+						"description": "RGM Claims Request Net Amount"
+					},
+					"TrdClmReqGrossAmount": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "string"
+							}
+						],
+						"format": "decimal",
+						"x-sap-precision": 15,
+						"minimum": -999999999999999,
+						"maximum": 999999999999999,
+						"example": 0,
+						"title": "Gross Amount",
+						"description": "RGM Claims Request Gross Amount"
+					},
+					"Product": {
+						"type": "string",
+						"maxLength": 40,
+						"title": "Material",
+						"description": "Material Number"
+					},
+					"InternationalArticleNumber": {
+						"type": "string",
+						"maxLength": 18,
+						"title": "EAN/UPC",
+						"description": "International Article Number (EAN/UPC)"
+					},
+					"SupplierProduct": {
+						"type": "string",
+						"maxLength": 35,
+						"title": "Supplier Mat. No.",
+						"description": "Material Number Used by Supplier"
+					},
+					"TradeClaimRequestItemDesc": {
+						"type": "string",
+						"maxLength": 40,
+						"title": "Short Text"
+					},
+					"TradeClaimRequestItemStatus": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Claim Item Status",
+						"description": "RGM Request Item Status"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message"
+						}
+					},
+					"_TradeClaimRequest": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+					},
+					"_TradeClaimRequestTaxItem": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type"
+						}
+					}
+				},
+				"title": "Items"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type-create": {
+				"type": "object",
+				"properties": {
+					"TrdClmReqCurrency": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Currency",
+						"description": "Currency Key"
+					},
+					"TrdClmReqNetAmount": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "string"
+							}
+						],
+						"format": "decimal",
+						"x-sap-precision": 15,
+						"minimum": -999999999999999,
+						"maximum": 999999999999999,
+						"example": 0,
+						"title": "Net Amount",
+						"description": "RGM Claims Request Net Amount"
+					},
+					"Product": {
+						"type": "string",
+						"maxLength": 40,
+						"title": "Material",
+						"description": "Material Number"
+					},
+					"InternationalArticleNumber": {
+						"type": "string",
+						"maxLength": 18,
+						"title": "EAN/UPC",
+						"description": "International Article Number (EAN/UPC)"
+					},
+					"SupplierProduct": {
+						"type": "string",
+						"maxLength": 35,
+						"title": "Supplier Mat. No.",
+						"description": "Material Number Used by Supplier"
+					},
+					"TradeClaimRequestItemDesc": {
+						"type": "string",
+						"maxLength": 40,
+						"title": "Short Text"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-create"
+						}
+					},
+					"_TradeClaimRequest": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type-create"
+					},
+					"_TradeClaimRequestTaxItem": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type-create"
+						}
+					}
+				},
+				"required": [
+					"TrdClmReqNetAmount"
+				],
+				"title": "Items (for create)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type-update": {
+				"type": "object",
+				"properties": {
+					"TrdClmReqCurrency": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Currency",
+						"description": "Currency Key"
+					},
+					"TrdClmReqNetAmount": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "string"
+							}
+						],
+						"format": "decimal",
+						"x-sap-precision": 15,
+						"minimum": -999999999999999,
+						"maximum": 999999999999999,
+						"example": 0,
+						"title": "Net Amount",
+						"description": "RGM Claims Request Net Amount"
+					},
+					"Product": {
+						"type": "string",
+						"maxLength": 40,
+						"title": "Material",
+						"description": "Material Number"
+					},
+					"InternationalArticleNumber": {
+						"type": "string",
+						"maxLength": 18,
+						"title": "EAN/UPC",
+						"description": "International Article Number (EAN/UPC)"
+					},
+					"SupplierProduct": {
+						"type": "string",
+						"maxLength": 35,
+						"title": "Supplier Mat. No.",
+						"description": "Material Number Used by Supplier"
+					},
+					"TradeClaimRequestItemDesc": {
+						"type": "string",
+						"maxLength": 40,
+						"title": "Short Text"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-update"
+						}
+					}
+				},
+				"title": "Items (for update)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type": {
+				"type": "object",
+				"properties": {
+					"TradeClaimRequest": {
+						"type": "string",
+						"maxLength": 10,
+						"title": "Claim ID",
+						"description": "RGM Claims Request ID"
+					},
+					"TradeClaimRequestItem": {
+						"type": "string",
+						"maxLength": 6,
+						"title": "Item Number",
+						"description": "RGM Claims Request Item Number"
+					},
+					"TrdClmReqSourceDocumentType": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Reference Type",
+						"description": "RGM Claims Request Item Document Type"
+					},
+					"TrdClmReqSourceDocument": {
+						"type": "string",
+						"maxLength": 50,
+						"title": "Document Number",
+						"description": "RGM Claims Request Item Document Number"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message"
+						}
+					},
+					"_TradeClaimRequest": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+					}
+				},
+				"title": "Other Reference Document"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type-create": {
+				"type": "object",
+				"properties": {
+					"TrdClmReqSourceDocumentType": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Reference Type",
+						"description": "RGM Claims Request Item Document Type"
+					},
+					"TrdClmReqSourceDocument": {
+						"type": "string",
+						"maxLength": 50,
+						"title": "Document Number",
+						"description": "RGM Claims Request Item Document Number"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-create"
+						}
+					},
+					"_TradeClaimRequest": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type-create"
+					}
+				},
+				"required": [
+					"TrdClmReqSourceDocumentType"
+				],
+				"title": "Other Reference Document (for create)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type-update": {
+				"type": "object",
+				"properties": {
+					"TrdClmReqSourceDocument": {
+						"type": "string",
+						"maxLength": 50,
+						"title": "Document Number",
+						"description": "RGM Claims Request Item Document Number"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-update"
+						}
+					}
+				},
+				"title": "Other Reference Document (for update)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type": {
+				"type": "object",
+				"properties": {
+					"TradeClaimRequest": {
+						"type": "string",
+						"maxLength": 10,
+						"title": "Claim ID",
+						"description": "RGM Claims Request ID"
+					},
+					"TrdClmReqDocumentType": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Document Type",
+						"description": "Trade Claims Request Document Type"
+					},
+					"TrdClmReqDocumentCategory": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Document Category",
+						"description": "RGM Claims Request Document Category"
+					},
+					"TradeClaimRequestStatus": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Claim Status",
+						"description": "RGM Claims Request Status"
+					},
+					"DocumentReferenceID": {
+						"type": "string",
+						"maxLength": 16,
+						"title": "Customer Reference",
+						"description": "Trade claim request customer reference number"
+					},
+					"TrdClmReqExecutionStartDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Execution Start Date",
+						"description": "RGM Claims Request Execution Start Date"
+					},
+					"TrdClmReqExecutionEndDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Execution End Date",
+						"description": "RGM Claims Request Execution End Date"
+					},
+					"DisputeCaseUUID": {
+						"type": "string",
+						"nullable": true,
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef",
+						"title": "Technical Case Key",
+						"description": "Technical Case Key (Case GUID)"
+					},
+					"DisputeCase": {
+						"type": "string",
+						"maxLength": 12,
+						"title": "Case ID"
+					},
+					"DisputeCaseType": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Case Type"
+					},
+					"AssignmentReference": {
+						"type": "string",
+						"maxLength": 18,
+						"title": "Assignment Reference"
+					},
+					"CompanyCode": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Company Code"
+					},
+					"SalesOrganization": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Sales Organization"
+					},
+					"DistributionChannel": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Distribution Channel"
+					},
+					"Division": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Division"
+					},
+					"PostingDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Posting Date"
+					},
+					"TrdClmReqCurrency": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Currency",
+						"description": "Currency Key"
+					},
+					"PaymentMethod": {
+						"type": "string",
+						"maxLength": 1,
+						"title": "Payment Method"
+					},
+					"Country": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Country/Region Key"
+					},
+					"PaymentTerms": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Payment Terms",
+						"description": "Terms of Payment Key"
+					},
+					"PaymentReference": {
+						"type": "string",
+						"maxLength": 30,
+						"title": "Payment Reference"
+					},
+					"TrdClmReqDocumentDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Document Date",
+						"description": "Document Date in Document"
+					},
+					"BillToParty": {
+						"type": "string",
+						"maxLength": 10,
+						"title": "Bill-to Party"
+					},
+					"TradeClaimRequestUUIDHex": {
+						"type": "string",
+						"maxLength": 32,
+						"title": "RGM Claim Request UUID in HEX Format"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message"
+						}
+					},
+					"_TradeClaimRequestDocRef": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type"
+						}
+					},
+					"_TradeClaimRequestItem": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type"
+						}
+					}
+				},
+				"title": "Header"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type-create": {
+				"type": "object",
+				"properties": {
+					"TrdClmReqDocumentType": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Document Type",
+						"description": "Trade Claims Request Document Type"
+					},
+					"TradeClaimRequestStatus": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Claim Status",
+						"description": "RGM Claims Request Status"
+					},
+					"DocumentReferenceID": {
+						"type": "string",
+						"maxLength": 16,
+						"title": "Customer Reference",
+						"description": "Trade claim request customer reference number"
+					},
+					"TrdClmReqExecutionStartDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Execution Start Date",
+						"description": "RGM Claims Request Execution Start Date"
+					},
+					"TrdClmReqExecutionEndDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Execution End Date",
+						"description": "RGM Claims Request Execution End Date"
+					},
+					"DisputeCaseUUID": {
+						"type": "string",
+						"nullable": true,
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef",
+						"title": "Technical Case Key",
+						"description": "Technical Case Key (Case GUID)"
+					},
+					"AssignmentReference": {
+						"type": "string",
+						"maxLength": 18,
+						"title": "Assignment Reference"
+					},
+					"SalesOrganization": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Sales Organization"
+					},
+					"DistributionChannel": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Distribution Channel"
+					},
+					"Division": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Division"
+					},
+					"PostingDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Posting Date"
+					},
+					"PaymentMethod": {
+						"type": "string",
+						"maxLength": 1,
+						"title": "Payment Method"
+					},
+					"PaymentTerms": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Payment Terms",
+						"description": "Terms of Payment Key"
+					},
+					"PaymentReference": {
+						"type": "string",
+						"maxLength": 30,
+						"title": "Payment Reference"
+					},
+					"TrdClmReqDocumentDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Document Date",
+						"description": "Document Date in Document"
+					},
+					"BillToParty": {
+						"type": "string",
+						"maxLength": 10,
+						"title": "Bill-to Party"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-create"
+						}
+					},
+					"_TradeClaimRequestDocRef": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestDocRef_Type-create"
+						}
+					},
+					"_TradeClaimRequestItem": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type-create"
+						}
+					}
+				},
+				"title": "Header (for create)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type-update": {
+				"type": "object",
+				"properties": {
+					"TrdClmReqExecutionStartDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Execution Start Date",
+						"description": "RGM Claims Request Execution Start Date"
+					},
+					"TrdClmReqExecutionEndDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Execution End Date",
+						"description": "RGM Claims Request Execution End Date"
+					},
+					"DisputeCaseUUID": {
+						"type": "string",
+						"nullable": true,
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef",
+						"title": "Technical Case Key",
+						"description": "Technical Case Key (Case GUID)"
+					},
+					"AssignmentReference": {
+						"type": "string",
+						"maxLength": 18,
+						"title": "Assignment Reference"
+					},
+					"PostingDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Posting Date"
+					},
+					"PaymentMethod": {
+						"type": "string",
+						"maxLength": 1,
+						"title": "Payment Method"
+					},
+					"PaymentTerms": {
+						"type": "string",
+						"maxLength": 4,
+						"title": "Payment Terms",
+						"description": "Terms of Payment Key"
+					},
+					"PaymentReference": {
+						"type": "string",
+						"maxLength": 30,
+						"title": "Payment Reference"
+					},
+					"TrdClmReqDocumentDate": {
+						"type": "string",
+						"nullable": true,
+						"format": "date",
+						"example": "2017-04-13",
+						"title": "Document Date",
+						"description": "Document Date in Document"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-update"
+						}
+					}
+				},
+				"title": "Header (for update)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type": {
+				"type": "object",
+				"properties": {
+					"TradeClaimRequest": {
+						"type": "string",
+						"maxLength": 10,
+						"title": "Claim ID",
+						"description": "RGM Claims Request ID"
+					},
+					"TradeClaimRequestItem": {
+						"type": "string",
+						"maxLength": 6,
+						"title": "Item Number",
+						"description": "RGM Claims Request Item Number"
+					},
+					"TradeClaimRequestTaxItemUUID": {
+						"type": "string",
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef",
+						"title": "UUID",
+						"description": "Global Unique ID for table"
+					},
+					"TaxCode": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Tax Code",
+						"description": "Tax on Sales/Purchases Code"
+					},
+					"TaxAmount": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "string"
+							}
+						],
+						"format": "decimal",
+						"x-sap-precision": 13,
+						"minimum": -9999999999999,
+						"maximum": 9999999999999,
+						"example": 0,
+						"title": "Tax Amount",
+						"description": "RGM Claims Request Tax Amount"
+					},
+					"TrdClmReqCurrency": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Currency",
+						"description": "Currency Key"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message"
+						}
+					},
+					"_TradeClaimRequest": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type"
+					},
+					"_TradeClaimRequestItem": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type"
+					}
+				},
+				"title": "Item Tax"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type-create": {
+				"type": "object",
+				"properties": {
+					"TaxCode": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Tax Code",
+						"description": "Tax on Sales/Purchases Code"
+					},
+					"TaxAmount": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "string"
+							}
+						],
+						"format": "decimal",
+						"x-sap-precision": 13,
+						"minimum": -9999999999999,
+						"maximum": 9999999999999,
+						"example": 0,
+						"title": "Tax Amount",
+						"description": "RGM Claims Request Tax Amount"
+					},
+					"TrdClmReqCurrency": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Currency",
+						"description": "Currency Key"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-create"
+						}
+					},
+					"_TradeClaimRequest": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequest_Type-create"
+					},
+					"_TradeClaimRequestItem": {
+						"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestItem_Type-create"
+					}
+				},
+				"title": "Item Tax (for create)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestTaxItem_Type-update": {
+				"type": "object",
+				"properties": {
+					"TaxCode": {
+						"type": "string",
+						"maxLength": 2,
+						"title": "Tax Code",
+						"description": "Tax on Sales/Purchases Code"
+					},
+					"TaxAmount": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "string"
+							}
+						],
+						"format": "decimal",
+						"x-sap-precision": 13,
+						"minimum": -9999999999999,
+						"maximum": 9999999999999,
+						"example": 0,
+						"title": "Tax Amount",
+						"description": "RGM Claims Request Tax Amount"
+					},
+					"TrdClmReqCurrency": {
+						"type": "string",
+						"maxLength": 3,
+						"title": "Currency",
+						"description": "Currency Key"
+					},
+					"SAP__Messages": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-update"
+						}
+					}
+				},
+				"title": "Item Tax (for update)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestGetNotesResult_Type": {
+				"type": "object",
+				"properties": {
+					"NoteBasicContent": {
+						"type": "string",
+						"title": "Content of note"
+					},
+					"NoteBasicObject": {
+						"type": "string",
+						"maxLength": 90,
+						"title": "Object ID",
+						"description": "Application Object ID"
+					},
+					"NoteBasicTitle": {
+						"type": "string",
+						"maxLength": 255,
+						"title": "Title"
+					},
+					"NoteBasicType": {
+						"type": "string",
+						"maxLength": 20,
+						"title": "Name",
+						"description": "Name of Note Type"
+					},
+					"NoteBasicUUID": {
+						"type": "string",
+						"nullable": true,
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef",
+						"title": "Note ID"
+					}
+				},
+				"title": "TradeClaimRequestGetNotesResult_Type"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestGetNotesResult_Type-create": {
+				"type": "object",
+				"properties": {
+					"NoteBasicContent": {
+						"type": "string",
+						"title": "Content of note"
+					},
+					"NoteBasicObject": {
+						"type": "string",
+						"maxLength": 90,
+						"title": "Object ID",
+						"description": "Application Object ID"
+					},
+					"NoteBasicTitle": {
+						"type": "string",
+						"maxLength": 255,
+						"title": "Title"
+					},
+					"NoteBasicType": {
+						"type": "string",
+						"maxLength": 20,
+						"title": "Name",
+						"description": "Name of Note Type"
+					},
+					"NoteBasicUUID": {
+						"type": "string",
+						"nullable": true,
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef",
+						"title": "Note ID"
+					}
+				},
+				"title": "TradeClaimRequestGetNotesResult_Type (for create)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestGetNotesResult_Type-update": {
+				"type": "object",
+				"properties": {
+					"NoteBasicContent": {
+						"type": "string",
+						"title": "Content of note"
+					},
+					"NoteBasicObject": {
+						"type": "string",
+						"maxLength": 90,
+						"title": "Object ID",
+						"description": "Application Object ID"
+					},
+					"NoteBasicTitle": {
+						"type": "string",
+						"maxLength": 255,
+						"title": "Title"
+					},
+					"NoteBasicType": {
+						"type": "string",
+						"maxLength": 20,
+						"title": "Name",
+						"description": "Name of Note Type"
+					},
+					"NoteBasicUUID": {
+						"type": "string",
+						"nullable": true,
+						"format": "uuid",
+						"example": "01234567-89ab-cdef-0123-456789abcdef",
+						"title": "Note ID"
+					}
+				},
+				"title": "TradeClaimRequestGetNotesResult_Type (for update)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestCreateNoteResult_Type": {
+				"type": "object",
+				"properties": {
+					"NoteBasicContent": {
+						"type": "string",
+						"title": "Note Content",
+						"description": "Note Content"
+					},
+					"NoteBasicTitle": {
+						"type": "string",
+						"maxLength": 255,
+						"title": "Note Title",
+						"description": "Note Title"
+					},
+					"NoteBasicType": {
+						"type": "string",
+						"maxLength": 20,
+						"title": "Name",
+						"description": "Name of Note Type"
+					}
+				},
+				"title": "TradeClaimRequestCreateNoteResult_Type"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestCreateNoteResult_Type-create": {
+				"type": "object",
+				"properties": {
+					"NoteBasicContent": {
+						"type": "string",
+						"title": "Note Content",
+						"description": "Note Content"
+					},
+					"NoteBasicTitle": {
+						"type": "string",
+						"maxLength": 255,
+						"title": "Note Title",
+						"description": "Note Title"
+					},
+					"NoteBasicType": {
+						"type": "string",
+						"maxLength": 20,
+						"title": "Name",
+						"description": "Name of Note Type"
+					}
+				},
+				"title": "TradeClaimRequestCreateNoteResult_Type (for create)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.TradeClaimRequestCreateNoteResult_Type-update": {
+				"type": "object",
+				"properties": {
+					"NoteBasicContent": {
+						"type": "string",
+						"title": "Note Content",
+						"description": "Note Content"
+					},
+					"NoteBasicTitle": {
+						"type": "string",
+						"maxLength": 255,
+						"title": "Note Title",
+						"description": "Note Title"
+					},
+					"NoteBasicType": {
+						"type": "string",
+						"maxLength": 20,
+						"title": "Name",
+						"description": "Name of Note Type"
+					}
+				},
+				"title": "TradeClaimRequestCreateNoteResult_Type (for update)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message": {
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					},
+					"target": {
+						"type": "string",
+						"nullable": true
+					},
+					"additionalTargets": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"transition": {
+						"type": "boolean"
+					},
+					"numericSeverity": {
+						"type": "integer",
+						"format": "uint8"
+					},
+					"longtextUrl": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"title": "SAP__Message"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-create": {
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					},
+					"target": {
+						"type": "string",
+						"nullable": true
+					},
+					"additionalTargets": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"transition": {
+						"type": "boolean"
+					},
+					"numericSeverity": {
+						"type": "integer",
+						"format": "uint8"
+					},
+					"longtextUrl": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"title": "SAP__Message (for create)"
+			},
+			"com.sap.gateway.srvd_a2x.api_tradeclaimrequest.v0001.SAP__Message-update": {
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					},
+					"target": {
+						"type": "string",
+						"nullable": true
+					},
+					"additionalTargets": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"transition": {
+						"type": "boolean"
+					},
+					"numericSeverity": {
+						"type": "integer",
+						"format": "uint8"
+					},
+					"longtextUrl": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"title": "SAP__Message (for update)"
+			},
+			"count": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "string"
+					}
+				],
+				"description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+			},
+			"error": {
+				"type": "object",
+				"required": [
+					"error"
+				],
+				"properties": {
+					"error": {
+						"type": "object",
+						"required": [
+							"code",
+							"message"
+						],
+						"properties": {
+							"code": {
+								"type": "string"
+							},
+							"message": {
+								"type": "string"
+							},
+							"target": {
+								"type": "string"
+							},
+							"details": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"required": [
+										"code",
+										"message"
+									],
+									"properties": {
+										"code": {
+											"type": "string"
+										},
+										"message": {
+											"type": "string"
+										},
+										"target": {
+											"type": "string"
+										}
+									}
+								}
+							},
+							"innererror": {
+								"type": "object",
+								"description": "The structure of this object is service-specific"
+							}
+						}
+					}
+				}
+			}
+		},
+		"parameters": {
+			"top": {
+				"name": "$top",
+				"in": "query",
+				"description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+				"schema": {
+					"type": "integer",
+					"minimum": 0
+				},
+				"example": 50
+			},
+			"skip": {
+				"name": "$skip",
+				"in": "query",
+				"description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+				"schema": {
+					"type": "integer",
+					"minimum": 0
+				}
+			},
+			"count": {
+				"name": "$count",
+				"in": "query",
+				"description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+				"schema": {
+					"type": "boolean"
+				}
+			},
+			"search": {
+				"name": "$search",
+				"in": "query",
+				"description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+				"schema": {
+					"type": "string"
+				}
+			}
+		},
+		"responses": {
+			"error": {
+				"description": "Error",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/error"
+						}
+					}
+				}
+			}
+		},
+		"securitySchemes": {
+			"OAuth2Auth": {
+				"type": "oauth2",
+				"flows": {
+					"authorizationCode": {
+						"scopes": {},
+						"refreshUrl": "https://{host}:{port}",
+						"authorizationUrl": "https://{host}:{port}",
+						"tokenUrl": "https://{host}:{port}"
+					}
+				}
+			},
+			"BasicAuth": {
+				"type": "http",
+				"scheme": "basic"
+			}
+		}
+	},
+	"security": [
+		{
+			"OAuth2Auth": []
+		},
+		{
+			"BasicAuth": []
+		}
+	]
+}

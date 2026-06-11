@@ -1,0 +1,680 @@
+openapi: 3.0.0
+info: {title: Financial and Project Reporting, version: 1.0.0, description: '<p>This API package offers tailored reporting tools for higher education institutions and research organizations, enhancing oversight of financial cycles and project planning. It supports detailed reporting on project progress, team coordination, and financial operations, designed specifically for the complex needs of academic and research environments.</p>'}
+x-sap-shortText: Streamline project and financial planning processes
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/ZFRMP_API_FPC
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+tags:
+- {name: Consumption for Financial Planning Consumption}
+- {name: Consumption for Planning Item}
+- {name: Consumption for Team}
+- {name: Consumption for Work Package}
+paths:
+  /FinancialPlanningConsumption:
+    get:
+      summary: Get entities from Financial Planning Consumption Type
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Financial Planning]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, BusinessObjectId, PortfolioId, ParentId, CurrencyCode, FinancialPeriodCode, CapacityUnitOfMeasure, LastChangedBy, LastChangedTimestamp, ReleaseStatus, CapacityPlanningStartDate, CapacityPlanningEndDate, FinancialPlanningStartDate, FinancialPlanningEndDate, CapacityPeriodCode, ProjectLocationCode, TransferStartDate, TransferEndDate, PlaceholderFlag, PlanningBucketType, FunderBusinessPartner, CallItemTypeCode, ResponsibleContactPerson, PublicationDate, SubmissionDeadlineDate, AuthorizationObjectCode, DocumentationURL, FundingGuid, ProgramGuid, GradingConfigGuid, FundingModelGuid, ShortDescription, ShortDescriptionUpper, PortfolioExternalId, PortfolioType]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, BusinessObjectId, PortfolioId, ParentId, CurrencyCode, FinancialPeriodCode, CapacityUnitOfMeasure, LastChangedBy, LastChangedTimestamp, ReleaseStatus, CapacityPlanningStartDate, CapacityPlanningEndDate, FinancialPlanningStartDate, FinancialPlanningEndDate, CapacityPeriodCode, ProjectLocationCode, TransferStartDate, TransferEndDate, PlaceholderFlag, PlanningBucketType, FunderBusinessPartner, CallItemTypeCode, ResponsibleContactPerson, PublicationDate, SubmissionDeadlineDate, AuthorizationObjectCode, DocumentationURL, FundingGuid, ProgramGuid, GradingConfigGuid, FundingModelGuid, ShortDescription, ShortDescriptionUpper, PortfolioExternalId, PortfolioType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of FinancialPlanningConsumptionType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/ZFRMP_API_SRV.FinancialPlanningConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FinancialPlanningConsumption(guid'{Guid}'):
+    parameters:
+    - name: Guid
+      in: path
+      required: true
+      description: Guid for application objects
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Financial Planning Consumption Type by key
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Financial Planning]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, BusinessObjectId, PortfolioId, ParentId, CurrencyCode, FinancialPeriodCode, CapacityUnitOfMeasure, LastChangedBy, LastChangedTimestamp, ReleaseStatus, CapacityPlanningStartDate, CapacityPlanningEndDate, FinancialPlanningStartDate, FinancialPlanningEndDate, CapacityPeriodCode, ProjectLocationCode, TransferStartDate, TransferEndDate, PlaceholderFlag, PlanningBucketType, FunderBusinessPartner, CallItemTypeCode, ResponsibleContactPerson, PublicationDate, SubmissionDeadlineDate, AuthorizationObjectCode, DocumentationURL, FundingGuid, ProgramGuid, GradingConfigGuid, FundingModelGuid, ShortDescription, ShortDescriptionUpper, PortfolioExternalId, PortfolioType]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: FinancialPlanningConsumptionType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/ZFRMP_API_SRV.FinancialPlanningConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FinancialItemConsumption:
+    get:
+      summary: Get entities from Financial Item Consumption
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Planning Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, ItemId, PortfolioGuid, ParentGuid, Category, Subcategory, Stage, GroupType, TechnologyType, ProjectRiskLevel, TechnicalSuccessProbability, CommercialSuccessProbability, ActualHeadcount, DevelopmentCost, LaunchCost, ManualNetPresentValue, CurrencyCode, ProjectLocationCode, GeographicArea, LastUpdatedTimestamp, FinancialPeriodCode, MeasurementUnit, ForecastedStartDate, PlannedStartDate, ActualStartDate, ForecastedEndDate, PlannedEndDate, ActualEndDate, EscalationFlag, ItemType, PortfolioItemGuid, ManualExpectedCommercialValue, PriorityLevel, ModifiedBy, VersionFlag, ItemClassification, MasterItemGuid, ItemStatus, CapacityPeriodCode, InitiativeId, DiscountRate, ActionPlanId, ForecastedTotalBudget, ForecastedAnnualBudget, ForecastedTotalCost, YearToDateForecastedCost, TemplateId, IsGlobalTemplate, PlaceholderFlag, ProjectAcronym, ExternalReferenceCode, BookingDate, ProjectLeaderId, ReportLevel, UniversityRoleCode, DefaultPlanningFlag, ReportingLevelExternal, ShortDescription, ShortDescriptionUpper, PortfolioExternalId, PortfolioType]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, ItemId, PortfolioGuid, ParentGuid, Category, Subcategory, Stage, GroupType, TechnologyType, ProjectRiskLevel, TechnicalSuccessProbability, CommercialSuccessProbability, ActualHeadcount, DevelopmentCost, LaunchCost, ManualNetPresentValue, CurrencyCode, ProjectLocationCode, GeographicArea, LastUpdatedTimestamp, FinancialPeriodCode, MeasurementUnit, ForecastedStartDate, PlannedStartDate, ActualStartDate, ForecastedEndDate, PlannedEndDate, ActualEndDate, EscalationFlag, ItemType, PortfolioItemGuid, ManualExpectedCommercialValue, PriorityLevel, ModifiedBy, VersionFlag, ItemClassification, MasterItemGuid, ItemStatus, CapacityPeriodCode, InitiativeId, DiscountRate, ActionPlanId, ForecastedTotalBudget, ForecastedAnnualBudget, ForecastedTotalCost, YearToDateForecastedCost, TemplateId, IsGlobalTemplate, PlaceholderFlag, ProjectAcronym, ExternalReferenceCode, BookingDate, ProjectLeaderId, ReportLevel, UniversityRoleCode, DefaultPlanningFlag, ReportingLevelExternal, ShortDescription, ShortDescriptionUpper, PortfolioExternalId, PortfolioType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of FinancialItemConsumption
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/ZFRMP_API_SRV.FinancialItemConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FinancialItemConsumption(guid'{Guid}'):
+    parameters:
+    - name: Guid
+      in: path
+      required: true
+      description: Guid for application objects
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Financial Item Consumption by key
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Planning Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, ItemId, PortfolioGuid, ParentGuid, Category, Subcategory, Stage, GroupType, TechnologyType, ProjectRiskLevel, TechnicalSuccessProbability, CommercialSuccessProbability, ActualHeadcount, DevelopmentCost, LaunchCost, ManualNetPresentValue, CurrencyCode, ProjectLocationCode, GeographicArea, LastUpdatedTimestamp, FinancialPeriodCode, MeasurementUnit, ForecastedStartDate, PlannedStartDate, ActualStartDate, ForecastedEndDate, PlannedEndDate, ActualEndDate, EscalationFlag, ItemType, PortfolioItemGuid, ManualExpectedCommercialValue, PriorityLevel, ModifiedBy, VersionFlag, ItemClassification, MasterItemGuid, ItemStatus, CapacityPeriodCode, InitiativeId, DiscountRate, ActionPlanId, ForecastedTotalBudget, ForecastedAnnualBudget, ForecastedTotalCost, YearToDateForecastedCost, TemplateId, IsGlobalTemplate, PlaceholderFlag, ProjectAcronym, ExternalReferenceCode, BookingDate, ProjectLeaderId, ReportLevel, UniversityRoleCode, DefaultPlanningFlag, ReportingLevelExternal, ShortDescription, ShortDescriptionUpper, PortfolioExternalId, PortfolioType]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: FinancialItemConsumption
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/ZFRMP_API_SRV.FinancialItemConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TeamProjectConsumption:
+    get:
+      summary: Get entities from Team Project Consumption
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Team]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectGuid, HierarchyGuid, AppObjectGuid, TaskGuid, EntityGuid, ApplicationCode, VersionNumber, ExternalId, ObjectType, IsInternal, LastModifiedTimestamp, PlanningLevel, ParentNodeGuid, ChildNodeGuid, LeftNodeGuid, RightNodeGuid, CreatedByUser, CreatedOnDate, ModifiedByUser, ModifiedOnDate, SortOrderNumber, ProjectParticipantGuid, BusinessPartnerGuid, StartTimestamp, EndTimestamp, AssignedEffortValue, EffortUnit, BookingTypeCode, StaffingActionCode, TeamId, PlaceholderDescription, IsExternalStaffing, PlannedStartDate, PlannedEndDate, DummyFlag, PositionObjId, Comments, TaskCreatedByUser, TaskCreatedOnDate, TaskModifiedByUser, TaskModifiedOnDate, TaskSortOrder, EntityTypeCode, IsResponsible, IsShadowRole, ActualWorkValue, ActualWorkUnit, ProcessingStatusCode, SuperiorObjectProcessingStatus, ProjectIdentifier, ProjectVersionNumber, ProjectCategoryCode, ProjectTypeCode, ProjectReason, ProjectGrouping, SearchCriteria, LanguageCode, TemplateResponsibleGuid, TemplateGuid, ReleasedOnDate, RequiresRescheduling, SchedulingDataStatusCode, SchedulingTypeCode, SchedulingBehaviorCode, IsSummaryTask, PeriodTypeCode, DistributionUnitCode, ProjectLocationCode, Customer, SoldToParty, LastChangedOnDate, LastChangedByUser, SortModeCode, PlanVersionCode, ObjectTypeCode, ResponsibleOrganizationCode, StatusProfileTemplateCode, ConfirmedWorkTime, ConfirmedWorkUnit, ConfirmedWorkUnitExt, ConfirmationDocument, IsPlannedByActual, IsVisibilityRestricted, AllowsNonSequentialPhases, DisplaysEarliestOrLatestDates, UsesRoleAssignmentWork, VersionCommentText]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectGuid, HierarchyGuid, AppObjectGuid, TaskGuid, EntityGuid, ApplicationCode, VersionNumber, ExternalId, ObjectType, IsInternal, LastModifiedTimestamp, PlanningLevel, ParentNodeGuid, ChildNodeGuid, LeftNodeGuid, RightNodeGuid, CreatedByUser, CreatedOnDate, ModifiedByUser, ModifiedOnDate, SortOrderNumber, ProjectParticipantGuid, BusinessPartnerGuid, StartTimestamp, EndTimestamp, AssignedEffortValue, EffortUnit, BookingTypeCode, StaffingActionCode, TeamId, PlaceholderDescription, IsExternalStaffing, PlannedStartDate, PlannedEndDate, DummyFlag, PositionObjId, Comments, TaskCreatedByUser, TaskCreatedOnDate, TaskModifiedByUser, TaskModifiedOnDate, TaskSortOrder, EntityTypeCode, IsResponsible, IsShadowRole, ActualWorkValue, ActualWorkUnit, ProcessingStatusCode, SuperiorObjectProcessingStatus, ProjectIdentifier, ProjectVersionNumber, ProjectCategoryCode, ProjectTypeCode, ProjectReason, ProjectGrouping, SearchCriteria, LanguageCode, TemplateResponsibleGuid, TemplateGuid, ReleasedOnDate, RequiresRescheduling, SchedulingDataStatusCode, SchedulingTypeCode, SchedulingBehaviorCode, IsSummaryTask, PeriodTypeCode, DistributionUnitCode, ProjectLocationCode, Customer, SoldToParty, LastChangedOnDate, LastChangedByUser, SortModeCode, PlanVersionCode, ObjectTypeCode, ResponsibleOrganizationCode, StatusProfileTemplateCode, ConfirmedWorkTime, ConfirmedWorkUnit, ConfirmedWorkUnitExt, ConfirmationDocument, IsPlannedByActual, IsVisibilityRestricted, AllowsNonSequentialPhases, DisplaysEarliestOrLatestDates, UsesRoleAssignmentWork, VersionCommentText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of TeamProjectConsumption
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/ZFRMP_API_SRV.TeamProjectConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /TeamProjectConsumption(ProjectGuid=guid'{ProjectGuid}',HierarchyGuid=guid'{HierarchyGuid}',AppObjectGuid=guid'{AppObjectGuid}',TaskGuid=guid'{TaskGuid}',EntityGuid=guid'{EntityGuid}')
+  : parameters:
+    - name: ProjectGuid
+      in: path
+      required: true
+      description: 'Project Planning: 16-Character GUID for Projects and Activities'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: HierarchyGuid
+      in: path
+      required: true
+      description: 'Project Planning: 16-Character GUID for Projects and Activities'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: AppObjectGuid
+      in: path
+      required: true
+      description: Application Object GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: TaskGuid
+      in: path
+      required: true
+      description: Application Object GUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: EntityGuid
+      in: path
+      required: true
+      description: Application Object GUID (Entity with Conversion Exit)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Team Project Consumption by key
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Team]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectGuid, HierarchyGuid, AppObjectGuid, TaskGuid, EntityGuid, ApplicationCode, VersionNumber, ExternalId, ObjectType, IsInternal, LastModifiedTimestamp, PlanningLevel, ParentNodeGuid, ChildNodeGuid, LeftNodeGuid, RightNodeGuid, CreatedByUser, CreatedOnDate, ModifiedByUser, ModifiedOnDate, SortOrderNumber, ProjectParticipantGuid, BusinessPartnerGuid, StartTimestamp, EndTimestamp, AssignedEffortValue, EffortUnit, BookingTypeCode, StaffingActionCode, TeamId, PlaceholderDescription, IsExternalStaffing, PlannedStartDate, PlannedEndDate, DummyFlag, PositionObjId, Comments, TaskCreatedByUser, TaskCreatedOnDate, TaskModifiedByUser, TaskModifiedOnDate, TaskSortOrder, EntityTypeCode, IsResponsible, IsShadowRole, ActualWorkValue, ActualWorkUnit, ProcessingStatusCode, SuperiorObjectProcessingStatus, ProjectIdentifier, ProjectVersionNumber, ProjectCategoryCode, ProjectTypeCode, ProjectReason, ProjectGrouping, SearchCriteria, LanguageCode, TemplateResponsibleGuid, TemplateGuid, ReleasedOnDate, RequiresRescheduling, SchedulingDataStatusCode, SchedulingTypeCode, SchedulingBehaviorCode, IsSummaryTask, PeriodTypeCode, DistributionUnitCode, ProjectLocationCode, Customer, SoldToParty, LastChangedOnDate, LastChangedByUser, SortModeCode, PlanVersionCode, ObjectTypeCode, ResponsibleOrganizationCode, StatusProfileTemplateCode, ConfirmedWorkTime, ConfirmedWorkUnit, ConfirmedWorkUnitExt, ConfirmationDocument, IsPlannedByActual, IsVisibilityRestricted, AllowsNonSequentialPhases, DisplaysEarliestOrLatestDates, UsesRoleAssignmentWork, VersionCommentText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: TeamProjectConsumption
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/ZFRMP_API_SRV.TeamProjectConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /WorkPackageConsumption:
+    get:
+      summary: Get entities from Work Package Consumption
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Work Package]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, ProcessingStatus, SuperiorObjectProcessingStatus, TaskNumber, SortOrder, Version, TaskType, Grouping, SearchCriteria, IsMandatory, ApprovalRelevance, WorkProcess, AssignedWorkEffort, WorkUnit, StatusProfileTemplate, ConfirmedWorkTime, ConfirmedWorkUnit, ConfirmedWorkUnitExternal, RemainingAssignedWork, RemainingWorkUnit, RemainingWorkUnitExternal, ManualRemainingWorkEntry, ConfirmationDocumentGuid, IsMirroredTask, SchedulingDataStatus, SchedulingBehavior, IsSummaryTask, CostRevenueRatio, DeviatingRevenue, CurrencyCode, DeviatingCosts, CurrencyCostCode, CostsRevenueUnit, RemainingWorkBeforeCancel, IsCriticalPath, DummyFlag, DescriptionText, DescriptionTextUpper, ProjectGuid, ProjectNumber]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, ProcessingStatus, SuperiorObjectProcessingStatus, TaskNumber, SortOrder, Version, TaskType, Grouping, SearchCriteria, IsMandatory, ApprovalRelevance, WorkProcess, AssignedWorkEffort, WorkUnit, StatusProfileTemplate, ConfirmedWorkTime, ConfirmedWorkUnit, ConfirmedWorkUnitExternal, RemainingAssignedWork, RemainingWorkUnit, RemainingWorkUnitExternal, ManualRemainingWorkEntry, ConfirmationDocumentGuid, IsMirroredTask, SchedulingDataStatus, SchedulingBehavior, IsSummaryTask, CostRevenueRatio, DeviatingRevenue, CurrencyCode, DeviatingCosts, CurrencyCostCode, CostsRevenueUnit, RemainingWorkBeforeCancel, IsCriticalPath, DummyFlag, DescriptionText, DescriptionTextUpper, ProjectGuid, ProjectNumber]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of WorkPackageConsumption
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/ZFRMP_API_SRV.WorkPackageConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /WorkPackageConsumption(guid'{Guid}'):
+    parameters:
+    - name: Guid
+      in: path
+      required: true
+      description: Work Package GUID (Application Object GUID with Conversion Exit)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from WorkPackageConsumption by key
+      security:
+      - OAuth2ClientCredentials: [read]
+      - BasicAuth: []
+      tags: [Consumption for Work Package]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Guid, ProcessingStatus, SuperiorObjectProcessingStatus, TaskNumber, SortOrder, Version, TaskType, Grouping, SearchCriteria, IsMandatory, ApprovalRelevance, WorkProcess, AssignedWorkEffort, WorkUnit, StatusProfileTemplate, ConfirmedWorkTime, ConfirmedWorkUnit, ConfirmedWorkUnitExternal, RemainingAssignedWork, RemainingWorkUnit, RemainingWorkUnitExternal, ManualRemainingWorkEntry, ConfirmationDocumentGuid, IsMirroredTask, SchedulingDataStatus, SchedulingBehavior, IsSummaryTask, CostRevenueRatio, DeviatingRevenue, CurrencyCode, DeviatingCosts, CurrencyCostCode, CostsRevenueUnit, RemainingWorkBeforeCancel, IsCriticalPath, DummyFlag, DescriptionText, DescriptionTextUpper, ProjectGuid, ProjectNumber]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: WorkPackageConsumption
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/ZFRMP_API_SRV.WorkPackageConsumptionType'}
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    ZFRMP_API_SRV.FinancialPlanningConsumptionType:
+      type: object
+      properties:
+        Guid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        BusinessObjectId: {type: string, nullable: true, maxLength: 24, title: ID, description: Business Object ID}
+        PortfolioId: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        ParentId: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        CurrencyCode: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Code}
+        FinancialPeriodCode: {type: string, nullable: true, maxLength: 2, title: Fin Period Breakdown, description: Financial Period Breakdown}
+        CapacityUnitOfMeasure: {type: string, nullable: true, maxLength: 3, title: Capacity Unit, description: Capacity Unit of Measure}
+        LastChangedBy: {type: string, nullable: true, maxLength: 12, title: Changed By, description: Changed by user}
+        LastChangedTimestamp: {type: string, nullable: true, example: '2023-01-15T12:30:45Z', title: Changed On, description: Timestamp of last change (ISO 8601 format)}
+        ReleaseStatus: {type: string, nullable: true, maxLength: 5, title: Status, description: Release Status}
+        CapacityPlanningStartDate: {type: string, nullable: true, example: '2023-01-15', title: Capacity Start, description: Capacity Planning Start Date (ISO 8601 Date format)}
+        CapacityPlanningEndDate: {type: string, nullable: true, example: '2023-01-20', title: Capacity Finish, description: Capacity Planning Finish Date (ISO 8601 Date format)}
+        FinancialPlanningStartDate: {type: string, nullable: true, example: '2023-01-15', title: Financial Start, description: Financial Planning Start Date (ISO 8601 Date format)}
+        FinancialPlanningEndDate: {type: string, nullable: true, example: '2023-01-20', title: Financial Finish, description: Financial Planning Finish Date (ISO 8601 Date format)}
+        CapacityPeriodCode: {type: string, nullable: true, maxLength: 2, title: Cap Period Breakdown, description: Capacity Period Breakdown}
+        ProjectLocationCode: {type: string, nullable: true, maxLength: 4, title: Location, description: Project Location}
+        TransferStartDate: {type: string, nullable: true, example: '2023-01-15T12:00:00Z', title: Transfer Start Date, description: Start Date for Transfer to SAP ERP (ISO 8601 DateTime format)}
+        TransferEndDate: {type: string, nullable: true, example: '2023-01-20T18:00:00Z', title: Transfer Finish Date, description: Finish Date for Transfer to SAP ERP (ISO 8601 DateTime format)}
+        PlaceholderFlag: {type: string, nullable: true, maxLength: 1, title: Dummy flag, description: Dummy Data Element for Enhanced xRPM Attributes}
+        PlanningBucketType: {type: string, nullable: true, maxLength: 2, title: Bucket type, description: 'FRMP: Bucket type'}
+        FunderBusinessPartner: {type: string, nullable: true, maxLength: 10, title: Funder BP, description: 'FRMP: Funder'}
+        CallItemTypeCode: {type: string, nullable: true, maxLength: 15, title: 'Call: item type', description: 'FRMP: Call Item Type'}
+        ResponsibleContactPerson: {type: string, nullable: true, maxLength: 10, title: Contact person, description: 'FRMP: Call Contact Person 1'}
+        PublicationDate: {type: string, nullable: true, example: '2023-01-10', title: Publication date, description: 'FRMP: Publication date (ISO 8601 Date format)'}
+        SubmissionDeadlineDate: {type: string, nullable: true, example: '2023-01-25', title: Submission Deadline, description: 'FRMP: Submission Deadline (ISO 8601 Date format)'}
+        AuthorizationObjectCode: {type: string, nullable: true, maxLength: 8, title: Resp auth obj, description: 'FRMP: Responsible authorization object'}
+        DocumentationURL: {type: string, nullable: true, maxLength: 1024, title: Documentation URL, description: 'FMRP: URL for Documentation'}
+        FundingGuid: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: funding ID, description: 'FRMP: Forms Funding Guid'}
+        ProgramGuid: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: program ID, description: 'FRMP: Forms Program Guid'}
+        GradingConfigGuid: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Grading Config ID, description: 'FRMP: Grading Document Configuration ID'}
+        FundingModelGuid: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Funding Model ID, description: 'FRMP: Funding Model ID'}
+        ShortDescription: {type: string, nullable: true, maxLength: 40, title: Description, description: Language-Dependent Short Text}
+        ShortDescriptionUpper: {type: string, nullable: true, maxLength: 40, title: Description, description: 'Project Planning: Short Text in Capital Letters'}
+        PortfolioExternalId: {type: string, nullable: true, maxLength: 24, title: ID, description: Business Object ID}
+        PortfolioType: {type: string, nullable: true, maxLength: 15, title: Portfolio Type, description: Portfolio}
+      title: 'FRMP: Consumption for FPC'
+    ZFRMP_API_SRV.FinancialItemConsumptionType:
+      type: object
+      properties:
+        Guid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        ExternalId: {type: string, nullable: true, maxLength: 24, title: ID, description: Business Object ID}
+        PortfolioGuid: {type: string, format: uuid, nullable: true, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        ParentGuid: {type: string, format: uuid, nullable: true, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        Category: {type: string, nullable: true, maxLength: 4, title: Category}
+        Subcategory: {type: string, nullable: true, maxLength: 4, title: Subcategory}
+        Stage: {type: string, nullable: true, maxLength: 4, title: Stage}
+        GroupType: {type: string, nullable: true, maxLength: 4, title: Group}
+        TechnologyType: {type: string, nullable: true, maxLength: 4, title: TechnologyType, description: Technology Type}
+        ProjectRiskLevel: {type: string, nullable: true, maxLength: 3, title: Assessed Risk, description: Assessed Project Risk}
+        TechnicalSuccessProbability: {type: string, nullable: true, maxLength: 3, title: Prob.Tech.Succ., description: Probability of Technical Success}
+        CommercialSuccessProbability: {type: string, nullable: true, maxLength: 3, title: Prob.Comm.Succ., description: Probability of Commercial Success}
+        ActualHeadcount: {type: number, format: decimal, multipleOf: 0.01, example: 0, title: Actual Headcount}
+        DevelopmentCost: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: Development Cost, description: Development Cost}
+        LaunchCost: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: Launch Cost}
+        ManualNetPresentValue: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: NPV (manual), description: Net Present Value (manual)}
+        CurrencyCode: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency key}
+        ProjectLocationCode: {type: string, nullable: true, maxLength: 4, title: Location, description: Project Location}
+        GeographicArea: {type: string, nullable: true, maxLength: 4, title: Area, description: Project Geography}
+        LastUpdatedTimestamp: {type: string, nullable: true, example: '2023-09-09T12:45:00Z', title: Last Updated On, description: Last update timestamp in UTC (ISO 8601)}
+        FinancialPeriodCode: {type: string, nullable: true, maxLength: 2, title: Fin Period Breakdown, description: Financial Period Breakdown}
+        MeasurementUnit: {type: string, nullable: true, maxLength: 3, title: Unit}
+        ForecastedStartDate: {type: string, nullable: true, example: '2023-09-01', title: Forecasted Start, description: Forecasted Start Date (YYYY-MM-DD)}
+        PlannedStartDate: {type: string, nullable: true, example: '2023-09-01', title: Planned Start, description: Planned Start Date (YYYY-MM-DD)}
+        ActualStartDate: {type: string, nullable: true, example: '2023-09-01T08:00:00Z', title: Actual Start, description: Actual Start Date and Time in UTC (ISO 8601)}
+        ForecastedEndDate: {type: string, nullable: true, example: '2023-12-31', title: Forecast Finish, description: Forecasted Finish Date (YYYY-MM-DD)}
+        PlannedEndDate: {type: string, nullable: true, example: '2023-12-31', title: Planned Finish, description: Planned Finish Date (YYYY-MM-DD)}
+        ActualEndDate: {type: string, nullable: true, example: '2023-12-31T17:00:00Z', title: Actual Finish, description: Actual Finish Date and Time in UTC (ISO 8601)}
+        EscalationFlag: {type: boolean, nullable: true, title: Escalation, description: Escalation Flag}
+        ItemType: {type: string, nullable: true, maxLength: 15, title: Type}
+        PortfolioItemGuid: {type: string, format: uuid, nullable: true, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        ManualExpectedCommercialValue: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: ECV (manual), description: Expected Commercial Value (manual)}
+        PriorityLevel: {type: string, nullable: true, maxLength: 2, title: Priority, description: Priority Group}
+        ModifiedBy: {type: string, nullable: true, maxLength: 12, title: Last Changed By}
+        VersionFlag: {type: string, nullable: true, maxLength: 1, title: Version Flag, description: Project Version Flag}
+        ItemClassification: {type: string, nullable: true, maxLength: 1, title: Item Classification}
+        MasterItemGuid: {type: string, format: uuid, nullable: true, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        ItemStatus: {type: string, nullable: true, maxLength: 5, title: Status}
+        CapacityPeriodCode: {type: string, nullable: true, maxLength: 2, title: Cap Period Breakdown, description: Capacity Period Breakdown}
+        InitiativeGuid: {type: string, format: uuid, nullable: true, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        DiscountRate: {type: number, format: decimal, multipleOf: 0.01, minimum: -999.99, maximum: 999.99, example: 0, title: Discount Rate}
+        ActionPlanId: {type: string, format: uuid, nullable: true, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        ForecastedTotalBudget: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: Forecast. Bdgt Total, description: Portfolio Item Forecasted Budget Total}
+        ForecastedAnnualBudget: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: Forecst. Bdgt Annual, description: Portfolio Item Forecasted Budget Annual}
+        ForecastedTotalCost: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: Forecast. Cost Total, description: Portfolio Item Forecasted Cost Total}
+        YearToDateForecastedCost: {type: number, format: decimal, multipleOf: 0.001, example: 0, title: Forecasted Cost YTD, description: Portfolio Item Forecasted Cost YTD}
+        TemplateGuid: {type: string, format: uuid, nullable: true, example: 01234567-89ab-cdef-0123-456789abcdef, title: GUID, description: Guid for application objects}
+        IsGlobalTemplate: {type: boolean, nullable: true, title: Global Template}
+        PlaceholderFlag: {type: string, nullable: true, maxLength: 1, title: Dummy flag, description: Dummy Data Element for Enhanced xRPM Attributes}
+        ProjectAcronym: {type: string, nullable: true, maxLength: 20, title: Acronym, description: 'FRMP: Acronym'}
+        ExternalReferenceCode: {type: string, nullable: true, maxLength: 20, title: External code, description: 'FRMP: External Reference'}
+        BookingDate: {type: string, nullable: true, example: '2023-01-15', title: Booking Date, description: 'FRMP: Booking Date (YYYY-MM-DD)'}
+        ProjectLeaderId: {type: string, nullable: true, maxLength: 10, title: Project leader, description: 'FRMP: Project leader'}
+        ReportLevel: {type: string, nullable: true, maxLength: 1, title: Report Level, description: 'FRMP: Budget/Forecast Report Level'}
+        UniversityRoleCode: {type: string, nullable: true, maxLength: 2, title: University Role, description: 'FRMP: University Role'}
+        DefaultPlanningFlag: {type: string, nullable: true, maxLength: 1, title: Default Planning, description: 'FRMP: Default Planning'}
+        ReportingLevelExternal: {type: string, nullable: true, maxLength: 1, title: Reporting Level, description: 'FRMP: Reporting Level External Budget'}
+        ShortDescription: {type: string, nullable: true, maxLength: 40, title: Description, description: Language-Dependent Short Text}
+        ShortDescriptionUpper: {type: string, nullable: true, maxLength: 40, title: Description, description: 'Project Planning: Short Text in Capital Letters'}
+        PortfolioExternalId: {type: string, nullable: true, maxLength: 24, title: ID, description: Business Object ID}
+        PortfolioType: {type: string, nullable: true, maxLength: 15, title: Portfolio Type, description: Portfolio}
+      title: 'FRMP: Consumption for Planning Item'
+    ZFRMP_API_SRV.TeamProjectConsumptionType:
+      type: object
+      properties:
+        ProjectGuid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Project GUID, description: 'Project Planning: 16-Character GUID for Projects and Activities'}
+        HierarchyGuid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Hierarchy GUID, description: 'Project Planning: 16-Character GUID for Projects and Activities'}
+        AppObjectGuid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Application Object GUID, description: Application Object GUID}
+        TaskGuid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Task GUID, description: Application Object GUID}
+        EntityGuid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Entity GUID, description: Application Object GUID (Entity with Conversion Exit)}
+        ApplicationCode: {type: string, nullable: true, maxLength: 3, title: Application, description: Application in Project Planning}
+        VersionNumber: {type: string, nullable: true, maxLength: 24, title: Version, description: Version Number}
+        ExternalId: {type: string, nullable: true, maxLength: 24, title: External ID, description: Identification of Entities}
+        ObjectType: {type: string, nullable: true, maxLength: 3, title: Object Type, description: Object Type in Project Planning}
+        IsInternal: {type: boolean, nullable: true, title: Internal, description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        LastModifiedTimestamp: {type: string, nullable: true, format: date-time, example: '2023-09-09T14:30:00Z', title: Last Modified Timestamp}
+        PlanningLevel: {type: integer, format: uint8, nullable: true, title: Planning Level, description: CGPL Planning Level of Activity}
+        ParentNodeGuid: {type: string, format: uuid, nullable: true, title: Parent Node GUID, description: 16-Character GUID for Projects and Activities}
+        ChildNodeGuid: {type: string, format: uuid, nullable: true, title: Child Node GUID, description: 16-Character GUID for Projects and Activities}
+        LeftNodeGuid: {type: string, format: uuid, nullable: true, title: Left Node GUID, description: 16-Character GUID for Projects and Activities}
+        RightNodeGuid: {type: string, format: uuid, nullable: true, title: Right Node GUID, description: 16-Character GUID for Projects and Activities}
+        CreatedByUser: {type: string, nullable: true, maxLength: 12, title: Created By}
+        CreatedOnDate: {type: string, nullable: true, format: date-time, example: '2023-09-01T09:00:00Z', title: Created On Date}
+        ModifiedByUser: {type: string, nullable: true, maxLength: 12, title: Modified By, description: Last Changed By}
+        ModifiedOnDate: {type: string, nullable: true, format: date-time, example: '2023-09-09T10:00:00Z', title: Modified On Date}
+        SortOrderNumber: {type: string, nullable: true, maxLength: 5, title: Sort Order, description: Sort Order}
+        ProjectParticipantGuid: {type: string, format: uuid, nullable: true, title: Project Participant, description: GUID for Role}
+        BusinessPartnerGuid: {type: string, format: uuid, nullable: true, title: BP GUID, description: Business Partner GUID}
+        StartTimestamp: {type: string, nullable: true, format: date-time, example: '2023-09-01T08:00:00Z', title: Start Timestamp}
+        EndTimestamp: {type: string, nullable: true, format: date-time, example: '2023-09-30T17:00:00Z', title: End Timestamp}
+        AssignedEffortValue: {type: number, format: decimal, multipleOf: 0.01, minimum: -9999999.99, maximum: 9999999.99, example: '0', title: Assigned Effort}
+        EffortUnit: {type: string, nullable: true, maxLength: 3, title: Unit, description: Effort Unit}
+        BookingTypeCode: {type: string, nullable: true, maxLength: 1, title: Booking Type, description: Booking Type}
+        StaffingActionCode: {type: string, nullable: true, maxLength: 4, title: Staffing Action, description: Staffing Action}
+        TeamId: {type: string, nullable: true, maxLength: 24, title: Team ID}
+        PlaceholderDescription: {type: string, nullable: true, maxLength: 40, title: Placeholder Description, description: Text for Staffing a Role with a Placeholder}
+        IsExternalStaffing: {type: string, nullable: true, maxLength: 1, title: External Staffing, description: External Business Partner}
+        PlannedStartDate: {type: string, nullable: true, format: date-time, example: '2023-09-01T09:00:00Z', title: Planned Start Date}
+        PlannedEndDate: {type: string, nullable: true, format: date-time, example: '2023-09-30T17:00:00Z', title: Planned End Date}
+        DummyFlag: {type: string, nullable: true, maxLength: 1, title: Dummy Data Element, description: Dummy Data Element for Enhanced Project Mgmt Attributes}
+        PositionObjId: {type: string, nullable: true, maxLength: 8, title: Position OBJID, description: 'FRMP: Position OBJID with OTYPE = S'}
+        Comments: {type: string, nullable: true, title: Comment}
+        TaskCreatedByUser: {type: string, nullable: true, maxLength: 12, title: Task Created By}
+        TaskCreatedOnDate: {type: string, nullable: true, format: date-time, example: '2023-09-01T09:30:00Z', title: Task Created On Date}
+        TaskModifiedByUser: {type: string, nullable: true, maxLength: 12, title: Task Changed By}
+        TaskModifiedOnDate: {type: string, nullable: true, format: date-time, example: '2023-09-09T12:00:00Z', title: Task Changed On Date}
+        TaskSortOrder: {type: string, nullable: true, maxLength: 5, title: Task Sort Order}
+        EntityTypeCode: {type: string, nullable: true, maxLength: 3, title: Entity Type, description: Object Type in Project Planning}
+        IsResponsible: {type: boolean, nullable: true, title: Responsible, description: Responsibility}
+        IsShadowRole: {type: string, nullable: true, maxLength: 1, title: Shadow Role, description: Shadow Role (= Concrete Role)}
+        ActualWorkValue: {type: number, format: decimal, multipleOf: 0.01, minimum: -9999999.99, maximum: 9999999.99, example: '0', title: Actual Work}
+        ActualWorkUnit: {type: string, nullable: true, maxLength: 3, title: Unit, description: Work Unit}
+        ProcessingStatusCode: {type: string, nullable: true, maxLength: 2, title: Processing Status, description: Object Processing Status}
+        SuperiorObjectProcessingStatus: {type: string, nullable: true, maxLength: 2, title: Processing Status (Superior)}
+        ProjectIdentifier: {type: string, nullable: true, maxLength: 24, title: Project Number}
+        ProjectVersionNumber: {type: string, nullable: true, maxLength: 24, title: Version Number}
+        ProjectCategoryCode: {type: string, nullable: true, maxLength: 1, title: Project Category}
+        ProjectTypeCode: {type: string, nullable: true, maxLength: 15, title: Project Type}
+        ProjectReason: {type: string, nullable: true, maxLength: 15, title: Reason for Project}
+        ProjectGrouping: {type: string, nullable: true, maxLength: 40, title: Grouping}
+        SearchCriteria: {type: string, nullable: true, maxLength: 40, title: Search Field}
+        LanguageCode: {type: string, nullable: true, maxLength: 2, title: Text Language}
+        TemplateResponsibleGuid: {type: string, format: uuid, nullable: true, title: Template Responsible}
+        TemplateGuid: {type: string, format: uuid, nullable: true, title: Template GUID, description: Application Object GUID (Entity with Conversion Exit)}
+        ReleasedOnDate: {type: string, nullable: true, format: date-time, example: '2023-09-01T12:00:00Z', title: Released On Date}
+        RequiresRescheduling: {type: boolean, nullable: true, title: Rescheduling Required}
+        SchedulingDataStatusCode: {type: string, nullable: true, maxLength: 1, title: Scheduling Data Status}
+        SchedulingTypeCode: {type: string, nullable: true, maxLength: 1, title: Scheduling Type}
+        SchedulingBehaviorCode: {type: string, nullable: true, maxLength: 1, title: Scheduling Behavior}
+        IsSummaryTask: {type: boolean, nullable: true, title: Summary Task}
+        PeriodTypeCode: {type: string, nullable: true, maxLength: 2, title: Period Type}
+        DistributionUnitCode: {type: string, nullable: true, maxLength: 3, title: Distribution Unit}
+        ProjectLocationCode: {type: string, nullable: true, maxLength: 4, title: Location}
+        Customer: {type: string, format: uuid, nullable: true, title: Customer, description: Customer GUID}
+        SoldToParty: {type: string, format: uuid, nullable: true, title: Sold-to Party, description: Sold-to Party GUID}
+        LastChangedOnDate: {type: string, nullable: true, format: date-time, example: '2023-09-09T15:00:00Z', title: Last Changed On Date}
+        LastChangedByUser: {type: string, nullable: true, maxLength: 12, title: Last Changed By, description: User Who Changed Project Data Last}
+        SortModeCode: {type: string, nullable: true, maxLength: 1, title: Sort Mode}
+        PlanVersionCode: {type: string, nullable: true, maxLength: 2, title: Plan Version}
+        ObjectTypeCode: {type: string, nullable: true, maxLength: 2, title: Object Type}
+        ResponsibleOrganizationCode: {type: string, nullable: true, maxLength: 8, title: Org. Responsible, description: Organization Responsible}
+        StatusProfileTemplateCode: {type: string, nullable: true, maxLength: 8, title: Status Profile Template}
+        ConfirmedWorkTime: {type: number, format: decimal, multipleOf: 0.001, example: '0', title: Confirmed Work Time}
+        ConfirmedWorkUnit: {type: string, nullable: true, maxLength: 3, title: Work Unit, description: Unit}
+        ConfirmedWorkUnitExt: {type: string, nullable: true, maxLength: 3, title: External Work Unit}
+        ConfirmationDocument: {type: string, format: uuid, nullable: true, title: Confirmation Document, description: GUID of a Confirmation Document}
+        IsPlannedByActual: {type: string, nullable: true, maxLength: 1, title: Planned by Actual}
+        IsVisibilityRestricted: {type: string, nullable: true, maxLength: 1, title: Restricted Visibility}
+        AllowsNonSequentialPhases: {type: string, nullable: true, maxLength: 1, title: Non-Sequential Phases}
+        DisplaysEarliestOrLatestDates: {type: string, nullable: true, maxLength: 1, title: Earliest/Latest Dates}
+        UsesRoleAssignmentWork: {type: string, nullable: true, maxLength: 1, title: Use Work from Roles}
+        VersionCommentText: {type: string, nullable: true, maxLength: 80, title: Version Comment}
+      title: 'FRMP: Consumption for Team'
+    ZFRMP_API_SRV.WorkPackageConsumptionType:
+      type: object
+      properties:
+        Guid: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Work Package GUID, description: Application Object GUID (Entity with Conversion Exit)}
+        ProcessingStatus: {type: string, nullable: true, maxLength: 2, title: Processing Status, description: Work Package Processing Status}
+        SuperiorObjectProcessingStatus: {type: string, nullable: true, maxLength: 2, title: Superior Object Processing Status, description: Processing Status of Higher-Level Object}
+        TaskNumber: {type: string, nullable: true, maxLength: 24, title: Task Number, description: Task Number}
+        SortOrder: {type: string, nullable: true, maxLength: 5, title: Sort Order, description: Sort Order}
+        Version: {type: string, nullable: true, maxLength: 24, title: Version, description: Work Package Version}
+        TaskType: {type: string, nullable: true, maxLength: 15, title: Task Type, description: Task Type}
+        Grouping: {type: string, nullable: true, maxLength: 40, title: Grouping, description: Grouping}
+        SearchCriteria: {type: string, nullable: true, maxLength: 40, title: Search Field, description: Search Field}
+        IsMandatory: {type: boolean, nullable: true, title: Mandatory, description: Is Mandatory}
+        ApprovalRelevance: {type: boolean, nullable: true, title: Relevant for Approval, description: Relevant for Approval}
+        WorkProcess: {type: string, nullable: true, maxLength: 15, title: Process, description: Work Process}
+        AssignedWorkEffort: {type: number, format: decimal, nullable: true, multipleOf: 0.01, minimum: -9999999.99, maximum: 9999999.99, title: Work, description: Assigned Work Effort}
+        WorkUnit: {type: string, nullable: true, maxLength: 3, title: Unit, description: Work Unit}
+        StatusProfileTemplate: {type: string, nullable: true, maxLength: 8, title: Status Profile Template, description: Work Package Status Profile Template}
+        ConfirmedWorkTime: {type: number, format: decimal, nullable: true, multipleOf: 0.001, title: Confirmed Time, description: Confirmation (Internal Display)}
+        ConfirmedWorkUnit: {type: string, nullable: true, maxLength: 3, title: Unit, description: Confirmed Work Unit}
+        ConfirmedWorkUnitExternal: {type: string, nullable: true, maxLength: 3, title: External Work Unit, description: External Work Unit}
+        RemainingAssignedWork: {type: number, format: decimal, nullable: true, multipleOf: 0.001, title: Remaining Work, description: Remaining Assigned Work}
+        RemainingWorkUnit: {type: string, nullable: true, maxLength: 3, title: Remaining Work Unit, description: Remaining Work Unit}
+        RemainingWorkUnitExternal: {type: string, nullable: true, maxLength: 3, title: Remaining External Work Unit, description: Remaining External Work Unit}
+        ManualRemainingWorkEntry: {type: boolean, nullable: true, title: Manual Remaining Work, description: Enter Remaining Work Manually}
+        ConfirmationDocumentGuid: {type: string, format: uuid, nullable: true, title: Confirmation Document, description: GUID of a Confirmation Document}
+        IsMirroredTask: {type: boolean, nullable: true, title: Mirrored Task, description: Is Mirrored Task}
+        SchedulingDataStatus: {type: string, nullable: true, maxLength: 1, title: Scheduling Data Status, description: Status of Scheduling Data}
+        SchedulingBehavior: {type: string, nullable: true, maxLength: 1, title: Scheduling Behavior, description: Work Package Scheduling Behavior}
+        IsSummaryTask: {type: boolean, nullable: true, title: Summary Task, description: Is Summary Task}
+        CostRevenueRatio: {type: string, nullable: true, maxLength: 15, title: Cost/Revenue Rate, description: Cost Rate/Revenue Rate for Project Costing}
+        DeviatingRevenue: {type: number, format: decimal, nullable: true, multipleOf: 0.001, minimum: -9.99999999999E8, maximum: 9.99999999999E8, title: Different Revenue, description: Different Revenue}
+        CurrencyCode: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Code}
+        DeviatingCosts: {type: number, format: decimal, nullable: true, multipleOf: 0.001, minimum: -9.99999999999E8, maximum: 9.99999999999E8, title: Different Costs, description: Different Costs}
+        CurrencyCostCode: {type: string, nullable: true, maxLength: 5, title: Currency, description: Currency Key}
+        CostsRevenueUnit: {type: string, nullable: true, maxLength: 3, title: Costs/Revenue Unit, description: Activity Unit for Deviating Costs and Revenues}
+        RemainingWorkBeforeCancel: {type: number, format: decimal, nullable: true, multipleOf: 0.001, title: Remaining Work Before Cancel, description: Remaining Work Before Task Is Canceled}
+        IsCriticalPath: {type: string, nullable: true, maxLength: 1, title: Critical Path, description: On Critical Path}
+        DummyFlag: {type: string, nullable: true, maxLength: 1, title: Dummy Flag, description: Dummy Data Element for Enhanced Project Management Attributes}
+        DescriptionText: {type: string, nullable: true, maxLength: 40, title: Description, description: Language-Dependent Short Text}
+        DescriptionTextUpper: {type: string, nullable: true, maxLength: 40, title: Uppercase Description, description: 'Project Planning: Short Text in Capital Letters'}
+        ProjectGuid: {type: string, format: uuid, nullable: true, title: Project GUID, description: Application Object GUID (Entity with Conversion Exit)}
+        ProjectNumber: {type: string, nullable: true, maxLength: 24, title: Project Number, description: Project Number}
+      title: 'FRMP: Consumption for Work Package'
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic, description: Basic authentication using username and password.}
+    OAuth2ClientCredentials:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://authentication.eu10.hana.ondemand.com/oauth/token
+          scopes: {read: Grants read access}
+security:
+- BasicAuth: []
+- OAuth2ClientCredentials: [read]

@@ -1,0 +1,321 @@
+openapi: 3.0.0
+info: {title: Vehicle Management System Vehicle Usage Status - Read, version: 1.0.0, description: You can read vehicle usage status and vehicle usage status text using this service. It can be accessed from outside the SAP S/4HANA system.}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/62/cc1fe82c094b0b898973a4d5502e27/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read details of vehicle usage status in Vehicle Management System (VMS) using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_VMSVEHICLEUSAGESTATUS, format: plain}
+- name: Business Object
+  values:
+  - {text: VMS Vehicle, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_vmsvehicleusagestatus/srvd_a2x/sap/vmsvehicleusagestatus/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Vehicle Usage Status}
+- {name: Vehicle Usage Text}
+paths:
+  /A_VMSVehicleUsageStatus:
+    get:
+      summary: Get entities from A_VMSVehicleUsageStatus
+      tags: [Vehicle Usage Status]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUsageStatus, VMSVehicleUsageStatus desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUsageStatus]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_VMSVehicleUsageStatusType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleUsageStatus/{VMSVehicleUsageStatus}:
+    parameters:
+    - name: VMSVehicleUsageStatus
+      in: path
+      required: true
+      description: Vehicle Usage
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from A_VMSVehicleUsageStatus by key
+      tags: [Vehicle Usage Status]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [VMSVehicleUsageStatus]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleUsageStatusText:
+    get:
+      summary: Get entities from A_VMSVehicleUsageStatusText
+      tags: [Vehicle Usage Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, VMSVehicleUsageStatus, VMSVehicleUsageStatus desc, VMSVehicleUsageStatusText, VMSVehicleUsageStatusText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, VMSVehicleUsageStatus, VMSVehicleUsageStatusText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of A_VMSVehicleUsageStatusTextType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /A_VMSVehicleUsageStatusText/{Language}/{VMSVehicleUsageStatus}:
+    parameters:
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: VMSVehicleUsageStatus
+      in: path
+      required: true
+      description: Vehicle Usage
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from A_VMSVehicleUsageStatusText by key
+      tags: [Vehicle Usage Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, VMSVehicleUsageStatus, VMSVehicleUsageStatusText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET A_VMSVehicleUsageStatus HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusType:
+      type: object
+      properties:
+        VMSVehicleUsageStatus: {type: string, maxLength: 2, title: Vehicle Usage}
+      title: Vehicle Usage Status
+    com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusType-create:
+      type: object
+      properties:
+        VMSVehicleUsageStatus: {type: string, maxLength: 2, title: Vehicle Usage}
+      required: [VMSVehicleUsageStatus]
+      title: Vehicle Usage Status (for create)
+    com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusType-update: {type: object, title: Vehicle Usage Status (for update)}
+    com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusTextType:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        VMSVehicleUsageStatus: {type: string, maxLength: 2, title: Vehicle Usage}
+        VMSVehicleUsageStatusText: {type: string, maxLength: 40, title: Vehicle Usage Descr., description: Description of Vehicle Usage}
+      title: Vehicle Usage Text
+    com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusTextType-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        VMSVehicleUsageStatus: {type: string, maxLength: 2, title: Vehicle Usage}
+        VMSVehicleUsageStatusText: {type: string, maxLength: 40, title: Vehicle Usage Descr., description: Description of Vehicle Usage}
+      required: [Language, VMSVehicleUsageStatus]
+      title: Vehicle Usage Text (for create)
+    com.sap.gateway.srvd_a2x.api_vmsvehicleusagestatus.v0001.A_VMSVehicleUsageStatusTextType-update:
+      type: object
+      properties:
+        VMSVehicleUsageStatusText: {type: string, maxLength: 40, title: Vehicle Usage Descr., description: Description of Vehicle Usage}
+      title: Vehicle Usage Text (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

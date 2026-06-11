@@ -1,0 +1,687 @@
+openapi: 3.0.0
+info:
+  title: Store Pickup Order (A2X)
+  version: 1.1.0
+  description: "In every API call, you can make use of the following operations in the SAP S/4HANA system:\r\nYou can use specific filters to read either entire store pickup orders or only parts of the data.\r\nYou can use store picking request association to read the relevant data of store picking requests of a particular store pickup order.\r\nYou can use this service to perform handover of store pickup order. It is mandatory to provide store and store pickup order as parameters for the order handover operation."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/b6/a99162b93845ee9b6d7ec5c6e507f9/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read and handover store pickup orders using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_STOREPICKUPORDER, format: plain}
+- name: Business Object
+  values:
+  - {text: Store Pickup Order, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_storepickuporder/srvd_a2x/sap/storepickuporder/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Store Pickup Orders}
+- {name: Store Picking Requests}
+paths:
+  /StorePickupOrder:
+    get:
+      summary: Get entities from StorePickupOrder
+      tags: [Store Pickup Orders]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, Store desc, StorePickUpOrder, StorePickUpOrder desc, StoreOrderExpdHandoverDteTme, StoreOrderExpdHandoverDteTme desc, Customer, Customer desc, CustomerName, CustomerName desc, TelephoneNumber1, TelephoneNumber1 desc, StoreOrderPickingStatus, StoreOrderPickingStatus desc, StoreOrderPickingStatusText, StoreOrderPickingStatusText desc, StoreOrderPaymentStatus, StoreOrderPaymentStatus desc, StoreOrderPaymentStatusText, StoreOrderPaymentStatusText desc, NmbrOfFullyPickedItems, NmbrOfFullyPickedItems desc, NmbrOfPartiallyPickedItems, NmbrOfPartiallyPickedItems desc, NmbrOfUnavailableItems, NmbrOfUnavailableItems desc, NmbrOfSubstitutedItems, NmbrOfSubstitutedItems desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, StorePickUpOrder, StoreOrderExpdHandoverDteTme, Customer, CustomerName, TelephoneNumber1, StoreOrderPickingStatus, StoreOrderPickingStatusText, StoreOrderPaymentStatus, StoreOrderPaymentStatusText, NmbrOfFullyPickedItems, NmbrOfPartiallyPickedItems, NmbrOfUnavailableItems, NmbrOfSubstitutedItems, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _StorePickupOrdPickingReq]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of StorePickupOrder_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrder/{Store}/{StorePickUpOrder}:
+    parameters:
+    - name: Store
+      in: path
+      required: true
+      description: Retail plant
+      schema: {type: string, maxLength: 4}
+    - name: StorePickUpOrder
+      in: path
+      required: true
+      description: Store Pickup Order
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from StorePickupOrder by key
+      tags: [Store Pickup Orders]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, StorePickUpOrder, StoreOrderExpdHandoverDteTme, Customer, CustomerName, TelephoneNumber1, StoreOrderPickingStatus, StoreOrderPickingStatusText, StoreOrderPaymentStatus, StoreOrderPaymentStatusText, NmbrOfFullyPickedItems, NmbrOfPartiallyPickedItems, NmbrOfUnavailableItems, NmbrOfSubstitutedItems, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _StorePickupOrdPickingReq]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrder/{Store}/{StorePickUpOrder}/SAP__self.UpdateCarrier:
+    post:
+      summary: Invoke action UpdateCarrier
+      tags: [Store Pickup Orders]
+      parameters:
+      - name: Store
+        in: path
+        required: true
+        description: Retail plant
+        schema: {type: string, maxLength: 4}
+      - name: StorePickUpOrder
+        in: path
+        required: true
+        description: Store Pickup Order
+        schema: {type: string, maxLength: 10}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Carrier: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrder/{Store}/{StorePickUpOrder}/SAP__self.SetToCompleted:
+    post:
+      summary: Invoke action SetToCompleted
+      tags: [Store Pickup Orders]
+      parameters:
+      - name: Store
+        in: path
+        required: true
+        description: Retail plant
+        schema: {type: string, maxLength: 4}
+      - name: StorePickUpOrder
+        in: path
+        required: true
+        description: Store Pickup Order
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrder/{Store}/{StorePickUpOrder}/SAP__self.ProcessOrderHandover:
+    post:
+      summary: Invoke action ProcessOrderHandover
+      tags: [Store Pickup Orders]
+      parameters:
+      - name: Store
+        in: path
+        required: true
+        description: Retail plant
+        schema: {type: string, maxLength: 4}
+      - name: StorePickUpOrder
+        in: path
+        required: true
+        description: Store Pickup Order
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrder/{Store}/{StorePickUpOrder}/SAP__self.SetToPacked:
+    post:
+      summary: Invoke action SetToPacked
+      tags: [Store Pickup Orders]
+      parameters:
+      - name: Store
+        in: path
+        required: true
+        description: Retail plant
+        schema: {type: string, maxLength: 4}
+      - name: StorePickUpOrder
+        in: path
+        required: true
+        description: Store Pickup Order
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrder/{Store}/{StorePickUpOrder}/_StorePickupOrdPickingReq:
+    parameters:
+    - name: Store
+      in: path
+      required: true
+      description: Retail plant
+      schema: {type: string, maxLength: 4}
+    - name: StorePickUpOrder
+      in: path
+      required: true
+      description: Store Pickup Order
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _StorePickupOrdPickingReq
+      tags: [Store Pickup Orders, Store Picking Requests]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, Store desc, StorePickUpOrder, StorePickUpOrder desc, StorePickingRequest, StorePickingRequest desc, StorePickingRequestStatus, StorePickingRequestStatus desc, StorePickingRequestStatusText, StorePickingRequestStatusText desc, HandoverShelfSpaceID, HandoverShelfSpaceID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, StorePickUpOrder, StorePickingRequest, StorePickingRequestStatus, StorePickingRequestStatusText, HandoverShelfSpaceID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _StorePickupOrder]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of StorePickupOrderPickingReq_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrderPickingReq:
+    get:
+      summary: Get entities from StorePickupOrderPickingReq
+      tags: [Store Picking Requests]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, Store desc, StorePickUpOrder, StorePickUpOrder desc, StorePickingRequest, StorePickingRequest desc, StorePickingRequestStatus, StorePickingRequestStatus desc, StorePickingRequestStatusText, StorePickingRequestStatusText desc, HandoverShelfSpaceID, HandoverShelfSpaceID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, StorePickUpOrder, StorePickingRequest, StorePickingRequestStatus, StorePickingRequestStatusText, HandoverShelfSpaceID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _StorePickupOrder]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of StorePickupOrderPickingReq_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrderPickingReq/{Store}/{StorePickUpOrder}/{StorePickingRequest}:
+    parameters:
+    - name: Store
+      in: path
+      required: true
+      description: Retail plant
+      schema: {type: string, maxLength: 4}
+    - name: StorePickUpOrder
+      in: path
+      required: true
+      description: Order Number of the Reference Document
+      schema: {type: string, maxLength: 10}
+    - name: StorePickingRequest
+      in: path
+      required: true
+      description: Store Picking Request ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from StorePickupOrderPickingReq by key
+      tags: [Store Picking Requests]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, StorePickUpOrder, StorePickingRequest, StorePickingRequestStatus, StorePickingRequestStatusText, HandoverShelfSpaceID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _StorePickupOrder]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorePickupOrderPickingReq/{Store}/{StorePickUpOrder}/{StorePickingRequest}/_StorePickupOrder:
+    parameters:
+    - name: Store
+      in: path
+      required: true
+      description: Retail plant
+      schema: {type: string, maxLength: 4}
+    - name: StorePickUpOrder
+      in: path
+      required: true
+      description: Order Number of the Reference Document
+      schema: {type: string, maxLength: 10}
+    - name: StorePickingRequest
+      in: path
+      required: true
+      description: Store Picking Request ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _StorePickupOrder
+      tags: [Store Picking Requests, Store Pickup Orders]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Store, StorePickUpOrder, StoreOrderExpdHandoverDteTme, Customer, CustomerName, TelephoneNumber1, StoreOrderPickingStatus, StoreOrderPickingStatusText, StoreOrderPaymentStatus, StoreOrderPaymentStatusText, NmbrOfFullyPickedItems, NmbrOfPartiallyPickedItems, NmbrOfUnavailableItems, NmbrOfSubstitutedItems, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _StorePickupOrdPickingReq]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET StorePickupOrder HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type:
+      type: object
+      properties:
+        Store: {type: string, maxLength: 4, title: Plant, description: Retail plant}
+        StorePickUpOrder: {type: string, maxLength: 10, title: Store Pickup Order}
+        StoreOrderExpdHandoverDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Handover Date Time, description: Expected Date and Time of Order Handover}
+        Customer: {type: string, maxLength: 10, title: Sold-to Party}
+        CustomerName: {type: string, maxLength: 80, title: Full Name, description: 'Full name of a party (Bus. Partner, Org. Unit, Doc. address)'}
+        TelephoneNumber1: {type: string, maxLength: 30, title: Telephone, description: 'First Telephone No.: Dialing Code + Number'}
+        StoreOrderPickingStatus: {type: string, maxLength: 2, title: Order Picking Status}
+        StoreOrderPickingStatusText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        StoreOrderPaymentStatus: {type: string, maxLength: 1, title: Order Payment Status, description: Store Pickup Order Payment Status}
+        StoreOrderPaymentStatusText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        NmbrOfFullyPickedItems: {type: string, maxLength: 6, title: Fully Picked Items, description: Number of Fully Picked Items}
+        NmbrOfPartiallyPickedItems: {type: string, maxLength: 6, title: Part. Picked items, description: Count of Partially Picked Items in Store}
+        NmbrOfUnavailableItems: {type: string, maxLength: 6, title: Unavailable Items, description: Count of Unavailable Items in Store}
+        NmbrOfSubstitutedItems: {type: string, maxLength: 6, title: Count of Substituted Items}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.SAP__Message'}
+        _StorePickupOrdPickingReq:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type'}
+      title: Store Pickup Orders
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type-create:
+      type: object
+      properties:
+        Store: {type: string, maxLength: 4, title: Plant, description: Retail plant}
+        StorePickUpOrder: {type: string, maxLength: 10, title: Store Pickup Order}
+        StoreOrderExpdHandoverDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Handover Date Time, description: Expected Date and Time of Order Handover}
+        Customer: {type: string, maxLength: 10, title: Sold-to Party}
+        CustomerName: {type: string, maxLength: 80, title: Full Name, description: 'Full name of a party (Bus. Partner, Org. Unit, Doc. address)'}
+        TelephoneNumber1: {type: string, maxLength: 30, title: Telephone, description: 'First Telephone No.: Dialing Code + Number'}
+        StoreOrderPickingStatus: {type: string, maxLength: 2, title: Order Picking Status}
+        StoreOrderPaymentStatus: {type: string, maxLength: 1, title: Order Payment Status, description: Store Pickup Order Payment Status}
+        StoreOrderPaymentStatusText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        NmbrOfFullyPickedItems: {type: string, maxLength: 6, title: Fully Picked Items, description: Number of Fully Picked Items}
+        NmbrOfPartiallyPickedItems: {type: string, maxLength: 6, title: Part. Picked items, description: Count of Partially Picked Items in Store}
+        NmbrOfUnavailableItems: {type: string, maxLength: 6, title: Unavailable Items, description: Count of Unavailable Items in Store}
+        NmbrOfSubstitutedItems: {type: string, maxLength: 6, title: Count of Substituted Items}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.SAP__Message-create'}
+        _StorePickupOrdPickingReq:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type-create'}
+      required: [Store, StorePickUpOrder]
+      title: Store Pickup Orders (for create)
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type-update:
+      type: object
+      properties:
+        StoreOrderExpdHandoverDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Handover Date Time, description: Expected Date and Time of Order Handover}
+        Customer: {type: string, maxLength: 10, title: Sold-to Party}
+        CustomerName: {type: string, maxLength: 80, title: Full Name, description: 'Full name of a party (Bus. Partner, Org. Unit, Doc. address)'}
+        TelephoneNumber1: {type: string, maxLength: 30, title: Telephone, description: 'First Telephone No.: Dialing Code + Number'}
+        StoreOrderPickingStatus: {type: string, maxLength: 2, title: Order Picking Status}
+        StoreOrderPaymentStatus: {type: string, maxLength: 1, title: Order Payment Status, description: Store Pickup Order Payment Status}
+        StoreOrderPaymentStatusText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        NmbrOfFullyPickedItems: {type: string, maxLength: 6, title: Fully Picked Items, description: Number of Fully Picked Items}
+        NmbrOfPartiallyPickedItems: {type: string, maxLength: 6, title: Part. Picked items, description: Count of Partially Picked Items in Store}
+        NmbrOfUnavailableItems: {type: string, maxLength: 6, title: Unavailable Items, description: Count of Unavailable Items in Store}
+        NmbrOfSubstitutedItems: {type: string, maxLength: 6, title: Count of Substituted Items}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.SAP__Message-update'}
+      title: Store Pickup Orders (for update)
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type:
+      type: object
+      properties:
+        Store: {type: string, maxLength: 4, title: Plant, description: Retail plant}
+        StorePickUpOrder: {type: string, maxLength: 10, title: Ref Order No., description: Order Number of the Reference Document}
+        StorePickingRequest: {type: string, maxLength: 10, title: Store Pick Req ID, description: Store Picking Request ID}
+        StorePickingRequestStatus: {type: string, maxLength: 2, title: Pick. Status, description: Store Picking Request Status}
+        StorePickingRequestStatusText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        HandoverShelfSpaceID: {type: string, maxLength: 20, title: Shelf Space ID, description: Handover Shelf Space ID}
+        _StorePickupOrder: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type'}
+      title: Store Picking Requests
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type-create:
+      type: object
+      properties:
+        Store: {type: string, maxLength: 4, title: Plant, description: Retail plant}
+        StorePickUpOrder: {type: string, maxLength: 10, title: Ref Order No., description: Order Number of the Reference Document}
+        StorePickingRequest: {type: string, maxLength: 10, title: Store Pick Req ID, description: Store Picking Request ID}
+        StorePickingRequestStatus: {type: string, maxLength: 2, title: Pick. Status, description: Store Picking Request Status}
+        StorePickingRequestStatusText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        HandoverShelfSpaceID: {type: string, maxLength: 20, title: Shelf Space ID, description: Handover Shelf Space ID}
+        _StorePickupOrder: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrder_Type-create'}
+      required: [Store, StorePickUpOrder, StorePickingRequest]
+      title: Store Picking Requests (for create)
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.StorePickupOrderPickingReq_Type-update:
+      type: object
+      properties:
+        StorePickingRequestStatus: {type: string, maxLength: 2, title: Pick. Status, description: Store Picking Request Status}
+        StorePickingRequestStatusText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        HandoverShelfSpaceID: {type: string, maxLength: 20, title: Shelf Space ID, description: Handover Shelf Space ID}
+      title: Store Picking Requests (for update)
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_storepickuporder.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

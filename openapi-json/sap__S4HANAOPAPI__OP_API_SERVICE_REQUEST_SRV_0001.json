@@ -1,0 +1,4131 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Service Request (A2X)",
+    "version": "1.0.0",
+    "description": "The service contains header, reference object, person responsible, reason, order, defect, and text entities. The information is sent in the request as a payload. All information is used when creating, updating or deleting a service request data, including appropriate checks for restricted values and authorizations. Once the service request has been created or updated, the service request information is sent in the response. If there are any issues when the service request is created or updated, the system returns error messages. In each API call, you can use the following operations:\r\n - Retrieve service requests.\r\n - Create service requests. Note: You must use “deep insert” requests (a header plus the following entities: person responsible, text, reason, defect, and reference object).\r\n - Create new reference object, person responsible, text, reason, defect, for existing service requests.\r\n - Update the header, person responsible, text, reason, and defect for existing service requests.\r\n - Delete the person responsible, text, reason, defect, and reference object for existing service requests."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/83/44a59d4bbe4fb58768094965c69263/frameset.htm"
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "Maintain service requests using this asynchronous inbound service",
+  "x-sap-software-min-version": "2025",
+  "x-sap-ext-overview": [
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Service Request",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/API_SERVICE_REQUEST_SRV",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "manual",
+    "description": "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Service Header (CRMS4_SERV_H)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+  },
+  "tags": [
+    {
+      "name": "Service Request"
+    },
+    {
+      "name": "Service Request Defect"
+    },
+    {
+      "name": "Service Request Order"
+    },
+    {
+      "name": "Person Responsible for Service Request"
+    },
+    {
+      "name": "Service Request Reason"
+    },
+    {
+      "name": "Reference Object of Service Request"
+    },
+    {
+      "name": "Service Request Text"
+    }
+  ],
+  "paths": {
+    "/A_ServiceRequest": {
+      "get": {
+        "summary": "Reads the header information of all service requests in the system.",
+        "description": "Reads the header information of all service requests in the system. It reads information such as service request ID, description, partner functions, and so on.",
+        "tags": [
+          "Service Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "ServiceRequestType",
+                  "ServiceRequestType desc",
+                  "ServiceRequestUUID",
+                  "ServiceRequestUUID desc",
+                  "ServiceRequestDescription",
+                  "ServiceRequestDescription desc",
+                  "Language",
+                  "Language desc",
+                  "ServiceDocumentPriority",
+                  "ServiceDocumentPriority desc",
+                  "ServiceDocumentCategory",
+                  "ServiceDocumentCategory desc",
+                  "RequestedServiceStartDateTime",
+                  "RequestedServiceStartDateTime desc",
+                  "RequestedServiceEndDateTime",
+                  "RequestedServiceEndDateTime desc",
+                  "ServiceFirstResponseByDateTime",
+                  "ServiceFirstResponseByDateTime desc",
+                  "ServiceDueByDateTime",
+                  "ServiceDueByDateTime desc",
+                  "PurchaseOrderByCustomer",
+                  "PurchaseOrderByCustomer desc",
+                  "CustomerPurchaseOrderDate",
+                  "CustomerPurchaseOrderDate desc",
+                  "RecommendedServicePriority",
+                  "RecommendedServicePriority desc",
+                  "ServiceRequestUrgency",
+                  "ServiceRequestUrgency desc",
+                  "ServiceRequestImpact",
+                  "ServiceRequestImpact desc",
+                  "ServiceRequestProblemCategory",
+                  "ServiceRequestProblemCategory desc",
+                  "ServiceRequestIsCanceled",
+                  "ServiceRequestIsCanceled desc",
+                  "ServiceRequestIsCompleted",
+                  "ServiceRequestIsCompleted desc",
+                  "SalesOrganization",
+                  "SalesOrganization desc",
+                  "DistributionChannel",
+                  "DistributionChannel desc",
+                  "Division",
+                  "Division desc",
+                  "SalesOffice",
+                  "SalesOffice desc",
+                  "SalesGroup",
+                  "SalesGroup desc",
+                  "SoldToParty",
+                  "SoldToParty desc",
+                  "ServiceRequestReporter",
+                  "ServiceRequestReporter desc",
+                  "ResponseProfile",
+                  "ResponseProfile desc",
+                  "ServiceProfile",
+                  "ServiceProfile desc",
+                  "SalesOrganizationOrgUnitID",
+                  "SalesOrganizationOrgUnitID desc",
+                  "ServiceOrganization",
+                  "ServiceOrganization desc",
+                  "SalesOfficeOrgUnitID",
+                  "SalesOfficeOrgUnitID desc",
+                  "SalesGroupOrgUnitID",
+                  "SalesGroupOrgUnitID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequestType",
+                  "ServiceRequestUUID",
+                  "ServiceRequestDescription",
+                  "Language",
+                  "ServiceDocumentPriority",
+                  "ServiceDocumentCategory",
+                  "RequestedServiceStartDateTime",
+                  "RequestedServiceEndDateTime",
+                  "ServiceFirstResponseByDateTime",
+                  "ServiceDueByDateTime",
+                  "PurchaseOrderByCustomer",
+                  "CustomerPurchaseOrderDate",
+                  "RecommendedServicePriority",
+                  "ServiceRequestUrgency",
+                  "ServiceRequestImpact",
+                  "ServiceRequestProblemCategory",
+                  "ServiceRequestIsCanceled",
+                  "ServiceRequestIsCompleted",
+                  "SalesOrganization",
+                  "DistributionChannel",
+                  "Division",
+                  "SalesOffice",
+                  "SalesGroup",
+                  "SoldToParty",
+                  "ServiceRequestReporter",
+                  "ResponseProfile",
+                  "ServiceProfile",
+                  "SalesOrganizationOrgUnitID",
+                  "ServiceOrganization",
+                  "SalesOfficeOrgUnitID",
+                  "SalesGroupOrgUnitID",
+                  "to_Defect",
+                  "to_Order",
+                  "to_PersonResponsible",
+                  "to_Reason",
+                  "to_ReferenceObject",
+                  "to_Text"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Defect",
+                  "to_Order",
+                  "to_PersonResponsible",
+                  "to_Reason",
+                  "to_ReferenceObject",
+                  "to_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates a service request.",
+        "description": "Creates a service request.",
+        "tags": [
+          "Service Request"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequest('{ServiceRequest}')": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the header information of a service request by the key.",
+        "description": "Reads the header information of a service request by the key. It reads information such as service request ID, description, partner functions, and so on.",
+        "tags": [
+          "Service Request"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequestType",
+                  "ServiceRequestUUID",
+                  "ServiceRequestDescription",
+                  "Language",
+                  "ServiceDocumentPriority",
+                  "ServiceDocumentCategory",
+                  "RequestedServiceStartDateTime",
+                  "RequestedServiceEndDateTime",
+                  "ServiceFirstResponseByDateTime",
+                  "ServiceDueByDateTime",
+                  "PurchaseOrderByCustomer",
+                  "CustomerPurchaseOrderDate",
+                  "RecommendedServicePriority",
+                  "ServiceRequestUrgency",
+                  "ServiceRequestImpact",
+                  "ServiceRequestProblemCategory",
+                  "ServiceRequestIsCanceled",
+                  "ServiceRequestIsCompleted",
+                  "SalesOrganization",
+                  "DistributionChannel",
+                  "Division",
+                  "SalesOffice",
+                  "SalesGroup",
+                  "SoldToParty",
+                  "ServiceRequestReporter",
+                  "ResponseProfile",
+                  "ServiceProfile",
+                  "SalesOrganizationOrgUnitID",
+                  "ServiceOrganization",
+                  "SalesOfficeOrgUnitID",
+                  "SalesGroupOrgUnitID",
+                  "to_Defect",
+                  "to_Order",
+                  "to_PersonResponsible",
+                  "to_Reason",
+                  "to_ReferenceObject",
+                  "to_Text"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "to_Defect",
+                  "to_Order",
+                  "to_PersonResponsible",
+                  "to_Reason",
+                  "to_ReferenceObject",
+                  "to_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the header information of a service request.",
+        "description": "Updates the header information of a service request. It updates the details such as description, partner functions, organizational data, and so on.",
+        "tags": [
+          "Service Request"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_ServiceRequestType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequest('{ServiceRequest}')/to_Defect": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the service defect assigned to a service request.",
+        "description": "Reads the service defect assigned to a service request.",
+        "tags": [
+          "Service Request",
+          "Service Request Defect"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "SrvcDocTypeDefectCodeProfType",
+                  "SrvcDocTypeDefectCodeProfType desc",
+                  "ServiceDefectSequence",
+                  "ServiceDefectSequence desc",
+                  "SrvcDocTypeDefectCodeProfile",
+                  "SrvcDocTypeDefectCodeProfile desc",
+                  "ServiceDefectCodeCatalog",
+                  "ServiceDefectCodeCatalog desc",
+                  "ServiceDefectCodeGroup",
+                  "ServiceDefectCodeGroup desc",
+                  "ServiceDefectCode",
+                  "ServiceDefectCode desc",
+                  "ServiceDefectSchema",
+                  "ServiceDefectSchema desc",
+                  "ServiceDefectCategory",
+                  "ServiceDefectCategory desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "SrvcDocTypeDefectCodeProfType",
+                  "ServiceDefectSequence",
+                  "SrvcDocTypeDefectCodeProfile",
+                  "ServiceDefectCodeCatalog",
+                  "ServiceDefectCodeGroup",
+                  "ServiceDefectCode",
+                  "ServiceDefectSchema",
+                  "ServiceDefectCategory"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestDefectType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the service defect for a service request.",
+        "description": "Creates a service defect assignment to a service request.",
+        "tags": [
+          "Service Request",
+          "Service Request Defect"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestDefectType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequest('{ServiceRequest}')/to_Order": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the service order related to a service request.",
+        "description": "Reads the service order related to a service request.",
+        "tags": [
+          "Service Request",
+          "Service Request Order"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "ServiceOrder",
+                  "ServiceOrder desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceOrder"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestOrderType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequest('{ServiceRequest}')/to_PersonResponsible": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the person responsible assigned to a service request.",
+        "description": "Reads the person responsible assigned to a service request.",
+        "tags": [
+          "Service Request",
+          "Person Responsible for Service Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "PersonResponsible",
+                  "PersonResponsible desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "PersonResponsible"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestPersonRespType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the person responsible for a service request.",
+        "description": "Creates a person responsible assignment to a service request.",
+        "tags": [
+          "Service Request",
+          "Person Responsible for Service Request"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestPersonRespType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequest('{ServiceRequest}')/to_Reason": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the reasons of a service request.",
+        "description": "Reads the reasons of a service request.",
+        "tags": [
+          "Service Request",
+          "Service Request Reason"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceReasonSchema",
+                  "ServiceReasonCategory"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestReasonType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequest('{ServiceRequest}')/to_ReferenceObject": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the reference object information of a service request.",
+        "description": "Reads the reference object information of a service request.",
+        "tags": [
+          "Service Request",
+          "Reference Object of Service Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "ServiceReferenceEquipment",
+                  "ServiceReferenceEquipment desc",
+                  "ServiceRefFunctionalLocation",
+                  "ServiceRefFunctionalLocation desc",
+                  "SrvcRefObjIsMainObject",
+                  "SrvcRefObjIsMainObject desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceReferenceEquipment",
+                  "ServiceRefFunctionalLocation",
+                  "SrvcRefObjIsMainObject"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestRefObjectType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates a service request reference object.",
+        "description": "Creates a service request reference object.",
+        "tags": [
+          "Service Request",
+          "Reference Object of Service Request"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestRefObjectType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequest('{ServiceRequest}')/to_Text": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the texts of a service request.",
+        "description": "Reads the texts of a service request. It reads information such as language, long text ID, and long text.",
+        "tags": [
+          "Service Request",
+          "Service Request Text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "Language",
+                  "Language desc",
+                  "LongTextID",
+                  "LongTextID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "Language",
+                  "LongTextID",
+                  "LongText"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestTextType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the texts for a service request.",
+        "description": "Creates the texts of a service request using the language, long text ID, and long text.",
+        "tags": [
+          "Service Request",
+          "Service Request Text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestTextType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestDefect": {
+      "get": {
+        "summary": "Reads the service defects of all the service requests.",
+        "description": "Reads all the service defects of all the service requests.",
+        "tags": [
+          "Service Request Defect"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "SrvcDocTypeDefectCodeProfType",
+                  "SrvcDocTypeDefectCodeProfType desc",
+                  "ServiceDefectSequence",
+                  "ServiceDefectSequence desc",
+                  "SrvcDocTypeDefectCodeProfile",
+                  "SrvcDocTypeDefectCodeProfile desc",
+                  "ServiceDefectCodeCatalog",
+                  "ServiceDefectCodeCatalog desc",
+                  "ServiceDefectCodeGroup",
+                  "ServiceDefectCodeGroup desc",
+                  "ServiceDefectCode",
+                  "ServiceDefectCode desc",
+                  "ServiceDefectSchema",
+                  "ServiceDefectSchema desc",
+                  "ServiceDefectCategory",
+                  "ServiceDefectCategory desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "SrvcDocTypeDefectCodeProfType",
+                  "ServiceDefectSequence",
+                  "SrvcDocTypeDefectCodeProfile",
+                  "ServiceDefectCodeCatalog",
+                  "ServiceDefectCodeGroup",
+                  "ServiceDefectCode",
+                  "ServiceDefectSchema",
+                  "ServiceDefectCategory"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestDefectType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the service defects of a service request.",
+        "description": "Creates the service defects of a service request.",
+        "tags": [
+          "Service Request Defect"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestDefectType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestDefect(ServiceRequest='{ServiceRequest}',SrvcDocTypeDefectCodeProfType='{SrvcDocTypeDefectCodeProfType}',ServiceDefectSequence={ServiceDefectSequence})": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "SrvcDocTypeDefectCodeProfType",
+          "in": "path",
+          "required": true,
+          "description": "Subject Profile Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        },
+        {
+          "name": "ServiceDefectSequence",
+          "in": "path",
+          "required": true,
+          "description": "Sort Field",
+          "schema": {
+            "type": "integer",
+            "format": "int16"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the service defects of a service request by the key.",
+        "description": "Reads the service defects of a service request by the key.",
+        "tags": [
+          "Service Request Defect"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "SrvcDocTypeDefectCodeProfType",
+                  "ServiceDefectSequence",
+                  "SrvcDocTypeDefectCodeProfile",
+                  "ServiceDefectCodeCatalog",
+                  "ServiceDefectCodeGroup",
+                  "ServiceDefectCode",
+                  "ServiceDefectSchema",
+                  "ServiceDefectCategory"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestDefectType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the service defects of a service request.",
+        "description": "Updates the service defects of a service request.",
+        "tags": [
+          "Service Request Defect"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_ServiceRequestDefectType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the service defects of a service request.",
+        "description": "Deletes the service defects of a service request.",
+        "tags": [
+          "Service Request Defect"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestOrder": {
+      "get": {
+        "summary": "Reads the service orders of all the service requests.",
+        "description": "Reads all the service orders of all the service requests.",
+        "tags": [
+          "Service Request Order"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "ServiceOrder",
+                  "ServiceOrder desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceOrder"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestOrderType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestOrder(ServiceRequest='{ServiceRequest}',ServiceOrder='{ServiceOrder}')": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ServiceOrder",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the service orders of a service request by the key.",
+        "description": "Reads the service orders of a service request by the key.",
+        "tags": [
+          "Service Request Order"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceOrder"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestOrderType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestPersonResp": {
+      "get": {
+        "summary": "Reads the persons responsible of all the service requests.",
+        "description": "Reads all the persons responsible of all the service requests.",
+        "tags": [
+          "Person Responsible for Service Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "PersonResponsible",
+                  "PersonResponsible desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "PersonResponsible"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestPersonRespType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the person responsible for a service request.",
+        "description": "Creates a person responsible assignment to a service request.",
+        "tags": [
+          "Person Responsible for Service Request"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestPersonRespType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestPersonResp(ServiceRequest='{ServiceRequest}',PersonResponsible='{PersonResponsible}')": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "PersonResponsible",
+          "in": "path",
+          "required": true,
+          "description": "Business Partner Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the person responsible of a service request by the key.",
+        "description": "Reads the person responsible assigned to a service request by the key.",
+        "tags": [
+          "Person Responsible for Service Request"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "PersonResponsible"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestPersonRespType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the person responsible of a service request.",
+        "description": "Updates the person responsible assignment to a service request.",
+        "tags": [
+          "Person Responsible for Service Request"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_ServiceRequestPersonRespType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the person responsible of a service request.",
+        "description": "Deletes the person responsible assignment to a service request.",
+        "tags": [
+          "Person Responsible for Service Request"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestReason": {
+      "get": {
+        "summary": "Reads the reasons of all the service requests.",
+        "description": "Reads all the reasons of all the service requests.",
+        "tags": [
+          "Service Request Reason"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "ServiceReasonSchema",
+                  "ServiceReasonSchema desc",
+                  "ServiceReasonCategory",
+                  "ServiceReasonCategory desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceReasonSchema",
+                  "ServiceReasonCategory"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestReasonType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the reasons for a service request.",
+        "description": "Creates the reasons for a service request.",
+        "tags": [
+          "Service Request Reason"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestReasonType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestReason('{ServiceRequest}')": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the reasons of a service request by the key.",
+        "description": "Reads the reasons of a service request by the key.",
+        "tags": [
+          "Service Request Reason"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceReasonSchema",
+                  "ServiceReasonCategory"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestReasonType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the reasons of a service request.",
+        "description": "Updates the reasons of a service request.",
+        "tags": [
+          "Service Request Reason"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_ServiceRequestReasonType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the reasons of a service request.",
+        "description": "Deletes the reasons of a service request.",
+        "tags": [
+          "Service Request Reason"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestRefObject": {
+      "get": {
+        "summary": "Reads the reference objects of all the service requests.",
+        "description": "Reads the details of all reference objects of all service requests.",
+        "tags": [
+          "Reference Object of Service Request"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "ServiceReferenceEquipment",
+                  "ServiceReferenceEquipment desc",
+                  "ServiceRefFunctionalLocation",
+                  "ServiceRefFunctionalLocation desc",
+                  "SrvcRefObjIsMainObject",
+                  "SrvcRefObjIsMainObject desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceReferenceEquipment",
+                  "ServiceRefFunctionalLocation",
+                  "SrvcRefObjIsMainObject"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestRefObjectType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates a reference object for a service request.",
+        "description": "Creates a reference object for a service request.",
+        "tags": [
+          "Reference Object of Service Request"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestRefObjectType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestRefObject(ServiceRequest='{ServiceRequest}',ServiceReferenceEquipment='{ServiceReferenceEquipment}',ServiceRefFunctionalLocation='{ServiceRefFunctionalLocation}')": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ServiceReferenceEquipment",
+          "in": "path",
+          "required": true,
+          "description": "Equipment Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 18
+          }
+        },
+        {
+          "name": "ServiceRefFunctionalLocation",
+          "in": "path",
+          "required": true,
+          "description": "Functional Location",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the service request reference object by the key.",
+        "description": "Reads the details of a service request reference object by the key.",
+        "tags": [
+          "Reference Object of Service Request"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceReferenceEquipment",
+                  "ServiceRefFunctionalLocation",
+                  "SrvcRefObjIsMainObject"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestRefObjectType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the reference object of a service request.",
+        "description": "Deletes the reference object of a service request.",
+        "tags": [
+          "Reference Object of Service Request"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestText": {
+      "get": {
+        "summary": "Reads the texts of all the service requests.",
+        "description": "Reads all the texts of all the service requests. It reads information such as language, long text ID, and long text.",
+        "tags": [
+          "Service Request Text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "ServiceRequest desc",
+                  "Language",
+                  "Language desc",
+                  "LongTextID",
+                  "LongTextID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "Language",
+                  "LongTextID",
+                  "LongText"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ServiceRequestTextType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates the texts for a service request.",
+        "description": "Creates the texts of a service request using the language, long text ID, and long text.",
+        "tags": [
+          "Service Request Text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestTextType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ServiceRequestText(ServiceRequest='{ServiceRequest}',Language='{Language}',LongTextID='{LongTextID}')": {
+      "parameters": [
+        {
+          "name": "ServiceRequest",
+          "in": "path",
+          "required": true,
+          "description": "Transaction ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        },
+        {
+          "name": "LongTextID",
+          "in": "path",
+          "required": true,
+          "description": "Text ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the texts of a service request by the key.",
+        "description": "Reads the texts of a service request by the key. It reads information such as language, long text ID, and long text.",
+        "tags": [
+          "Service Request Text"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ServiceRequest",
+                  "Language",
+                  "LongTextID",
+                  "LongText"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ServiceRequestTextType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Updates the texts of a service request.",
+        "description": "Updates the texts of a service request.",
+        "tags": [
+          "Service Request Text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Modified A_ServiceRequestTextType",
+                "type": "object",
+                "properties": {
+                  "d": {
+                    "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType-update"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deletes the texts of a service request.",
+        "description": "Deletes the texts of a service request.",
+        "tags": [
+          "Service Request Text"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET A_ServiceRequest HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestType": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceRequestType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Transaction Type",
+            "description": "Business Transaction Type"
+          },
+          "ServiceRequestUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Object GUID",
+            "description": "GUID of a CRM Order Object"
+          },
+          "ServiceRequestDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Transaction Descr.",
+            "description": "Transaction Description"
+          },
+          "Language": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Language",
+            "description": "Language Key of Description"
+          },
+          "ServiceDocumentPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Priority",
+            "description": "Activity Priority"
+          },
+          "ServiceDocumentCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Category",
+            "description": "Activity Category (Communication Type)"
+          },
+          "RequestedServiceStartDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Service Req. Start",
+            "description": "Service Request Start Date"
+          },
+          "RequestedServiceEndDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Service Request Due",
+            "description": "Service Request Due Date"
+          },
+          "ServiceFirstResponseByDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "First Response By"
+          },
+          "ServiceDueByDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Due Date",
+            "description": "Date Transaction is Due"
+          },
+          "PurchaseOrderByCustomer": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 35,
+            "title": "Ext. Ref. Number",
+            "description": "Sold-To Party's External Reference Number"
+          },
+          "CustomerPurchaseOrderDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Reference Doc. Date",
+            "description": "Reference Document Date"
+          },
+          "RecommendedServicePriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Recommended Priority"
+          },
+          "ServiceRequestUrgency": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Urgency"
+          },
+          "ServiceRequestImpact": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Impact"
+          },
+          "ServiceRequestProblemCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Problem Category"
+          },
+          "ServiceRequestIsCanceled": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Cancellation Status"
+          },
+          "ServiceRequestIsCompleted": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Division": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "SalesOffice": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Office"
+          },
+          "SalesGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Sales Group"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Sold-To Party"
+          },
+          "ServiceRequestReporter": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Contact Person",
+            "description": "Customer Contact Person"
+          },
+          "ResponseProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Response Profile"
+          },
+          "ServiceProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Service Profile"
+          },
+          "SalesOrganizationOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Org. ID",
+            "description": "Sales Organization ID"
+          },
+          "ServiceOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Service Organization"
+          },
+          "SalesOfficeOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Office"
+          },
+          "SalesGroupOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Group"
+          },
+          "to_Defect": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType"
+                }
+              }
+            }
+          },
+          "to_Order": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType"
+                }
+              }
+            }
+          },
+          "to_PersonResponsible": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType"
+                }
+              }
+            }
+          },
+          "to_Reason": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType"
+              }
+            ]
+          },
+          "to_ReferenceObject": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType"
+                }
+              }
+            }
+          },
+          "to_Text": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType"
+                }
+              }
+            }
+          }
+        },
+        "title": "Service Request"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestType-create": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceRequestType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Transaction Type",
+            "description": "Business Transaction Type"
+          },
+          "ServiceRequestUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Object GUID",
+            "description": "GUID of a CRM Order Object"
+          },
+          "ServiceRequestDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Transaction Descr.",
+            "description": "Transaction Description"
+          },
+          "Language": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Language",
+            "description": "Language Key of Description"
+          },
+          "ServiceDocumentPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Priority",
+            "description": "Activity Priority"
+          },
+          "ServiceDocumentCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Category",
+            "description": "Activity Category (Communication Type)"
+          },
+          "RequestedServiceStartDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Service Req. Start",
+            "description": "Service Request Start Date"
+          },
+          "RequestedServiceEndDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Service Request Due",
+            "description": "Service Request Due Date"
+          },
+          "ServiceFirstResponseByDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "First Response By"
+          },
+          "ServiceDueByDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Due Date",
+            "description": "Date Transaction is Due"
+          },
+          "PurchaseOrderByCustomer": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 35,
+            "title": "Ext. Ref. Number",
+            "description": "Sold-To Party's External Reference Number"
+          },
+          "CustomerPurchaseOrderDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Reference Doc. Date",
+            "description": "Reference Document Date"
+          },
+          "RecommendedServicePriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Recommended Priority"
+          },
+          "ServiceRequestUrgency": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Urgency"
+          },
+          "ServiceRequestImpact": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Impact"
+          },
+          "ServiceRequestProblemCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Problem Category"
+          },
+          "ServiceRequestIsCanceled": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Cancellation Status"
+          },
+          "ServiceRequestIsCompleted": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Division": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "SalesOffice": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Office"
+          },
+          "SalesGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Sales Group"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Sold-To Party"
+          },
+          "ServiceRequestReporter": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Contact Person",
+            "description": "Customer Contact Person"
+          },
+          "ResponseProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Response Profile"
+          },
+          "ServiceProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Service Profile"
+          },
+          "SalesOrganizationOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Org. ID",
+            "description": "Sales Organization ID"
+          },
+          "ServiceOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Service Organization"
+          },
+          "SalesOfficeOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Office"
+          },
+          "SalesGroupOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Group"
+          },
+          "to_Defect": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType-create"
+                }
+              }
+            }
+          },
+          "to_Order": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType-create"
+                }
+              }
+            }
+          },
+          "to_PersonResponsible": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType-create"
+                }
+              }
+            }
+          },
+          "to_Reason": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType-create"
+              }
+            ]
+          },
+          "to_ReferenceObject": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType-create"
+                }
+              }
+            }
+          },
+          "to_Text": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType-create"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "ServiceRequest"
+        ],
+        "title": "Service Request (for create)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestType-update": {
+        "type": "object",
+        "properties": {
+          "ServiceRequestType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Transaction Type",
+            "description": "Business Transaction Type"
+          },
+          "ServiceRequestUUID": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Object GUID",
+            "description": "GUID of a CRM Order Object"
+          },
+          "ServiceRequestDescription": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Transaction Descr.",
+            "description": "Transaction Description"
+          },
+          "Language": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Language",
+            "description": "Language Key of Description"
+          },
+          "ServiceDocumentPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Priority",
+            "description": "Activity Priority"
+          },
+          "ServiceDocumentCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Category",
+            "description": "Activity Category (Communication Type)"
+          },
+          "RequestedServiceStartDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Service Req. Start",
+            "description": "Service Request Start Date"
+          },
+          "RequestedServiceEndDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Service Request Due",
+            "description": "Service Request Due Date"
+          },
+          "ServiceFirstResponseByDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "First Response By"
+          },
+          "ServiceDueByDateTime": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492098664000)/",
+            "title": "Due Date",
+            "description": "Date Transaction is Due"
+          },
+          "PurchaseOrderByCustomer": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 35,
+            "title": "Ext. Ref. Number",
+            "description": "Sold-To Party's External Reference Number"
+          },
+          "CustomerPurchaseOrderDate": {
+            "type": "string",
+            "nullable": true,
+            "example": "/Date(1492041600000)/",
+            "title": "Reference Doc. Date",
+            "description": "Reference Document Date"
+          },
+          "RecommendedServicePriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Recommended Priority"
+          },
+          "ServiceRequestUrgency": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Urgency"
+          },
+          "ServiceRequestImpact": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Impact"
+          },
+          "ServiceRequestProblemCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Problem Category"
+          },
+          "ServiceRequestIsCanceled": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Cancellation Status"
+          },
+          "ServiceRequestIsCompleted": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Division": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "SalesOffice": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Office"
+          },
+          "SalesGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Sales Group"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Sold-To Party"
+          },
+          "ServiceRequestReporter": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Contact Person",
+            "description": "Customer Contact Person"
+          },
+          "ResponseProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Response Profile"
+          },
+          "ServiceProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Service Profile"
+          },
+          "SalesOrganizationOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Org. ID",
+            "description": "Sales Organization ID"
+          },
+          "ServiceOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Service Organization"
+          },
+          "SalesOfficeOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Office"
+          },
+          "SalesGroupOrgUnitID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 14,
+            "title": "Sales Group"
+          }
+        },
+        "title": "Service Request (for update)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "SrvcDocTypeDefectCodeProfType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "SubjPrfileCtgry",
+            "description": "Subject Profile Category"
+          },
+          "ServiceDefectSequence": {
+            "type": "integer",
+            "format": "int16",
+            "title": "Sort Field"
+          },
+          "SrvcDocTypeDefectCodeProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 9,
+            "title": "Subject Profile"
+          },
+          "ServiceDefectCodeCatalog": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Catalog"
+          },
+          "ServiceDefectCodeGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 8,
+            "title": "Code Group"
+          },
+          "ServiceDefectCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Code"
+          },
+          "ServiceDefectSchema": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          },
+          "ServiceDefectCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          }
+        },
+        "title": "Service Request Defect"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType-create": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "SrvcDocTypeDefectCodeProfType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "SubjPrfileCtgry",
+            "description": "Subject Profile Category"
+          },
+          "ServiceDefectSequence": {
+            "type": "integer",
+            "format": "int16",
+            "title": "Sort Field"
+          },
+          "SrvcDocTypeDefectCodeProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 9,
+            "title": "Subject Profile"
+          },
+          "ServiceDefectCodeCatalog": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Catalog"
+          },
+          "ServiceDefectCodeGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 8,
+            "title": "Code Group"
+          },
+          "ServiceDefectCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Code"
+          },
+          "ServiceDefectSchema": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          },
+          "ServiceDefectCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          }
+        },
+        "required": [
+          "ServiceRequest",
+          "SrvcDocTypeDefectCodeProfType",
+          "ServiceDefectSequence"
+        ],
+        "title": "Service Request Defect (for create)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestDefectType-update": {
+        "type": "object",
+        "properties": {
+          "SrvcDocTypeDefectCodeProfile": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 9,
+            "title": "Subject Profile"
+          },
+          "ServiceDefectCodeCatalog": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Catalog"
+          },
+          "ServiceDefectCodeGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 8,
+            "title": "Code Group"
+          },
+          "ServiceDefectCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Code"
+          },
+          "ServiceDefectSchema": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          },
+          "ServiceDefectCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          }
+        },
+        "title": "Service Request Defect (for update)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceOrder": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          }
+        },
+        "title": "Service Request Order"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType-create": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceOrder": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          }
+        },
+        "required": [
+          "ServiceRequest",
+          "ServiceOrder"
+        ],
+        "title": "Service Request Order (for create)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestOrderType-update": {
+        "type": "object",
+        "title": "Service Request Order (for update)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "PersonResponsible": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Business Partner",
+            "description": "Business Partner Number"
+          }
+        },
+        "title": "Person Responsible for Service Request"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType-create": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "PersonResponsible": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Business Partner",
+            "description": "Business Partner Number"
+          }
+        },
+        "required": [
+          "ServiceRequest",
+          "PersonResponsible"
+        ],
+        "title": "Person Responsible for Service Request (for create)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestPersonRespType-update": {
+        "type": "object",
+        "title": "Person Responsible for Service Request (for update)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceReasonSchema": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          },
+          "ServiceReasonCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Category ID",
+            "description": "Coherent Cat. - Category ID"
+          }
+        },
+        "title": "Service Request Reason"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType-create": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceReasonSchema": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          },
+          "ServiceReasonCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Category ID",
+            "description": "Coherent Cat. - Category ID"
+          }
+        },
+        "required": [
+          "ServiceRequest"
+        ],
+        "title": "Service Request Reason (for create)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestReasonType-update": {
+        "type": "object",
+        "properties": {
+          "ServiceReasonSchema": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Schema ID",
+            "description": "Coherent Cat. - Aspect ID"
+          },
+          "ServiceReasonCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Category ID",
+            "description": "Coherent Cat. - Category ID"
+          }
+        },
+        "title": "Service Request Reason (for update)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceReferenceEquipment": {
+            "type": "string",
+            "maxLength": 18,
+            "title": "Equipment",
+            "description": "Equipment Number"
+          },
+          "ServiceRefFunctionalLocation": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Functional Location"
+          },
+          "SrvcRefObjIsMainObject": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Main Ref. Object",
+            "description": "Main Reference Object"
+          }
+        },
+        "title": "Reference Object of Service Request"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType-create": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Transaction ID"
+          },
+          "ServiceReferenceEquipment": {
+            "type": "string",
+            "maxLength": 18,
+            "title": "Equipment",
+            "description": "Equipment Number"
+          },
+          "ServiceRefFunctionalLocation": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Functional Location"
+          },
+          "SrvcRefObjIsMainObject": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Main Ref. Object",
+            "description": "Main Reference Object"
+          }
+        },
+        "required": [
+          "ServiceRequest",
+          "ServiceReferenceEquipment",
+          "ServiceRefFunctionalLocation"
+        ],
+        "title": "Reference Object of Service Request (for create)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestRefObjectType-update": {
+        "type": "object",
+        "properties": {
+          "SrvcRefObjIsMainObject": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Main Ref. Object",
+            "description": "Main Reference Object"
+          }
+        },
+        "title": "Reference Object of Service Request (for update)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "ID",
+            "description": "Transaction ID"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "LongTextID": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Text ID"
+          },
+          "LongText": {
+            "type": "string",
+            "nullable": true,
+            "title": "String"
+          }
+        },
+        "title": "Service Request Text"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType-create": {
+        "type": "object",
+        "properties": {
+          "ServiceRequest": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "ID",
+            "description": "Transaction ID"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "LongTextID": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Text ID"
+          },
+          "LongText": {
+            "type": "string",
+            "nullable": true,
+            "title": "String"
+          }
+        },
+        "required": [
+          "ServiceRequest",
+          "Language",
+          "LongTextID"
+        ],
+        "title": "Service Request Text (for create)"
+      },
+      "API_SERVICE_REQUEST_SRV.A_ServiceRequestTextType-update": {
+        "type": "object",
+        "properties": {
+          "LongText": {
+            "type": "string",
+            "nullable": true,
+            "title": "String"
+          }
+        },
+        "title": "Service Request Text (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {},
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": []
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

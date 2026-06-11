@@ -1,0 +1,771 @@
+openapi: 3.0.0
+info: {title: Utilities Sales Contract Process (A2X), version: 1.0.0, description: 'This service allows you to manage utilities sales contract processes. You can read, create, and update these processes, as well as initiate their execution. Additionally, you have the ability to resume or cancel processes as needed.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_ON-PREMISE/2025.001/EN/f1/7e642773d04ccfb79cf5e1508d7bbe/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Manage utilities sales contract processes using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_UTILSSALESCONTRACTPROCESS, format: plain}
+- name: Business Object
+  values:
+  - {text: Utilities Sales Contract Process, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_utilssalescontractprocess/srvd_a2x/sap/utilitiessalescontractprocess/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Utilities Sales Contract Process}
+- {name: Utils Sales Contract Process Parameter}
+paths:
+  /UtilitiesSalesContractProcess:
+    get:
+      summary: Get entities from UtilitiesSalesContractProcess
+      tags: [Utilities Sales Contract Process]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilsSalesContractProcessUUID desc, UtilitiesSalesContractProcess, UtilitiesSalesContractProcess desc, UtilsSlsContrProcObjectType, UtilsSlsContrProcObjectType desc, UtilsSlsContractProcessObject, UtilsSlsContractProcessObject desc, UtilsSalesContrLogicalItem, UtilsSalesContrLogicalItem desc, UtilsSlsContractProcessStatus, UtilsSlsContractProcessStatus desc, UtilsSalesContractProcessStep, UtilsSalesContractProcessStep desc, UtilsSlsContrProcNmbrOfExec, UtilsSlsContrProcNmbrOfExec desc, UtilsSlsContrProcStartDateTime, UtilsSlsContrProcStartDateTime desc, UtilsSlsContrProcEndDateTime, UtilsSlsContrProcEndDateTime desc, UtilsSlsContrProcResumeDteTime, UtilsSlsContrProcResumeDteTime desc, UtilsSlsContrProcSuspDateTime, UtilsSlsContrProcSuspDateTime desc, UtilsSlsContractProcessRuntime, UtilsSlsContractProcessRuntime desc, UtilsSlsContrProcIsCancelable, UtilsSlsContrProcIsCancelable desc, UtilsSlsContrProcExecutionMode, UtilsSlsContrProcExecutionMode desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilitiesSalesContractProcess, UtilsSlsContrProcObjectType, UtilsSlsContractProcessObject, UtilsSalesContrLogicalItem, UtilsSlsContractProcessStatus, UtilsSalesContractProcessStep, UtilsSlsContrProcNmbrOfExec, UtilsSlsContrProcStartDateTime, UtilsSlsContrProcEndDateTime, UtilsSlsContrProcResumeDteTime, UtilsSlsContrProcSuspDateTime, UtilsSlsContractProcessRuntime, UtilsSlsContrProcIsCancelable, UtilsSlsContrProcExecutionMode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProcessParameter]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of UtilitiesSalesContractProcess_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to UtilitiesSalesContractProcess
+      tags: [Utilities Sales Contract Process]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilitiesSalesContractProcess/{UtilsSalesContractProcessUUID}:
+    parameters:
+    - name: UtilsSalesContractProcessUUID
+      in: path
+      required: true
+      description: PF Process ID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from UtilitiesSalesContractProcess by key
+      tags: [Utilities Sales Contract Process]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilitiesSalesContractProcess, UtilsSlsContrProcObjectType, UtilsSlsContractProcessObject, UtilsSalesContrLogicalItem, UtilsSlsContractProcessStatus, UtilsSalesContractProcessStep, UtilsSlsContrProcNmbrOfExec, UtilsSlsContrProcStartDateTime, UtilsSlsContrProcEndDateTime, UtilsSlsContrProcResumeDteTime, UtilsSlsContrProcSuspDateTime, UtilsSlsContractProcessRuntime, UtilsSlsContrProcIsCancelable, UtilsSlsContrProcExecutionMode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProcessParameter]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in UtilitiesSalesContractProcess
+      tags: [Utilities Sales Contract Process]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilitiesSalesContractProcess/{UtilsSalesContractProcessUUID}/SAP__self.ResumeProcess:
+    post:
+      summary: Invoke action ResumeProcess
+      tags: [Utilities Sales Contract Process]
+      parameters:
+      - name: UtilsSalesContractProcessUUID
+        in: path
+        required: true
+        description: PF Process ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                _ProcessParameter:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.D_UtilsSlsContrProcParameterP'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilitiesSalesContractProcess/{UtilsSalesContractProcessUUID}/SAP__self.CancelProcess:
+    post:
+      summary: Invoke action CancelProcess
+      tags: [Utilities Sales Contract Process]
+      parameters:
+      - name: UtilsSalesContractProcessUUID
+        in: path
+        required: true
+        description: PF Process ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilitiesSalesContractProcess/{UtilsSalesContractProcessUUID}/SAP__self.GetMessage:
+    post:
+      summary: Invoke action GetMessage
+      tags: [Utilities Sales Contract Process]
+      parameters:
+      - name: UtilsSalesContractProcessUUID
+        in: path
+        required: true
+        description: PF Process ID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Language: {type: string, maxLength: 2}
+                SystemMessageType: {type: string, maxLength: 1}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of UtilitiesSalesContractProcessGetMessageResult_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcessGetMessageResult_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilitiesSalesContractProcess/{UtilsSalesContractProcessUUID}/_ProcessParameter:
+    parameters:
+    - name: UtilsSalesContractProcessUUID
+      in: path
+      required: true
+      description: PF Process ID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ProcessParameter
+      tags: [Utilities Sales Contract Process, Utils Sales Contract Process Parameter]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilsSalesContractProcessUUID desc, UtilsSlsContrProcessParameter, UtilsSlsContrProcessParameter desc, UtilsSlsContrProcParamValue, UtilsSlsContrProcParamValue desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilsSlsContrProcessParameter, UtilsSlsContrProcParamValue, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Process]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of UtilsSlsContrProcessParameter_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ProcessParameter
+      tags: [Utilities Sales Contract Process, Utils Sales Contract Process Parameter]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilsSlsContrProcessParameter:
+    get:
+      summary: Get entities from UtilsSlsContrProcessParameter
+      tags: [Utils Sales Contract Process Parameter]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilsSalesContractProcessUUID desc, UtilsSlsContrProcessParameter, UtilsSlsContrProcessParameter desc, UtilsSlsContrProcParamValue, UtilsSlsContrProcParamValue desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilsSlsContrProcessParameter, UtilsSlsContrProcParamValue, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Process]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of UtilsSlsContrProcessParameter_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilsSlsContrProcessParameter/{UtilsSalesContractProcessUUID}/{UtilsSlsContrProcessParameter}:
+    parameters:
+    - name: UtilsSalesContractProcessUUID
+      in: path
+      required: true
+      description: PF Process ID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: UtilsSlsContrProcessParameter
+      in: path
+      required: true
+      description: PF Process Runtime Value Name
+      schema: {type: string, maxLength: 60}
+    get:
+      summary: Get entity from UtilsSlsContrProcessParameter by key
+      tags: [Utils Sales Contract Process Parameter]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilsSlsContrProcessParameter, UtilsSlsContrProcParamValue, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Process]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in UtilsSlsContrProcessParameter
+      tags: [Utils Sales Contract Process Parameter]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /UtilsSlsContrProcessParameter/{UtilsSalesContractProcessUUID}/{UtilsSlsContrProcessParameter}/_Process:
+    parameters:
+    - name: UtilsSalesContractProcessUUID
+      in: path
+      required: true
+      description: PF Process ID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: UtilsSlsContrProcessParameter
+      in: path
+      required: true
+      description: PF Process Runtime Value Name
+      schema: {type: string, maxLength: 60}
+    get:
+      summary: Get related _Process
+      tags: [Utils Sales Contract Process Parameter, Utilities Sales Contract Process]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UtilsSalesContractProcessUUID, UtilitiesSalesContractProcess, UtilsSlsContrProcObjectType, UtilsSlsContractProcessObject, UtilsSalesContrLogicalItem, UtilsSlsContractProcessStatus, UtilsSalesContractProcessStep, UtilsSlsContrProcNmbrOfExec, UtilsSlsContrProcStartDateTime, UtilsSlsContrProcEndDateTime, UtilsSlsContrProcResumeDteTime, UtilsSlsContrProcSuspDateTime, UtilsSlsContractProcessRuntime, UtilsSlsContrProcIsCancelable, UtilsSlsContrProcExecutionMode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProcessParameter]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET UtilitiesSalesContractProcess HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type:
+      type: object
+      properties:
+        UtilsSalesContractProcessUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: PF Process ID}
+        UtilitiesSalesContractProcess: {type: string, maxLength: 30, title: Name of Process, description: Technical Name of Process}
+        UtilsSlsContrProcObjectType: {type: string, maxLength: 10, title: Object Type, description: PF Process Object Type}
+        UtilsSlsContractProcessObject: {type: string, maxLength: 120, title: Object Key, description: PF Process Object Key}
+        UtilsSalesContrLogicalItem: {type: string, maxLength: 16, title: Logical Reference ID, description: PF Process Logical Reference ID}
+        UtilsSlsContractProcessStatus: {type: string, maxLength: 10, title: Status, description: PF Process Status}
+        UtilsSalesContractProcessStep: {type: string, maxLength: 22, title: Step, description: PF Process Step}
+        UtilsSlsContrProcNmbrOfExec: {type: integer, format: int32, title: Run Count, description: PF Process Run Count}
+        UtilsSlsContrProcStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Start time, description: PF Process Starting Time}
+        UtilsSlsContrProcEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: End Time, description: PF Process End Time}
+        UtilsSlsContrProcResumeDteTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Resume Time, description: PF Process Resume Time}
+        UtilsSlsContrProcSuspDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Suspend Time, description: PF Process Suspend Time}
+        UtilsSlsContractProcessRuntime:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 21
+          x-sap-scale: 7
+          multipleOf: 1.0E-7
+          example: 0
+        UtilsSlsContrProcIsCancelable: {type: boolean, title: Abortable, description: PF Process Runtime Is Abortable Indicator}
+        UtilsSlsContrProcExecutionMode: {type: string, maxLength: 1, title: Mode, description: PF Process Mode}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message'}
+        _ProcessParameter:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type'}
+      title: Utilities Sales Contract Process
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type-create:
+      type: object
+      properties:
+        UtilitiesSalesContractProcess: {type: string, maxLength: 30, title: Name of Process, description: Technical Name of Process}
+        UtilsSlsContrProcObjectType: {type: string, maxLength: 10, title: Object Type, description: PF Process Object Type}
+        UtilsSlsContractProcessObject: {type: string, maxLength: 120, title: Object Key, description: PF Process Object Key}
+        UtilsSalesContrLogicalItem: {type: string, maxLength: 16, title: Logical Reference ID, description: PF Process Logical Reference ID}
+        UtilsSlsContractProcessStatus: {type: string, maxLength: 10, title: Status, description: PF Process Status}
+        UtilsSalesContractProcessStep: {type: string, maxLength: 22, title: Step, description: PF Process Step}
+        UtilsSlsContrProcNmbrOfExec: {type: integer, format: int32, title: Run Count, description: PF Process Run Count}
+        UtilsSlsContrProcStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Start time, description: PF Process Starting Time}
+        UtilsSlsContrProcEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: End Time, description: PF Process End Time}
+        UtilsSlsContrProcResumeDteTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Resume Time, description: PF Process Resume Time}
+        UtilsSlsContrProcSuspDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Suspend Time, description: PF Process Suspend Time}
+        UtilsSlsContractProcessRuntime:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 21
+          x-sap-scale: 7
+          multipleOf: 1.0E-7
+          example: 0
+        UtilsSlsContrProcIsCancelable: {type: boolean, title: Abortable, description: PF Process Runtime Is Abortable Indicator}
+        UtilsSlsContrProcExecutionMode: {type: string, maxLength: 1, title: Mode, description: PF Process Mode}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message-create'}
+        _ProcessParameter:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type-create'}
+      title: Utilities Sales Contract Process (for create)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type-update:
+      type: object
+      properties:
+        UtilsSlsContrProcObjectType: {type: string, maxLength: 10, title: Object Type, description: PF Process Object Type}
+        UtilsSlsContractProcessObject: {type: string, maxLength: 120, title: Object Key, description: PF Process Object Key}
+        UtilsSalesContrLogicalItem: {type: string, maxLength: 16, title: Logical Reference ID, description: PF Process Logical Reference ID}
+        UtilsSlsContractProcessStatus: {type: string, maxLength: 10, title: Status, description: PF Process Status}
+        UtilsSalesContractProcessStep: {type: string, maxLength: 22, title: Step, description: PF Process Step}
+        UtilsSlsContrProcNmbrOfExec: {type: integer, format: int32, title: Run Count, description: PF Process Run Count}
+        UtilsSlsContrProcStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Start time, description: PF Process Starting Time}
+        UtilsSlsContrProcEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: End Time, description: PF Process End Time}
+        UtilsSlsContrProcResumeDteTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Resume Time, description: PF Process Resume Time}
+        UtilsSlsContrProcSuspDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Suspend Time, description: PF Process Suspend Time}
+        UtilsSlsContractProcessRuntime:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 21
+          x-sap-scale: 7
+          multipleOf: 1.0E-7
+          example: 0
+        UtilsSlsContrProcIsCancelable: {type: boolean, title: Abortable, description: PF Process Runtime Is Abortable Indicator}
+        UtilsSlsContrProcExecutionMode: {type: string, maxLength: 1, title: Mode, description: PF Process Mode}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message-update'}
+      title: Utilities Sales Contract Process (for update)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type:
+      type: object
+      properties:
+        UtilsSalesContractProcessUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: PF Process ID}
+        UtilsSlsContrProcessParameter: {type: string, maxLength: 60, title: Name, description: PF Process Runtime Value Name}
+        UtilsSlsContrProcParamValue: {type: string, maxLength: 200, title: Value, description: PF Process Runtime Value}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message'}
+        _Process: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type'}
+      title: Utils Sales Contract Process Parameter
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type-create:
+      type: object
+      properties:
+        UtilsSlsContrProcessParameter: {type: string, maxLength: 60, title: Name, description: PF Process Runtime Value Name}
+        UtilsSlsContrProcParamValue: {type: string, maxLength: 200, title: Value, description: PF Process Runtime Value}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message-create'}
+        _Process: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcess_Type-create'}
+      required: [UtilsSlsContrProcessParameter]
+      title: Utils Sales Contract Process Parameter (for create)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilsSlsContrProcessParameter_Type-update:
+      type: object
+      properties:
+        UtilsSlsContrProcParamValue: {type: string, maxLength: 200, title: Value, description: PF Process Runtime Value}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message-update'}
+      title: Utils Sales Contract Process Parameter (for update)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcessGetMessageResult_Type:
+      type: object
+      properties:
+        ApplicationLogHandle: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Handle, description: 'Application Log: Log Handle'}
+        SystemMessageCreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        SystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        SystemMessageNumber: {type: string, maxLength: 3, title: Message, description: Message number}
+        SystemMessageType: {type: string, maxLength: 1, title: Message Type}
+        SystemMessageText: {type: string, title: String}
+        Language: {type: string, maxLength: 2, title: Language Key}
+      title: UtilitiesSalesContractProcessGetMessageResult_Type
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcessGetMessageResult_Type-create:
+      type: object
+      properties:
+        ApplicationLogHandle: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Handle, description: 'Application Log: Log Handle'}
+        SystemMessageCreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        SystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        SystemMessageNumber: {type: string, maxLength: 3, title: Message, description: Message number}
+        SystemMessageType: {type: string, maxLength: 1, title: Message Type}
+        SystemMessageText: {type: string, title: String}
+        Language: {type: string, maxLength: 2, title: Language Key}
+      title: UtilitiesSalesContractProcessGetMessageResult_Type (for create)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.UtilitiesSalesContractProcessGetMessageResult_Type-update:
+      type: object
+      properties:
+        ApplicationLogHandle: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Handle, description: 'Application Log: Log Handle'}
+        SystemMessageCreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        SystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        SystemMessageNumber: {type: string, maxLength: 3, title: Message, description: Message number}
+        SystemMessageType: {type: string, maxLength: 1, title: Message Type}
+        SystemMessageText: {type: string, title: String}
+        Language: {type: string, maxLength: 2, title: Language Key}
+      title: UtilitiesSalesContractProcessGetMessageResult_Type (for update)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.D_UtilsSlsContrProcParameterP:
+      type: object
+      properties:
+        UtilsSlsContrProcessParameter: {type: string, maxLength: 60, title: Name, description: PF Process Runtime Value Name}
+        UtilsSlsContrProcParamValue: {type: string, maxLength: 200, title: Value, description: PF Process Runtime Value}
+      title: D_UtilsSlsContrProcParameterP
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.D_UtilsSlsContrProcParameterP-create:
+      type: object
+      properties:
+        UtilsSlsContrProcessParameter: {type: string, maxLength: 60, title: Name, description: PF Process Runtime Value Name}
+        UtilsSlsContrProcParamValue: {type: string, maxLength: 200, title: Value, description: PF Process Runtime Value}
+      title: D_UtilsSlsContrProcParameterP (for create)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.D_UtilsSlsContrProcParameterP-update:
+      type: object
+      properties:
+        UtilsSlsContrProcessParameter: {type: string, maxLength: 60, title: Name, description: PF Process Runtime Value Name}
+        UtilsSlsContrProcParamValue: {type: string, maxLength: 200, title: Value, description: PF Process Runtime Value}
+      title: D_UtilsSlsContrProcParameterP (for update)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_utilssalescontractprocess.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

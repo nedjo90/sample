@@ -1,0 +1,775 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Customer Invoice",
+    "version": "1.0",
+    "description": "This service enables you to read customer invoice data, which includes customer documents, customer invoice items, and customer open items"
+  },
+  "externalDocs": {
+  "description": "Business Documentation",
+  "url": "https://help.sap.com/docs/SAP_S4HANA_Cloud_for_Customer_Payments/251d8c01003048f9ac2791921b188a79/9aae67aca0724954a42ab06e8965da1b.html"
+  },
+  "x-sap-shortText":"Read customer invoice data using this synchronous inbound service",
+  "x-sap-api-type": "ODATAV4",
+  "servers": [
+    {
+      "url": "https://{baseUrl}",
+      "variables": {
+        "baseUrl": {
+          "description": "Base Application URL ",
+          "default": "apiccpservice-ccp-e2e-test-ccp.ccp-e2e-test.cfapps.eu10.hana.ondemand.com/api/ccpcustinvoice"
+        }
+      }
+    }
+  ],
+  "x-sap-stateInfo": {
+    "state": "Deprecated",
+    "successorApi": "https://api.sap.com/api/sap-s4-CE_EBPPPAYMENTREQUEST_0001-v1",
+    "deprecationDate": "2026-03-12"
+  },
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Cloud for Customer Payment"
+    }
+  ],
+    "paths": {
+      "/CustomerInvoiceItemSet": {
+          "get": {
+              "description" :"Customer invoice item data",
+              "summary": "Reads customer invoice item data, such as reference document number, bank name, payment card type, and more.",
+      "tags": ["Customer Invoice Item Set"],
+      "parameters": [{
+        "$ref": "#/components/parameters/top"
+      },
+      {
+        "$ref": "#/components/parameters/skip"
+      },
+      {
+        "$ref": "#/components/parameters/search"
+      },
+      {
+        "$ref": "#/components/parameters/filter"
+      },
+      {
+        "$ref": "#/components/parameters/count"
+      },
+      {
+        "name": "$orderby",
+        "in": "query",
+        "description": "Order items by property values, see",
+        "schema": {
+          "type": "string",
+          "uniqueItems": true,
+          "enum": ["BillingDocumentItem",
+          "BillingDocumentItem desc",
+          "SalesDocumentItemType",
+          "SalesDocumentItemType desc",
+          "Material",
+          "Material desc",
+          "BillingDocumentItemText",
+          "BillingDocumentItemText desc",
+          "BillingQuantity",
+          "BillingQuantity desc",
+          "BillingQuantityUnit",
+          "BillingQuantityUnit desc",
+          "SalesMeasureISOUnit",
+          "SalesMeasureISOUnit desc",
+          "ReferenceSDDocument",
+          "ReferenceSDDocument desc",
+          "ReferenceSDDocumentItem",
+          "ReferenceSDDocumentItem desc",
+          "ReferenceSDDocumentCategory",
+          "ReferenceSDDocumentCategory desc",
+          "GrossAmount",
+          "GrossAmount desc",
+          "NetAmount",
+          "NetAmount desc",
+          "TaxAmount",
+          "TaxAmount desc",
+          "TransactionCurrency",
+          "TransactionCurrency desc"]
+        }
+      },
+      {
+        "name": "$select",
+        "in": "query",
+        "description": "Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)",
+        "schema": {
+          "type": "string",
+          "uniqueItems": true,
+          "enum": ["BillingDocumentItem",
+          "SalesDocumentItemType",
+          "Material",
+          "BillingDocumentItemText",
+          "BillingQuantity",
+          "BillingQuantityUnit",
+          "SalesMeasureISOUnit",
+          "ReferenceSDDocument",
+          "ReferenceSDDocumentItem",
+          "ReferenceSDDocumentCategory",
+          "GrossAmount",
+          "NetAmount",
+          "TaxAmount",
+          "TransactionCurrency"]
+        }
+      }],
+        "responses": {
+            "200": {
+              "description": "Retrieved entities",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/CCPAPI.CustomerDocument"
+                  }
+                }
+              }
+            },
+            "4XX": {
+              "$ref": "#/components/responses/error"
+            }
+          }
+        }
+      },
+            "/CustomerOpenItemSet": {
+                "get": {
+          "description" :"Customer open item data",
+                    "summary": "Reads customer open item data, such as document date, posting date, open amount in transaction currency, and more.",
+                    "tags": ["Customer Open Item Set"],
+                    "parameters": [{
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "$ref": "#/components/parameters/search"
+          },
+          {
+            "$ref": "#/components/parameters/filter"
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+                    {
+                        "name": "$orderby",
+                        "in": "query",
+                        "description": "Order items by property values, see",
+                        "schema": {
+                            "type": "string",
+                          "uniqueItems": true,
+                            "enum": ["AccountingDocument",
+                            "AccountingDocument desc",
+                            "BillingDocument",
+                            "BillingDocument desc",
+                            "ReferenceDocumentNumber",
+                            "ReferenceDocumentNumber desc",
+                            "FiscalYear",
+                            "FiscalYear desc",
+                            "CompanyCode",
+                            "CompanyCode desc",
+                            "BPCustomerNumber",
+                            "BPCustomerNumber desc",
+                            "AccountingDocumentItem",
+                            "AccountingDocumentItem desc",
+                            "NetDueDate",
+                            "NetDueDate desc",
+                            "PostingDate",
+                            "PostingDate desc",
+                            "DocumentDate",
+                            "DocumentDate desc",
+                            "TransactionCurrency",
+                            "TransactionCurrency desc",
+                            "AmountInTransactionCurrency",
+                            "AmountInTransactionCurrency desc",
+                            "OpenAmountInTransCrcy",
+                            "OpenAmountInTransCrcy desc",
+                            "NetPaymentAmount",
+                            "NetPaymentAmount desc",
+                            "PaymentAmountInDisplayCrcy",
+                            "PaymentAmountInDisplayCrcy desc",
+                            "DisplayCurrency",
+                            "DisplayCurrency desc",
+                            "TotalAmountInDisplayCrcy",
+                            "TotalAmountInDisplayCrcy desc",
+                            "OpenAmountInDisplayCrcy",
+                            "OpenAmountInDisplayCrcy desc",
+                            "CashDiscountAmountInDspCrcy",
+                            "CashDiscountAmountInDspCrcy desc",
+                            "CashDiscountDueDate",
+                            "CashDiscountDueDate desc",
+                            "PartnerFunctionIsPrintRelevant",
+                            "PartnerFunctionIsPrintRelevant desc",
+                            "FunctionIsXMLRelevant",
+                            "FunctionIsXMLRelevant desc",
+                            "SpecialGLCode",
+                            "SpecialGLCode desc",
+                            "PostingKey",
+                            "PostingKey desc",
+                            "DocumentReferenceID",
+                            "DocumentReferenceID desc",
+                            "DebitCreditCode",
+                            "DebitCreditCode desc",
+                            "AccountingDocExternalReference",
+                            "AccountingDocExternalReference desc",
+                            "AccountingDocumentItemRef",
+                            "AccountingDocumentItemRef desc",
+                            "InvoiceProcessingStatus",
+                            "InvoiceProcessingStatus desc",
+                            "IsDisputed",
+                            "IsDisputed desc",
+                            "DisputeCaseUUID",
+                            "DisputeCaseUUID desc",
+                            "DisputeCaseStatus",
+                            "DisputeCaseStatus desc",
+                            "DisputeCaseStatusName",
+                            "DisputeCaseStatusName desc",
+                            "PaymentIsEnabled",
+                            "PaymentIsEnabled desc",
+                            "PartialPaymentIsEnabled",
+                            "PartialPaymentIsEnabled desc",
+                            "PartialPaymentHistoryDesc",
+                            "PartialPaymentHistoryDesc desc",
+                            "PostingKeyName",
+                            "PostingKeyName desc"]
+                        }
+                    },
+                    {
+                        "name": "$select",
+                        "in": "query",
+                        "description": "Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)",
+                        "schema": {
+                            "type": "string",
+                          "uniqueItems": true,
+                            "enum": ["AccountingDocument",
+                            "BillingDocument",
+                            "ReferenceDocumentNumber",
+                            "FiscalYear",
+                            "CompanyCode",
+                            "BPCustomerNumber",
+                            "AccountingDocumentItem",
+                            "NetDueDate",
+                            "PostingDate",
+                            "DocumentDate",
+                            "TransactionCurrency",
+                            "AmountInTransactionCurrency",
+                            "OpenAmountInTransCrcy",
+                            "NetPaymentAmount",
+                            "PaymentAmountInDisplayCrcy",
+                            "DisplayCurrency",
+                            "TotalAmountInDisplayCrcy",
+                            "OpenAmountInDisplayCrcy",
+                            "CashDiscountAmountInDspCrcy",
+                            "CashDiscountDueDate",
+                            "PartnerFunctionIsPrintRelevant",
+                            "FunctionIsXMLRelevant",
+                            "SpecialGLCode",
+                            "PostingKey",
+                            "DocumentReferenceID",
+                            "DebitCreditCode",
+                            "AccountingDocExternalReference",
+                            "AccountingDocumentItemRef",
+                            "InvoiceProcessingStatus",
+                            "IsDisputed",
+                            "DisputeCaseUUID",
+                            "DisputeCaseStatus",
+                            "DisputeCaseStatusName",
+                            "PaymentIsEnabled",
+                            "PartialPaymentIsEnabled",
+                            "PartialPaymentHistoryDesc",
+                            "PostingKeyName"]
+                        }
+                    }],
+                    "responses": {
+                        "200": {
+                            "description": "Retrieved entities",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                                            "$ref": "#/components/schemas/CCPAPI.CustomerOpenItem"
+                                    }
+                                }
+                            }
+                        },
+            "4XX": {
+              "$ref": "#/components/responses/error"
+            }
+                    }
+                }
+            },
+            "/CustomerDocumentSet": {
+                "get": {
+          "description" :"Customer document data",
+                    "summary": "Reads customer document data, such as company code, customer number, fiscal year, and more.",
+                    "tags": ["Customer Document Set"],
+                    "parameters": [{
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "$ref": "#/components/parameters/search"
+          },
+          {
+            "$ref": "#/components/parameters/filter"
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+                    {
+                        "name": "$orderby",
+                        "in": "query",
+                        "description": "Order items by property values, see",
+                        "schema": {
+                            "type": "string",
+                          "uniqueItems": true,
+                            "enum": ["CompanyCode",
+                            "CompanyCode desc",
+                            "BPCustomerNumber",
+                            "BPCustomerNumber desc",
+                            "AccountingDocument",
+                            "AccountingDocument desc",
+                            "AccountingDocumentType",
+                            "AccountingDocumentType desc",
+                            "FiscalYear",
+                            "FiscalYear desc",
+                            "AccountingDocumentItem",
+                            "AccountingDocumentItem desc",
+                            "SpecialGLCode",
+                            "SpecialGLCode desc",
+                            "PostingKey",
+                            "PostingKey desc",
+                            "PostingKeyName",
+                            "PostingKeyName desc",
+                            "NetDueDate",
+                            "NetDueDate desc",
+                            "PostingDate",
+                            "PostingDate desc",
+                            "TransactionCurrency",
+                            "TransactionCurrency desc",
+                            "BillingDocument",
+                            "BillingDocument desc",
+                            "ReferenceDocumentNumber",
+                            "ReferenceDocumentNumber desc",
+                            "PayerParty",
+                            "PayerParty desc",
+                            "PayerName1",
+                            "PayerName1 desc",
+                            "DueCalculationBaseDate",
+                            "DueCalculationBaseDate desc",
+                            "CashDiscount1DueDate",
+                            "CashDiscount1DueDate desc",
+                            "CashDiscount2DueDate",
+                            "CashDiscount2DueDate desc",
+                            "CashDiscount1Percent",
+                            "CashDiscount1Percent desc",
+                            "CashDiscount2Percent",
+                            "CashDiscount2Percent desc",
+                            "InvoiceProcessingStatus",
+                            "InvoiceProcessingStatus desc",
+                            "DocumentReferenceID",
+                            "DocumentReferenceID desc",
+                            "PurchaseOrderByCustomer",
+                            "PurchaseOrderByCustomer desc",
+                            "CustomerReferenceNumber",
+                            "CustomerReferenceNumber desc",
+                            "OpenAmountInTransCrcy",
+                            "OpenAmountInTransCrcy desc",
+                            "GrossAmount",
+                            "GrossAmount desc",
+                            "NetAmount",
+                            "NetAmount desc",
+                            "TaxAmount",
+                            "TaxAmount desc",
+                            "PaymentAmount",
+                            "PaymentAmount desc",
+                            "IBAN",
+                            "IBAN desc",
+                            "BankAccountNumber",
+                            "BankAccountNumber desc",
+                            "BankName",
+                            "BankName desc",
+                            "MemoLine",
+                            "MemoLine desc",
+                            "PaymentCardType",
+                            "PaymentCardType desc",
+                            "PaymentCardTypeName",
+                            "PaymentCardTypeName desc",
+                            "PaymentCardNumber",
+                            "PaymentCardNumber desc",
+                            "PaymentCardMaskedNumber",
+                            "PaymentCardMaskedNumber desc",
+                            "PaymentCardHolderName",
+                            "PaymentCardHolderName desc",
+                            "DebitCreditCode",
+                            "DebitCreditCode desc",
+                            "PostingPeriod",
+                            "PostingPeriod desc",
+                            "ClearingAccountingDocument",
+                            "ClearingAccountingDocument desc",
+                            "ClearingDate",
+                            "ClearingDate desc",
+                            "DocumentDate",
+                            "DocumentDate desc",
+                            "AmountInTransactionCurrency",
+                            "AmountInTransactionCurrency desc",
+                            "IsDisputed",
+                            "IsDisputed desc",
+                            "DisputeCaseUUID",
+                            "DisputeCaseUUID desc",
+                            "DisputeCaseStatus",
+                            "DisputeCaseStatus desc",
+                            "DisputeCaseStatusName",
+                            "DisputeCaseStatusName desc",
+                            "InvoiceReference",
+                            "InvoiceReference desc",
+                            "PartnerFunctionIsPrintRelevant",
+                            "PartnerFunctionIsPrintRelevant desc",
+                            "FunctionIsXMLRelevant",
+                            "FunctionIsXMLRelevant desc",
+                            "InvoiceIsResidualForInference",
+                            "InvoiceIsResidualForInference desc"]
+                        }
+                    },
+                    {
+                        "name": "$select",
+                        "in": "query",
+                        "description": "Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)",
+                        "schema": {
+                            "type": "string",
+                          "uniqueItems": true,
+                            "enum": ["CompanyCode",
+                            "BPCustomerNumber",
+                            "AccountingDocument",
+                            "AccountingDocumentType",
+                            "FiscalYear",
+                            "AccountingDocumentItem",
+                            "SpecialGLCode",
+                            "PostingKey",
+                            "PostingKeyName",
+                            "NetDueDate",
+                            "PostingDate",
+                            "TransactionCurrency",
+                            "BillingDocument",
+                            "ReferenceDocumentNumber",
+                            "PayerParty",
+                            "PayerName1",
+                            "DueCalculationBaseDate",
+                            "CashDiscount1DueDate",
+                            "CashDiscount2DueDate",
+                            "CashDiscount1Percent",
+                            "CashDiscount2Percent",
+                            "InvoiceProcessingStatus",
+                            "DocumentReferenceID",
+                            "PurchaseOrderByCustomer",
+                            "CustomerReferenceNumber",
+                            "OpenAmountInTransCrcy",
+                            "GrossAmount",
+                            "NetAmount",
+                            "TaxAmount",
+                            "PaymentAmount",
+                            "IBAN",
+                            "BankAccountNumber",
+                            "BankName",
+                            "MemoLine",
+                            "PaymentCardType",
+                            "PaymentCardTypeName",
+                            "PaymentCardNumber",
+                            "PaymentCardMaskedNumber",
+                            "PaymentCardHolderName",
+                            "DebitCreditCode",
+                            "PostingPeriod",
+                            "ClearingAccountingDocument",
+                            "ClearingDate",
+                            "DocumentDate",
+                            "AmountInTransactionCurrency",
+                            "IsDisputed",
+                            "DisputeCaseUUID",
+                            "DisputeCaseStatus",
+                            "DisputeCaseStatusName",
+                            "InvoiceReference",
+                            "PartnerFunctionIsPrintRelevant",
+                            "FunctionIsXMLRelevant",
+                            "InvoiceIsResidualForInference"]
+                        }
+                    }],
+                    "responses": {
+                        "200": {
+                            "description": "Retrieved entities",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                                            "$ref": "#/components/schemas/CCPAPI.CustomerDocument"
+                                        }
+                                }
+                            }
+                        },
+            "4XX": {
+              "$ref": "#/components/responses/error"
+            }
+                    }
+                }
+            }
+    },
+  "components": {
+    "securitySchemes": {
+      "oauth2PasswordSecurity": {
+          "type": "oauth2",
+          "description": "OAuth client credentials (client ID and secret) are required. These can be requested from SAP BTP cloud cockpit.",
+          "flows": {
+              "password": {
+                  "tokenUrl": "https://ccp-e2e-api-c.authentication.eu10.hana.ondemand.com/oauth/token",
+                  "scopes": {}
+              }
+          }
+      },
+      "basicAuthentication": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    },
+    "schemas": {
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      },
+        "CCPAPI.CustomerDocument":{
+          "type": "object",
+          "properties": {
+                "CompanyCode": {"type": "string"},
+                "BPCustomerNumber": {"type": "string"},
+                "AccountingDocument": {"type": "string"},
+                "AccountingDocumentType": {"type": "string"},
+                "FiscalYear": {"type": "string"},
+                "AccountingDocumentItem": {"type": "string"},
+                "SpecialGLCode": {"type": "string"},
+                "PostingKey": {"type": "string"},
+                "PostingKeyName": {"type": "string"},
+                "NetDueDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "PostingDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "TransactionCurrency": {"type": "string"},
+                "BillingDocument": {"type": "string"},
+                "ReferenceDocumentNumber": {"type": "string"},
+                "PayerParty": {"type": "string"},
+                "PayerName1": {"type": "string"},
+                "DueCalculationBaseDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "CashDiscount1DueDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "CashDiscount2DueDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "CashDiscount1Percent": {"type": "string"},
+                "CashDiscount2Percent": {"type": "string"},
+                "InvoiceProcessingStatus": {"type": "string"},
+                "DocumentReferenceID": {"type": "string"},
+                "PurchaseOrderByCustomer": {"type": "string"},
+                "CustomerReferenceNumber": {"type": "string"},
+                "OpenAmountInTransCrcy": {"type": "string","format": "decimal","multipleOf":6},
+                "GrossAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "NetAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "TaxAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "PaymentAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "IBAN": {"type": "string"},
+                "BankAccountNumber": {"type": "string"},
+                "BankName": {"type": "string"},
+                "MemoLine": {"type": "string"},
+                "PaymentCardType": {"type": "string"},
+                "PaymentCardTypeName": {"type": "string"},
+                "PaymentCardNumber": {"type": "string"},
+                "PaymentCardMaskedNumber": {"type": "string"},
+                "PaymentCardHolderName": {"type": "string"},
+                "DebitCreditCode": {"type": "string"},
+                "PostingPeriod": {"type": "string"},
+                "ClearingAccountingDocument": {"type": "string"},
+                "ClearingDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "DocumentDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "AmountInTransactionCurrency": {"type": "string","format": "decimal","multipleOf":6},
+                "IsDisputed": {"type": "string"},
+                "DisputeCaseUUID": {"type": "string"},
+                "DisputeCaseStatus": {"type": "string"},
+                "DisputeCaseStatusName": {"type": "string"},
+                "InvoiceReference": {"type": "string"},
+                "PartnerFunctionIsPrintRelevant": {"type": "boolean"},
+                "FunctionIsXMLRelevant": {"type": "boolean"},
+                "InvoiceIsResidualForInference": {"type": "string"}
+          }
+        },
+        "CCPAPI.CustomerInvoiceItem":{
+          "type": "object",
+          "properties": {
+                "BillingDocumentItem": {"type": "string"},
+                "SalesDocumentItemType": {"type": "string"},
+                "Material": {"type": "string"},
+                "BillingDocumentItemText": {"type": "string"},
+                "BillingQuantity": {"type": "string"},
+                "BillingQuantityUnit": {"type": "string"},
+                "SalesMeasureISOUnit": {"type": "string"},
+                "ReferenceSDDocument": {"type": "string"},
+                "ReferenceSDDocumentItem": {"type": "string"},
+                "ReferenceSDDocumentCategory": {"type": "string"},
+                "GrossAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "NetAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "TaxAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "TransactionCurrency": {"type": "string"}
+          }
+        },
+        "CCPAPI.CustomerOpenItem":{
+          "type": "object",
+          "properties": {
+                "AccountingDocument": {"type": "string"},
+                "BillingDocument": {"type": "string"},
+                "ReferenceDocumentNumber": {"type": "string"},
+                "FiscalYear": {"type": "string"},
+                "CompanyCode": {"type": "string"},
+                "BPCustomerNumber": {"type": "string"},
+                "AccountingDocumentItem": {"type": "string"},
+                "NetDueDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "PostingDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "DocumentDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "TransactionCurrency": {"type": "string"},
+                "AmountInTransactionCurrency": {"type": "string","format": "decimal","multipleOf":6},
+                "OpenAmountInTransCrcy": {"type": "string","format": "decimal","multipleOf":6},
+                "NetPaymentAmount": {"type": "string","format": "decimal","multipleOf":6},
+                "PaymentAmountInDisplayCrcy": {"type": "string","format": "decimal","multipleOf":6},
+                "DisplayCurrency": {"type": "string"},
+                "TotalAmountInDisplayCrcy": {"type": "string","format": "decimal","multipleOf":6},
+                "OpenAmountInDisplayCrcy": {"type": "string","format": "decimal","multipleOf":6},
+                "CashDiscountAmountInDspCrcy": {"type": "string","format": "decimal","multipleOf":6},
+                "CashDiscountDueDate": {"type": "string","format": "date","example":"2017-04-13"},
+                "PartnerFunctionIsPrintRelevant": {"type": "boolean"},
+                "FunctionIsXMLRelevant": {"type": "boolean"},
+                "SpecialGLCode": {"type": "string"},
+                "PostingKey": {"type": "string"},
+                "DocumentReferenceID": {"type": "string"},
+                "DebitCreditCode": {"type": "string"},
+                "AccountingDocExternalReference": {"type": "string"},
+                "AccountingDocumentItemRef": {"type": "string"},
+                "InvoiceProcessingStatus": {"type": "string"},
+                "IsDisputed": {"type": "string"},
+                "DisputeCaseUUID": {"type": "string"},
+                "DisputeCaseStatus": {"type": "string"},
+                "DisputeCaseStatusName": {"type": "string"},
+                "PaymentIsEnabled": {"type": "boolean"},
+                "PartialPaymentIsEnabled": {"type": "boolean"},
+                "PartialPaymentHistoryDesc": {"type": "string"},
+                "PostingKeyName": {"type": "string"}
+          }
+        }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "filter":{
+        "name": "$filter",
+        "in": "query",
+        "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

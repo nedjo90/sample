@@ -1,0 +1,749 @@
+openapi: 3.0.0
+info: {title: Product Specification Property Configuration - Read, version: 1.0.1, description: 'This service enables you to read the class-based properties (A VAT category) defined in the system in the Customizing configuration Define Settings for Specification APIs. For each class-based property defined in the customizing activity, the API reads property and its description, assigned numeric and character type characteristics defined in the customizing for the property, and the phrase set assigned to the characteristic.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/89/adcd807ded47b5a4fd51cf452299ac/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read configuration data for product specification property with this asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Recipe Product Specification, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_PRODSPECPRPTYCONFIGN
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Prod Spec Property Charc Assignment}
+- {name: Prod Spec Property Definition}
+- {name: Prod Spec Property Definition Text}
+paths:
+  /ProdSpecPrptyCharcAssignment:
+    get:
+      summary: Get entities from ProdSpecPrptyCharcAssignment
+      tags: [Prod Spec Property Charc Assignment]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefID desc, CharcInternalID, CharcInternalID desc, SpecPhraseSet, SpecPhraseSet desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, CharcInternalID, SpecPhraseSet, to_ProdSpecPrptyDefinition]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyDefinition]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecPrptyCharcAssignmentType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyCharcAssignment(ProdSpecPrptyDefID='{ProdSpecPrptyDefID}',CharcInternalID='{CharcInternalID}'):
+    parameters:
+    - name: ProdSpecPrptyDefID
+      in: path
+      required: true
+      description: Property Definition ID
+      schema: {type: string, maxLength: 40}
+    - name: CharcInternalID
+      in: path
+      required: true
+      description: Characteristic Internal ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from ProdSpecPrptyCharcAssignment by key
+      tags: [Prod Spec Property Charc Assignment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, CharcInternalID, SpecPhraseSet, to_ProdSpecPrptyDefinition]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyDefinition]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecPrptyCharcAssignmentType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /ProdSpecPrptyCharcAssignment(ProdSpecPrptyDefID='{ProdSpecPrptyDefID}',CharcInternalID='{CharcInternalID}')/to_ProdSpecPrptyDefinition
+  : parameters:
+    - name: ProdSpecPrptyDefID
+      in: path
+      required: true
+      description: Property Definition ID
+      schema: {type: string, maxLength: 40}
+    - name: CharcInternalID
+      in: path
+      required: true
+      description: Characteristic Internal ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related to_ProdSpecPrptyDefinition
+      tags: [Prod Spec Property Charc Assignment, Prod Spec Property Definition]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefDesc, to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecPrptyDefinitionType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyDefinition:
+    get:
+      summary: Get entities from ProdSpecPrptyDefinition
+      tags: [Prod Spec Property Definition]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefID desc, ProdSpecPrptyDefDesc, ProdSpecPrptyDefDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefDesc, to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecPrptyDefinitionType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyDefinition('{ProdSpecPrptyDefID}'):
+    parameters:
+    - name: ProdSpecPrptyDefID
+      in: path
+      required: true
+      description: Property Definition ID
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from ProdSpecPrptyDefinition by key
+      tags: [Prod Spec Property Definition]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefDesc, to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecPrptyDefinitionType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyDefinition('{ProdSpecPrptyDefID}')/to_ProdSpecPrptyCharcAssignment:
+    parameters:
+    - name: ProdSpecPrptyDefID
+      in: path
+      required: true
+      description: Property Definition ID
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entities from related to_ProdSpecPrptyCharcAssignment
+      tags: [Prod Spec Property Definition, Prod Spec Property Charc Assignment]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefID desc, CharcInternalID, CharcInternalID desc, SpecPhraseSet, SpecPhraseSet desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, CharcInternalID, SpecPhraseSet, to_ProdSpecPrptyDefinition]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyDefinition]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecPrptyCharcAssignmentType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyDefinition('{ProdSpecPrptyDefID}')/to_ProdSpecPrptyDefinitionText:
+    parameters:
+    - name: ProdSpecPrptyDefID
+      in: path
+      required: true
+      description: Property Definition ID
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entities from related to_ProdSpecPrptyDefinitionText
+      tags: [Prod Spec Property Definition, Prod Spec Property Definition Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefID desc, Language, Language desc, ProdSpecPrptyDefDesc, ProdSpecPrptyDefDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, Language, ProdSpecPrptyDefDesc, to_ProdSpecPrptyDefinition]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyDefinition]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecPrptyDefinitionTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyDefinitionText:
+    get:
+      summary: Get entities from ProdSpecPrptyDefinitionText
+      tags: [Prod Spec Property Definition Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefID desc, Language, Language desc, ProdSpecPrptyDefDesc, ProdSpecPrptyDefDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, Language, ProdSpecPrptyDefDesc, to_ProdSpecPrptyDefinition]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyDefinition]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProdSpecPrptyDefinitionTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyDefinitionText(ProdSpecPrptyDefID='{ProdSpecPrptyDefID}',Language='{Language}'):
+    parameters:
+    - name: ProdSpecPrptyDefID
+      in: path
+      required: true
+      description: Property Definition ID
+      schema: {type: string, maxLength: 40}
+    - name: Language
+      in: path
+      required: true
+      description: Property Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from ProdSpecPrptyDefinitionText by key
+      tags: [Prod Spec Property Definition Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, Language, ProdSpecPrptyDefDesc, to_ProdSpecPrptyDefinition]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyDefinition]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecPrptyDefinitionTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProdSpecPrptyDefinitionText(ProdSpecPrptyDefID='{ProdSpecPrptyDefID}',Language='{Language}')/to_ProdSpecPrptyDefinition:
+    parameters:
+    - name: ProdSpecPrptyDefID
+      in: path
+      required: true
+      description: Property Definition ID
+      schema: {type: string, maxLength: 40}
+    - name: Language
+      in: path
+      required: true
+      description: Property Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related to_ProdSpecPrptyDefinition
+      tags: [Prod Spec Property Definition Text, Prod Spec Property Definition]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProdSpecPrptyDefID, ProdSpecPrptyDefDesc, to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_ProdSpecPrptyCharcAssignment, to_ProdSpecPrptyDefinitionText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProdSpecPrptyDefinitionType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ProdSpecPrptyCharcAssignment HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType:
+      type: object
+      properties:
+        ProdSpecPrptyDefID: {type: string, maxLength: 40, title: Property Def. ID, description: Property Definition ID}
+        CharcInternalID: {type: string, maxLength: 10, title: Characteristic Internal ID}
+        SpecPhraseSet: {type: string, nullable: true, maxLength: 30, title: Specification Phrase Set, description: Phrase Set (No Conversion Exit)}
+        to_ProdSpecPrptyDefinition: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType'}
+      title: Prod Spec Property Charc Assignment
+    cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType-create:
+      type: object
+      properties:
+        ProdSpecPrptyDefID: {type: string, maxLength: 40, title: Property Def. ID, description: Property Definition ID}
+        CharcInternalID: {type: string, maxLength: 10, title: Characteristic Internal ID}
+        SpecPhraseSet: {type: string, nullable: true, maxLength: 30, title: Specification Phrase Set, description: Phrase Set (No Conversion Exit)}
+        to_ProdSpecPrptyDefinition: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType-create'}
+      required: [ProdSpecPrptyDefID, CharcInternalID]
+      title: Prod Spec Property Charc Assignment (for create)
+    cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType-update:
+      type: object
+      properties:
+        SpecPhraseSet: {type: string, nullable: true, maxLength: 30, title: Specification Phrase Set, description: Phrase Set (No Conversion Exit)}
+      title: Prod Spec Property Charc Assignment (for update)
+    cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType:
+      type: object
+      properties:
+        ProdSpecPrptyDefID: {type: string, maxLength: 40, title: Property Def. ID, description: Property Definition ID}
+        ProdSpecPrptyDefDesc: {type: string, nullable: true, maxLength: 40, title: Property Definition Description}
+        to_ProdSpecPrptyCharcAssignment:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType'}
+        to_ProdSpecPrptyDefinitionText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType'}
+      title: Prod Spec Property Definition
+    cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType-create:
+      type: object
+      properties:
+        ProdSpecPrptyDefID: {type: string, maxLength: 40, title: Property Def. ID, description: Property Definition ID}
+        ProdSpecPrptyDefDesc: {type: string, nullable: true, maxLength: 40, title: Property Definition Description}
+        to_ProdSpecPrptyCharcAssignment:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyCharcAssignmentType-create'}
+        to_ProdSpecPrptyDefinitionText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType-create'}
+      required: [ProdSpecPrptyDefID]
+      title: Prod Spec Property Definition (for create)
+    cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType-update:
+      type: object
+      properties:
+        ProdSpecPrptyDefDesc: {type: string, nullable: true, maxLength: 40, title: Property Definition Description}
+      title: Prod Spec Property Definition (for update)
+    cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType:
+      type: object
+      properties:
+        ProdSpecPrptyDefID: {type: string, maxLength: 40, title: Property Def. ID, description: Property Definition ID}
+        Language: {type: string, maxLength: 2, title: Language, description: Property Language}
+        ProdSpecPrptyDefDesc: {type: string, nullable: true, maxLength: 40, title: Property Definition Description}
+        to_ProdSpecPrptyDefinition: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType'}
+      title: Prod Spec Property Definition Text
+    cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType-create:
+      type: object
+      properties:
+        ProdSpecPrptyDefID: {type: string, maxLength: 40, title: Property Def. ID, description: Property Definition ID}
+        Language: {type: string, maxLength: 2, title: Language, description: Property Language}
+        ProdSpecPrptyDefDesc: {type: string, nullable: true, maxLength: 40, title: Property Definition Description}
+        to_ProdSpecPrptyDefinition: {$ref: '#/components/schemas/cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionType-create'}
+      required: [ProdSpecPrptyDefID, Language]
+      title: Prod Spec Property Definition Text (for create)
+    cds_api_prodspecprptyconfign.ProdSpecPrptyDefinitionTextType-update:
+      type: object
+      properties:
+        ProdSpecPrptyDefDesc: {type: string, nullable: true, maxLength: 40, title: Property Definition Description}
+      title: Prod Spec Property Definition Text (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,616 @@
+openapi: 3.0.0
+info: {title: Production Revenue Accounting Reservoir, version: 1.0.0, description: 'This service contains two nodes, the reservoir node, and the reservoir zone node. The reservoirs are grouped using reservoir grouping.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/39/57f1991d7947ff8523573c56411e5c/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read, create, update, and delete reservoir data using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_PRARESERVOIR, format: plain}
+- name: Business Object
+  values:
+  - {text: PRA Reservoir, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_prareservoir/srvd_a2x/sap/prareservoir/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: PRA Reservoir}
+- {name: PRA Reservoir Zone}
+paths:
+  /PRAReservoir:
+    get:
+      summary: Get entities from PRAReservoir
+      tags: [PRA Reservoir]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirID desc, PRAReservoirName, PRAReservoirName desc, PRAReservoirDescription, PRAReservoirDescription desc, PRAReservoirGroup, PRAReservoirGroup desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirName, PRAReservoirDescription, PRAReservoirGroup, CreatedByUser, CreationDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReservoirZone]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PRAReservoir_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to PRAReservoir
+      tags: [PRA Reservoir]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRAReservoir/{PRAReservoirID}:
+    parameters:
+    - name: PRAReservoirID
+      in: path
+      required: true
+      description: Reservoir ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from PRAReservoir by key
+      tags: [PRA Reservoir]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirName, PRAReservoirDescription, PRAReservoirGroup, CreatedByUser, CreationDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReservoirZone]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PRAReservoir
+      tags: [PRA Reservoir]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from PRAReservoir
+      tags: [PRA Reservoir]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRAReservoir/{PRAReservoirID}/_ReservoirZone:
+    parameters:
+    - name: PRAReservoirID
+      in: path
+      required: true
+      description: Reservoir ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _ReservoirZone
+      tags: [PRA Reservoir, PRA Reservoir Zone]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirID desc, PRAReservoirZoneID, PRAReservoirZoneID desc, PRAReservoirZoneName, PRAReservoirZoneName desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirZoneID, PRAReservoirZoneName, CreatedByUser, CreationDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Reservoir]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PRAReservoirZone_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReservoirZone
+      tags: [PRA Reservoir, PRA Reservoir Zone]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRAReservoirZone:
+    get:
+      summary: Get entities from PRAReservoirZone
+      tags: [PRA Reservoir Zone]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirID desc, PRAReservoirZoneID, PRAReservoirZoneID desc, PRAReservoirZoneName, PRAReservoirZoneName desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirZoneID, PRAReservoirZoneName, CreatedByUser, CreationDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Reservoir]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PRAReservoirZone_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRAReservoirZone/{PRAReservoirID}/{PRAReservoirZoneID}:
+    parameters:
+    - name: PRAReservoirID
+      in: path
+      required: true
+      description: Reservoir ID
+      schema: {type: string, maxLength: 10}
+    - name: PRAReservoirZoneID
+      in: path
+      required: true
+      description: Reservoir zone
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from PRAReservoirZone by key
+      tags: [PRA Reservoir Zone]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirZoneID, PRAReservoirZoneName, CreatedByUser, CreationDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Reservoir]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PRAReservoirZone
+      tags: [PRA Reservoir Zone]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from PRAReservoirZone
+      tags: [PRA Reservoir Zone]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRAReservoirZone/{PRAReservoirID}/{PRAReservoirZoneID}/_Reservoir:
+    parameters:
+    - name: PRAReservoirID
+      in: path
+      required: true
+      description: Reservoir ID
+      schema: {type: string, maxLength: 10}
+    - name: PRAReservoirZoneID
+      in: path
+      required: true
+      description: Reservoir zone
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _Reservoir
+      tags: [PRA Reservoir Zone, PRA Reservoir]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRAReservoirID, PRAReservoirName, PRAReservoirDescription, PRAReservoirGroup, CreatedByUser, CreationDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReservoirZone]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET PRAReservoir HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type:
+      type: object
+      x-sap-object-node-type: PRAReservoir
+      properties:
+        PRAReservoirID: {type: string, maxLength: 10, title: Reservoir, description: Reservoir ID}
+        PRAReservoirName: {type: string, maxLength: 35, title: Reservoir Name}
+        PRAReservoirDescription: {type: string, maxLength: 35, title: Description}
+        PRAReservoirGroup: {type: string, maxLength: 4, title: RS number group, description: Reservoir group}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Short Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message'}
+        _ReservoirZone:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type'}
+      title: PRA Reservoir
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type-create:
+      type: object
+      x-sap-object-node-type: PRAReservoir
+      properties:
+        PRAReservoirID: {type: string, maxLength: 10, title: Reservoir, description: Reservoir ID}
+        PRAReservoirName: {type: string, maxLength: 35, title: Reservoir Name}
+        PRAReservoirGroup: {type: string, maxLength: 4, title: RS number group, description: Reservoir group}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message-create'}
+        _ReservoirZone:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type-create'}
+      required: [PRAReservoirID, PRAReservoirName]
+      title: PRA Reservoir (for create)
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type-update:
+      type: object
+      x-sap-object-node-type: PRAReservoir
+      properties:
+        PRAReservoirName: {type: string, maxLength: 35, title: Reservoir Name}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message-update'}
+      title: PRA Reservoir (for update)
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type:
+      type: object
+      x-sap-object-node-type: PRAReservoirZone
+      properties:
+        PRAReservoirID: {type: string, maxLength: 10, title: Reservoir, description: Reservoir ID}
+        PRAReservoirZoneID: {type: string, maxLength: 10, title: Reservoir Zone, description: Reservoir zone}
+        PRAReservoirZoneName: {type: string, maxLength: 35, title: Reservoir Zone Name, description: Zone name}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Short Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message'}
+        _Reservoir: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type'}
+      title: PRA Reservoir Zone
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type-create:
+      type: object
+      x-sap-object-node-type: PRAReservoirZone
+      properties:
+        PRAReservoirZoneID: {type: string, maxLength: 10, title: Reservoir Zone, description: Reservoir zone}
+        PRAReservoirZoneName: {type: string, maxLength: 35, title: Reservoir Zone Name, description: Zone name}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message-create'}
+        _Reservoir: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoir_Type-create'}
+      required: [PRAReservoirZoneID, PRAReservoirZoneName]
+      title: PRA Reservoir Zone (for create)
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.PRAReservoirZone_Type-update:
+      type: object
+      x-sap-object-node-type: PRAReservoirZone
+      properties:
+        PRAReservoirZoneName: {type: string, maxLength: 35, title: Reservoir Zone Name, description: Zone name}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message-update'}
+      title: PRA Reservoir Zone (for update)
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_prareservoir.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,462 @@
+openapi: 3.0.0
+info: {title: Partner Role, version: 1.0.0, description: 'This service includes customer, supplier, plant, and storage location. It ensures standardized role assignment and maintenance across relevant business processes. This service also allows you to read and update the existing partner roles within the SAP S/4HANA Oil & Gas Downstream solution.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/ab/861aea60aa47ea8e0395471ab29820/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create partner roles using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_OIL_PARTNERROLE, format: plain}
+- name: Business Object
+  values:
+  - {text: Partner Role, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_oil_partnerrole/srvd_a2x/sap/partnerrole/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Partner Role}
+paths:
+  /PartnerRole:
+    get:
+      summary: Get entities from PartnerRole
+      tags: [Partner Role]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Customer, Customer desc, Supplier, Supplier desc, Plant, Plant desc, StorageLocation, StorageLocation desc, PartnerRoleType, PartnerRoleType desc, TransportSystem, TransportSystem desc, PartnerRoleLocationIdentifier, PartnerRoleLocationIdentifier desc, PartnerRoleDifferentiator, PartnerRoleDifferentiator desc, RolePartnerType, RolePartnerType desc, LocationPartner, LocationPartner desc, CommonPartnerText, CommonPartnerText desc, TicketNumberRule, TicketNumberRule desc, PipelinePartner, PipelinePartner desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Customer, Supplier, Plant, StorageLocation, PartnerRoleType, TransportSystem, PartnerRoleLocationIdentifier, PartnerRoleDifferentiator, RolePartnerType, LocationPartner, CommonPartnerText, TicketNumberRule, PipelinePartner, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PartnerRole_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to PartnerRole
+      tags: [Partner Role]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PartnerRole/{Customer}/{Supplier}/{Plant}/{StorageLocation}/{PartnerRoleType}/{TransportSystem}/{PartnerRoleLocationIdentifier}
+  : parameters:
+    - name: Customer
+      in: path
+      required: true
+      description: Customer Number
+      schema: {type: string, maxLength: 10}
+    - name: Supplier
+      in: path
+      required: true
+      description: Account Number of Supplier
+      schema: {type: string, maxLength: 10}
+    - name: Plant
+      in: path
+      required: true
+      description: Plant
+      schema: {type: string, maxLength: 4}
+    - name: StorageLocation
+      in: path
+      required: true
+      description: Storage Location
+      schema: {type: string, maxLength: 4}
+    - name: PartnerRoleType
+      in: path
+      required: true
+      description: 'OIL-TSW: Role type'
+      schema: {type: string, maxLength: 6}
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: PartnerRoleLocationIdentifier
+      in: path
+      required: true
+      description: Location ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from PartnerRole by key
+      tags: [Partner Role]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Customer, Supplier, Plant, StorageLocation, PartnerRoleType, TransportSystem, PartnerRoleLocationIdentifier, PartnerRoleDifferentiator, RolePartnerType, LocationPartner, CommonPartnerText, TicketNumberRule, PipelinePartner, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PartnerRole
+      tags: [Partner Role]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PartnerRole/{Customer}/{Supplier}/{Plant}/{StorageLocation}/{PartnerRoleType}/{TransportSystem}/{PartnerRoleLocationIdentifier}/SAP__self.SetItemToNotDeleted
+  : post:
+      summary: Invoke action SetItemToNotDeleted
+      tags: [Partner Role]
+      parameters:
+      - name: Customer
+        in: path
+        required: true
+        description: Customer Number
+        schema: {type: string, maxLength: 10}
+      - name: Supplier
+        in: path
+        required: true
+        description: Account Number of Supplier
+        schema: {type: string, maxLength: 10}
+      - name: Plant
+        in: path
+        required: true
+        description: Plant
+        schema: {type: string, maxLength: 4}
+      - name: StorageLocation
+        in: path
+        required: true
+        description: Storage Location
+        schema: {type: string, maxLength: 4}
+      - name: PartnerRoleType
+        in: path
+        required: true
+        description: 'OIL-TSW: Role type'
+        schema: {type: string, maxLength: 6}
+      - name: TransportSystem
+        in: path
+        required: true
+        description: Transport system
+        schema: {type: string, maxLength: 10}
+      - name: PartnerRoleLocationIdentifier
+        in: path
+        required: true
+        description: Location ID
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                nullable: true
+                allOf:
+                - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PartnerRole/{Customer}/{Supplier}/{Plant}/{StorageLocation}/{PartnerRoleType}/{TransportSystem}/{PartnerRoleLocationIdentifier}/SAP__self.SetItemToDeleted
+  : post:
+      summary: Invoke action SetItemToDeleted
+      tags: [Partner Role]
+      parameters:
+      - name: Customer
+        in: path
+        required: true
+        description: Customer Number
+        schema: {type: string, maxLength: 10}
+      - name: Supplier
+        in: path
+        required: true
+        description: Account Number of Supplier
+        schema: {type: string, maxLength: 10}
+      - name: Plant
+        in: path
+        required: true
+        description: Plant
+        schema: {type: string, maxLength: 4}
+      - name: StorageLocation
+        in: path
+        required: true
+        description: Storage Location
+        schema: {type: string, maxLength: 4}
+      - name: PartnerRoleType
+        in: path
+        required: true
+        description: 'OIL-TSW: Role type'
+        schema: {type: string, maxLength: 6}
+      - name: TransportSystem
+        in: path
+        required: true
+        description: Transport system
+        schema: {type: string, maxLength: 10}
+      - name: PartnerRoleLocationIdentifier
+        in: path
+        required: true
+        description: Location ID
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                nullable: true
+                allOf:
+                - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET PartnerRole HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type:
+      type: object
+      properties:
+        Customer: {type: string, maxLength: 10, title: Customer, description: Customer Number}
+        Supplier: {type: string, maxLength: 10, title: Supplier, description: Account Number of Supplier}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        PartnerRoleType: {type: string, maxLength: 6, title: Role type, description: 'OIL-TSW: Role type'}
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        PartnerRoleLocationIdentifier: {type: string, maxLength: 10, title: Location ID}
+        PartnerRoleDifferentiator: {type: string, maxLength: 20, title: Role differentiator, description: 'OIL-TSW: Role differentiator'}
+        RolePartnerType: {type: string, maxLength: 2, title: Role partner type, description: 'OIL-TSW: Role partner type'}
+        LocationPartner: {type: string, maxLength: 10, title: Location partner, description: Location Partner}
+        CommonPartnerText: {type: string, maxLength: 35, title: Common partner name, description: 'OIL-TSW: Common partner name'}
+        TicketNumberRule: {type: string, maxLength: 3, title: Ticket number rule, description: 'OIL-TSW: Ticket number rules'}
+        PipelinePartner: {type: string, maxLength: 30, title: Pipe prtnr.code, description: 'OIL-TSW: Pipeline partner ID'}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created, description: Time of creation}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Changed, description: Time of day the record was changed}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        IsBlocked: {type: boolean, title: Blocking Ind., description: Blocking indicator}
+        IsDeleted: {type: boolean, title: Deletion indicator}
+        TicketIsSelectable: {type: boolean, title: Flag to Select Tkt, description: Flag to Set Tickets Selectable}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.SAP__Message'}
+      title: Partner Role
+    com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type-create:
+      type: object
+      properties:
+        Customer: {type: string, maxLength: 10, title: Customer, description: Customer Number}
+        Supplier: {type: string, maxLength: 10, title: Supplier, description: Account Number of Supplier}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        PartnerRoleType: {type: string, maxLength: 6, title: Role type, description: 'OIL-TSW: Role type'}
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        PartnerRoleLocationIdentifier: {type: string, maxLength: 10, title: Location ID}
+        CommonPartnerText: {type: string, maxLength: 35, title: Common partner name, description: 'OIL-TSW: Common partner name'}
+        TicketNumberRule: {type: string, maxLength: 3, title: Ticket number rule, description: 'OIL-TSW: Ticket number rules'}
+        PipelinePartner: {type: string, maxLength: 30, title: Pipe prtnr.code, description: 'OIL-TSW: Pipeline partner ID'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.SAP__Message-create'}
+      required: [Customer, Supplier, Plant, StorageLocation, PartnerRoleType, TransportSystem, PartnerRoleLocationIdentifier]
+      title: Partner Role (for create)
+    com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.PartnerRole_Type-update:
+      type: object
+      properties:
+        CommonPartnerText: {type: string, maxLength: 35, title: Common partner name, description: 'OIL-TSW: Common partner name'}
+        TicketNumberRule: {type: string, maxLength: 3, title: Ticket number rule, description: 'OIL-TSW: Ticket number rules'}
+        PipelinePartner: {type: string, maxLength: 30, title: Pipe prtnr.code, description: 'OIL-TSW: Pipeline partner ID'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.SAP__Message-update'}
+      title: Partner Role (for update)
+    com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_oil_partnerrole.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,590 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Supply Assignment Priority",
+    "version": "1.0.0",
+    "description": "This service enables you to read and update the values of supply assignment demand priority and demand group priority of sales orders, fashion contracts, and stock transport orders from the SAP S/4HANA system. The service contains only the item node.\r\n\r\nNote: You can use the functionality of this service only by activating the business functions ISR_RETAILSYSTEM and SUPPLY_ASSIGNMENT_01."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/56/bee0d401be43b78ffc9a7f1d73eb6f/frameset.htm"
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "Read and update the values of supply assignment demand priority and demand group priority of specific requirement documents using this inbound service",
+  "x-sap-software-min-version": "2025",
+  "x-sap-ext-overview": [
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Sales Order",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/API_SUPPLY_ASSIGNMENT_PRIORITY",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Item"
+    }
+  ],
+  "paths": {
+    "/A_ARunPriority": {
+      "get": {
+        "summary": "Reads all the values of supply assignment demand priority and demand group priority for sales orders, fashion contracts, or stock transport orders",
+        "description": "Reads all the values of supply assignment demand priority and demand group priority for sales orders, fashion contracts, or stock transport orders. You can use this operation only by activating the business functions ISR_RETAILSYSTEM and SUPPLY_ASSIGNMENT_01.",
+        "tags": [
+          "Item"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "RequirementDocumentNumber",
+                  "RequirementDocumentNumber desc",
+                  "RequirementDocumentItem",
+                  "RequirementDocumentItem desc",
+                  "RequirementType",
+                  "RequirementType desc",
+                  "ARunPriorityValue",
+                  "ARunPriorityValue desc",
+                  "ARunDemandGroupPriority",
+                  "ARunDemandGroupPriority desc",
+                  "ARunDmndPrioUpdateIsReqd",
+                  "ARunDmndPrioUpdateIsReqd desc",
+                  "ARunDmndGrpPrioUpdateIsReqd",
+                  "ARunDmndGrpPrioUpdateIsReqd desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "RequirementDocumentNumber",
+                  "RequirementDocumentItem",
+                  "RequirementType",
+                  "ARunPriorityValue",
+                  "ARunDemandGroupPriority",
+                  "ARunDmndPrioUpdateIsReqd",
+                  "ARunDmndGrpPrioUpdateIsReqd"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of A_ARunPriorityType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_SUPPLY_ASSIGNMENT_PRIORITY.A_ARunPriorityType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Updates the values of supply assignment demand priority and demand group priority for a specific sales order, fashion contract, or stock transport order ",
+        "description": "Updates the values of supply assignment demand priority and demand group priority for a specific sales order, fashion contract, or stock transport order using the requirement document number, requirement document item, requirement type, supply assignment demand priority and supply assignment demand group priority. You can use this operation only by activating the business functions ISR_RETAILSYSTEM and SUPPLY_ASSIGNMENT_01.",
+        "tags": [
+          "Item"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/API_SUPPLY_ASSIGNMENT_PRIORITY.A_ARunPriorityType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ARunPriorityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SUPPLY_ASSIGNMENT_PRIORITY.A_ARunPriorityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/A_ARunPriority(RequirementDocumentNumber='{RequirementDocumentNumber}',RequirementDocumentItem='{RequirementDocumentItem}',RequirementType='{RequirementType}')": {
+      "parameters": [
+        {
+          "name": "RequirementDocumentNumber",
+          "in": "path",
+          "required": true,
+          "description": "Sales Document",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "RequirementDocumentItem",
+          "in": "path",
+          "required": true,
+          "description": "Sales Document Item",
+          "schema": {
+            "type": "string",
+            "maxLength": 6
+          }
+        },
+        {
+          "name": "RequirementType",
+          "in": "path",
+          "required": true,
+          "description": "Requirement Type",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Reads the values of supply assignment demand priority and demand group priority for a specific sales order, fashion contract, or stock transport order",
+        "description": "Reads the values of supply assignment demand priority and demand group priority for a specific sales order, fashion contract, or stock transport order using the requirement document number, requirement document item, and requirement type. You can use this operation only by activating the business functions ISR_RETAILSYSTEM and SUPPLY_ASSIGNMENT_01.",
+        "tags": [
+          "Item"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "RequirementDocumentNumber",
+                  "RequirementDocumentItem",
+                  "RequirementType",
+                  "ARunPriorityValue",
+                  "ARunDemandGroupPriority",
+                  "ARunDmndPrioUpdateIsReqd",
+                  "ARunDmndGrpPrioUpdateIsReqd"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "A_ARunPriorityType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_SUPPLY_ASSIGNMENT_PRIORITY.A_ARunPriorityType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET A_ARunPriority HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "API_SUPPLY_ASSIGNMENT_PRIORITY.A_ARunPriorityType": {
+        "type": "object",
+        "properties": {
+          "RequirementDocumentNumber": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Requirement Document",
+            "description": "Sales Document"
+          },
+          "RequirementDocumentItem": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Requirement Document Item",
+            "description": "Sales Document Item"
+          },
+          "RequirementType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Requirement Type"
+          },
+          "ARunPriorityValue": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Demand Priority",
+            "description": "ARun Demand Priority"
+          },
+          "ARunDemandGroupPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Demand Group Priority",
+            "description": "ARun Demand Group Priority"
+          },
+          "ARunDmndPrioUpdateIsReqd": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Update Demand Priority",
+            "description": "Single-Character Flag"
+          },
+          "ARunDmndGrpPrioUpdateIsReqd": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Update Demand Group Priority",
+            "description": "Single-Character Flag"
+          }
+        },
+        "title": "Item"
+      },
+      "API_SUPPLY_ASSIGNMENT_PRIORITY.A_ARunPriorityType-create": {
+        "type": "object",
+        "properties": {
+          "RequirementDocumentNumber": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Requirement Document",
+            "description": "Sales Document"
+          },
+          "RequirementDocumentItem": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Requirement Document Item",
+            "description": "Sales Document Item"
+          },
+          "RequirementType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Requirement Type"
+          },
+          "ARunPriorityValue": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Demand Priority",
+            "description": "ARun Demand Priority"
+          },
+          "ARunDemandGroupPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Demand Group Priority",
+            "description": "ARun Demand Group Priority"
+          },
+          "ARunDmndPrioUpdateIsReqd": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Update Demand Priority",
+            "description": "Single-Character Flag"
+          },
+          "ARunDmndGrpPrioUpdateIsReqd": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Update Demand Group Priority",
+            "description": "Single-Character Flag"
+          }
+        },
+        "required": [
+          "RequirementDocumentNumber",
+          "RequirementDocumentItem",
+          "RequirementType"
+        ],
+        "title": "Item (for create)"
+      },
+      "API_SUPPLY_ASSIGNMENT_PRIORITY.A_ARunPriorityType-update": {
+        "type": "object",
+        "properties": {
+          "ARunPriorityValue": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Demand Priority",
+            "description": "ARun Demand Priority"
+          },
+          "ARunDemandGroupPriority": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Demand Group Priority",
+            "description": "ARun Demand Group Priority"
+          },
+          "ARunDmndPrioUpdateIsReqd": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Update Demand Priority",
+            "description": "Single-Character Flag"
+          },
+          "ARunDmndGrpPrioUpdateIsReqd": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1,
+            "title": "Update Demand Group Priority",
+            "description": "Single-Character Flag"
+          }
+        },
+        "title": "Item (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {},
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": []
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

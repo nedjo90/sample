@@ -1,0 +1,340 @@
+openapi: 3.0.0
+info: {title: Customer Payment, version: '1.0', description: 'This service enables you to create, read, and delete customer payments and customer numbers in process'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/docs/SAP_S4HANA_Cloud_for_Customer_Payments/251d8c01003048f9ac2791921b188a79/e5c8e49a6e9143209ebd643cc93ca466.html?locale=en-US&version=CCP_CF&q=api'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, and delete customer payments and customer numbers in process using this synchronous inbound service
+servers:
+- url: https://{baseUrl}
+  variables:
+    baseUrl: {description: 'Base Application URL ', default: apiccpservice-ccp-e2e-test-ccp.ccp-e2e-test.cfapps.eu10.hana.ondemand.com/api/ccpcustpayment}
+x-sap-stateInfo: {state: Deprecated, successorApi: 'https://api.sap.com/api/sap-s4-CE_EBPPPAYMENTREQUEST_0001-v1', deprecationDate: '2026-03-12'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Cloud for Customer Payment}
+paths:
+  /CustomerPaymentItemSet:
+    get:
+      description: Reads customer payment items data, such as open amount, document reference ID, dispute status, and more.
+      summary: Get entities for customer payment item data
+      tags: [Customer Payment Item Set]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/filter'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BillingDocument, BillingDocument desc, ReferenceDocumentNumber, ReferenceDocumentNumber desc, FiscalYear, FiscalYear desc, CompanyCode, CompanyCode desc, BPCustomerNumber, BPCustomerNumber desc, AccountingDocumentItem, AccountingDocumentItem desc, NetDueDate, NetDueDate desc, PostingDate, PostingDate desc, DocumentDate, DocumentDate desc, TransactionCurrency, TransactionCurrency desc, AmountInTransactionCurrency, AmountInTransactionCurrency desc, OpenAmountInTransCrcy, OpenAmountInTransCrcy desc, NetPaymentAmount, NetPaymentAmount desc, PaymentAmountInDisplayCrcy, PaymentAmountInDisplayCrcy desc, DisplayCurrency, DisplayCurrency desc, TotalAmountInDisplayCrcy, TotalAmountInDisplayCrcy desc, OpenAmountInDisplayCrcy, OpenAmountInDisplayCrcy desc, CashDiscountAmountInDspCrcy, CashDiscountAmountInDspCrcy desc, CashDiscountDueDate, CashDiscountDueDate desc, PartnerFunctionIsPrintRelevant, PartnerFunctionIsPrintRelevant desc, FunctionIsXMLRelevant, FunctionIsXMLRelevant desc, SpecialGLCode, SpecialGLCode desc, PostingKey, PostingKey desc, PostingKeyName, PostingKeyName desc, DocumentReferenceID, DocumentReferenceID desc, DebitCreditCode, DebitCreditCode desc, AccountingDocExternalReference, AccountingDocExternalReference desc, AccountingDocumentItemRef, AccountingDocumentItemRef desc, InvoiceProcessingStatus, InvoiceProcessingStatus desc, IsDisputed, IsDisputed desc, DisputeCaseStatus, DisputeCaseStatus desc, DisputeCaseStatusName, DisputeCaseStatusName desc, DisputeCaseUUID, DisputeCaseUUID desc, PartialPaymentHistoryDesc, PartialPaymentHistoryDesc desc, AccountingDocumentType, AccountingDocumentType desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [AccountingDocument, BillingDocument, ReferenceDocumentNumber, FiscalYear, CompanyCode, BPCustomerNumber, AccountingDocumentItem, NetDueDate, PostingDate, DocumentDate, TransactionCurrency, AmountInTransactionCurrency, OpenAmountInTransCrcy, NetPaymentAmount, PaymentAmountInDisplayCrcy, DisplayCurrency, TotalAmountInDisplayCrcy, OpenAmountInDisplayCrcy, CashDiscountAmountInDspCrcy, CashDiscountDueDate, PartnerFunctionIsPrintRelevant, FunctionIsXMLRelevant, SpecialGLCode, PostingKey, PostingKeyName, DocumentReferenceID, DebitCreditCode, AccountingDocExternalReference, AccountingDocumentItemRef, InvoiceProcessingStatus, IsDisputed, DisputeCaseStatus, DisputeCaseStatusName, DisputeCaseUUID, PartialPaymentHistoryDesc, AccountingDocumentType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CustomerPaymentItem
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/CCPAPI.CustomerPaymentItem'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerPaymentSet:
+    get:
+      description: Reads customer payment data, such as payment amount, payment method, payment document, and more.
+      summary: Get entities for customer payment data
+      tags: [Customer Payment Set]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/filter'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PaymentID, PaymentID desc, ValueDate, ValueDate desc, PaymentAmount, PaymentAmount desc, TransactionCurrency, TransactionCurrency desc, PaymentDocument, PaymentDocument desc, InvoiceProcessingStatus, InvoiceProcessingStatus desc, PaymentMethod, PaymentMethod desc, IBAN, IBAN desc, BankIdentification, BankIdentification desc, BankCountryKey, BankCountryKey desc, BankKey, BankKey desc, BankAccountNumber, BankAccountNumber desc, BankName, BankName desc, PaymentCardID, PaymentCardID desc, PaymentCardNumber, PaymentCardNumber desc, PaymentCardHolderName, PaymentCardHolderName desc, PaymentCardMaskedNumber, PaymentCardMaskedNumber desc, PaymentCardTypeName, PaymentCardTypeName desc, ExtensibilityCustomField, ExtensibilityCustomField desc, CustomId, CustomId desc, TmpPaytByDigitalPaytService, TmpPaytByDigitalPaytService desc, PayerByPaymentServiceProvider, PayerByPaymentServiceProvider desc, PaymentRefByPaytSrvcProvider, PaymentRefByPaytSrvcProvider desc, PaymentServiceProvider, PaymentServiceProvider desc, TransactionStatus, TransactionStatus desc, CustomerInvoice, CustomerInvoice desc, PaymentCardData, PaymentCardData desc, PaytCardVerificatDetResultText, PaytCardVerificatDetResultText desc, DisputeCaseInformationText, DisputeCaseInformationText desc, UserName, UserName desc, PaymentBatchAdditionalInfo, PaymentBatchAdditionalInfo desc, AccountingDocExternalReference, AccountingDocExternalReference desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PaymentID, ValueDate, PaymentAmount, TransactionCurrency, PaymentDocument, InvoiceProcessingStatus, PaymentMethod, IBAN, BankIdentification, BankCountryKey, BankKey, BankAccountNumber, BankName, PaymentCardID, PaymentCardNumber, PaymentCardHolderName, PaymentCardMaskedNumber, PaymentCardTypeName, ExtensibilityCustomField, CustomId, TmpPaytByDigitalPaytService, PayerByPaymentServiceProvider, PaymentRefByPaytSrvcProvider, PaymentServiceProvider, TransactionStatus, CustomerInvoice, PaymentCardData, PaytCardVerificatDetResultText, DisputeCaseInformationText, UserName, PaymentBatchAdditionalInfo, AccountingDocExternalReference]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CustomerPayment
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/CCPAPI.CustomerPayment'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      description: Creates customer payment data, such as payment ID, value date, payment amount, and more.
+      summary: Get entities for customer payment data
+      tags: [Customer Payment Set]
+      requestBody:
+        required: true
+        description: New entities
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CCPAPI.CustomerPayment'}
+      responses:
+        '201':
+          description: Created entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.CustomerPayment'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entities for customer payment data
+      tags: [Customer Payment Set]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /BPCustomerNumberInProcessSet:
+    get:
+      description: Read customer number in process, such as company code, customer number, user ID, and more.
+      summary: Get entities for BP customer number in process
+      tags: [BP Customer Number In Process Set]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - {$ref: '#/components/parameters/filter'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [UserID, UserID desc, Email, Email desc, SystemID, SystemID desc, CompanyCode, CompanyCode desc, BPCustomerNumber, BPCustomerNumber desc, LockedFrom, LockedFrom desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [UserID, Email, SystemID, CompanyCode, BPCustomerNumber, LockedFrom]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.BPCustomerNumberInProcess'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      description: Post BP customer number in process data.
+      summary: Post entities for customer number in process data
+      tags: [BP Customer Number In Process Set]
+      requestBody:
+        required: true
+        description: New entities
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CCPAPI.BPCustomerNumberInProcess'}
+      responses:
+        '201':
+          description: Created entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.BPCustomerNumberInProcess'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entities for BP customer number in process data
+      tags: [BP Customer Number In Process Set]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  securitySchemes:
+    oauth2PasswordSecurity:
+      type: oauth2
+      description: OAuth client credentials (client ID and secret) are required. These can be requested from SAP BTP cloud cockpit.
+      flows:
+        password:
+          tokenUrl: https://ccp-e2e-api-c.authentication.eu10.hana.ondemand.com/oauth/token
+          scopes: {}
+    basicAuthentication: {type: http, scheme: basic}
+  schemas:
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+    CCPAPI.CustomerPaymentItem:
+      type: object
+      properties:
+        AccountingDocument: {type: string}
+        BillingDocument: {type: string}
+        ReferenceDocumentNumber: {type: string}
+        FiscalYear: {type: string}
+        CompanyCode: {type: string}
+        BPCustomerNumber: {type: string}
+        AccountingDocumentItem: {type: string}
+        NetDueDate: {type: string, format: date, example: '2017-04-13'}
+        PostingDate: {type: string, format: date, example: '2017-04-13'}
+        DocumentDate: {type: string, format: date, example: '2017-04-13'}
+        TransactionCurrency: {type: string}
+        AmountInTransactionCurrency: {type: string, format: decimal, multipleOf: 6}
+        OpenAmountInTransCrcy: {type: string, format: decimal, multipleOf: 6}
+        NetPaymentAmount: {type: string, format: decimal, multipleOf: 6}
+        PaymentAmountInDisplayCrcy: {type: string, format: decimal, multipleOf: 6}
+        DisplayCurrency: {type: string}
+        TotalAmountInDisplayCrcy: {type: string, format: decimal, multipleOf: 6}
+        OpenAmountInDisplayCrcy: {type: string, format: decimal, multipleOf: 6}
+        CashDiscountAmountInDspCrcy: {type: string, format: decimal, multipleOf: 6}
+        CashDiscountDueDate: {type: string, format: date, example: '2017-04-13'}
+        PartnerFunctionIsPrintRelevant: {type: boolean}
+        FunctionIsXMLRelevant: {type: boolean}
+        SpecialGLCode: {type: string}
+        PostingKey: {type: string}
+        PostingKeyName: {type: string}
+        DocumentReferenceID: {type: string}
+        DebitCreditCode: {type: string}
+        AccountingDocExternalReference: {type: string}
+        AccountingDocumentItemRef: {type: string}
+        InvoiceProcessingStatus: {type: string}
+        IsDisputed: {type: string}
+        DisputeCaseStatus: {type: string}
+        DisputeCaseStatusName: {type: string}
+        DisputeCaseUUID: {type: string}
+        PartialPaymentHistoryDesc: {type: string}
+        AccountingDocumentType: {type: string}
+    CCPAPI.BPCustomerNumberInProcess:
+      type: object
+      properties:
+        UserID: {type: string}
+        Email: {type: string}
+        SystemID: {type: string}
+        CompanyCode: {type: string}
+        BPCustomerNumber: {type: string}
+        LockedFrom: {type: string, format: datetimeoffset, example: '2017-04-13'}
+    CCPAPI.CustomerPayment:
+      type: object
+      properties:
+        PaymentID: {type: string}
+        ValueDate: {type: string, format: date, example: '2017-04-13'}
+        PaymentAmount: {type: string, format: decimal, multipleOf: 6}
+        TransactionCurrency: {type: string}
+        PaymentDocument: {type: string}
+        InvoiceProcessingStatus: {type: string}
+        PaymentMethod: {type: string}
+        IBAN: {type: string}
+        BankIdentification: {type: string}
+        BankCountryKey: {type: string}
+        BankKey: {type: string}
+        BankAccountNumber: {type: string}
+        BankName: {type: string}
+        PaymentCardID: {type: string}
+        PaymentCardNumber: {type: string}
+        PaymentCardHolderName: {type: string}
+        PaymentCardMaskedNumber: {type: string}
+        PaymentCardTypeName: {type: string}
+        ExtensibilityCustomField: {type: string}
+        CustomId: {type: string}
+        TmpPaytByDigitalPaytService: {type: string}
+        PayerByPaymentServiceProvider: {type: string}
+        PaymentRefByPaytSrvcProvider: {type: string}
+        PaymentServiceProvider: {type: string}
+        TransactionStatus: {type: string, format: intergration}
+        CustomerInvoice: {type: string}
+        PaymentCardData: {type: string}
+        PaytCardVerificatDetResultText: {type: string}
+        DisputeCaseInformationText: {type: string}
+        UserName: {type: string}
+        PaymentBatchAdditionalInfo: {type: string}
+        AccountingDocExternalReference: {type: string}
+        CustomerPaymentItemSet:
+          title: Related Collection(CCPAPI.CustomerPaymentItem)
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CCPAPI.CustomerPaymentItem'}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+    filter:
+      name: $filter
+      in: query
+      description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}

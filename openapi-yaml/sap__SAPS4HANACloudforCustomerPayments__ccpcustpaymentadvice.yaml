@@ -1,0 +1,348 @@
+openapi: 3.0.0
+info: {title: Customer Payment Advice, version: '1.0', description: 'This inbound OData service enables external systems and other consumers to read customer MPI credit, customer MPI debit and customer user detail. It can also be used to create, read and delete customer payment advice through API calls'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/docs/SAP_S4HANA_Cloud_for_Customer_Payments/251d8c01003048f9ac2791921b188a79/4b86682284b145199d98f3014abd7315.html?locale=en-US&version=CCP_CF&q=api'}
+x-sap-shortText: Create, read and delete customer payment advice data using this synchronous inbound service
+x-sap-api-type: ODATAV4
+servers:
+- url: https://{baseUrl}
+  variables:
+    baseUrl: {description: 'Base Application URL ', default: apiccpservice-ccp-e2e-test-ccp.ccp-e2e-test.cfapps.eu10.hana.ondemand.com/api/ccpcustpaymentadvice}
+x-sap-stateInfo: {state: Deprecated, successorApi: 'https://api.sap.com/api/sap-s4-CE_EBPPPAYMENTREQUEST_0001-v1', deprecationDate: '2026-03-12'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Cloud for Customer Payment}
+paths:
+  /CustomerMPIDebitSet:
+    get:
+      description: Reads customer payment advice debit item data, such as accounting document, document date, transaction currency, and more.
+      summary: Get entities for Customer payment advice item data
+      tags: [Customer MPI Debit Set]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - {$ref: '#/components/parameters/filter'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [AccountingDocument, AccountingDocument desc, BillingDocument, BillingDocument desc, ReferenceDocumentNumber, ReferenceDocumentNumber desc, FiscalYear, FiscalYear desc, CompanyCode, CompanyCode desc, BPCustomerNumber, BPCustomerNumber desc, AccountingDocumentItem, AccountingDocumentItem desc, NetDueDate, NetDueDate desc, PostingDate, PostingDate desc, PredictionRate, PredictionRate desc, DocumentDate, DocumentDate desc, TransactionCurrency, TransactionCurrency desc, AmountInTransactionCurrency, AmountInTransactionCurrency desc, OpenAmountInTransCrcy, OpenAmountInTransCrcy desc, NetPaymentAmount, NetPaymentAmount desc, LocalCurrency, LocalCurrency desc, AmountInLocalCurrency, AmountInLocalCurrency desc, PaymentAmountInDisplayCrcy, PaymentAmountInDisplayCrcy desc, BillingDocumentItemText, BillingDocumentItemText desc, PartnerFunctionIsPrintRelevant, PartnerFunctionIsPrintRelevant desc, FunctionIsXMLRelevant, FunctionIsXMLRelevant desc, SpecialGLCode, SpecialGLCode desc, PostingKey, PostingKey desc, DocumentReferenceID, DocumentReferenceID desc, DebitCreditCode, DebitCreditCode desc, PartialPaymentHistoryDesc, PartialPaymentHistoryDesc desc, PostingKeyName, PostingKeyName desc, PaymentAdviceID, PaymentAdviceID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [AccountingDocument, BillingDocument, ReferenceDocumentNumber, FiscalYear, CompanyCode, BPCustomerNumber, AccountingDocumentItem, NetDueDate, PostingDate, PredictionRate, DocumentDate, TransactionCurrency, AmountInTransactionCurrency, OpenAmountInTransCrcy, NetPaymentAmount, LocalCurrency, AmountInLocalCurrency, PaymentAmountInDisplayCrcy, BillingDocumentItemText, PartnerFunctionIsPrintRelevant, FunctionIsXMLRelevant, SpecialGLCode, PostingKey, DocumentReferenceID, DebitCreditCode, PartialPaymentHistoryDesc, PostingKeyName, PaymentAdviceID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.CustomerMPIDebit'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerMPICreditSet:
+    get:
+      description: Reads customer payment advice credit item data, such as posting date, document date, transaction currency, and more.
+      summary: Get entities for Customer payment advice item data
+      tags: [Customer MPI Credit Set]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - {$ref: '#/components/parameters/filter'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [AccountingDocument, AccountingDocument desc, BillingDocument, BillingDocument desc, ReferenceDocumentNumber, ReferenceDocumentNumber desc, FiscalYear, FiscalYear desc, CompanyCode, CompanyCode desc, BPCustomerNumber, BPCustomerNumber desc, AccountingDocumentItem, AccountingDocumentItem desc, NetDueDate, NetDueDate desc, PostingDate, PostingDate desc, DocumentDate, DocumentDate desc, TransactionCurrency, TransactionCurrency desc, AmountInTransactionCurrency, AmountInTransactionCurrency desc, OpenAmountInTransCrcy, OpenAmountInTransCrcy desc, NetPaymentAmount, NetPaymentAmount desc, LocalCurrency, LocalCurrency desc, AmountInLocalCurrency, AmountInLocalCurrency desc, PaymentAmountInDisplayCrcy, PaymentAmountInDisplayCrcy desc, BillingDocumentItemText, BillingDocumentItemText desc, PartnerFunctionIsPrintRelevant, PartnerFunctionIsPrintRelevant desc, FunctionIsXMLRelevant, FunctionIsXMLRelevant desc, SpecialGLCode, SpecialGLCode desc, PostingKey, PostingKey desc, DocumentReferenceID, DocumentReferenceID desc, DebitCreditCode, DebitCreditCode desc, Kukey, Kukey desc, Esnum, Esnum desc, MachineLearningStatus, MachineLearningStatus desc, AccountingDocumentType, AccountingDocumentType desc, HouseBankID, HouseBankID desc, HouseBankAcctUniqueID, HouseBankAcctUniqueID desc, HouseBankName, HouseBankName desc, HouseBankNumber, HouseBankNumber desc, BankStatementDate, BankStatementDate desc, BankStatement, BankStatement desc, BankStatementCurrency, BankStatementCurrency desc, RENoteToPayeeText, RENoteToPayeeText desc, PartnerBankName, PartnerBankName desc, PartnerBank, PartnerBank desc, PartialPaymentHistoryDesc, PartialPaymentHistoryDesc desc, PostingKeyName, PostingKeyName desc, PaymentAdviceID, PaymentAdviceID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [AccountingDocument, BillingDocument, ReferenceDocumentNumber, FiscalYear, CompanyCode, BPCustomerNumber, AccountingDocumentItem, NetDueDate, PostingDate, DocumentDate, TransactionCurrency, AmountInTransactionCurrency, OpenAmountInTransCrcy, NetPaymentAmount, LocalCurrency, AmountInLocalCurrency, PaymentAmountInDisplayCrcy, BillingDocumentItemText, PartnerFunctionIsPrintRelevant, FunctionIsXMLRelevant, SpecialGLCode, PostingKey, DocumentReferenceID, DebitCreditCode, Kukey, Esnum, MachineLearningStatus, AccountingDocumentType, HouseBankID, HouseBankAcctUniqueID, HouseBankName, HouseBankNumber, BankStatementDate, BankStatement, BankStatementCurrency, RENoteToPayeeText, PartnerBankName, PartnerBank, PartialPaymentHistoryDesc, PostingKeyName, PaymentAdviceID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.CustomerMPICredit'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerPaymentAdviceSet:
+    get:
+      description: Reads customer payment advice data, such as payment advice ID, receiver name, creation date, and more.
+      summary: Get entities for Customer payment advice item data
+      tags: [Customer Payment Advice Set]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - {$ref: '#/components/parameters/filter'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [CompanyCode, CompanyCode desc, FinancialAccountType, FinancialAccountType desc, BPCustomerNumber, BPCustomerNumber desc, PaymentAdviceID, PaymentAdviceID desc, CreatedByUser, CreatedByUser desc, PaymentAdviceItem, PaymentAdviceItem desc, CreatedByUserName, CreatedByUserName desc, Receiver, Receiver desc, ReceiverName, ReceiverName desc, CreatedDate, CreatedDate desc, PaymentAmount, PaymentAmount desc, Currency, Currency desc, CustomId, CustomId desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [CompanyCode, FinancialAccountType, BPCustomerNumber, PaymentAdviceID, CreatedByUser, PaymentAdviceItem, CreatedByUserName, Receiver, ReceiverName, CreatedDate, PaymentAmount, Currency, CustomId]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.CustomerPaymentAdvice'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      description: Creates customer payment advice data, such as document date, posting key, payment advice ID, and more.
+      summary: Get entities for customer payment advice data
+      tags: [Customer Payment Advice Set]
+      requestBody:
+        required: true
+        description: New entities
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CCPAPI.CustomerPaymentAdvice'}
+      responses:
+        '201':
+          description: Created entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.CustomerPaymentAdvice'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entities for customer payment advice data
+      tags: [Customer Payment Advice Set]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /CustomerUserDetailSet:
+    get:
+      description: Reads customer user detail data, such as user ID, user name, email address, and more.
+      summary: Get entities for customer user detail item data
+      tags: [Customer User Detail Set]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - {$ref: '#/components/parameters/filter'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [UserID, UserID desc, UserName, UserName desc, PhoneNumber, PhoneNumber desc, EmailAddress, EmailAddress desc, MobilePhoneNumber, MobilePhoneNumber desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [OData Select](http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html#_Toc445374620)
+        schema:
+          type: string
+          uniqueItems: true
+          enum: [UserID, UserName, PhoneNumber, EmailAddress, MobilePhoneNumber]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CCPAPI.CustomerUserDetail'}
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  securitySchemes:
+    oauth2PasswordSecurity:
+      type: oauth2
+      description: OAuth client credentials (client ID and secret) are required. These can be requested from SAP BTP cloud cockpit.
+      flows:
+        password:
+          tokenUrl: '{tokenUrl}'
+          scopes: {}
+    basicAuthentication: {type: http, scheme: basic}
+  schemas:
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+    CCPAPI.CustomerMPIDebit:
+      type: object
+      properties:
+        AccountingDocument: {type: string}
+        BillingDocument: {type: string}
+        ReferenceDocumentNumber: {type: string}
+        FiscalYear: {type: string}
+        CompanyCode: {type: string}
+        BPCustomerNumber: {type: string}
+        AccountingDocumentItem: {type: string}
+        NetDueDate: {type: string, format: date, example: '2017-04-13'}
+        PostingDate: {type: string, format: date, example: '2017-04-13'}
+        PredictionRate: {type: string, format: decimal, multipleOf: 6}
+        DocumentDate: {type: string, format: date, example: '2017-04-13'}
+        TransactionCurrency: {type: string}
+        AmountInTransactionCurrency: {type: string, format: decimal, multipleOf: 6}
+        OpenAmountInTransCrcy: {type: string, format: decimal, multipleOf: 6}
+        NetPaymentAmount: {type: string, format: decimal, multipleOf: 6}
+        LocalCurrency: {type: string}
+        AmountInLocalCurrency: {type: string, format: decimal, multipleOf: 6}
+        PaymentAmountInDisplayCrcy: {type: string, format: decimal, multipleOf: 6}
+        BillingDocumentItemText: {type: string}
+        PartnerFunctionIsPrintRelevant: {type: boolean}
+        FunctionIsXMLRelevant: {type: boolean}
+        SpecialGLCode: {type: string}
+        PostingKey: {type: string}
+        DocumentReferenceID: {type: string}
+        DebitCreditCode: {type: string}
+        PartialPaymentHistoryDesc: {type: string}
+        PostingKeyName: {type: string}
+        PaymentAdviceID: {type: string}
+    CCPAPI.CustomerMPICredit:
+      type: object
+      properties:
+        AccountingDocument: {type: string}
+        BillingDocument: {type: string}
+        ReferenceDocumentNumber: {type: string}
+        FiscalYear: {type: string}
+        CompanyCode: {type: string}
+        BPCustomerNumber: {type: string}
+        AccountingDocumentItem: {type: string}
+        NetDueDate: {type: string, format: date, example: '2017-04-13'}
+        PostingDate: {type: string, format: date, example: '2017-04-13'}
+        DocumentDate: {type: string, format: date, example: '2017-04-13'}
+        TransactionCurrency: {type: string}
+        AmountInTransactionCurrency: {type: string, format: decimal, multipleOf: 6}
+        OpenAmountInTransCrcy: {type: string, format: decimal, multipleOf: 6}
+        NetPaymentAmount: {type: string, format: decimal, multipleOf: 6}
+        LocalCurrency: {type: string}
+        AmountInLocalCurrency: {type: string, format: decimal, multipleOf: 6}
+        PaymentAmountInDisplayCrcy: {type: string, format: decimal, multipleOf: 6}
+        BillingDocumentItemText: {type: string}
+        PartnerFunctionIsPrintRelevant: {type: boolean}
+        FunctionIsXMLRelevant: {type: boolean}
+        SpecialGLCode: {type: string}
+        PostingKey: {type: string}
+        DocumentReferenceID: {type: string}
+        DebitCreditCode: {type: string}
+        Kukey: {type: string}
+        Esnum: {type: string}
+        MachineLearningStatus: {type: string}
+        AccountingDocumentType: {type: string}
+        HouseBankID: {type: string}
+        HouseBankAcctUniqueID: {type: string}
+        HouseBankName: {type: string}
+        HouseBankNumber: {type: string}
+        BankStatementDate: {type: string}
+        BankStatement: {type: string}
+        BankStatementCurrency: {type: string}
+        RENoteToPayeeText: {type: string}
+        PartnerBankName: {type: string}
+        PartnerBank: {type: string}
+        PartialPaymentHistoryDesc: {type: string}
+        PostingKeyName: {type: string}
+        PaymentAdviceID: {type: string}
+    CCPAPI.CustomerPaymentAdvice:
+      type: object
+      properties:
+        CompanyCode: {type: string}
+        FinancialAccountType: {type: string}
+        BPCustomerNumber: {type: string}
+        PaymentAdviceID: {type: string}
+        CreatedByUser: {type: string}
+        PaymentAdviceItem: {type: string}
+        CreatedByUserName: {type: string}
+        Receiver: {type: string}
+        ReceiverName: {type: string}
+        CreatedDate: {type: string, format: date, example: '2017-04-13'}
+        PaymentAmount: {type: string, format: decimal, multipleOf: 6}
+        Currency: {type: string}
+        CustomId: {type: string}
+        CustomerMPIDebit:
+          title: Related Collection(CCPAPI.CustomerMPIDebit)
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CCPAPI.CustomerMPIDebit'}
+        CustomerMPICredit:
+          title: Related Collection(CCPAPI.CustomerMPICredit)
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/CCPAPI.CustomerMPICredit'}
+    CCPAPI.CustomerUserDetail:
+      type: object
+      properties:
+        UserID: {type: string}
+        UserName: {type: string}
+        PhoneNumber: {type: string}
+        EmailAddress: {type: string}
+        MobilePhoneNumber: {type: string}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+    filter:
+      name: $filter
+      in: query
+      description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}

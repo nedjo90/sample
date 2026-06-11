@@ -1,0 +1,1988 @@
+openapi: 3.0.0
+info: {title: Field Logistics - Shipment Container, version: 1.2.0, description: 'You can create, read and update Field Logistics shipment containers, packages and respective certificates and delete containers and their respective certificates through this synchronous inbound OData service.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/e3/e6b97a81454b5f81b27cd95ec2f556/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Enables external systems and other consumers to create, read, and update Field Logistics shipment containers, packages, and their respective certificates, as well as delete containers and their respective certificates
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_FLDLOGSSHIPMENTCONTAINER, format: plain}
+- name: Business Object
+  values:
+  - {text: Field Logistics Shipment Container, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_fldlogsshipmentcontainer/srvd_a2x/sap/fldlogsshipmentcontainer/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Field Logistics: Shipment Container Certificate Extension (FLOG_CTN_CERT)\r\n* Field Logistics:Container Master Extension (FLOG_SHPTCTN)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Field Logistics Shipment Container}
+- {name: Shipment Container Certificate}
+- {name: Field Logistics Shipment Packaging}
+paths:
+  /FldLogsShipmentContainer:
+    get:
+      summary: Get entities from FldLogsShipmentContainer
+      tags: [Field Logistics Shipment Container]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerUUID desc, FldLogsContainerID, FldLogsContainerID desc, Equipment, Equipment desc, FldLogsContainerType, FldLogsContainerType desc, EquipmentGroup, EquipmentGroup desc, FldLogsContainerText, FldLogsContainerText desc, FldLogsContainerCategory, FldLogsContainerCategory desc, FldLogsContainerStatus, FldLogsContainerStatus desc, FldLogsContainerSafeLoadQty, FldLogsContainerSafeLoadQty desc, FldLogsContainerSafeLoadUnit, FldLogsContainerSafeLoadUnit desc, Plant, Plant desc, StorageLocation, StorageLocation desc, FldLogsCtnCurrentLocation, FldLogsCtnCurrentLocation desc, FldLogsCtnCurrentStorageLoc, FldLogsCtnCurrentStorageLoc desc, FldLogsCtnRentalStartDate, FldLogsCtnRentalStartDate desc, FldLogsCtnRentalExpiryDate, FldLogsCtnRentalExpiryDate desc, Material, Material desc, FldLogsCtnCubicCapacity, FldLogsCtnCubicCapacity desc, FldLogsCtnCubicCapacityUnit, FldLogsCtnCubicCapacityUnit desc, FldLogsCtnInteriorLength, FldLogsCtnInteriorLength desc, FldLogsCtnInteriorWidth, FldLogsCtnInteriorWidth desc, FldLogsCtnInteriorHeight, FldLogsCtnInteriorHeight desc, FldLogsCtnInteriorDimnUnit, FldLogsCtnInteriorDimnUnit desc, FldLogsCtnMaximumLength, FldLogsCtnMaximumLength desc, FldLogsCtnMaximumWidth, FldLogsCtnMaximumWidth desc, FldLogsCtnMaximumDimnUnit, FldLogsCtnMaximumDimnUnit desc, FldLogsContainerFootprintQty, FldLogsContainerFootprintQty desc, FldLogsContainerFootprintUnit, FldLogsContainerFootprintUnit desc, FldLogsCtnMaxGrossWeight, FldLogsCtnMaxGrossWeight desc, FldLogsCtnMaxGrossWeightUnit, FldLogsCtnMaxGrossWeightUnit desc, FldLogsContainerTareWeight, FldLogsContainerTareWeight desc, FldLogsContainerTareWeightUnit, FldLogsContainerTareWeightUnit desc, FldLogsContainerTareVolume, FldLogsContainerTareVolume desc, FldLogsContainerTareVolumeUnit, FldLogsContainerTareVolumeUnit desc, FldLogsCtnIsTemperatureCtrld, FldLogsCtnIsTemperatureCtrld desc, FldLogsCtnMinCtrlTemperature, FldLogsCtnMinCtrlTemperature desc, FldLogsCtnMaxCtrlTemperature, FldLogsCtnMaxCtrlTemperature desc, FldLogsCtnTemperatureUnit, FldLogsCtnTemperatureUnit desc, FldLogsContainerVentilation, FldLogsContainerVentilation desc, ExternalResourceID, ExternalResourceID desc, FldLogsContainerOwner, FldLogsContainerOwner desc, FldLogsCtnOwnerBusinessPartner, FldLogsCtnOwnerBusinessPartner desc, FldLogsCtnIsRented, FldLogsCtnIsRented desc, FldLogsCtnIsSupplierOwned, FldLogsCtnIsSupplierOwned desc, FldLogsCtnIsThirdPartyOwned, FldLogsCtnIsThirdPartyOwned desc, FieldLogisticsCtnIsOwned, FieldLogisticsCtnIsOwned desc, FldLogsCtnChangeDateTime, FldLogsCtnChangeDateTime desc, FldLogsCtnLastChangeDateTime, FldLogsCtnLastChangeDateTime desc, FldLogsCertEndDate, FldLogsCertEndDate desc, IsBusinessPurposeCompleted, IsBusinessPurposeCompleted desc, SuplrCoIsBusPrpsCmpltd, SuplrCoIsBusPrpsCmpltd desc, EquipmentCategory, EquipmentCategory desc, FldLogsIsCreateEquipment, FldLogsIsCreateEquipment desc, FldLogsIsDeleteEquipment, FldLogsIsDeleteEquipment desc, FldLogsCtnMaximumHeight, FldLogsCtnMaximumHeight desc, FldLogsContainerExternalID, FldLogsContainerExternalID desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerID, Equipment, FldLogsContainerType, EquipmentGroup, FldLogsContainerText, FldLogsContainerCategory, FldLogsContainerStatus, FldLogsContainerSafeLoadQty, FldLogsContainerSafeLoadUnit, Plant, StorageLocation, FldLogsCtnCurrentLocation, FldLogsCtnCurrentStorageLoc, FldLogsCtnRentalStartDate, FldLogsCtnRentalExpiryDate, Material, FldLogsCtnCubicCapacity, FldLogsCtnCubicCapacityUnit, FldLogsCtnInteriorLength, FldLogsCtnInteriorWidth, FldLogsCtnInteriorHeight, FldLogsCtnInteriorDimnUnit, FldLogsCtnMaximumLength, FldLogsCtnMaximumWidth, FldLogsCtnMaximumDimnUnit, FldLogsContainerFootprintQty, FldLogsContainerFootprintUnit, FldLogsCtnMaxGrossWeight, FldLogsCtnMaxGrossWeightUnit, FldLogsContainerTareWeight, FldLogsContainerTareWeightUnit, FldLogsContainerTareVolume, FldLogsContainerTareVolumeUnit, FldLogsCtnIsTemperatureCtrld, FldLogsCtnMinCtrlTemperature, FldLogsCtnMaxCtrlTemperature, FldLogsCtnTemperatureUnit, FldLogsContainerVentilation, ExternalResourceID, FldLogsContainerOwner, FldLogsCtnOwnerBusinessPartner, FldLogsCtnIsRented, FldLogsCtnIsSupplierOwned, FldLogsCtnIsThirdPartyOwned, FieldLogisticsCtnIsOwned, FldLogsCtnChangeDateTime, FldLogsCtnLastChangeDateTime, FldLogsCertEndDate, IsBusinessPurposeCompleted, SuplrCoIsBusPrpsCmpltd, EquipmentCategory, FldLogsIsCreateEquipment, FldLogsIsDeleteEquipment, FldLogsCtnMaximumHeight, FldLogsContainerExternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Certificate]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FldLogsShipmentContainer_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to FldLogsShipmentContainer
+      tags: [Field Logistics Shipment Container]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FldLogsShipmentContainer/{FldLogsContainerUUID}:
+    parameters:
+    - name: FldLogsContainerUUID
+      in: path
+      required: true
+      description: 'Field Logistics: Container UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FldLogsShipmentContainer by key
+      tags: [Field Logistics Shipment Container]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerID, Equipment, FldLogsContainerType, EquipmentGroup, FldLogsContainerText, FldLogsContainerCategory, FldLogsContainerStatus, FldLogsContainerSafeLoadQty, FldLogsContainerSafeLoadUnit, Plant, StorageLocation, FldLogsCtnCurrentLocation, FldLogsCtnCurrentStorageLoc, FldLogsCtnRentalStartDate, FldLogsCtnRentalExpiryDate, Material, FldLogsCtnCubicCapacity, FldLogsCtnCubicCapacityUnit, FldLogsCtnInteriorLength, FldLogsCtnInteriorWidth, FldLogsCtnInteriorHeight, FldLogsCtnInteriorDimnUnit, FldLogsCtnMaximumLength, FldLogsCtnMaximumWidth, FldLogsCtnMaximumDimnUnit, FldLogsContainerFootprintQty, FldLogsContainerFootprintUnit, FldLogsCtnMaxGrossWeight, FldLogsCtnMaxGrossWeightUnit, FldLogsContainerTareWeight, FldLogsContainerTareWeightUnit, FldLogsContainerTareVolume, FldLogsContainerTareVolumeUnit, FldLogsCtnIsTemperatureCtrld, FldLogsCtnMinCtrlTemperature, FldLogsCtnMaxCtrlTemperature, FldLogsCtnTemperatureUnit, FldLogsContainerVentilation, ExternalResourceID, FldLogsContainerOwner, FldLogsCtnOwnerBusinessPartner, FldLogsCtnIsRented, FldLogsCtnIsSupplierOwned, FldLogsCtnIsThirdPartyOwned, FieldLogisticsCtnIsOwned, FldLogsCtnChangeDateTime, FldLogsCtnLastChangeDateTime, FldLogsCertEndDate, IsBusinessPurposeCompleted, SuplrCoIsBusPrpsCmpltd, EquipmentCategory, FldLogsIsCreateEquipment, FldLogsIsDeleteEquipment, FldLogsCtnMaximumHeight, FldLogsContainerExternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Certificate]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FldLogsShipmentContainer
+      tags: [Field Logistics Shipment Container]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from FldLogsShipmentContainer
+      tags: [Field Logistics Shipment Container]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /FldLogsShipmentContainer/{FldLogsContainerUUID}/_Certificate:
+    parameters:
+    - name: FldLogsContainerUUID
+      in: path
+      required: true
+      description: 'Field Logistics: Container UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _Certificate
+      tags: [Field Logistics Shipment Container, Shipment Container Certificate]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerUUID desc, FldLogsCertificateNumber, FldLogsCertificateNumber desc, FldLogsCtnCertificateNumber, FldLogsCtnCertificateNumber desc, FldLogsCertificateType, FldLogsCertificateType desc, FldLogsCertStartDate, FldLogsCertStartDate desc, FldLogsCertEndDate, FldLogsCertEndDate desc, FldLogsNextCertificateDate, FldLogsNextCertificateDate desc, FldLogsCtnCertificateStatus, FldLogsCtnCertificateStatus desc, FldLogsCtnCertLoclLstChgDteTme, FldLogsCtnCertLoclLstChgDteTme desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsCertificateNumber, FldLogsCtnCertificateNumber, FldLogsCertificateType, FldLogsCertStartDate, FldLogsCertEndDate, FldLogsNextCertificateDate, FldLogsCtnCertificateStatus, FldLogsCtnCertLoclLstChgDteTme, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Container]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FldLogsShipmentContainerCert_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _Certificate
+      tags: [Field Logistics Shipment Container, Shipment Container Certificate]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FldLogsShipmentContainerCert:
+    get:
+      summary: Get entities from FldLogsShipmentContainerCert
+      tags: [Shipment Container Certificate]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerUUID desc, FldLogsCertificateNumber, FldLogsCertificateNumber desc, FldLogsCtnCertificateNumber, FldLogsCtnCertificateNumber desc, FldLogsCertificateType, FldLogsCertificateType desc, FldLogsCertStartDate, FldLogsCertStartDate desc, FldLogsCertEndDate, FldLogsCertEndDate desc, FldLogsNextCertificateDate, FldLogsNextCertificateDate desc, FldLogsCtnCertificateStatus, FldLogsCtnCertificateStatus desc, FldLogsCtnCertLoclLstChgDteTme, FldLogsCtnCertLoclLstChgDteTme desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsCertificateNumber, FldLogsCtnCertificateNumber, FldLogsCertificateType, FldLogsCertStartDate, FldLogsCertEndDate, FldLogsNextCertificateDate, FldLogsCtnCertificateStatus, FldLogsCtnCertLoclLstChgDteTme, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Container]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FldLogsShipmentContainerCert_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FldLogsShipmentContainerCert/{FldLogsContainerUUID}/{FldLogsCertificateNumber}:
+    parameters:
+    - name: FldLogsContainerUUID
+      in: path
+      required: true
+      description: 'Field Logistics: Container UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FldLogsCertificateNumber
+      in: path
+      required: true
+      description: 'Field Logistics: Container Certificate Number'
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get entity from FldLogsShipmentContainerCert by key
+      tags: [Shipment Container Certificate]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsCertificateNumber, FldLogsCtnCertificateNumber, FldLogsCertificateType, FldLogsCertStartDate, FldLogsCertEndDate, FldLogsNextCertificateDate, FldLogsCtnCertificateStatus, FldLogsCtnCertLoclLstChgDteTme, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Container]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FldLogsShipmentContainerCert
+      tags: [Shipment Container Certificate]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from FldLogsShipmentContainerCert
+      tags: [Shipment Container Certificate]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /FldLogsShipmentContainerCert/{FldLogsContainerUUID}/{FldLogsCertificateNumber}/_Container:
+    parameters:
+    - name: FldLogsContainerUUID
+      in: path
+      required: true
+      description: 'Field Logistics: Container UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: FldLogsCertificateNumber
+      in: path
+      required: true
+      description: 'Field Logistics: Container Certificate Number'
+      schema: {type: string, maxLength: 20}
+    get:
+      summary: Get related _Container
+      tags: [Shipment Container Certificate, Field Logistics Shipment Container]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerID, Equipment, FldLogsContainerType, EquipmentGroup, FldLogsContainerText, FldLogsContainerCategory, FldLogsContainerStatus, FldLogsContainerSafeLoadQty, FldLogsContainerSafeLoadUnit, Plant, StorageLocation, FldLogsCtnCurrentLocation, FldLogsCtnCurrentStorageLoc, FldLogsCtnRentalStartDate, FldLogsCtnRentalExpiryDate, Material, FldLogsCtnCubicCapacity, FldLogsCtnCubicCapacityUnit, FldLogsCtnInteriorLength, FldLogsCtnInteriorWidth, FldLogsCtnInteriorHeight, FldLogsCtnInteriorDimnUnit, FldLogsCtnMaximumLength, FldLogsCtnMaximumWidth, FldLogsCtnMaximumDimnUnit, FldLogsContainerFootprintQty, FldLogsContainerFootprintUnit, FldLogsCtnMaxGrossWeight, FldLogsCtnMaxGrossWeightUnit, FldLogsContainerTareWeight, FldLogsContainerTareWeightUnit, FldLogsContainerTareVolume, FldLogsContainerTareVolumeUnit, FldLogsCtnIsTemperatureCtrld, FldLogsCtnMinCtrlTemperature, FldLogsCtnMaxCtrlTemperature, FldLogsCtnTemperatureUnit, FldLogsContainerVentilation, ExternalResourceID, FldLogsContainerOwner, FldLogsCtnOwnerBusinessPartner, FldLogsCtnIsRented, FldLogsCtnIsSupplierOwned, FldLogsCtnIsThirdPartyOwned, FieldLogisticsCtnIsOwned, FldLogsCtnChangeDateTime, FldLogsCtnLastChangeDateTime, FldLogsCertEndDate, IsBusinessPurposeCompleted, SuplrCoIsBusPrpsCmpltd, EquipmentCategory, FldLogsIsCreateEquipment, FldLogsIsDeleteEquipment, FldLogsCtnMaximumHeight, FldLogsContainerExternalID, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _Certificate]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FldLogsShipmentPackaging:
+    get:
+      summary: Get entities from FldLogsShipmentPackaging
+      tags: [Field Logistics Shipment Packaging]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerUUID desc, FldLogsContainerID, FldLogsContainerID desc, FldLogsContainerText, FldLogsContainerText desc, FldLogsContainerCategory, FldLogsContainerCategory desc, FldLogsContainerStatus, FldLogsContainerStatus desc, FldLogsContainerSafeLoadQty, FldLogsContainerSafeLoadQty desc, FldLogsContainerSafeLoadUnit, FldLogsContainerSafeLoadUnit desc, Plant, Plant desc, StorageLocation, StorageLocation desc, FldLogsCtnCurrentLocation, FldLogsCtnCurrentLocation desc, FldLogsCtnCurrentStorageLoc, FldLogsCtnCurrentStorageLoc desc, FldLogsCtnRentalStartDate, FldLogsCtnRentalStartDate desc, FldLogsCtnRentalExpiryDate, FldLogsCtnRentalExpiryDate desc, Material, Material desc, FldLogsCtnCubicCapacity, FldLogsCtnCubicCapacity desc, FldLogsCtnCubicCapacityUnit, FldLogsCtnCubicCapacityUnit desc, FldLogsCtnInteriorLength, FldLogsCtnInteriorLength desc, FldLogsCtnInteriorWidth, FldLogsCtnInteriorWidth desc, FldLogsCtnInteriorHeight, FldLogsCtnInteriorHeight desc, FldLogsCtnInteriorDimnUnit, FldLogsCtnInteriorDimnUnit desc, FldLogsCtnMaximumLength, FldLogsCtnMaximumLength desc, FldLogsCtnMaximumWidth, FldLogsCtnMaximumWidth desc, FldLogsCtnMaximumDimnUnit, FldLogsCtnMaximumDimnUnit desc, FldLogsContainerFootprintQty, FldLogsContainerFootprintQty desc, FldLogsContainerFootprintUnit, FldLogsContainerFootprintUnit desc, FldLogsCtnMaxGrossWeight, FldLogsCtnMaxGrossWeight desc, FldLogsCtnMaxGrossWeightUnit, FldLogsCtnMaxGrossWeightUnit desc, FldLogsContainerTareWeight, FldLogsContainerTareWeight desc, FldLogsContainerTareWeightUnit, FldLogsContainerTareWeightUnit desc, FldLogsContainerTareVolume, FldLogsContainerTareVolume desc, FldLogsContainerTareVolumeUnit, FldLogsContainerTareVolumeUnit desc, FldLogsCtnIsTemperatureCtrld, FldLogsCtnIsTemperatureCtrld desc, FldLogsCtnMinCtrlTemperature, FldLogsCtnMinCtrlTemperature desc, FldLogsCtnMaxCtrlTemperature, FldLogsCtnMaxCtrlTemperature desc, FldLogsCtnTemperatureUnit, FldLogsCtnTemperatureUnit desc, FldLogsCtnChangeDateTime, FldLogsCtnChangeDateTime desc, FldLogsCtnLastChangeDateTime, FldLogsCtnLastChangeDateTime desc, EquipmentCategory, EquipmentCategory desc, IsBusinessPurposeCompleted, IsBusinessPurposeCompleted desc, SuplrCoIsBusPrpsCmpltd, SuplrCoIsBusPrpsCmpltd desc, FldLogsCtnMaximumHeight, FldLogsCtnMaximumHeight desc, FldLogsContainerExternalID, FldLogsContainerExternalID desc, FldLogsCtnFootprintHasError, FldLogsCtnFootprintHasError desc, FldLogsCtnTareVolumeHasError, FldLogsCtnTareVolumeHasError desc, FldLogsCtnCubicCapHasError, FldLogsCtnCubicCapHasError desc, FldLogsCtnHasIntNmbrRngeCrted, FldLogsCtnHasIntNmbrRngeCrted desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerID, FldLogsContainerText, FldLogsContainerCategory, FldLogsContainerStatus, FldLogsContainerSafeLoadQty, FldLogsContainerSafeLoadUnit, Plant, StorageLocation, FldLogsCtnCurrentLocation, FldLogsCtnCurrentStorageLoc, FldLogsCtnRentalStartDate, FldLogsCtnRentalExpiryDate, Material, FldLogsCtnCubicCapacity, FldLogsCtnCubicCapacityUnit, FldLogsCtnInteriorLength, FldLogsCtnInteriorWidth, FldLogsCtnInteriorHeight, FldLogsCtnInteriorDimnUnit, FldLogsCtnMaximumLength, FldLogsCtnMaximumWidth, FldLogsCtnMaximumDimnUnit, FldLogsContainerFootprintQty, FldLogsContainerFootprintUnit, FldLogsCtnMaxGrossWeight, FldLogsCtnMaxGrossWeightUnit, FldLogsContainerTareWeight, FldLogsContainerTareWeightUnit, FldLogsContainerTareVolume, FldLogsContainerTareVolumeUnit, FldLogsCtnIsTemperatureCtrld, FldLogsCtnMinCtrlTemperature, FldLogsCtnMaxCtrlTemperature, FldLogsCtnTemperatureUnit, FldLogsCtnChangeDateTime, FldLogsCtnLastChangeDateTime, EquipmentCategory, IsBusinessPurposeCompleted, SuplrCoIsBusPrpsCmpltd, FldLogsCtnMaximumHeight, FldLogsContainerExternalID, FldLogsCtnFootprintHasError, FldLogsCtnTareVolumeHasError, FldLogsCtnCubicCapHasError, FldLogsCtnHasIntNmbrRngeCrted, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of FldLogsShipmentPackaging_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to FldLogsShipmentPackaging
+      tags: [Field Logistics Shipment Packaging]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FldLogsShipmentPackaging/{FldLogsContainerUUID}:
+    parameters:
+    - name: FldLogsContainerUUID
+      in: path
+      required: true
+      description: 'Field Logistics: Container UUID'
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from FldLogsShipmentPackaging by key
+      tags: [Field Logistics Shipment Packaging]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FldLogsContainerUUID, FldLogsContainerID, FldLogsContainerText, FldLogsContainerCategory, FldLogsContainerStatus, FldLogsContainerSafeLoadQty, FldLogsContainerSafeLoadUnit, Plant, StorageLocation, FldLogsCtnCurrentLocation, FldLogsCtnCurrentStorageLoc, FldLogsCtnRentalStartDate, FldLogsCtnRentalExpiryDate, Material, FldLogsCtnCubicCapacity, FldLogsCtnCubicCapacityUnit, FldLogsCtnInteriorLength, FldLogsCtnInteriorWidth, FldLogsCtnInteriorHeight, FldLogsCtnInteriorDimnUnit, FldLogsCtnMaximumLength, FldLogsCtnMaximumWidth, FldLogsCtnMaximumDimnUnit, FldLogsContainerFootprintQty, FldLogsContainerFootprintUnit, FldLogsCtnMaxGrossWeight, FldLogsCtnMaxGrossWeightUnit, FldLogsContainerTareWeight, FldLogsContainerTareWeightUnit, FldLogsContainerTareVolume, FldLogsContainerTareVolumeUnit, FldLogsCtnIsTemperatureCtrld, FldLogsCtnMinCtrlTemperature, FldLogsCtnMaxCtrlTemperature, FldLogsCtnTemperatureUnit, FldLogsCtnChangeDateTime, FldLogsCtnLastChangeDateTime, EquipmentCategory, IsBusinessPurposeCompleted, SuplrCoIsBusPrpsCmpltd, FldLogsCtnMaximumHeight, FldLogsContainerExternalID, FldLogsCtnFootprintHasError, FldLogsCtnTareVolumeHasError, FldLogsCtnCubicCapHasError, FldLogsCtnHasIntNmbrRngeCrted, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in FldLogsShipmentPackaging
+      tags: [Field Logistics Shipment Packaging]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET FldLogsShipmentContainer HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type:
+      type: object
+      properties:
+        FldLogsContainerUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Container UUID, description: 'Field Logistics: Container UUID'}
+        FldLogsCertificateNumber: {type: string, maxLength: 20, title: Certificate No., description: 'Field Logistics: Container Certificate Number'}
+        FldLogsCtnCertificateNumber: {type: string, maxLength: 20, title: Certificate No., description: 'Field Logistics: Container Certificate Number'}
+        FldLogsCertificateType: {type: string, maxLength: 10, title: Certificate Type, description: 'Field Logistics: Certificate Type'}
+        FldLogsCertStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Start Date, description: 'Field Logistics: Start Date'}
+        FldLogsCertEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: End Date, description: 'Field Logistics: End Date'}
+        FldLogsNextCertificateDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Next Cert Dt., description: 'Field Logistics: Next Certificate date'}
+        FldLogsCtnCertificateStatus: {type: string, maxLength: 2, title: Certificate Status}
+        FldLogsCtnCertLoclLstChgDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Local Instance Last Change Date Time}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message'}
+        _Container: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type'}
+      title: Shipment Container Certificate
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type-create:
+      type: object
+      properties:
+        FldLogsCtnCertificateNumber: {type: string, maxLength: 20, title: Certificate No., description: 'Field Logistics: Container Certificate Number'}
+        FldLogsCertificateType: {type: string, maxLength: 10, title: Certificate Type, description: 'Field Logistics: Certificate Type'}
+        FldLogsCertStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Start Date, description: 'Field Logistics: Start Date'}
+        FldLogsCertEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: End Date, description: 'Field Logistics: End Date'}
+        FldLogsNextCertificateDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Next Cert Dt., description: 'Field Logistics: Next Certificate date'}
+        FldLogsCtnCertLoclLstChgDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Local Instance Last Change Date Time}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-create'}
+        _Container: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type-create'}
+      required: [FldLogsCtnCertificateNumber, FldLogsCertificateType, FldLogsCertEndDate]
+      title: Shipment Container Certificate (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type-update:
+      type: object
+      properties:
+        FldLogsCtnCertificateNumber: {type: string, maxLength: 20, title: Certificate No., description: 'Field Logistics: Container Certificate Number'}
+        FldLogsCertificateType: {type: string, maxLength: 10, title: Certificate Type, description: 'Field Logistics: Certificate Type'}
+        FldLogsCertStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Start Date, description: 'Field Logistics: Start Date'}
+        FldLogsCertEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: End Date, description: 'Field Logistics: End Date'}
+        FldLogsNextCertificateDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Next Cert Dt., description: 'Field Logistics: Next Certificate date'}
+        FldLogsCtnCertLoclLstChgDteTme: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Local Instance Last Change Date Time}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-update'}
+      title: Shipment Container Certificate (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type:
+      type: object
+      properties:
+        FldLogsContainerUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Container UUID, description: 'Field Logistics: Container UUID'}
+        FldLogsContainerID: {type: string, maxLength: 40, title: Container ID}
+        FldLogsContainerText: {type: string, maxLength: 60, title: Container Desc., description: 'Field Logistics: Container Description'}
+        FldLogsContainerCategory: {type: string, maxLength: 2, title: Container Category, description: 'Field Logistics: Container Category'}
+        FldLogsContainerStatus: {type: string, maxLength: 2, title: Container Status, description: 'Field Logistics: Shipment Container Status'}
+        FldLogsContainerSafeLoadQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safe Load
+          description: 'Field Logistics: Container Safe Load'
+        FldLogsContainerSafeLoadUnit: {type: string, maxLength: 3, title: Safe Load Unit, description: 'Field Logistics: Container Safe Load Unit'}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnCurrentLocation: {type: string, maxLength: 4, title: Plant}
+        FldLogsCtnCurrentStorageLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnRentalStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rental Date, description: 'Field Logistics: Container Rental Date'}
+        FldLogsCtnRentalExpiryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Expiry Date, description: 'Field Logistics: Container Rental Expiry Date'}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        FldLogsCtnCubicCapacity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Cubic Capacity
+          description: Cubic Capacity (Volume)
+        FldLogsCtnCubicCapacityUnit: {type: string, maxLength: 3, title: Cub. Capa. UoM, description: Unit of Measure of Cubic Capacity (Volume)}
+        FldLogsCtnInteriorLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Length
+        FldLogsCtnInteriorWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Width
+        FldLogsCtnInteriorHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Height
+        FldLogsCtnInteriorDimnUnit: {type: string, maxLength: 3, title: Int. Dim. UoM, description: Unit of Measure of Internal Dimensions (Length/Width/Height)}
+        FldLogsCtnMaximumLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Length
+          description: 'Field Logistics: Container Maximum Length'
+        FldLogsCtnMaximumWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Width
+          description: 'Field Logistics: Container Maximum Width'
+        FldLogsCtnMaximumDimnUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure of Maximum Dimensions}
+        FldLogsContainerFootprintQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Footprint
+          description: 'Field Logistics: Container Footprint'
+        FldLogsContainerFootprintUnit: {type: string, maxLength: 3, title: Footprint Unit, description: 'Field Logistics: Container Footprint Unit of Measure'}
+        FldLogsCtnMaxGrossWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Gross Weight
+          description: Maximum Gross Weight
+        FldLogsCtnMaxGrossWeightUnit: {type: string, maxLength: 3, title: Gross Weight UoM, description: Unit of Measure of Gross Weight}
+        FldLogsContainerTareWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Weight
+        FldLogsContainerTareWeightUnit: {type: string, maxLength: 3, title: Tare Weight UoM, description: Unit of Measure of Tare Weight}
+        FldLogsContainerTareVolume:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Volume
+        FldLogsContainerTareVolumeUnit: {type: string, maxLength: 3, title: Tare Volume UoM, description: Unit of Measure of Tare Volume}
+        FldLogsCtnIsTemperatureCtrld: {type: boolean, title: Temp. Controlled, description: Temperature Controlled}
+        FldLogsCtnMinCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Min. Temperature
+          description: Minimum Temperature
+        FldLogsCtnMaxCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Max. Temperature
+          description: Maximum Temperature
+        FldLogsCtnTemperatureUnit: {type: string, maxLength: 3, title: Temperature UoM, description: Unit of Measure of Temperature}
+        FldLogsCtnChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On}
+        FldLogsCtnLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Last Change Date Time}
+        EquipmentCategory: {type: string, maxLength: 1, title: Equipment category}
+        IsBusinessPurposeCompleted: {type: boolean, title: Purpose Completed, description: Business Purpose Completed Flag}
+        SuplrCoIsBusPrpsCmpltd: {type: boolean, title: Purpose Completed, description: Business Purpose Completed Flag}
+        FldLogsCtnMaximumHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Height
+          description: 'Field Logistics: Container Maximum Height'
+        FldLogsContainerExternalID: {type: string, maxLength: 40, title: External ID, description: 'Field Logistics : Container external reference number'}
+        FldLogsCtnFootprintHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnTareVolumeHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnCubicCapHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnHasIntNmbrRngeCrted: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message'}
+      title: Field Logistics Shipment Packaging
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type-create:
+      type: object
+      properties:
+        FldLogsContainerID: {type: string, maxLength: 40, title: Container ID}
+        FldLogsContainerText: {type: string, maxLength: 60, title: Container Desc., description: 'Field Logistics: Container Description'}
+        FldLogsContainerCategory: {type: string, maxLength: 2, title: Container Category, description: 'Field Logistics: Container Category'}
+        FldLogsContainerStatus: {type: string, maxLength: 2, title: Container Status, description: 'Field Logistics: Shipment Container Status'}
+        FldLogsContainerSafeLoadQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safe Load
+          description: 'Field Logistics: Container Safe Load'
+        FldLogsContainerSafeLoadUnit: {type: string, maxLength: 3, title: Safe Load Unit, description: 'Field Logistics: Container Safe Load Unit'}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnCurrentLocation: {type: string, maxLength: 4, title: Plant}
+        FldLogsCtnRentalStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rental Date, description: 'Field Logistics: Container Rental Date'}
+        FldLogsCtnRentalExpiryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Expiry Date, description: 'Field Logistics: Container Rental Expiry Date'}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        FldLogsCtnCubicCapacity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Cubic Capacity
+          description: Cubic Capacity (Volume)
+        FldLogsCtnCubicCapacityUnit: {type: string, maxLength: 3, title: Cub. Capa. UoM, description: Unit of Measure of Cubic Capacity (Volume)}
+        FldLogsCtnInteriorLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Length
+        FldLogsCtnInteriorWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Width
+        FldLogsCtnInteriorHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Height
+        FldLogsCtnInteriorDimnUnit: {type: string, maxLength: 3, title: Int. Dim. UoM, description: Unit of Measure of Internal Dimensions (Length/Width/Height)}
+        FldLogsCtnMaximumLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Length
+          description: 'Field Logistics: Container Maximum Length'
+        FldLogsCtnMaximumWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Width
+          description: 'Field Logistics: Container Maximum Width'
+        FldLogsCtnMaximumDimnUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure of Maximum Dimensions}
+        FldLogsContainerFootprintQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Footprint
+          description: 'Field Logistics: Container Footprint'
+        FldLogsContainerFootprintUnit: {type: string, maxLength: 3, title: Footprint Unit, description: 'Field Logistics: Container Footprint Unit of Measure'}
+        FldLogsCtnMaxGrossWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Gross Weight
+          description: Maximum Gross Weight
+        FldLogsCtnMaxGrossWeightUnit: {type: string, maxLength: 3, title: Gross Weight UoM, description: Unit of Measure of Gross Weight}
+        FldLogsContainerTareWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Weight
+        FldLogsContainerTareWeightUnit: {type: string, maxLength: 3, title: Tare Weight UoM, description: Unit of Measure of Tare Weight}
+        FldLogsContainerTareVolume:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Volume
+        FldLogsContainerTareVolumeUnit: {type: string, maxLength: 3, title: Tare Volume UoM, description: Unit of Measure of Tare Volume}
+        FldLogsCtnIsTemperatureCtrld: {type: boolean, title: Temp. Controlled, description: Temperature Controlled}
+        FldLogsCtnMinCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Min. Temperature
+          description: Minimum Temperature
+        FldLogsCtnMaxCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Max. Temperature
+          description: Maximum Temperature
+        FldLogsCtnTemperatureUnit: {type: string, maxLength: 3, title: Temperature UoM, description: Unit of Measure of Temperature}
+        FldLogsCtnLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Last Change Date Time}
+        FldLogsCtnMaximumHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Height
+          description: 'Field Logistics: Container Maximum Height'
+        FldLogsContainerExternalID: {type: string, maxLength: 40, title: External ID, description: 'Field Logistics : Container external reference number'}
+        FldLogsCtnFootprintHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnTareVolumeHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnCubicCapHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnHasIntNmbrRngeCrted: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-create'}
+      required: [FldLogsContainerText, FldLogsContainerCategory, Plant]
+      title: Field Logistics Shipment Packaging (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentPackaging_Type-update:
+      type: object
+      properties:
+        FldLogsContainerID: {type: string, maxLength: 40, title: Container ID}
+        FldLogsContainerText: {type: string, maxLength: 60, title: Container Desc., description: 'Field Logistics: Container Description'}
+        FldLogsContainerCategory: {type: string, maxLength: 2, title: Container Category, description: 'Field Logistics: Container Category'}
+        FldLogsContainerStatus: {type: string, maxLength: 2, title: Container Status, description: 'Field Logistics: Shipment Container Status'}
+        FldLogsContainerSafeLoadQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safe Load
+          description: 'Field Logistics: Container Safe Load'
+        FldLogsContainerSafeLoadUnit: {type: string, maxLength: 3, title: Safe Load Unit, description: 'Field Logistics: Container Safe Load Unit'}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnCurrentLocation: {type: string, maxLength: 4, title: Plant}
+        FldLogsCtnRentalStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rental Date, description: 'Field Logistics: Container Rental Date'}
+        FldLogsCtnRentalExpiryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Expiry Date, description: 'Field Logistics: Container Rental Expiry Date'}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        FldLogsCtnCubicCapacity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Cubic Capacity
+          description: Cubic Capacity (Volume)
+        FldLogsCtnCubicCapacityUnit: {type: string, maxLength: 3, title: Cub. Capa. UoM, description: Unit of Measure of Cubic Capacity (Volume)}
+        FldLogsCtnInteriorLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Length
+        FldLogsCtnInteriorWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Width
+        FldLogsCtnInteriorHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Height
+        FldLogsCtnInteriorDimnUnit: {type: string, maxLength: 3, title: Int. Dim. UoM, description: Unit of Measure of Internal Dimensions (Length/Width/Height)}
+        FldLogsCtnMaximumLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Length
+          description: 'Field Logistics: Container Maximum Length'
+        FldLogsCtnMaximumWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Width
+          description: 'Field Logistics: Container Maximum Width'
+        FldLogsCtnMaximumDimnUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure of Maximum Dimensions}
+        FldLogsContainerFootprintQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Footprint
+          description: 'Field Logistics: Container Footprint'
+        FldLogsContainerFootprintUnit: {type: string, maxLength: 3, title: Footprint Unit, description: 'Field Logistics: Container Footprint Unit of Measure'}
+        FldLogsCtnMaxGrossWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Gross Weight
+          description: Maximum Gross Weight
+        FldLogsCtnMaxGrossWeightUnit: {type: string, maxLength: 3, title: Gross Weight UoM, description: Unit of Measure of Gross Weight}
+        FldLogsContainerTareWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Weight
+        FldLogsContainerTareWeightUnit: {type: string, maxLength: 3, title: Tare Weight UoM, description: Unit of Measure of Tare Weight}
+        FldLogsContainerTareVolume:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Volume
+        FldLogsContainerTareVolumeUnit: {type: string, maxLength: 3, title: Tare Volume UoM, description: Unit of Measure of Tare Volume}
+        FldLogsCtnIsTemperatureCtrld: {type: boolean, title: Temp. Controlled, description: Temperature Controlled}
+        FldLogsCtnMinCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Min. Temperature
+          description: Minimum Temperature
+        FldLogsCtnMaxCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Max. Temperature
+          description: Maximum Temperature
+        FldLogsCtnTemperatureUnit: {type: string, maxLength: 3, title: Temperature UoM, description: Unit of Measure of Temperature}
+        FldLogsCtnLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Last Change Date Time}
+        FldLogsCtnMaximumHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Height
+          description: 'Field Logistics: Container Maximum Height'
+        FldLogsContainerExternalID: {type: string, maxLength: 40, title: External ID, description: 'Field Logistics : Container external reference number'}
+        FldLogsCtnFootprintHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnTareVolumeHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnCubicCapHasError: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        FldLogsCtnHasIntNmbrRngeCrted: {type: boolean, title: Truth Value, description: 'Truth Value: True/False'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-update'}
+      title: Field Logistics Shipment Packaging (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type:
+      type: object
+      properties:
+        FldLogsContainerUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Container UUID, description: 'Field Logistics: Container UUID'}
+        FldLogsContainerID: {type: string, maxLength: 40, title: Container ID}
+        Equipment: {type: string, maxLength: 18, title: Equipment, description: Equipment Number}
+        FldLogsContainerType: {type: string, maxLength: 10, title: Equipment Type}
+        EquipmentGroup: {type: string, maxLength: 3, title: Equipment Group}
+        FldLogsContainerText: {type: string, maxLength: 60, title: Container Desc., description: 'Field Logistics: Container Description'}
+        FldLogsContainerCategory: {type: string, maxLength: 2, title: Container Category, description: 'Field Logistics: Container Category'}
+        FldLogsContainerStatus: {type: string, maxLength: 2, title: Container Status, description: 'Field Logistics: Shipment Container Status'}
+        FldLogsContainerSafeLoadQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safe Load
+          description: 'Field Logistics: Container Safe Load'
+        FldLogsContainerSafeLoadUnit: {type: string, maxLength: 3, title: Safe Load Unit, description: 'Field Logistics: Container Safe Load Unit'}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnCurrentLocation: {type: string, maxLength: 4, title: Plant}
+        FldLogsCtnCurrentStorageLoc: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnRentalStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rental Date, description: 'Field Logistics: Container Rental Date'}
+        FldLogsCtnRentalExpiryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Expiry Date, description: 'Field Logistics: Container Rental Expiry Date'}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        FldLogsCtnCubicCapacity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Cubic Capacity
+          description: Cubic Capacity (Volume)
+        FldLogsCtnCubicCapacityUnit: {type: string, maxLength: 3, title: Cub. Capa. UoM, description: Unit of Measure of Cubic Capacity (Volume)}
+        FldLogsCtnInteriorLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Length
+        FldLogsCtnInteriorWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Width
+        FldLogsCtnInteriorHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Height
+        FldLogsCtnInteriorDimnUnit: {type: string, maxLength: 3, title: Int. Dim. UoM, description: Unit of Measure of Internal Dimensions (Length/Width/Height)}
+        FldLogsCtnMaximumLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Length
+          description: 'Field Logistics: Container Maximum Length'
+        FldLogsCtnMaximumWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Width
+          description: 'Field Logistics: Container Maximum Width'
+        FldLogsCtnMaximumDimnUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure of Maximum Dimensions}
+        FldLogsContainerFootprintQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Footprint
+          description: 'Field Logistics: Container Footprint'
+        FldLogsContainerFootprintUnit: {type: string, maxLength: 3, title: Footprint Unit, description: 'Field Logistics: Container Footprint Unit of Measure'}
+        FldLogsCtnMaxGrossWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Gross Weight
+          description: Maximum Gross Weight
+        FldLogsCtnMaxGrossWeightUnit: {type: string, maxLength: 3, title: Gross Weight UoM, description: Unit of Measure of Gross Weight}
+        FldLogsContainerTareWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Weight
+        FldLogsContainerTareWeightUnit: {type: string, maxLength: 3, title: Tare Weight UoM, description: Unit of Measure of Tare Weight}
+        FldLogsContainerTareVolume:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Volume
+        FldLogsContainerTareVolumeUnit: {type: string, maxLength: 3, title: Tare Volume UoM, description: Unit of Measure of Tare Volume}
+        FldLogsCtnIsTemperatureCtrld: {type: boolean, title: Temp. Controlled, description: Temperature Controlled}
+        FldLogsCtnMinCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Min. Temperature
+          description: Minimum Temperature
+        FldLogsCtnMaxCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Max. Temperature
+          description: Maximum Temperature
+        FldLogsCtnTemperatureUnit: {type: string, maxLength: 3, title: Temperature UoM, description: Unit of Measure of Temperature}
+        FldLogsContainerVentilation: {type: string, maxLength: 1, title: Cont. Ventilation, description: Container Ventilation}
+        ExternalResourceID: {type: string, maxLength: 22, title: Internal Resource, description: Internal Key (GUID) of a Resource}
+        FldLogsContainerOwner: {type: string, maxLength: 10, title: Owner, description: 'Field Logistics: Container Owner'}
+        FldLogsCtnOwnerBusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        FldLogsCtnIsRented: {type: boolean, title: Rental Flag, description: 'Field Logistics: Container Rental Flag'}
+        FldLogsCtnIsSupplierOwned: {type: boolean, title: Supplier Owned, description: 'Field Logistics: Container Supplier Owned Flag'}
+        FldLogsCtnIsThirdPartyOwned: {type: boolean, title: Third Party Flag, description: 'Field Logistics: Container Third Party Flag'}
+        FieldLogisticsCtnIsOwned: {type: string, maxLength: 1, title: Ctn classification, description: 'Field Logistics: Container Classification'}
+        FldLogsCtnChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On}
+        FldLogsCtnLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Last Change Date Time}
+        FldLogsCertEndDate: {type: string, nullable: true, format: date, example: '2017-04-13'}
+        IsBusinessPurposeCompleted: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        SuplrCoIsBusPrpsCmpltd: {type: string, maxLength: 1, title: Purpose Completed, description: Business Purpose Completed Flag}
+        EquipmentCategory: {type: string, maxLength: 1, title: Equipment category}
+        FldLogsIsCreateEquipment: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        FldLogsIsDeleteEquipment: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        FldLogsCtnMaximumHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Height
+          description: 'Field Logistics: Container Maximum Height'
+        FldLogsContainerExternalID: {type: string, maxLength: 40, title: External ID, description: 'Field Logistics : Container external reference number'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message'}
+        _Certificate:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type'}
+      title: Field Logistics Shipment Container
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type-create:
+      type: object
+      properties:
+        FldLogsContainerID: {type: string, maxLength: 40, title: Container ID}
+        Equipment: {type: string, maxLength: 18, title: Equipment, description: Equipment Number}
+        FldLogsContainerType: {type: string, maxLength: 10, title: Equipment Type}
+        EquipmentGroup: {type: string, maxLength: 3, title: Equipment Group}
+        FldLogsContainerText: {type: string, maxLength: 60, title: Container Desc., description: 'Field Logistics: Container Description'}
+        FldLogsContainerCategory: {type: string, maxLength: 2, title: Container Category, description: 'Field Logistics: Container Category'}
+        FldLogsContainerStatus: {type: string, maxLength: 2, title: Container Status, description: 'Field Logistics: Shipment Container Status'}
+        FldLogsContainerSafeLoadQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safe Load
+          description: 'Field Logistics: Container Safe Load'
+        FldLogsContainerSafeLoadUnit: {type: string, maxLength: 3, title: Safe Load Unit, description: 'Field Logistics: Container Safe Load Unit'}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnCurrentLocation: {type: string, maxLength: 4, title: Plant}
+        FldLogsCtnRentalStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rental Date, description: 'Field Logistics: Container Rental Date'}
+        FldLogsCtnRentalExpiryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Expiry Date, description: 'Field Logistics: Container Rental Expiry Date'}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        FldLogsCtnCubicCapacity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Cubic Capacity
+          description: Cubic Capacity (Volume)
+        FldLogsCtnCubicCapacityUnit: {type: string, maxLength: 3, title: Cub. Capa. UoM, description: Unit of Measure of Cubic Capacity (Volume)}
+        FldLogsCtnInteriorLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Length
+        FldLogsCtnInteriorWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Width
+        FldLogsCtnInteriorHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Height
+        FldLogsCtnInteriorDimnUnit: {type: string, maxLength: 3, title: Int. Dim. UoM, description: Unit of Measure of Internal Dimensions (Length/Width/Height)}
+        FldLogsCtnMaximumLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Length
+          description: 'Field Logistics: Container Maximum Length'
+        FldLogsCtnMaximumWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Width
+          description: 'Field Logistics: Container Maximum Width'
+        FldLogsCtnMaximumDimnUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure of Maximum Dimensions}
+        FldLogsContainerFootprintQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Footprint
+          description: 'Field Logistics: Container Footprint'
+        FldLogsContainerFootprintUnit: {type: string, maxLength: 3, title: Footprint Unit, description: 'Field Logistics: Container Footprint Unit of Measure'}
+        FldLogsCtnMaxGrossWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Gross Weight
+          description: Maximum Gross Weight
+        FldLogsCtnMaxGrossWeightUnit: {type: string, maxLength: 3, title: Gross Weight UoM, description: Unit of Measure of Gross Weight}
+        FldLogsContainerTareWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Weight
+        FldLogsContainerTareWeightUnit: {type: string, maxLength: 3, title: Tare Weight UoM, description: Unit of Measure of Tare Weight}
+        FldLogsContainerTareVolume:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Volume
+        FldLogsContainerTareVolumeUnit: {type: string, maxLength: 3, title: Tare Volume UoM, description: Unit of Measure of Tare Volume}
+        FldLogsCtnIsTemperatureCtrld: {type: boolean, title: Temp. Controlled, description: Temperature Controlled}
+        FldLogsCtnMinCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Min. Temperature
+          description: Minimum Temperature
+        FldLogsCtnMaxCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Max. Temperature
+          description: Maximum Temperature
+        FldLogsCtnTemperatureUnit: {type: string, maxLength: 3, title: Temperature UoM, description: Unit of Measure of Temperature}
+        FldLogsContainerVentilation: {type: string, maxLength: 1, title: Cont. Ventilation, description: Container Ventilation}
+        ExternalResourceID: {type: string, maxLength: 22, title: Internal Resource, description: Internal Key (GUID) of a Resource}
+        FldLogsContainerOwner: {type: string, maxLength: 10, title: Owner, description: 'Field Logistics: Container Owner'}
+        FldLogsCtnOwnerBusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        FldLogsCtnLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Last Change Date Time}
+        FldLogsIsDeleteEquipment: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        FldLogsCtnMaximumHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Height
+          description: 'Field Logistics: Container Maximum Height'
+        FldLogsContainerExternalID: {type: string, maxLength: 40, title: External ID, description: 'Field Logistics : Container external reference number'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-create'}
+        _Certificate:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainerCert_Type-create'}
+      required: [FldLogsContainerText, FldLogsContainerCategory, Plant]
+      title: Field Logistics Shipment Container (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.FldLogsShipmentContainer_Type-update:
+      type: object
+      properties:
+        FldLogsContainerID: {type: string, maxLength: 40, title: Container ID}
+        Equipment: {type: string, maxLength: 18, title: Equipment, description: Equipment Number}
+        FldLogsContainerType: {type: string, maxLength: 10, title: Equipment Type}
+        EquipmentGroup: {type: string, maxLength: 3, title: Equipment Group}
+        FldLogsContainerText: {type: string, maxLength: 60, title: Container Desc., description: 'Field Logistics: Container Description'}
+        FldLogsContainerCategory: {type: string, maxLength: 2, title: Container Category, description: 'Field Logistics: Container Category'}
+        FldLogsContainerStatus: {type: string, maxLength: 2, title: Container Status, description: 'Field Logistics: Shipment Container Status'}
+        FldLogsContainerSafeLoadQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safe Load
+          description: 'Field Logistics: Container Safe Load'
+        FldLogsContainerSafeLoadUnit: {type: string, maxLength: 3, title: Safe Load Unit, description: 'Field Logistics: Container Safe Load Unit'}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        FldLogsCtnCurrentLocation: {type: string, maxLength: 4, title: Plant}
+        FldLogsCtnRentalStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rental Date, description: 'Field Logistics: Container Rental Date'}
+        FldLogsCtnRentalExpiryDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Expiry Date, description: 'Field Logistics: Container Rental Expiry Date'}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        FldLogsCtnCubicCapacity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Cubic Capacity
+          description: Cubic Capacity (Volume)
+        FldLogsCtnCubicCapacityUnit: {type: string, maxLength: 3, title: Cub. Capa. UoM, description: Unit of Measure of Cubic Capacity (Volume)}
+        FldLogsCtnInteriorLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Length
+        FldLogsCtnInteriorWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Width
+        FldLogsCtnInteriorHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Interior Height
+        FldLogsCtnInteriorDimnUnit: {type: string, maxLength: 3, title: Int. Dim. UoM, description: Unit of Measure of Internal Dimensions (Length/Width/Height)}
+        FldLogsCtnMaximumLength:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Length
+          description: 'Field Logistics: Container Maximum Length'
+        FldLogsCtnMaximumWidth:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Width
+          description: 'Field Logistics: Container Maximum Width'
+        FldLogsCtnMaximumDimnUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure of Maximum Dimensions}
+        FldLogsContainerFootprintQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Footprint
+          description: 'Field Logistics: Container Footprint'
+        FldLogsContainerFootprintUnit: {type: string, maxLength: 3, title: Footprint Unit, description: 'Field Logistics: Container Footprint Unit of Measure'}
+        FldLogsCtnMaxGrossWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Max. Gross Weight
+          description: Maximum Gross Weight
+        FldLogsCtnMaxGrossWeightUnit: {type: string, maxLength: 3, title: Gross Weight UoM, description: Unit of Measure of Gross Weight}
+        FldLogsContainerTareWeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Weight
+        FldLogsContainerTareWeightUnit: {type: string, maxLength: 3, title: Tare Weight UoM, description: Unit of Measure of Tare Weight}
+        FldLogsContainerTareVolume:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Tare Volume
+        FldLogsContainerTareVolumeUnit: {type: string, maxLength: 3, title: Tare Volume UoM, description: Unit of Measure of Tare Volume}
+        FldLogsCtnIsTemperatureCtrld: {type: boolean, title: Temp. Controlled, description: Temperature Controlled}
+        FldLogsCtnMinCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Min. Temperature
+          description: Minimum Temperature
+        FldLogsCtnMaxCtrlTemperature:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 7
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -99999.99
+          maximum: 99999.99
+          example: 0
+          title: Max. Temperature
+          description: Maximum Temperature
+        FldLogsCtnTemperatureUnit: {type: string, maxLength: 3, title: Temperature UoM, description: Unit of Measure of Temperature}
+        FldLogsContainerVentilation: {type: string, maxLength: 1, title: Cont. Ventilation, description: Container Ventilation}
+        ExternalResourceID: {type: string, maxLength: 22, title: Internal Resource, description: Internal Key (GUID) of a Resource}
+        FldLogsContainerOwner: {type: string, maxLength: 10, title: Owner, description: 'Field Logistics: Container Owner'}
+        FldLogsCtnOwnerBusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        FldLogsCtnLastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On, description: Last Change Date Time}
+        FldLogsIsDeleteEquipment: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        FldLogsCtnMaximumHeight:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Height
+          description: 'Field Logistics: Container Maximum Height'
+        FldLogsContainerExternalID: {type: string, maxLength: 40, title: External ID, description: 'Field Logistics : Container external reference number'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-update'}
+      title: Field Logistics Shipment Container (for update)
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_fldlogsshipmentcontainer.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+    <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="ResourceRequestService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="ResourceRequests" EntityType="ResourceRequestService.ResourceRequests">
+          <NavigationPropertyBinding Path="capacityRequirements" Target="CapacityRequirements"/>
+          <NavigationPropertyBinding Path="skillRequirements" Target="SkillRequirements"/>
+        </EntitySet>
+        <EntitySet Name="CapacityRequirements" EntityType="ResourceRequestService.CapacityRequirements">
+          <NavigationPropertyBinding Path="resourceRequest" Target="ResourceRequests"/>
+        </EntitySet>
+        <EntitySet Name="SkillRequirements" EntityType="ResourceRequestService.SkillRequirements">
+          <NavigationPropertyBinding Path="resourceRequest" Target="ResourceRequests"/>
+        </EntitySet>
+        <EntitySet Name="ReferenceObjects" EntityType="ResourceRequestService.ReferenceObjects"/>
+      </EntityContainer>
+      <EntityType Name="ResourceRequests">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="displayId" Type="Edm.String" MaxLength="10"/>
+        <Property Name="name" Type="Edm.String" MaxLength="256"/>
+        <Property Name="referenceObjectId" Type="Edm.Guid"/>
+        <Property Name="startDate" Type="Edm.Date"/>
+        <Property Name="endDate" Type="Edm.Date"/>
+        <Property Name="requiredEffort" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="description" Type="Edm.String" MaxLength="1024"/>
+        <Property Name="releaseStatusCode" Type="Edm.Int32"/>
+        <Property Name="requestStatusCode" Type="Edm.Int32"/>
+        <Property Name="effortDistributionTypeCode" Type="Edm.Int32" DefaultValue="0"/>
+        <Property Name="projectDemandId" Type="Edm.Guid"/>
+        <NavigationProperty Name="capacityRequirements" Type="Collection(ResourceRequestService.CapacityRequirements)" Partner="resourceRequest">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="skillRequirements" Type="Collection(ResourceRequestService.SkillRequirements)" Partner="resourceRequest">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="requestedResourceOrganizationId" Type="Edm.String" MaxLength="5"/>
+        <Property Name="processingResourceOrganizationId" Type="Edm.String" MaxLength="5"/>
+      </EntityType>
+      <EntityType Name="CapacityRequirements">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="startDate" Type="Edm.Date"/>
+        <Property Name="endDate" Type="Edm.Date"/>
+        <Property Name="requiredEffort" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <NavigationProperty Name="resourceRequest" Type="ResourceRequestService.ResourceRequests" Partner="capacityRequirements">
+          <ReferentialConstraint Property="resourceRequest_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="resourceRequest_ID" Type="Edm.Guid"/>
+      </EntityType>
+      <EntityType Name="SkillRequirements">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="skillId" Type="Edm.Guid"/>
+        <Property Name="importanceCode" Type="Edm.Int32"/>
+        <Property Name="proficiencyLevelId" Type="Edm.Guid"/>
+        <NavigationProperty Name="resourceRequest" Type="ResourceRequestService.ResourceRequests" Partner="skillRequirements">
+          <ReferentialConstraint Property="resourceRequest_ID" ReferencedProperty="ID"/>
+        </NavigationProperty>
+        <Property Name="resourceRequest_ID" Type="Edm.Guid"/>
+      </EntityType>
+      <EntityType Name="ReferenceObjects">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="displayId" Type="Edm.String" MaxLength="40"/>
+        <Property Name="name" Type="Edm.String" MaxLength="256"/>
+        <Property Name="typeCode" Type="Edm.Int32" DefaultValue="0"/>
+        <Property Name="startDate" Type="Edm.Date"/>
+        <Property Name="endDate" Type="Edm.Date"/>
+      </EntityType>
+      <Annotations Target="ResourceRequestService.EntityContainer">
+        <Annotation Term="Core.Description" String="Resource Request"/>
+        <Annotation Term="Core.LongDescription" String="This API enables you to create resource requests in SAP Project and Resource Management to find suitable resource and staff them to projects or other activities. You can also update and delete resource requests and manage the reference objects using this API."/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests">
+        <Annotation Term="Core.LongDescription" String="Resource requests"/>
+        <Annotation Term="Core.Description" String="Resource requests"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.EntityContainer/ResourceRequests">
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Description" String="Create a new resource request."/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.ReadRestrictions">
+          <Record Type="Capabilities.ReadRestrictionsType">
+            <PropertyValue Property="Description" String="Read resource requests."/>
+            <PropertyValue Property="ReadByKeyRestrictions">
+              <Record Type="Capabilities.ReadByKeyRestrictionsType">
+                <PropertyValue Property="Description" String="Read a single resource request."/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Description" String="Update a resource request."/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Description" String="Delete a resource request."/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/ID">
+        <Annotation Term="Core.Description" String="The identifier for the resource request."/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/displayId">
+        <Annotation Term="Core.Description" String="A human-readable resource request ID."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="0000000018"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/name">
+        <Annotation Term="Core.Description" String="The name of the resource request."/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/referenceObjectId">
+        <Annotation Term="Core.Description" String="The identifier of the reference object."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="4837baca-b9ca-42e4-8199-b2d78ee36a52"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/startDate">
+        <Annotation Term="Core.Description" String="The start date of the resource request."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="2022-01-13"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/endDate">
+        <Annotation Term="Core.Description" String="The end date of the resource request."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="2022-12-25"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/requiredEffort">
+        <Annotation Term="Core.Description" String="The number of hours requested in the resource request."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="250"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/description">
+        <Annotation Term="Core.Description" String="The description of the resource request."/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/releaseStatusCode">
+        <Annotation Term="Core.Description" String="Release Status of the request. 0 for Not Published (default value) and 1 for Published."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="1"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="NotPublished"/>
+              <PropertyValue Property="Value" Int="0"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Published"/>
+              <PropertyValue Property="Value" Int="1"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/requestStatusCode">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Open"/>
+              <PropertyValue Property="Value" Int="0"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Resolved"/>
+              <PropertyValue Property="Value" Int="1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Fulfilled"/>
+              <PropertyValue Property="Value" Int="2"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/effortDistributionTypeCode">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="TotalHrs"/>
+              <PropertyValue Property="Value" Int="0"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="DailyHrs"/>
+              <PropertyValue Property="Value" Int="1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="WeeklyHrs"/>
+              <PropertyValue Property="Value" Int="2"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="MonthlyHrs"/>
+              <PropertyValue Property="Value" Int="3"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/projectDemandId">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ResourceRequests/requestedResourceOrganizationId">
+        <Annotation Term="Core.Description" String="The requested resource organization that is likely to fulfill the demand."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="RES_ORG1"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.EntityContainer/CapacityRequirements">
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="true"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.CapacityRequirements/ID">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.CapacityRequirements/startDate">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.CapacityRequirements/endDate">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.CapacityRequirements/requiredEffort">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.CapacityRequirements/resourceRequest_ID">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.EntityContainer/SkillRequirements">
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="true"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.SkillRequirements/ID">
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.SkillRequirements/skillId">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.SkillRequirements/importanceCode">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Mandatory"/>
+              <PropertyValue Property="Value" Int="1"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Preferred"/>
+              <PropertyValue Property="Value" Int="2"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.SkillRequirements/proficiencyLevelId">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.SkillRequirements/resourceRequest_ID">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ReferenceObjects">
+        <Annotation Term="Core.LongDescription" String="Reference Objects"/>
+        <Annotation Term="Core.Description" String="Reference Objects"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.EntityContainer/ReferenceObjects">
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="true"/>
+            <PropertyValue Property="Description" String="Create a new reference object."/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="true"/>
+            <PropertyValue Property="Description" String="Update a reference object."/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="true"/>
+            <PropertyValue Property="Description" String="Delete a reference object."/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.ReadRestrictions">
+          <Record Type="Capabilities.ReadRestrictionsType">
+            <PropertyValue Property="Description" String="Read reference objects."/>
+            <PropertyValue Property="ReadByKeyRestrictions">
+              <Record Type="Capabilities.ReadByKeyRestrictionsType">
+                <PropertyValue Property="Description" String="Read a single reference object."/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ReferenceObjects/ID">
+        <Annotation Term="Core.Description" String="The identifier for the reference object."/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ReferenceObjects/displayId">
+        <Annotation Term="Core.Description" String="A human-readable reference object ID."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="TestProject"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ReferenceObjects/name">
+        <Annotation Term="Core.Description" String="The name of the reference object."/>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ReferenceObjects/typeCode">
+        <Annotation Term="Core.Description" String="The type of the reference object [0 - None, 1 - Project]."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="1"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="None"/>
+              <PropertyValue Property="Value" Int="0"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Project"/>
+              <PropertyValue Property="Value" Int="1"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ReferenceObjects/startDate">
+        <Annotation Term="Core.Description" String="The start date of the reference object."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="2023-01-13"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="ResourceRequestService.ReferenceObjects/endDate">
+        <Annotation Term="Core.Description" String="The end date of the reference object."/>
+        <Annotation Term="Core.Example">
+          <Record Type="Core.PrimitiveExampleValue">
+            <PropertyValue Property="Value" String="2023-12-25"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

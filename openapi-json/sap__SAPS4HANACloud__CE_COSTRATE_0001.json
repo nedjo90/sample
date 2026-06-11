@@ -1,0 +1,2432 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Cost Rate",
+    "version": "1.0.4",
+    "description": "This API enables you to process plan cost rates, actual cost rates, and service cost rates from external systems to your system.\r\n\r\nFor every type you can read a list of existing cost rates, create a new one, update or delete an existing one. During creation or update, the information is used to create a new cost rate or to update an existing one - including all necessary checks for restricted values and authorizations. \r\n\r\nCreated or updated cost rates are included in the response. An existing cost rate that needs to be modified or deleted is identified by the mandatory parameter - AccountingCostRateUUID. If there are any issues, the system displays error messages in the response. \r\n\r\nIt supports the following operations:\r\n\r\n* Retrieve (GET): It enables you to retrieve plan/service/actual cost rates in an API call. You can apply any of the filters provided or else retrieve all existing data.\r\n\r\n* Create (POST): You can create the plan/service/actual cost rates.\r\n\r\n* Update (PATCH/MERGE): You can update the plan/service/actual cost rates.\r\n\r\n* Delete (DELETE): You can delete the plan/service/actual cost rates."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/97/75ab9a90c348a1b91442328ca48573/frameset.htm"
+  },
+  "x-sap-api-type": "ODATAV4",
+  "x-sap-shortText": "Create, read, update, or delete the cost rates from this synchronous inbound service",
+  "x-sap-software-min-version": "2602",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Finance - Activity Type Integration (SAP_COM_0129)",
+          "format": "plain"
+        },
+        {
+          "text": "Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Scope Items",
+      "values": [
+        {
+          "text": "[Overhead Cost Accounting (J54)](https://me.sap.com/processnavigator/SolP/J54 \" Link To BP \")",
+          "format": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Service Group Name",
+      "values": [
+        {
+          "text": "API_COST_RATE",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Accounting Cost Rate",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata4/sap/api_cost_rate/srvd_a2x/sap/costrate/0001",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    },
+    {
+      "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_cost_rate/srvd_a2x/sap/costrate/0001"
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "manual",
+    "description": "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Accounting Cost Rate (FINS_COST_RATE)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+  },
+  "tags": [
+    {
+      "name": "Actual Cost Rate"
+    },
+    {
+      "name": "Plan Cost Rate"
+    },
+    {
+      "name": "Service Cost Rate"
+    }
+  ],
+  "paths": {
+    "/ActualCostRate": {
+      "get": {
+        "summary": "Get entities from ActualCostRate",
+        "tags": [
+          "Actual Cost Rate"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "AccountingCostRateUUID desc",
+                  "CompanyCode",
+                  "CompanyCode desc",
+                  "CostCenter",
+                  "CostCenter desc",
+                  "ActivityType",
+                  "ActivityType desc",
+                  "Currency",
+                  "Currency desc",
+                  "ControllingArea",
+                  "ControllingArea desc",
+                  "CurrencyRole",
+                  "CurrencyRole desc",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalYear desc",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityStartFiscalPeriod desc",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalYear desc",
+                  "ValidityEndFiscalPeriod",
+                  "ValidityEndFiscalPeriod desc",
+                  "CostRateFixedAmount",
+                  "CostRateFixedAmount desc",
+                  "CostRateVarblAmount",
+                  "CostRateVarblAmount desc",
+                  "CostRateScaleFactor",
+                  "CostRateScaleFactor desc",
+                  "CostCtrActivityTypeQtyUnit",
+                  "CostCtrActivityTypeQtyUnit desc",
+                  "Ledger",
+                  "Ledger desc",
+                  "CostRateIsOverwriteMode",
+                  "CostRateIsOverwriteMode desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "CompanyCode",
+                  "CostCenter",
+                  "ActivityType",
+                  "Currency",
+                  "ControllingArea",
+                  "CurrencyRole",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalPeriod",
+                  "CostRateFixedAmount",
+                  "CostRateVarblAmount",
+                  "CostRateScaleFactor",
+                  "CostCtrActivityTypeQtyUnit",
+                  "Ledger",
+                  "CostRateIsOverwriteMode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ActualCostRate_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to ActualCostRate",
+        "tags": [
+          "Actual Cost Rate"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ActualCostRate/{AccountingCostRateUUID}": {
+      "parameters": [
+        {
+          "name": "AccountingCostRateUUID",
+          "in": "path",
+          "required": true,
+          "description": "Cost Rate UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ActualCostRate by key",
+        "tags": [
+          "Actual Cost Rate"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "CompanyCode",
+                  "CostCenter",
+                  "ActivityType",
+                  "Currency",
+                  "ControllingArea",
+                  "CurrencyRole",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalPeriod",
+                  "CostRateFixedAmount",
+                  "CostRateVarblAmount",
+                  "CostRateScaleFactor",
+                  "CostCtrActivityTypeQtyUnit",
+                  "Ledger",
+                  "CostRateIsOverwriteMode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in ActualCostRate",
+        "tags": [
+          "Actual Cost Rate"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from ActualCostRate",
+        "tags": [
+          "Actual Cost Rate"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/PlanCostRate": {
+      "get": {
+        "summary": "Get entities from PlanCostRate",
+        "tags": [
+          "Plan Cost Rate"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "AccountingCostRateUUID desc",
+                  "CompanyCode",
+                  "CompanyCode desc",
+                  "CostCenter",
+                  "CostCenter desc",
+                  "ActivityType",
+                  "ActivityType desc",
+                  "Currency",
+                  "Currency desc",
+                  "ControllingArea",
+                  "ControllingArea desc",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalYear desc",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityStartFiscalPeriod desc",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalYear desc",
+                  "ValidityEndFiscalPeriod",
+                  "ValidityEndFiscalPeriod desc",
+                  "CostRateFixedAmount",
+                  "CostRateFixedAmount desc",
+                  "CostRateVarblAmount",
+                  "CostRateVarblAmount desc",
+                  "CostRateScaleFactor",
+                  "CostRateScaleFactor desc",
+                  "CostCtrActivityTypeQtyUnit",
+                  "CostCtrActivityTypeQtyUnit desc",
+                  "Ledger",
+                  "Ledger desc",
+                  "CostRateIsOverwriteMode",
+                  "CostRateIsOverwriteMode desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "CompanyCode",
+                  "CostCenter",
+                  "ActivityType",
+                  "Currency",
+                  "ControllingArea",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalPeriod",
+                  "CostRateFixedAmount",
+                  "CostRateVarblAmount",
+                  "CostRateScaleFactor",
+                  "CostCtrActivityTypeQtyUnit",
+                  "Ledger",
+                  "CostRateIsOverwriteMode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of PlanCostRate_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to PlanCostRate",
+        "tags": [
+          "Plan Cost Rate"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/PlanCostRate/{AccountingCostRateUUID}": {
+      "parameters": [
+        {
+          "name": "AccountingCostRateUUID",
+          "in": "path",
+          "required": true,
+          "description": "Cost Rate UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from PlanCostRate by key",
+        "tags": [
+          "Plan Cost Rate"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "CompanyCode",
+                  "CostCenter",
+                  "ActivityType",
+                  "Currency",
+                  "ControllingArea",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalPeriod",
+                  "CostRateFixedAmount",
+                  "CostRateVarblAmount",
+                  "CostRateScaleFactor",
+                  "CostCtrActivityTypeQtyUnit",
+                  "Ledger",
+                  "CostRateIsOverwriteMode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in PlanCostRate",
+        "tags": [
+          "Plan Cost Rate"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from PlanCostRate",
+        "tags": [
+          "Plan Cost Rate"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ServiceCostRate": {
+      "get": {
+        "summary": "Get entities from ServiceCostRate",
+        "tags": [
+          "Service Cost Rate"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "AccountingCostRateUUID desc",
+                  "CompanyCode",
+                  "CompanyCode desc",
+                  "CostCenter",
+                  "CostCenter desc",
+                  "ActivityType",
+                  "ActivityType desc",
+                  "Currency",
+                  "Currency desc",
+                  "ControllingArea",
+                  "ControllingArea desc",
+                  "ReceivingCompanyCode",
+                  "ReceivingCompanyCode desc",
+                  "IsIntercompanyRate",
+                  "IsIntercompanyRate desc",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalYear desc",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityStartFiscalPeriod desc",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalYear desc",
+                  "ValidityEndFiscalPeriod",
+                  "ValidityEndFiscalPeriod desc",
+                  "TimeSheetOvertimeCategory",
+                  "TimeSheetOvertimeCategory desc",
+                  "ServiceCostLevel",
+                  "ServiceCostLevel desc",
+                  "PersonnelNumber",
+                  "PersonnelNumber desc",
+                  "WorkItem",
+                  "WorkItem desc",
+                  "WBSElementExternalID",
+                  "WBSElementExternalID desc",
+                  "CostRateVarblAmount",
+                  "CostRateVarblAmount desc",
+                  "CostRateScaleFactor",
+                  "CostRateScaleFactor desc",
+                  "CostCtrActivityTypeQtyUnit",
+                  "CostCtrActivityTypeQtyUnit desc",
+                  "Ledger",
+                  "Ledger desc",
+                  "CostRateIsOverwriteMode",
+                  "CostRateIsOverwriteMode desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "CompanyCode",
+                  "CostCenter",
+                  "ActivityType",
+                  "Currency",
+                  "ControllingArea",
+                  "ReceivingCompanyCode",
+                  "IsIntercompanyRate",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalPeriod",
+                  "TimeSheetOvertimeCategory",
+                  "ServiceCostLevel",
+                  "PersonnelNumber",
+                  "WorkItem",
+                  "WBSElementExternalID",
+                  "CostRateVarblAmount",
+                  "CostRateScaleFactor",
+                  "CostCtrActivityTypeQtyUnit",
+                  "Ledger",
+                  "CostRateIsOverwriteMode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ServiceCostRate_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to ServiceCostRate",
+        "tags": [
+          "Service Cost Rate"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ServiceCostRate/{AccountingCostRateUUID}": {
+      "parameters": [
+        {
+          "name": "AccountingCostRateUUID",
+          "in": "path",
+          "required": true,
+          "description": "Cost Rate UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ServiceCostRate by key",
+        "tags": [
+          "Service Cost Rate"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AccountingCostRateUUID",
+                  "CompanyCode",
+                  "CostCenter",
+                  "ActivityType",
+                  "Currency",
+                  "ControllingArea",
+                  "ReceivingCompanyCode",
+                  "IsIntercompanyRate",
+                  "ValidityStartFiscalYear",
+                  "ValidityStartFiscalPeriod",
+                  "ValidityEndFiscalYear",
+                  "ValidityEndFiscalPeriod",
+                  "TimeSheetOvertimeCategory",
+                  "ServiceCostLevel",
+                  "PersonnelNumber",
+                  "WorkItem",
+                  "WBSElementExternalID",
+                  "CostRateVarblAmount",
+                  "CostRateScaleFactor",
+                  "CostCtrActivityTypeQtyUnit",
+                  "Ledger",
+                  "CostRateIsOverwriteMode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in ServiceCostRate",
+        "tags": [
+          "Service Cost Rate"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from ServiceCostRate",
+        "tags": [
+          "Service Cost Rate"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET ActualCostRate HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type": {
+        "type": "object",
+        "properties": {
+          "AccountingCostRateUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Cost Rate UUID"
+          },
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "CurrencyRole": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Currency/Valuation",
+            "description": "Currency and Valuation Type"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "CostRateFixedAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Fixed Rate"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Variable Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message"
+            }
+          }
+        },
+        "title": "Actual Cost Rate"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type-create": {
+        "type": "object",
+        "properties": {
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "CostRateFixedAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Fixed Rate"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Variable Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-create"
+            }
+          }
+        },
+        "title": "Actual Cost Rate (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ActualCostRate_Type-update": {
+        "type": "object",
+        "properties": {
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "CostRateFixedAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Fixed Rate"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Variable Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Actual Cost Rate (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type": {
+        "type": "object",
+        "properties": {
+          "AccountingCostRateUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Cost Rate UUID"
+          },
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ReceivingCompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Receiving Company",
+            "description": "Receiving Company Code"
+          },
+          "IsIntercompanyRate": {
+            "type": "boolean",
+            "title": "ICO Rate",
+            "description": "Intercompany Cost Rate Indicator"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "TimeSheetOvertimeCategory": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Overtime Category"
+          },
+          "ServiceCostLevel": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Service Cost Level"
+          },
+          "PersonnelNumber": {
+            "type": "string",
+            "maxLength": 8,
+            "title": "Personnel Number"
+          },
+          "WorkItem": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Work Item ID"
+          },
+          "WBSElementExternalID": {
+            "type": "string",
+            "maxLength": 24,
+            "title": "WBS Element",
+            "description": "Work Breakdown Structure Element (WBS Element) Edited"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message"
+            }
+          }
+        },
+        "title": "Service Cost Rate"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type-create": {
+        "type": "object",
+        "properties": {
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ReceivingCompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Receiving Company",
+            "description": "Receiving Company Code"
+          },
+          "IsIntercompanyRate": {
+            "type": "boolean",
+            "title": "ICO Rate",
+            "description": "Intercompany Cost Rate Indicator"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "TimeSheetOvertimeCategory": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Overtime Category"
+          },
+          "ServiceCostLevel": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Service Cost Level"
+          },
+          "PersonnelNumber": {
+            "type": "string",
+            "maxLength": 8,
+            "title": "Personnel Number"
+          },
+          "WorkItem": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Work Item ID"
+          },
+          "WBSElementExternalID": {
+            "type": "string",
+            "maxLength": 24,
+            "title": "WBS Element",
+            "description": "Work Breakdown Structure Element (WBS Element) Edited"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-create"
+            }
+          }
+        },
+        "title": "Service Cost Rate (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.ServiceCostRate_Type-update": {
+        "type": "object",
+        "properties": {
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ReceivingCompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Receiving Company",
+            "description": "Receiving Company Code"
+          },
+          "IsIntercompanyRate": {
+            "type": "boolean",
+            "title": "ICO Rate",
+            "description": "Intercompany Cost Rate Indicator"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "TimeSheetOvertimeCategory": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Overtime Category"
+          },
+          "ServiceCostLevel": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Service Cost Level"
+          },
+          "PersonnelNumber": {
+            "type": "string",
+            "maxLength": 8,
+            "title": "Personnel Number"
+          },
+          "WorkItem": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Work Item ID"
+          },
+          "WBSElementExternalID": {
+            "type": "string",
+            "maxLength": 24,
+            "title": "WBS Element",
+            "description": "Work Breakdown Structure Element (WBS Element) Edited"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Service Cost Rate (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type": {
+        "type": "object",
+        "properties": {
+          "AccountingCostRateUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Cost Rate UUID"
+          },
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "CostRateFixedAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Fixed Rate"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Variable Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message"
+            }
+          }
+        },
+        "title": "Plan Cost Rate"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type-create": {
+        "type": "object",
+        "properties": {
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "CostRateFixedAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Fixed Rate"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Variable Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-create"
+            }
+          }
+        },
+        "title": "Plan Cost Rate (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.PlanCostRate_Type-update": {
+        "type": "object",
+        "properties": {
+          "CompanyCode": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "CostCenter": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Cost Center"
+          },
+          "ActivityType": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Activity Type"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "ControllingArea": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Controlling Area"
+          },
+          "ValidityStartFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "From Year",
+            "description": "From Fiscal Year"
+          },
+          "ValidityStartFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "From Period"
+          },
+          "ValidityEndFiscalYear": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Year To",
+            "description": "To Fiscal Year"
+          },
+          "ValidityEndFiscalPeriod": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "To Period"
+          },
+          "CostRateFixedAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Fixed Rate"
+          },
+          "CostRateVarblAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Variable Rate"
+          },
+          "CostRateScaleFactor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "multipleOf": 1,
+            "minimum": -99999,
+            "maximum": 99999,
+            "example": 0,
+            "title": "Per"
+          },
+          "CostCtrActivityTypeQtyUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Activity Unit"
+          },
+          "Ledger": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Ledger",
+            "description": "Ledger in General Ledger Accounting"
+          },
+          "CostRateIsOverwriteMode": {
+            "type": "boolean",
+            "title": "Overwrite Mode"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Plan Cost Rate (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-create": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_cost_rate.v0001.SAP__Message-update": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for update)"
+      },
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {
+              "OV4:API_COST_RATE": ""
+            },
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": [
+        "OV4:API_COST_RATE"
+      ]
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

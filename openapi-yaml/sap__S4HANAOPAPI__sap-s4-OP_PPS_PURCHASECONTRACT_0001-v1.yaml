@@ -1,0 +1,1249 @@
+openapi: 3.0.0
+info: {title: Purchase Contract, version: 1.0.0, description: 'This service enables you to manage purchase contracts within public sector. You can manage details for purchasing organizations in the system, such as purchasing organization ID, name, company code and so on.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/32/a036727e6c4f0da365a4bb71ac76be/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, update, or delete purchase contracts using this synchronous service for public sector services
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_PPS_PURCHASECONTRACT, format: plain}
+- name: Business Object
+  values:
+  - {text: SOT for Procurement for Public Services, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_pps_purchasecontract/srvd_a2x/sap/pps_purchasecontract/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Procurement: Purchasing Document (MM_PURDOC_HEADER)\r\n* Procurement: Purchasing Document Item (MM_PURDOC_ITEM)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Contact}
+- {name: Items}
+- {name: Partner}
+- {name: Condition Validity}
+paths:
+  /PPSPurchaseContractContact:
+    get:
+      summary: Get entities from PPSPurchaseContractContact
+      tags: [Contact]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PPSContactPersonUUID, PPSContactPersonUUID desc, PurchaseContract, PurchaseContract desc, PPSContactCategory, PPSContactCategory desc, PPSContactPerson, PPSContactPerson desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PPSContactPersonUUID, PurchaseContract, PPSContactCategory, PPSContactPerson, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PurchaseContractContact_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractContact_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PPSPurchaseContractContact/{PPSContactPersonUUID}/{PurchaseContract}:
+    parameters:
+    - name: PPSContactPersonUUID
+      in: path
+      required: true
+      description: Contact Person Key (UUID)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: PurchaseContract
+      in: path
+      required: true
+      description: Purchasing Document ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from PPSPurchaseContractContact by key
+      tags: [Contact]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PPSContactPersonUUID, PurchaseContract, PPSContactCategory, PPSContactPerson, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractContact_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PPSPurchaseContractContact
+      tags: [Contact]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractContact_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from PPSPurchaseContractContact
+      tags: [Contact]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /PPS_PurchaseContractItem:
+    get:
+      summary: Get entities from PPS_PurchaseContractItem
+      tags: [Items]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, PurchaseContract desc, PurchaseContractItem, PurchaseContractItem desc, PurgConfigurableItemNumber, PurgConfigurableItemNumber desc, ProductTypeCode, ProductTypeCode desc, PurchasingDocumentItemCategory, PurchasingDocumentItemCategory desc, PurgDocExternalItemCategory, PurgDocExternalItemCategory desc, Material, Material desc, TargetQuantity, TargetQuantity desc, ContractNetPriceAmount, ContractNetPriceAmount desc, NetPriceQuantity, NetPriceQuantity desc, ManufacturerMaterial, ManufacturerMaterial desc, PurchaseContractItemText, PurchaseContractItemText desc, OrderPriceUnit, OrderPriceUnit desc, OrderQuantityUnit, OrderQuantityUnit desc, MaterialGroup, MaterialGroup desc, Plant, Plant desc, StorageLocation, StorageLocation desc, AccountAssignmentCategory, AccountAssignmentCategory desc, GoodsReceiptIsExpected, GoodsReceiptIsExpected desc, MultipleAcctAssgmtDistribution, MultipleAcctAssgmtDistribution desc, PartialInvoiceDistribution, PartialInvoiceDistribution desc, TargetAmount, TargetAmount desc, DocumentCurrency, DocumentCurrency desc, SupplierMaterialNumber, SupplierMaterialNumber desc, EvaldRcptSettlmtIsAllowed, EvaldRcptSettlmtIsAllowed desc, UnderdelivTolrtdLmtRatioInPct, UnderdelivTolrtdLmtRatioInPct desc, SupplierConfirmationControlKey, SupplierConfirmationControlKey desc, UnlimitedOverdeliveryIsAllowed, UnlimitedOverdeliveryIsAllowed desc, InvoiceIsExpected, InvoiceIsExpected desc, InvoiceIsGoodsReceiptBased, InvoiceIsGoodsReceiptBased desc, TaxCode, TaxCode desc, TaxCalculationProcedure, TaxCalculationProcedure desc, GoodsReceiptIsNonValuated, GoodsReceiptIsNonValuated desc, IncotermsClassification, IncotermsClassification desc, IncotermsLocation1, IncotermsLocation1 desc, IsDeleted, IsDeleted desc, PPSPurContractItemIsBlocked, PPSPurContractItemIsBlocked desc, ContractConsumptionInPct, ContractConsumptionInPct desc, PurchasingParentItem, PurchasingParentItem desc, IsOutline, IsOutline desc, PurgExternalSortNumber, PurgExternalSortNumber desc, LastChangeDateTime, LastChangeDateTime desc, PPSPerdOfPerfStartDate, PPSPerdOfPerfStartDate desc, PPSPerdOfPerfEndDate, PPSPerdOfPerfEndDate desc, PPSSmartNumberItem, PPSSmartNumberItem desc, PPSSmartNumberItemIsManual, PPSSmartNumberItemIsManual desc, PPSDeliveryToleranceKey, PPSDeliveryToleranceKey desc, PPSConfigurableLineItemNumber, PPSConfigurableLineItemNumber desc, PPSPurContrItemStatus, PPSPurContrItemStatus desc, PPSPurContrItemStsCritlty, PPSPurContrItemStsCritlty desc, PPSPricingArrangementType, PPSPricingArrangementType desc, PPSCeilingAmount, PPSCeilingAmount desc, PPSMaximumFee, PPSMaximumFee desc, PPSMinimumFee, PPSMinimumFee desc, PPSGovtShareAbovePercent, PPSGovtShareAbovePercent desc, PPSGovtShareBelowPercent, PPSGovtShareBelowPercent desc, PPSIsPrcgArrgmtChildItm, PPSIsPrcgArrgmtChildItm desc, PPSResponsiblePurchaser, PPSResponsiblePurchaser desc, PPSSupplierShareAbovePercent, PPSSupplierShareAbovePercent desc, PPSSupplierShareBelowPercent, PPSSupplierShareBelowPercent desc, PPSIsOptionalItem, PPSIsOptionalItem desc, PPSOptionalItemStatus, PPSOptionalItemStatus desc, PPSOptionExerciseStartDate, PPSOptionExerciseStartDate desc, PPSOptionExerciseEndDate, PPSOptionExerciseEndDate desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, PurchaseContractItem, PurgConfigurableItemNumber, ProductTypeCode, PurchasingDocumentItemCategory, PurgDocExternalItemCategory, Material, TargetQuantity, ContractNetPriceAmount, NetPriceQuantity, ManufacturerMaterial, PurchaseContractItemText, OrderPriceUnit, OrderQuantityUnit, MaterialGroup, Plant, StorageLocation, AccountAssignmentCategory, GoodsReceiptIsExpected, MultipleAcctAssgmtDistribution, PartialInvoiceDistribution, TargetAmount, DocumentCurrency, SupplierMaterialNumber, EvaldRcptSettlmtIsAllowed, UnderdelivTolrtdLmtRatioInPct, SupplierConfirmationControlKey, UnlimitedOverdeliveryIsAllowed, InvoiceIsExpected, InvoiceIsGoodsReceiptBased, TaxCode, TaxCalculationProcedure, GoodsReceiptIsNonValuated, IncotermsClassification, IncotermsLocation1, IsDeleted, PPSPurContractItemIsBlocked, ContractConsumptionInPct, PurchasingParentItem, IsOutline, PurgExternalSortNumber, LastChangeDateTime, PPSPerdOfPerfStartDate, PPSPerdOfPerfEndDate, PPSSmartNumberItem, PPSSmartNumberItemIsManual, PPSDeliveryToleranceKey, PPSConfigurableLineItemNumber, PPSPurContrItemStatus, PPSPurContrItemStsCritlty, PPSPricingArrangementType, PPSCeilingAmount, PPSMaximumFee, PPSMinimumFee, PPSGovtShareAbovePercent, PPSGovtShareBelowPercent, PPSIsPrcgArrgmtChildItm, PPSResponsiblePurchaser, PPSSupplierShareAbovePercent, PPSSupplierShareBelowPercent, PPSIsOptionalItem, PPSOptionalItemStatus, PPSOptionExerciseStartDate, PPSOptionExerciseEndDate, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PurchaseContractItem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PPS_PurchaseContractItem/{PurchaseContract}/{PurchaseContractItem}:
+    parameters:
+    - name: PurchaseContract
+      in: path
+      required: true
+      description: Purchasing Contract Header
+      schema: {type: string, maxLength: 10}
+    - name: PurchaseContractItem
+      in: path
+      required: true
+      description: Item Number of Purchasing Contract
+      schema: {type: string, maxLength: 5}
+    get:
+      summary: Get entity from PPS_PurchaseContractItem by key
+      tags: [Items]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, PurchaseContractItem, PurgConfigurableItemNumber, ProductTypeCode, PurchasingDocumentItemCategory, PurgDocExternalItemCategory, Material, TargetQuantity, ContractNetPriceAmount, NetPriceQuantity, ManufacturerMaterial, PurchaseContractItemText, OrderPriceUnit, OrderQuantityUnit, MaterialGroup, Plant, StorageLocation, AccountAssignmentCategory, GoodsReceiptIsExpected, MultipleAcctAssgmtDistribution, PartialInvoiceDistribution, TargetAmount, DocumentCurrency, SupplierMaterialNumber, EvaldRcptSettlmtIsAllowed, UnderdelivTolrtdLmtRatioInPct, SupplierConfirmationControlKey, UnlimitedOverdeliveryIsAllowed, InvoiceIsExpected, InvoiceIsGoodsReceiptBased, TaxCode, TaxCalculationProcedure, GoodsReceiptIsNonValuated, IncotermsClassification, IncotermsLocation1, IsDeleted, PPSPurContractItemIsBlocked, ContractConsumptionInPct, PurchasingParentItem, IsOutline, PurgExternalSortNumber, LastChangeDateTime, PPSPerdOfPerfStartDate, PPSPerdOfPerfEndDate, PPSSmartNumberItem, PPSSmartNumberItemIsManual, PPSDeliveryToleranceKey, PPSConfigurableLineItemNumber, PPSPurContrItemStatus, PPSPurContrItemStsCritlty, PPSPricingArrangementType, PPSCeilingAmount, PPSMaximumFee, PPSMinimumFee, PPSGovtShareAbovePercent, PPSGovtShareBelowPercent, PPSIsPrcgArrgmtChildItm, PPSResponsiblePurchaser, PPSSupplierShareAbovePercent, PPSSupplierShareBelowPercent, PPSIsOptionalItem, PPSOptionalItemStatus, PPSOptionExerciseStartDate, PPSOptionExerciseEndDate, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractItem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PPS_PurchaseContractItem
+      tags: [Items]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractItem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /PPS_PurchaseContractPartner:
+    get:
+      summary: Get entities from PPS_PurchaseContractPartner
+      tags: [Partner]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, PurchaseContract desc, PurchasingOrganization, PurchasingOrganization desc, SupplierSubrange, SupplierSubrange desc, Plant, Plant desc, PartnerFunction, PartnerFunction desc, PartnerCounter, PartnerCounter desc, PartnerFunctionLanguageDepdnt, PartnerFunctionLanguageDepdnt desc, PurchaseContractType, PurchaseContractType desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, PurchasingOrganization, SupplierSubrange, Plant, PartnerFunction, PartnerCounter, PartnerFunctionLanguageDepdnt, PurchaseContractType, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PurchaseContractPartner_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractPartner_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PPS_PurchaseContractPartner/{PurchaseContract}/{PurchasingOrganization}/{SupplierSubrange}/{Plant}/{PartnerFunction}/{PartnerCounter}
+  : parameters:
+    - name: PurchaseContract
+      in: path
+      required: true
+      description: Purchasing Document Number
+      schema: {type: string, maxLength: 10}
+    - name: PurchasingOrganization
+      in: path
+      required: true
+      description: Purchasing Organization
+      schema: {type: string, maxLength: 4}
+    - name: SupplierSubrange
+      in: path
+      required: true
+      description: Supplier Subrange
+      schema: {type: string, maxLength: 6}
+    - name: Plant
+      in: path
+      required: true
+      description: Plant
+      schema: {type: string, maxLength: 4}
+    - name: PartnerFunction
+      in: path
+      required: true
+      description: Partner Function
+      schema: {type: string, maxLength: 2}
+    - name: PartnerCounter
+      in: path
+      required: true
+      description: Partner counter
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get entity from PPS_PurchaseContractPartner by key
+      tags: [Partner]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, PurchasingOrganization, SupplierSubrange, Plant, PartnerFunction, PartnerCounter, PartnerFunctionLanguageDepdnt, PurchaseContractType, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractPartner_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PPS_PurchaseContractPartner
+      tags: [Partner]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractPartner_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /PPS_PurContrHdrCndnValidity:
+    get:
+      summary: Get entities from PPS_PurContrHdrCndnValidity
+      tags: [Condition Validity]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, PurchaseContract desc, ConditionRecord, ConditionRecord desc, ConditionValidityEndDate, ConditionValidityEndDate desc, ConditionValidityStartDate, ConditionValidityStartDate desc, ConditionApplication, ConditionApplication desc, ConditionType, ConditionType desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, ConditionRecord, ConditionValidityEndDate, ConditionValidityStartDate, ConditionApplication, ConditionType, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PurchaseContractHdrCndnVald_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractHdrCndnVald_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PPS_PurContrHdrCndnValidity/{PurchaseContract}/{ConditionRecord}/{ConditionValidityEndDate}:
+    parameters:
+    - name: PurchaseContract
+      in: path
+      required: true
+      description: Purchasing Document Number
+      schema: {type: string, maxLength: 10}
+    - name: ConditionRecord
+      in: path
+      required: true
+      description: Number of Condition Record
+      schema: {type: string, maxLength: 10}
+    - name: ConditionValidityEndDate
+      in: path
+      required: true
+      description: Validity end date of the condition record
+      schema: {type: string, format: date, example: '2017-04-13'}
+    get:
+      summary: Get entity from PPS_PurContrHdrCndnValidity by key
+      tags: [Condition Validity]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PurchaseContract, ConditionRecord, ConditionValidityEndDate, ConditionValidityStartDate, ConditionApplication, ConditionType, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractHdrCndnVald_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PPS_PurContrHdrCndnValidity
+      tags: [Condition Validity]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractHdrCndnVald_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET PPSPurchaseContractContact HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractContact_Type:
+      type: object
+      properties:
+        PPSContactPersonUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contact Person Key, description: Contact Person Key (UUID)}
+        PurchaseContract: {type: string, maxLength: 10, title: Purchasing Doc ID, description: Purchasing Document ID}
+        PPSContactCategory: {type: string, maxLength: 4, title: ContactPersnTyp, description: Contact Person Type}
+        PPSContactPerson: {type: string, maxLength: 10, title: Contact, description: Contact Person ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message'}
+      title: Contact
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractContact_Type-create:
+      type: object
+      properties:
+        PPSContactPersonUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contact Person Key, description: Contact Person Key (UUID)}
+        PurchaseContract: {type: string, maxLength: 10, title: Purchasing Doc ID, description: Purchasing Document ID}
+        PPSContactCategory: {type: string, maxLength: 4, title: ContactPersnTyp, description: Contact Person Type}
+        PPSContactPerson: {type: string, maxLength: 10, title: Contact, description: Contact Person ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-create'}
+      required: [PPSContactPersonUUID, PurchaseContract]
+      title: Contact (for create)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractContact_Type-update:
+      type: object
+      properties:
+        PPSContactCategory: {type: string, maxLength: 4, title: ContactPersnTyp, description: Contact Person Type}
+        PPSContactPerson: {type: string, maxLength: 10, title: Contact, description: Contact Person ID}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-update'}
+      title: Contact (for update)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractHdrCndnVald_Type:
+      type: object
+      properties:
+        PurchaseContract: {type: string, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        ConditionRecord: {type: string, maxLength: 10, title: Condition Record No., description: Number of Condition Record}
+        ConditionValidityEndDate: {type: string, format: date, example: '2017-04-13', title: Valid To, description: Validity end date of the condition record}
+        ConditionValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Validity start date of the condition record}
+        ConditionApplication: {type: string, maxLength: 2, title: Application}
+        ConditionType: {type: string, maxLength: 4, title: Condition Type}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message'}
+      title: Condition Validity
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractHdrCndnVald_Type-create:
+      type: object
+      properties:
+        PurchaseContract: {type: string, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        ConditionRecord: {type: string, maxLength: 10, title: Condition Record No., description: Number of Condition Record}
+        ConditionValidityEndDate: {type: string, format: date, example: '2017-04-13', title: Valid To, description: Validity end date of the condition record}
+        ConditionValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Validity start date of the condition record}
+        ConditionApplication: {type: string, maxLength: 2, title: Application}
+        ConditionType: {type: string, maxLength: 4, title: Condition Type}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-create'}
+      required: [PurchaseContract, ConditionRecord, ConditionValidityEndDate]
+      title: Condition Validity (for create)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractHdrCndnVald_Type-update:
+      type: object
+      properties:
+        ConditionValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Validity start date of the condition record}
+        ConditionApplication: {type: string, maxLength: 2, title: Application}
+        ConditionType: {type: string, maxLength: 4, title: Condition Type}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-update'}
+      title: Condition Validity (for update)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractItem_Type:
+      type: object
+      x-sap-object-node-type: PPS_PurchaseContractItem
+      properties:
+        PurchaseContract: {type: string, maxLength: 10, title: Purchase Contract, description: Purchasing Contract Header}
+        PurchaseContractItem: {type: string, maxLength: 5, title: Item, description: Item Number of Purchasing Contract}
+        PurgConfigurableItemNumber: {type: string, maxLength: 40, title: Hierarchy Number}
+        ProductTypeCode: {type: string, maxLength: 2, title: Product Type Group}
+        PurchasingDocumentItemCategory: {type: string, maxLength: 1, title: Item Category, description: Item category in purchasing document}
+        PurgDocExternalItemCategory: {type: string, maxLength: 1, title: External Item Category in Purchasing Doc, description: External Item Category in Purchasing Document}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        TargetQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Target Quantity
+        ContractNetPriceAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          minimum: -99999999999
+          maximum: 99999999999
+          example: 0
+          title: Net Order Price
+          description: Net Price in Purchasing Document (in Document Currency)
+        NetPriceQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          multipleOf: 1
+          minimum: -99999
+          maximum: 99999
+          example: 0
+          title: Price Unit
+        ManufacturerMaterial: {type: string, maxLength: 40, title: Manufacturer Material}
+        PurchaseContractItemText: {type: string, maxLength: 40, title: Short Text}
+        OrderPriceUnit: {type: string, maxLength: 3, title: Order Price Unit, description: Order Price Unit (Purchasing)}
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        MaterialGroup: {type: string, maxLength: 9, title: Material Group}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        AccountAssignmentCategory: {type: string, maxLength: 1, title: Acct Assignment Cat., description: Account Assignment Category}
+        GoodsReceiptIsExpected: {type: boolean, title: Goods Receipt, description: Goods Receipt Indicator}
+        MultipleAcctAssgmtDistribution: {type: string, maxLength: 1, title: Distrib. Indicator, description: Distribution Indicator for Multiple Account Assignment}
+        PartialInvoiceDistribution: {type: string, maxLength: 1, title: Partial invoice, description: Partial invoice indicator}
+        TargetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: OA Target Value
+          description: Target Value for Outline Agreement in Document Currency
+        DocumentCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        SupplierMaterialNumber: {type: string, maxLength: 35, title: Supplier Mat. No., description: Material Number Used by Supplier}
+        EvaldRcptSettlmtIsAllowed: {type: boolean, title: Eval. Receipt Sett., description: Evaluated Receipt Settlement (ERS)}
+        UnderdelivTolrtdLmtRatioInPct:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -99.9
+          maximum: 99.9
+          example: 0
+          title: Underdel. Tolerance
+          description: Underdelivery Tolerance
+        SupplierConfirmationControlKey: {type: string, maxLength: 4, title: Confirmation Control, description: Confirmation Control Key}
+        UnlimitedOverdeliveryIsAllowed: {type: boolean, title: Unltd Overdelivery, description: Unlimited Overdelivery Allowed}
+        InvoiceIsExpected: {type: boolean, title: Invoice Receipt, description: Invoice Receipt Indicator}
+        InvoiceIsGoodsReceiptBased: {type: boolean, title: Goods Receipt Based Invoice Verification, description: Invoice is Goods Receipt Based}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        TaxCalculationProcedure: {type: string, maxLength: 6, title: Procedure, description: 'Procedure (Pricing, Output Control, Acct. Det., Costing,...)'}
+        GoodsReceiptIsNonValuated: {type: boolean, title: Non-Valuated Goods Receipt}
+        IncotermsClassification: {type: string, maxLength: 3, title: Incoterms, description: Incoterms (Part 1)}
+        IncotermsLocation1: {type: string, maxLength: 70, title: Incoterms Location 1}
+        IsDeleted: {type: boolean, title: Is Deleted}
+        PPSPurContractItemIsBlocked: {type: boolean, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        ContractConsumptionInPct:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 18
+          x-sap-scale: 3
+          multipleOf: 0.001
+          example: 0
+        PurchasingParentItem: {type: string, maxLength: 5, title: Higher-Level Item, description: Higher-Level Item in Purchasing Documents}
+        IsOutline: {type: boolean, title: Item Set, description: ItemSet indicator of a Model Product Specification Item}
+        PurgExternalSortNumber: {type: string, maxLength: 5, title: External Sort No., description: External Sort Number}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed, description: Change Time Stamp}
+        PPSPerdOfPerfStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Period of Performance Start Date}
+        PPSPerdOfPerfEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Period of Performance End Date}
+        PPSSmartNumberItem: {type: string, maxLength: 60, title: Smart Number}
+        PPSSmartNumberItemIsManual: {type: boolean, title: Is Smart Number Man, description: Is Smart Number Manual}
+        PPSDeliveryToleranceKey: {type: string, maxLength: 3, title: Tolerance Key}
+        PPSConfigurableLineItemNumber: {type: string, maxLength: 60, title: Configurable Line Item Number, description: Configure Line Item Number}
+        PPSPurContrItemStatus: {type: string, maxLength: 2, title: Item Status}
+        PPSPurContrItemStsCritlty: {type: integer, format: uint8}
+        PPSPricingArrangementType: {type: string, maxLength: 4, title: Pricing Arrangement Type, description: 'PPS: Pricing Arrangement Type'}
+        PPSCeilingAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Ceiling Amount
+          description: Pricing Arrangement Ceiling Amount
+        PPSMaximumFee:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Maximum Fees
+          description: Pricing Arrangement Maximum Fees
+        PPSMinimumFee:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Minimum Fees
+          description: Pricing Arrangement Minimum Fees
+        PPSGovtShareAbovePercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Government Share Above %
+          description: Pricing Arrangement Govt Share Above
+        PPSGovtShareBelowPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Government Share Below %
+          description: Pricing Arrangement Govt Share Below
+        PPSIsPrcgArrgmtChildItm: {type: boolean, title: Is PA ChildItem, description: Is Pricing Arrangement Child Item}
+        PPSResponsiblePurchaser: {type: string, maxLength: 10, title: Responsible Purchaser, description: Data Element for Responsible Purchaser}
+        PPSSupplierShareAbovePercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Supplier Share Above %
+          description: Pricing Arrangement Supplier Share Above
+        PPSSupplierShareBelowPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Supplier Share Below %
+          description: Pricing Arrangement Supplier Share Below
+        PPSIsOptionalItem: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        PPSOptionalItemStatus: {type: string, maxLength: 1, title: Optional Item Status}
+        PPSOptionExerciseStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exercise Period Start Date}
+        PPSOptionExerciseEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exercise Period End Date}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message'}
+      title: Items
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractItem_Type-create:
+      type: object
+      x-sap-object-node-type: PPS_PurchaseContractItem
+      properties:
+        PurchaseContract: {type: string, maxLength: 10, title: Purchase Contract, description: Purchasing Contract Header}
+        PurchaseContractItem: {type: string, maxLength: 5, title: Item, description: Item Number of Purchasing Contract}
+        PurgConfigurableItemNumber: {type: string, maxLength: 40, title: Hierarchy Number}
+        ProductTypeCode: {type: string, maxLength: 2, title: Product Type Group}
+        PurchasingDocumentItemCategory: {type: string, maxLength: 1, title: Item Category, description: Item category in purchasing document}
+        PurgDocExternalItemCategory: {type: string, maxLength: 1, title: External Item Category in Purchasing Doc, description: External Item Category in Purchasing Document}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        TargetQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Target Quantity
+        ContractNetPriceAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          minimum: -99999999999
+          maximum: 99999999999
+          example: 0
+          title: Net Order Price
+          description: Net Price in Purchasing Document (in Document Currency)
+        NetPriceQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          multipleOf: 1
+          minimum: -99999
+          maximum: 99999
+          example: 0
+          title: Price Unit
+        ManufacturerMaterial: {type: string, maxLength: 40, title: Manufacturer Material}
+        PurchaseContractItemText: {type: string, maxLength: 40, title: Short Text}
+        OrderPriceUnit: {type: string, maxLength: 3, title: Order Price Unit, description: Order Price Unit (Purchasing)}
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        MaterialGroup: {type: string, maxLength: 9, title: Material Group}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        AccountAssignmentCategory: {type: string, maxLength: 1, title: Acct Assignment Cat., description: Account Assignment Category}
+        GoodsReceiptIsExpected: {type: boolean, title: Goods Receipt, description: Goods Receipt Indicator}
+        MultipleAcctAssgmtDistribution: {type: string, maxLength: 1, title: Distrib. Indicator, description: Distribution Indicator for Multiple Account Assignment}
+        PartialInvoiceDistribution: {type: string, maxLength: 1, title: Partial invoice, description: Partial invoice indicator}
+        TargetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: OA Target Value
+          description: Target Value for Outline Agreement in Document Currency
+        DocumentCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        SupplierMaterialNumber: {type: string, maxLength: 35, title: Supplier Mat. No., description: Material Number Used by Supplier}
+        EvaldRcptSettlmtIsAllowed: {type: boolean, title: Eval. Receipt Sett., description: Evaluated Receipt Settlement (ERS)}
+        SupplierConfirmationControlKey: {type: string, maxLength: 4, title: Confirmation Control, description: Confirmation Control Key}
+        InvoiceIsExpected: {type: boolean, title: Invoice Receipt, description: Invoice Receipt Indicator}
+        InvoiceIsGoodsReceiptBased: {type: boolean, title: Goods Receipt Based Invoice Verification, description: Invoice is Goods Receipt Based}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        TaxCalculationProcedure: {type: string, maxLength: 6, title: Procedure, description: 'Procedure (Pricing, Output Control, Acct. Det., Costing,...)'}
+        GoodsReceiptIsNonValuated: {type: boolean, title: Non-Valuated Goods Receipt}
+        IncotermsClassification: {type: string, maxLength: 3, title: Incoterms, description: Incoterms (Part 1)}
+        IncotermsLocation1: {type: string, maxLength: 70, title: Incoterms Location 1}
+        IsDeleted: {type: boolean, title: Is Deleted}
+        PPSPurContractItemIsBlocked: {type: boolean, title: 'Boolean Variable (X = True, - = False, Space = Unknown)'}
+        ContractConsumptionInPct:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 18
+          x-sap-scale: 3
+          multipleOf: 0.001
+          example: 0
+        PurchasingParentItem: {type: string, maxLength: 5, title: Higher-Level Item, description: Higher-Level Item in Purchasing Documents}
+        IsOutline: {type: boolean, title: Item Set, description: ItemSet indicator of a Model Product Specification Item}
+        PurgExternalSortNumber: {type: string, maxLength: 5, title: External Sort No., description: External Sort Number}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed, description: Change Time Stamp}
+        PPSPerdOfPerfStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Period of Performance Start Date}
+        PPSPerdOfPerfEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Period of Performance End Date}
+        PPSSmartNumberItem: {type: string, maxLength: 60, title: Smart Number}
+        PPSSmartNumberItemIsManual: {type: boolean, title: Is Smart Number Man, description: Is Smart Number Manual}
+        PPSDeliveryToleranceKey: {type: string, maxLength: 3, title: Tolerance Key}
+        PPSPurContrItemStatus: {type: string, maxLength: 2, title: Item Status}
+        PPSPurContrItemStsCritlty: {type: integer, format: uint8}
+        PPSPricingArrangementType: {type: string, maxLength: 4, title: Pricing Arrangement Type, description: 'PPS: Pricing Arrangement Type'}
+        PPSCeilingAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Ceiling Amount
+          description: Pricing Arrangement Ceiling Amount
+        PPSMaximumFee:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Maximum Fees
+          description: Pricing Arrangement Maximum Fees
+        PPSMinimumFee:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Minimum Fees
+          description: Pricing Arrangement Minimum Fees
+        PPSGovtShareAbovePercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Government Share Above %
+          description: Pricing Arrangement Govt Share Above
+        PPSGovtShareBelowPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Government Share Below %
+          description: Pricing Arrangement Govt Share Below
+        PPSIsPrcgArrgmtChildItm: {type: boolean, title: Is PA ChildItem, description: Is Pricing Arrangement Child Item}
+        PPSResponsiblePurchaser: {type: string, maxLength: 10, title: Responsible Purchaser, description: Data Element for Responsible Purchaser}
+        PPSSupplierShareAbovePercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Supplier Share Above %
+          description: Pricing Arrangement Supplier Share Above
+        PPSSupplierShareBelowPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Supplier Share Below %
+          description: Pricing Arrangement Supplier Share Below
+        PPSIsOptionalItem: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        PPSOptionalItemStatus: {type: string, maxLength: 1, title: Optional Item Status}
+        PPSOptionExerciseStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exercise Period Start Date}
+        PPSOptionExerciseEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exercise Period End Date}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-create'}
+      required: [PurchaseContract, PurchaseContractItem]
+      title: Items (for create)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractItem_Type-update:
+      type: object
+      x-sap-object-node-type: PPS_PurchaseContractItem
+      properties:
+        ProductTypeCode: {type: string, maxLength: 2, title: Product Type Group}
+        PurchasingDocumentItemCategory: {type: string, maxLength: 1, title: Item Category, description: Item category in purchasing document}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        TargetQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Target Quantity
+        ContractNetPriceAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 11
+          minimum: -99999999999
+          maximum: 99999999999
+          example: 0
+          title: Net Order Price
+          description: Net Price in Purchasing Document (in Document Currency)
+        NetPriceQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          multipleOf: 1
+          minimum: -99999
+          maximum: 99999
+          example: 0
+          title: Price Unit
+        ManufacturerMaterial: {type: string, maxLength: 40, title: Manufacturer Material}
+        PurchaseContractItemText: {type: string, maxLength: 40, title: Short Text}
+        OrderPriceUnit: {type: string, maxLength: 3, title: Order Price Unit, description: Order Price Unit (Purchasing)}
+        OrderQuantityUnit: {type: string, maxLength: 3, title: Order Unit, description: Purchase Order Unit of Measure}
+        MaterialGroup: {type: string, maxLength: 9, title: Material Group}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        StorageLocation: {type: string, maxLength: 4, title: Storage Location}
+        AccountAssignmentCategory: {type: string, maxLength: 1, title: Acct Assignment Cat., description: Account Assignment Category}
+        GoodsReceiptIsExpected: {type: boolean, title: Goods Receipt, description: Goods Receipt Indicator}
+        MultipleAcctAssgmtDistribution: {type: string, maxLength: 1, title: Distrib. Indicator, description: Distribution Indicator for Multiple Account Assignment}
+        PartialInvoiceDistribution: {type: string, maxLength: 1, title: Partial invoice, description: Partial invoice indicator}
+        TargetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: OA Target Value
+          description: Target Value for Outline Agreement in Document Currency
+        DocumentCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        SupplierMaterialNumber: {type: string, maxLength: 35, title: Supplier Mat. No., description: Material Number Used by Supplier}
+        EvaldRcptSettlmtIsAllowed: {type: boolean, title: Eval. Receipt Sett., description: Evaluated Receipt Settlement (ERS)}
+        SupplierConfirmationControlKey: {type: string, maxLength: 4, title: Confirmation Control, description: Confirmation Control Key}
+        InvoiceIsExpected: {type: boolean, title: Invoice Receipt, description: Invoice Receipt Indicator}
+        InvoiceIsGoodsReceiptBased: {type: boolean, title: Goods Receipt Based Invoice Verification, description: Invoice is Goods Receipt Based}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        TaxCalculationProcedure: {type: string, maxLength: 6, title: Procedure, description: 'Procedure (Pricing, Output Control, Acct. Det., Costing,...)'}
+        GoodsReceiptIsNonValuated: {type: boolean, title: Non-Valuated Goods Receipt}
+        IncotermsClassification: {type: string, maxLength: 3, title: Incoterms, description: Incoterms (Part 1)}
+        IncotermsLocation1: {type: string, maxLength: 70, title: Incoterms Location 1}
+        ContractConsumptionInPct:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 18
+          x-sap-scale: 3
+          multipleOf: 0.001
+          example: 0
+        IsOutline: {type: boolean, title: Item Set, description: ItemSet indicator of a Model Product Specification Item}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed, description: Change Time Stamp}
+        PPSPerdOfPerfStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Period of Performance Start Date}
+        PPSPerdOfPerfEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Period of Performance End Date}
+        PPSSmartNumberItem: {type: string, maxLength: 60, title: Smart Number}
+        PPSSmartNumberItemIsManual: {type: boolean, title: Is Smart Number Man, description: Is Smart Number Manual}
+        PPSDeliveryToleranceKey: {type: string, maxLength: 3, title: Tolerance Key}
+        PPSPurContrItemStsCritlty: {type: integer, format: uint8}
+        PPSPricingArrangementType: {type: string, maxLength: 4, title: Pricing Arrangement Type, description: 'PPS: Pricing Arrangement Type'}
+        PPSCeilingAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Ceiling Amount
+          description: Pricing Arrangement Ceiling Amount
+        PPSMaximumFee:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Maximum Fees
+          description: Pricing Arrangement Maximum Fees
+        PPSMinimumFee:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Minimum Fees
+          description: Pricing Arrangement Minimum Fees
+        PPSGovtShareAbovePercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Government Share Above %
+          description: Pricing Arrangement Govt Share Above
+        PPSGovtShareBelowPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 5
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -999.99
+          maximum: 999.99
+          example: 0
+          title: Government Share Below %
+          description: Pricing Arrangement Govt Share Below
+        PPSIsPrcgArrgmtChildItm: {type: boolean, title: Is PA ChildItem, description: Is Pricing Arrangement Child Item}
+        PPSResponsiblePurchaser: {type: string, maxLength: 10, title: Responsible Purchaser, description: Data Element for Responsible Purchaser}
+        PPSIsOptionalItem: {type: boolean, title: 'TRUE', description: 'Data element for domain BOOLE: TRUE (=''X'') and FALSE (='' '')'}
+        PPSOptionalItemStatus: {type: string, maxLength: 1, title: Optional Item Status}
+        PPSOptionExerciseStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exercise Period Start Date}
+        PPSOptionExerciseEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exercise Period End Date}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-update'}
+      title: Items (for update)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractPartner_Type:
+      type: object
+      properties:
+        PurchaseContract: {type: string, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        PurchasingOrganization: {type: string, maxLength: 4, title: Purch. Organization, description: Purchasing Organization}
+        SupplierSubrange: {type: string, maxLength: 6, title: Supplier Subrange}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        PartnerFunction: {type: string, maxLength: 2, title: Partner Function}
+        PartnerCounter: {type: string, maxLength: 3, title: Partner counter}
+        PartnerFunctionLanguageDepdnt: {type: string, maxLength: 2, title: Lang. Dependnt PF, description: Language Dependent Partner Function}
+        PurchaseContractType: {type: string, maxLength: 4, title: Order Type, description: Order Type (Purchasing)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message'}
+      title: Partner
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractPartner_Type-create:
+      type: object
+      properties:
+        PurchaseContract: {type: string, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        SupplierSubrange: {type: string, maxLength: 6, title: Supplier Subrange}
+        PartnerFunction: {type: string, maxLength: 2, title: Partner Function}
+        PartnerCounter: {type: string, maxLength: 3, title: Partner counter}
+        PartnerFunctionLanguageDepdnt: {type: string, maxLength: 2, title: Lang. Dependnt PF, description: Language Dependent Partner Function}
+        PurchaseContractType: {type: string, maxLength: 4, title: Order Type, description: Order Type (Purchasing)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-create'}
+      required: [PurchaseContract, SupplierSubrange, PartnerFunction, PartnerCounter]
+      title: Partner (for create)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.PurchaseContractPartner_Type-update:
+      type: object
+      properties:
+        PartnerFunctionLanguageDepdnt: {type: string, maxLength: 2, title: Lang. Dependnt PF, description: Language Dependent Partner Function}
+        PurchaseContractType: {type: string, maxLength: 4, title: Order Type, description: Order Type (Purchasing)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-update'}
+      title: Partner (for update)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_pps_purchasecontract.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

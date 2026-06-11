@@ -1,0 +1,4768 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Dealer Product",
+    "version": "1.1.0",
+    "description": "This service enables you to both retrieve and create detailed dealer product data for managing product and location information. On each API call, you can retrieve all dealer location products or a specific product by its unique key or submit new dealer location products. Additionally, the service facilitates access to dealer product cluster assignments by allowing retrieval of all assignments or a single assignment by key, while also supporting the creation of new cluster assignments."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/d5/80a76c2a404d8bb1a09aa6fdd738de/frameset.htm"
+  },
+  "x-sap-api-type": "ODATAV4",
+  "x-sap-shortText": "Manage dealer products using this asynchronous inbound service",
+  "x-sap-software-min-version": "2025",
+  "x-sap-ext-overview": [
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Service Group Name",
+      "values": [
+        {
+          "text": "API_SRVCPARTSDEALERPRODUCT",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Dealer Product",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata4/sap/api_srvcpartsdealerproduct/srvd_a2x/sap/srvcpartsdealerproduct/0001",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Dealer Product Cluster"
+    },
+    {
+      "name": "Dealer Product"
+    }
+  ],
+  "paths": {
+    "/SrvcPartsDealerProdCluster": {
+      "get": {
+        "summary": "Get entities from SrvcPartsDealerProdCluster",
+        "tags": [
+          "Dealer Product Cluster"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PlanningVersionExternal",
+                  "PlanningVersionExternal desc",
+                  "Product",
+                  "Product desc",
+                  "Location",
+                  "Location desc",
+                  "SrvcPartsClusterType",
+                  "SrvcPartsClusterType desc",
+                  "SrvcPartsClusterValueCode",
+                  "SrvcPartsClusterValueCode desc",
+                  "BusinessPartner",
+                  "BusinessPartner desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PlanningVersionExternal",
+                  "Product",
+                  "Location",
+                  "SrvcPartsClusterType",
+                  "SrvcPartsClusterValueCode",
+                  "BusinessPartner",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_DealerProduct"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of SrvcPartsDealerProdCluster_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SrvcPartsDealerProdCluster/{PlanningVersionExternal}/{Product}/{Location}/{SrvcPartsClusterType}": {
+      "parameters": [
+        {
+          "name": "PlanningVersionExternal",
+          "in": "path",
+          "required": true,
+          "description": "Planning Version",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Product Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "Location",
+          "in": "path",
+          "required": true,
+          "description": "Location",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        {
+          "name": "SrvcPartsClusterType",
+          "in": "path",
+          "required": true,
+          "description": "Cluster Type",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from SrvcPartsDealerProdCluster by key",
+        "tags": [
+          "Dealer Product Cluster"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PlanningVersionExternal",
+                  "Product",
+                  "Location",
+                  "SrvcPartsClusterType",
+                  "SrvcPartsClusterValueCode",
+                  "BusinessPartner",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_DealerProduct"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in SrvcPartsDealerProdCluster",
+        "tags": [
+          "Dealer Product Cluster"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from SrvcPartsDealerProdCluster",
+        "tags": [
+          "Dealer Product Cluster"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SrvcPartsDealerProdCluster/{PlanningVersionExternal}/{Product}/{Location}/{SrvcPartsClusterType}/_DealerProduct": {
+      "parameters": [
+        {
+          "name": "PlanningVersionExternal",
+          "in": "path",
+          "required": true,
+          "description": "Planning Version",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Product Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "Location",
+          "in": "path",
+          "required": true,
+          "description": "Location",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        {
+          "name": "SrvcPartsClusterType",
+          "in": "path",
+          "required": true,
+          "description": "Cluster Type",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related _DealerProduct",
+        "tags": [
+          "Dealer Product Cluster",
+          "Dealer Product"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Location",
+                  "Product",
+                  "PlanningVersionExternal",
+                  "SrvcPartsEconomicOrderQty",
+                  "SrvcPartsNrOfDaysEOQPlngDurn",
+                  "SrvcPartsEOQSftyMod",
+                  "SrvcPartsLongEOQSftyMod",
+                  "SrvcPartsEOQFixPeriod",
+                  "SrvcPartsEOQCalculationType",
+                  "SrvcPartsEOQSftyStkHasTimeSers",
+                  "SrvcPartsNrOfMaxDaysEOQ",
+                  "SrvcPartsNrOfMaxDaysEOQParent",
+                  "SrvcPartsNrOfMaxDaysReorderPt",
+                  "SrvcPartsNrOfMinDaysEOQPeriod",
+                  "ReplenishmentIndIsLocked",
+                  "SrvcPartsDRPReviewTimeDurn",
+                  "SrvcPartsDplntReviewTimeDurn",
+                  "SrvcPartsDplntPlanningRunDurn",
+                  "SrvcPartsDRPPlanningRunDurn",
+                  "SrvcPartsFixOrdgCostPullAmtVal",
+                  "SrvcPartsFixOrdgCostPushAmtVal",
+                  "SrvcPartsMinPurOrderQty",
+                  "ReplenishmentStatusCode",
+                  "ChangeOfRepIndDateTime",
+                  "SrvcPartsStkngStbltyDurnInHrs",
+                  "SrvcPartsStkngStbltyDurnTxt",
+                  "SrvcPartsStkngStbltyDurnHrsTxt",
+                  "SrvcPartsDstkngStbltyDurnInHrs",
+                  "SrvcPrtsDstkngStbltyDurnTxt",
+                  "SrvcPrtsDstkngStbltyDurnHrsTxt",
+                  "SrvcPartsLocationIsStockedRgnl",
+                  "SrvcPartsLocationExclusionRsn",
+                  "SrvcPartsHrznFixedDmndIsTaken",
+                  "SrvcPartsProcmtLeadTimeDetn",
+                  "SrvcPartsNmbrOfDaysForHorizon",
+                  "SrvcPartsLocInitStockedDteTme",
+                  "SrvcPartsSftyStkCalcMethod",
+                  "SrvcPartsSftyStkEOQLockRsn",
+                  "SrvcPartsPlngLockEOQStrtDate",
+                  "SrvcPartsPlngLockEOQEndDate",
+                  "SrvcPartsRecmddStorQuantity",
+                  "SrvcPartsDeploymentPlng",
+                  "SrvcPartsDplntPlngStbltyDteTme",
+                  "SrvcPartsMltplrExprShptVal",
+                  "SrvcPartsDRPPlngLockEndDteTme",
+                  "SrvcPartsDRPPlngLockStrtDteTme",
+                  "SrvcPartsLockEndDteTme",
+                  "SrvcPartsLockStartDteTme",
+                  "SrvcPartsLocLockEndDteTme",
+                  "SrvcPartsLocLockStrtDteTme",
+                  "SrvcPartsParLocRmngQtyIsKept",
+                  "SrvcPartsAddlGrossDemandVal",
+                  "SrvcPartsMinNetDemandQty",
+                  "SrvcPartsPseasnIsExcluded",
+                  "SrvcPartsDRPNrOfMonthsRndng",
+                  "SrvcPartsCnsldtdOrdering",
+                  "SrvcPartsMaximumGrossDemandVal",
+                  "SrvcPartsAntcptdDemandCoverage",
+                  "SrvcPartsAvgQtyStorBinQtyVal",
+                  "SrvcPartsWrhsSpaceSvngStorType",
+                  "SrvcPartsSvngPreventedLossVal",
+                  "SrvcPartsManFreezeHrznDteTme",
+                  "SrvcPartsDRPPlngModeTrggrIsSet",
+                  "SrvcPartsDRPPlngMode",
+                  "SrvcPartsRndngMaxStockIsSet",
+                  "SrvcPartsInventoryBalancing",
+                  "SrvcPartsCustInfoStkDcsnIsUsd",
+                  "SrvcPartsOEMMngdInvtryIsRlvt",
+                  "NoSubOrdSupersessionIsAllwd",
+                  "NoSubOrdRemnftdIsAllwd",
+                  "SrvcPartsCustApprvlReplnmtOrd",
+                  "SrvcPartsDRPLockRsn",
+                  "SrvcPartsDeploymentLockRsn",
+                  "SrvcPartsLocationLockRsn",
+                  "SrvcPartsSupplyChainAnalyst",
+                  "SrvcPartsDRPPlanner",
+                  "SrvcPartsInventoryPlanner",
+                  "SrvcPartsForecastPlanner",
+                  "SrvcPartsPlanningBuyer",
+                  "SrvcPartsSCMAnalystIsLocked",
+                  "BaseUnit",
+                  "GoodsReceiptDuration",
+                  "GoodsReceiptDurationDisplay",
+                  "SrvcPartsBPGdsRcptCostVal",
+                  "CostFactorForStockHoldingVal",
+                  "SafetyStockQuantity",
+                  "ParLocSafetyStockQuantity",
+                  "ProductProcurementCostsVal",
+                  "MaximumStockQuantity",
+                  "ReorderThresholdQuantity",
+                  "IsMarkedForDeletion",
+                  "ServicePartsCreatedByUser",
+                  "ServicePartsCreatedAtDateTime",
+                  "ServicePartsLastChangedByUser",
+                  "ServicePartsLastChangeDateTime",
+                  "SrvcPrtsCritltyInvtryRlvtVal",
+                  "PlanningVersionName",
+                  "BusinessPartner",
+                  "AuthorizationGroup",
+                  "IsBusinessPurposeCompleted",
+                  "StockInTransitQuantity",
+                  "UnrestrictedWarehouseStockQty",
+                  "StockInfoSendDateTime",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Cluster"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SrvcPartsDealerProduct": {
+      "get": {
+        "summary": "Get entities from SrvcPartsDealerProduct",
+        "tags": [
+          "Dealer Product"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Location",
+                  "Location desc",
+                  "Product",
+                  "Product desc",
+                  "PlanningVersionExternal",
+                  "PlanningVersionExternal desc",
+                  "SrvcPartsEconomicOrderQty",
+                  "SrvcPartsEconomicOrderQty desc",
+                  "SrvcPartsNrOfDaysEOQPlngDurn",
+                  "SrvcPartsNrOfDaysEOQPlngDurn desc",
+                  "SrvcPartsEOQSftyMod",
+                  "SrvcPartsEOQSftyMod desc",
+                  "SrvcPartsLongEOQSftyMod",
+                  "SrvcPartsLongEOQSftyMod desc",
+                  "SrvcPartsEOQFixPeriod",
+                  "SrvcPartsEOQFixPeriod desc",
+                  "SrvcPartsEOQCalculationType",
+                  "SrvcPartsEOQCalculationType desc",
+                  "SrvcPartsEOQSftyStkHasTimeSers",
+                  "SrvcPartsEOQSftyStkHasTimeSers desc",
+                  "SrvcPartsNrOfMaxDaysEOQ",
+                  "SrvcPartsNrOfMaxDaysEOQ desc",
+                  "SrvcPartsNrOfMaxDaysEOQParent",
+                  "SrvcPartsNrOfMaxDaysEOQParent desc",
+                  "SrvcPartsNrOfMaxDaysReorderPt",
+                  "SrvcPartsNrOfMaxDaysReorderPt desc",
+                  "SrvcPartsNrOfMinDaysEOQPeriod",
+                  "SrvcPartsNrOfMinDaysEOQPeriod desc",
+                  "ReplenishmentIndIsLocked",
+                  "ReplenishmentIndIsLocked desc",
+                  "SrvcPartsDRPReviewTimeDurn",
+                  "SrvcPartsDRPReviewTimeDurn desc",
+                  "SrvcPartsDplntReviewTimeDurn",
+                  "SrvcPartsDplntReviewTimeDurn desc",
+                  "SrvcPartsDplntPlanningRunDurn",
+                  "SrvcPartsDplntPlanningRunDurn desc",
+                  "SrvcPartsDRPPlanningRunDurn",
+                  "SrvcPartsDRPPlanningRunDurn desc",
+                  "SrvcPartsFixOrdgCostPullAmtVal",
+                  "SrvcPartsFixOrdgCostPullAmtVal desc",
+                  "SrvcPartsFixOrdgCostPushAmtVal",
+                  "SrvcPartsFixOrdgCostPushAmtVal desc",
+                  "SrvcPartsMinPurOrderQty",
+                  "SrvcPartsMinPurOrderQty desc",
+                  "ReplenishmentStatusCode",
+                  "ReplenishmentStatusCode desc",
+                  "ChangeOfRepIndDateTime",
+                  "ChangeOfRepIndDateTime desc",
+                  "SrvcPartsStkngStbltyDurnInHrs",
+                  "SrvcPartsStkngStbltyDurnInHrs desc",
+                  "SrvcPartsStkngStbltyDurnTxt",
+                  "SrvcPartsStkngStbltyDurnTxt desc",
+                  "SrvcPartsStkngStbltyDurnHrsTxt",
+                  "SrvcPartsStkngStbltyDurnHrsTxt desc",
+                  "SrvcPartsDstkngStbltyDurnInHrs",
+                  "SrvcPartsDstkngStbltyDurnInHrs desc",
+                  "SrvcPrtsDstkngStbltyDurnTxt",
+                  "SrvcPrtsDstkngStbltyDurnTxt desc",
+                  "SrvcPrtsDstkngStbltyDurnHrsTxt",
+                  "SrvcPrtsDstkngStbltyDurnHrsTxt desc",
+                  "SrvcPartsLocationIsStockedRgnl",
+                  "SrvcPartsLocationIsStockedRgnl desc",
+                  "SrvcPartsLocationExclusionRsn",
+                  "SrvcPartsLocationExclusionRsn desc",
+                  "SrvcPartsHrznFixedDmndIsTaken",
+                  "SrvcPartsHrznFixedDmndIsTaken desc",
+                  "SrvcPartsProcmtLeadTimeDetn",
+                  "SrvcPartsProcmtLeadTimeDetn desc",
+                  "SrvcPartsNmbrOfDaysForHorizon",
+                  "SrvcPartsNmbrOfDaysForHorizon desc",
+                  "SrvcPartsLocInitStockedDteTme",
+                  "SrvcPartsLocInitStockedDteTme desc",
+                  "SrvcPartsSftyStkCalcMethod",
+                  "SrvcPartsSftyStkCalcMethod desc",
+                  "SrvcPartsSftyStkEOQLockRsn",
+                  "SrvcPartsSftyStkEOQLockRsn desc",
+                  "SrvcPartsPlngLockEOQStrtDate",
+                  "SrvcPartsPlngLockEOQStrtDate desc",
+                  "SrvcPartsPlngLockEOQEndDate",
+                  "SrvcPartsPlngLockEOQEndDate desc",
+                  "SrvcPartsRecmddStorQuantity",
+                  "SrvcPartsRecmddStorQuantity desc",
+                  "SrvcPartsDeploymentPlng",
+                  "SrvcPartsDeploymentPlng desc",
+                  "SrvcPartsDplntPlngStbltyDteTme",
+                  "SrvcPartsDplntPlngStbltyDteTme desc",
+                  "SrvcPartsMltplrExprShptVal",
+                  "SrvcPartsMltplrExprShptVal desc",
+                  "SrvcPartsDRPPlngLockEndDteTme",
+                  "SrvcPartsDRPPlngLockEndDteTme desc",
+                  "SrvcPartsDRPPlngLockStrtDteTme",
+                  "SrvcPartsDRPPlngLockStrtDteTme desc",
+                  "SrvcPartsLockEndDteTme",
+                  "SrvcPartsLockEndDteTme desc",
+                  "SrvcPartsLockStartDteTme",
+                  "SrvcPartsLockStartDteTme desc",
+                  "SrvcPartsLocLockEndDteTme",
+                  "SrvcPartsLocLockEndDteTme desc",
+                  "SrvcPartsLocLockStrtDteTme",
+                  "SrvcPartsLocLockStrtDteTme desc",
+                  "SrvcPartsParLocRmngQtyIsKept",
+                  "SrvcPartsParLocRmngQtyIsKept desc",
+                  "SrvcPartsAddlGrossDemandVal",
+                  "SrvcPartsAddlGrossDemandVal desc",
+                  "SrvcPartsMinNetDemandQty",
+                  "SrvcPartsMinNetDemandQty desc",
+                  "SrvcPartsPseasnIsExcluded",
+                  "SrvcPartsPseasnIsExcluded desc",
+                  "SrvcPartsDRPNrOfMonthsRndng",
+                  "SrvcPartsDRPNrOfMonthsRndng desc",
+                  "SrvcPartsCnsldtdOrdering",
+                  "SrvcPartsCnsldtdOrdering desc",
+                  "SrvcPartsMaximumGrossDemandVal",
+                  "SrvcPartsMaximumGrossDemandVal desc",
+                  "SrvcPartsAntcptdDemandCoverage",
+                  "SrvcPartsAntcptdDemandCoverage desc",
+                  "SrvcPartsAvgQtyStorBinQtyVal",
+                  "SrvcPartsAvgQtyStorBinQtyVal desc",
+                  "SrvcPartsWrhsSpaceSvngStorType",
+                  "SrvcPartsWrhsSpaceSvngStorType desc",
+                  "SrvcPartsSvngPreventedLossVal",
+                  "SrvcPartsSvngPreventedLossVal desc",
+                  "SrvcPartsManFreezeHrznDteTme",
+                  "SrvcPartsManFreezeHrznDteTme desc",
+                  "SrvcPartsDRPPlngModeTrggrIsSet",
+                  "SrvcPartsDRPPlngModeTrggrIsSet desc",
+                  "SrvcPartsDRPPlngMode",
+                  "SrvcPartsDRPPlngMode desc",
+                  "SrvcPartsRndngMaxStockIsSet",
+                  "SrvcPartsRndngMaxStockIsSet desc",
+                  "SrvcPartsInventoryBalancing",
+                  "SrvcPartsInventoryBalancing desc",
+                  "SrvcPartsCustInfoStkDcsnIsUsd",
+                  "SrvcPartsCustInfoStkDcsnIsUsd desc",
+                  "SrvcPartsOEMMngdInvtryIsRlvt",
+                  "SrvcPartsOEMMngdInvtryIsRlvt desc",
+                  "NoSubOrdSupersessionIsAllwd",
+                  "NoSubOrdSupersessionIsAllwd desc",
+                  "NoSubOrdRemnftdIsAllwd",
+                  "NoSubOrdRemnftdIsAllwd desc",
+                  "SrvcPartsCustApprvlReplnmtOrd",
+                  "SrvcPartsCustApprvlReplnmtOrd desc",
+                  "SrvcPartsDRPLockRsn",
+                  "SrvcPartsDRPLockRsn desc",
+                  "SrvcPartsDeploymentLockRsn",
+                  "SrvcPartsDeploymentLockRsn desc",
+                  "SrvcPartsLocationLockRsn",
+                  "SrvcPartsLocationLockRsn desc",
+                  "SrvcPartsSupplyChainAnalyst",
+                  "SrvcPartsSupplyChainAnalyst desc",
+                  "SrvcPartsDRPPlanner",
+                  "SrvcPartsDRPPlanner desc",
+                  "SrvcPartsInventoryPlanner",
+                  "SrvcPartsInventoryPlanner desc",
+                  "SrvcPartsForecastPlanner",
+                  "SrvcPartsForecastPlanner desc",
+                  "SrvcPartsPlanningBuyer",
+                  "SrvcPartsPlanningBuyer desc",
+                  "SrvcPartsSCMAnalystIsLocked",
+                  "SrvcPartsSCMAnalystIsLocked desc",
+                  "BaseUnit",
+                  "BaseUnit desc",
+                  "GoodsReceiptDuration",
+                  "GoodsReceiptDuration desc",
+                  "GoodsReceiptDurationDisplay",
+                  "GoodsReceiptDurationDisplay desc",
+                  "SrvcPartsBPGdsRcptCostVal",
+                  "SrvcPartsBPGdsRcptCostVal desc",
+                  "CostFactorForStockHoldingVal",
+                  "CostFactorForStockHoldingVal desc",
+                  "SafetyStockQuantity",
+                  "SafetyStockQuantity desc",
+                  "ParLocSafetyStockQuantity",
+                  "ParLocSafetyStockQuantity desc",
+                  "ProductProcurementCostsVal",
+                  "ProductProcurementCostsVal desc",
+                  "MaximumStockQuantity",
+                  "MaximumStockQuantity desc",
+                  "ReorderThresholdQuantity",
+                  "ReorderThresholdQuantity desc",
+                  "IsMarkedForDeletion",
+                  "IsMarkedForDeletion desc",
+                  "ServicePartsCreatedByUser",
+                  "ServicePartsCreatedByUser desc",
+                  "ServicePartsCreatedAtDateTime",
+                  "ServicePartsCreatedAtDateTime desc",
+                  "ServicePartsLastChangedByUser",
+                  "ServicePartsLastChangedByUser desc",
+                  "ServicePartsLastChangeDateTime",
+                  "ServicePartsLastChangeDateTime desc",
+                  "SrvcPrtsCritltyInvtryRlvtVal",
+                  "SrvcPrtsCritltyInvtryRlvtVal desc",
+                  "PlanningVersionName",
+                  "PlanningVersionName desc",
+                  "BusinessPartner",
+                  "BusinessPartner desc",
+                  "AuthorizationGroup",
+                  "AuthorizationGroup desc",
+                  "IsBusinessPurposeCompleted",
+                  "IsBusinessPurposeCompleted desc",
+                  "StockInfoSendDateTime",
+                  "StockInfoSendDateTime desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Location",
+                  "Product",
+                  "PlanningVersionExternal",
+                  "SrvcPartsEconomicOrderQty",
+                  "SrvcPartsNrOfDaysEOQPlngDurn",
+                  "SrvcPartsEOQSftyMod",
+                  "SrvcPartsLongEOQSftyMod",
+                  "SrvcPartsEOQFixPeriod",
+                  "SrvcPartsEOQCalculationType",
+                  "SrvcPartsEOQSftyStkHasTimeSers",
+                  "SrvcPartsNrOfMaxDaysEOQ",
+                  "SrvcPartsNrOfMaxDaysEOQParent",
+                  "SrvcPartsNrOfMaxDaysReorderPt",
+                  "SrvcPartsNrOfMinDaysEOQPeriod",
+                  "ReplenishmentIndIsLocked",
+                  "SrvcPartsDRPReviewTimeDurn",
+                  "SrvcPartsDplntReviewTimeDurn",
+                  "SrvcPartsDplntPlanningRunDurn",
+                  "SrvcPartsDRPPlanningRunDurn",
+                  "SrvcPartsFixOrdgCostPullAmtVal",
+                  "SrvcPartsFixOrdgCostPushAmtVal",
+                  "SrvcPartsMinPurOrderQty",
+                  "ReplenishmentStatusCode",
+                  "ChangeOfRepIndDateTime",
+                  "SrvcPartsStkngStbltyDurnInHrs",
+                  "SrvcPartsStkngStbltyDurnTxt",
+                  "SrvcPartsStkngStbltyDurnHrsTxt",
+                  "SrvcPartsDstkngStbltyDurnInHrs",
+                  "SrvcPrtsDstkngStbltyDurnTxt",
+                  "SrvcPrtsDstkngStbltyDurnHrsTxt",
+                  "SrvcPartsLocationIsStockedRgnl",
+                  "SrvcPartsLocationExclusionRsn",
+                  "SrvcPartsHrznFixedDmndIsTaken",
+                  "SrvcPartsProcmtLeadTimeDetn",
+                  "SrvcPartsNmbrOfDaysForHorizon",
+                  "SrvcPartsLocInitStockedDteTme",
+                  "SrvcPartsSftyStkCalcMethod",
+                  "SrvcPartsSftyStkEOQLockRsn",
+                  "SrvcPartsPlngLockEOQStrtDate",
+                  "SrvcPartsPlngLockEOQEndDate",
+                  "SrvcPartsRecmddStorQuantity",
+                  "SrvcPartsDeploymentPlng",
+                  "SrvcPartsDplntPlngStbltyDteTme",
+                  "SrvcPartsMltplrExprShptVal",
+                  "SrvcPartsDRPPlngLockEndDteTme",
+                  "SrvcPartsDRPPlngLockStrtDteTme",
+                  "SrvcPartsLockEndDteTme",
+                  "SrvcPartsLockStartDteTme",
+                  "SrvcPartsLocLockEndDteTme",
+                  "SrvcPartsLocLockStrtDteTme",
+                  "SrvcPartsParLocRmngQtyIsKept",
+                  "SrvcPartsAddlGrossDemandVal",
+                  "SrvcPartsMinNetDemandQty",
+                  "SrvcPartsPseasnIsExcluded",
+                  "SrvcPartsDRPNrOfMonthsRndng",
+                  "SrvcPartsCnsldtdOrdering",
+                  "SrvcPartsMaximumGrossDemandVal",
+                  "SrvcPartsAntcptdDemandCoverage",
+                  "SrvcPartsAvgQtyStorBinQtyVal",
+                  "SrvcPartsWrhsSpaceSvngStorType",
+                  "SrvcPartsSvngPreventedLossVal",
+                  "SrvcPartsManFreezeHrznDteTme",
+                  "SrvcPartsDRPPlngModeTrggrIsSet",
+                  "SrvcPartsDRPPlngMode",
+                  "SrvcPartsRndngMaxStockIsSet",
+                  "SrvcPartsInventoryBalancing",
+                  "SrvcPartsCustInfoStkDcsnIsUsd",
+                  "SrvcPartsOEMMngdInvtryIsRlvt",
+                  "NoSubOrdSupersessionIsAllwd",
+                  "NoSubOrdRemnftdIsAllwd",
+                  "SrvcPartsCustApprvlReplnmtOrd",
+                  "SrvcPartsDRPLockRsn",
+                  "SrvcPartsDeploymentLockRsn",
+                  "SrvcPartsLocationLockRsn",
+                  "SrvcPartsSupplyChainAnalyst",
+                  "SrvcPartsDRPPlanner",
+                  "SrvcPartsInventoryPlanner",
+                  "SrvcPartsForecastPlanner",
+                  "SrvcPartsPlanningBuyer",
+                  "SrvcPartsSCMAnalystIsLocked",
+                  "BaseUnit",
+                  "GoodsReceiptDuration",
+                  "GoodsReceiptDurationDisplay",
+                  "SrvcPartsBPGdsRcptCostVal",
+                  "CostFactorForStockHoldingVal",
+                  "SafetyStockQuantity",
+                  "ParLocSafetyStockQuantity",
+                  "ProductProcurementCostsVal",
+                  "MaximumStockQuantity",
+                  "ReorderThresholdQuantity",
+                  "IsMarkedForDeletion",
+                  "ServicePartsCreatedByUser",
+                  "ServicePartsCreatedAtDateTime",
+                  "ServicePartsLastChangedByUser",
+                  "ServicePartsLastChangeDateTime",
+                  "SrvcPrtsCritltyInvtryRlvtVal",
+                  "PlanningVersionName",
+                  "BusinessPartner",
+                  "AuthorizationGroup",
+                  "IsBusinessPurposeCompleted",
+                  "StockInTransitQuantity",
+                  "UnrestrictedWarehouseStockQty",
+                  "StockInfoSendDateTime",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Cluster"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of SrvcPartsDealerProduct_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to SrvcPartsDealerProduct",
+        "tags": [
+          "Dealer Product"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SrvcPartsDealerProduct/{Location}/{Product}/{PlanningVersionExternal}": {
+      "parameters": [
+        {
+          "name": "Location",
+          "in": "path",
+          "required": true,
+          "description": "Location",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Product Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "PlanningVersionExternal",
+          "in": "path",
+          "required": true,
+          "description": "Planning Version",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from SrvcPartsDealerProduct by key",
+        "tags": [
+          "Dealer Product"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Location",
+                  "Product",
+                  "PlanningVersionExternal",
+                  "SrvcPartsEconomicOrderQty",
+                  "SrvcPartsNrOfDaysEOQPlngDurn",
+                  "SrvcPartsEOQSftyMod",
+                  "SrvcPartsLongEOQSftyMod",
+                  "SrvcPartsEOQFixPeriod",
+                  "SrvcPartsEOQCalculationType",
+                  "SrvcPartsEOQSftyStkHasTimeSers",
+                  "SrvcPartsNrOfMaxDaysEOQ",
+                  "SrvcPartsNrOfMaxDaysEOQParent",
+                  "SrvcPartsNrOfMaxDaysReorderPt",
+                  "SrvcPartsNrOfMinDaysEOQPeriod",
+                  "ReplenishmentIndIsLocked",
+                  "SrvcPartsDRPReviewTimeDurn",
+                  "SrvcPartsDplntReviewTimeDurn",
+                  "SrvcPartsDplntPlanningRunDurn",
+                  "SrvcPartsDRPPlanningRunDurn",
+                  "SrvcPartsFixOrdgCostPullAmtVal",
+                  "SrvcPartsFixOrdgCostPushAmtVal",
+                  "SrvcPartsMinPurOrderQty",
+                  "ReplenishmentStatusCode",
+                  "ChangeOfRepIndDateTime",
+                  "SrvcPartsStkngStbltyDurnInHrs",
+                  "SrvcPartsStkngStbltyDurnTxt",
+                  "SrvcPartsStkngStbltyDurnHrsTxt",
+                  "SrvcPartsDstkngStbltyDurnInHrs",
+                  "SrvcPrtsDstkngStbltyDurnTxt",
+                  "SrvcPrtsDstkngStbltyDurnHrsTxt",
+                  "SrvcPartsLocationIsStockedRgnl",
+                  "SrvcPartsLocationExclusionRsn",
+                  "SrvcPartsHrznFixedDmndIsTaken",
+                  "SrvcPartsProcmtLeadTimeDetn",
+                  "SrvcPartsNmbrOfDaysForHorizon",
+                  "SrvcPartsLocInitStockedDteTme",
+                  "SrvcPartsSftyStkCalcMethod",
+                  "SrvcPartsSftyStkEOQLockRsn",
+                  "SrvcPartsPlngLockEOQStrtDate",
+                  "SrvcPartsPlngLockEOQEndDate",
+                  "SrvcPartsRecmddStorQuantity",
+                  "SrvcPartsDeploymentPlng",
+                  "SrvcPartsDplntPlngStbltyDteTme",
+                  "SrvcPartsMltplrExprShptVal",
+                  "SrvcPartsDRPPlngLockEndDteTme",
+                  "SrvcPartsDRPPlngLockStrtDteTme",
+                  "SrvcPartsLockEndDteTme",
+                  "SrvcPartsLockStartDteTme",
+                  "SrvcPartsLocLockEndDteTme",
+                  "SrvcPartsLocLockStrtDteTme",
+                  "SrvcPartsParLocRmngQtyIsKept",
+                  "SrvcPartsAddlGrossDemandVal",
+                  "SrvcPartsMinNetDemandQty",
+                  "SrvcPartsPseasnIsExcluded",
+                  "SrvcPartsDRPNrOfMonthsRndng",
+                  "SrvcPartsCnsldtdOrdering",
+                  "SrvcPartsMaximumGrossDemandVal",
+                  "SrvcPartsAntcptdDemandCoverage",
+                  "SrvcPartsAvgQtyStorBinQtyVal",
+                  "SrvcPartsWrhsSpaceSvngStorType",
+                  "SrvcPartsSvngPreventedLossVal",
+                  "SrvcPartsManFreezeHrznDteTme",
+                  "SrvcPartsDRPPlngModeTrggrIsSet",
+                  "SrvcPartsDRPPlngMode",
+                  "SrvcPartsRndngMaxStockIsSet",
+                  "SrvcPartsInventoryBalancing",
+                  "SrvcPartsCustInfoStkDcsnIsUsd",
+                  "SrvcPartsOEMMngdInvtryIsRlvt",
+                  "NoSubOrdSupersessionIsAllwd",
+                  "NoSubOrdRemnftdIsAllwd",
+                  "SrvcPartsCustApprvlReplnmtOrd",
+                  "SrvcPartsDRPLockRsn",
+                  "SrvcPartsDeploymentLockRsn",
+                  "SrvcPartsLocationLockRsn",
+                  "SrvcPartsSupplyChainAnalyst",
+                  "SrvcPartsDRPPlanner",
+                  "SrvcPartsInventoryPlanner",
+                  "SrvcPartsForecastPlanner",
+                  "SrvcPartsPlanningBuyer",
+                  "SrvcPartsSCMAnalystIsLocked",
+                  "BaseUnit",
+                  "GoodsReceiptDuration",
+                  "GoodsReceiptDurationDisplay",
+                  "SrvcPartsBPGdsRcptCostVal",
+                  "CostFactorForStockHoldingVal",
+                  "SafetyStockQuantity",
+                  "ParLocSafetyStockQuantity",
+                  "ProductProcurementCostsVal",
+                  "MaximumStockQuantity",
+                  "ReorderThresholdQuantity",
+                  "IsMarkedForDeletion",
+                  "ServicePartsCreatedByUser",
+                  "ServicePartsCreatedAtDateTime",
+                  "ServicePartsLastChangedByUser",
+                  "ServicePartsLastChangeDateTime",
+                  "SrvcPrtsCritltyInvtryRlvtVal",
+                  "PlanningVersionName",
+                  "BusinessPartner",
+                  "AuthorizationGroup",
+                  "IsBusinessPurposeCompleted",
+                  "StockInTransitQuantity",
+                  "UnrestrictedWarehouseStockQty",
+                  "StockInfoSendDateTime",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Cluster"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in SrvcPartsDealerProduct",
+        "tags": [
+          "Dealer Product"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from SrvcPartsDealerProduct",
+        "tags": [
+          "Dealer Product"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SrvcPartsDealerProduct/{Location}/{Product}/{PlanningVersionExternal}/SAP__self.Copy": {
+      "post": {
+        "summary": "Invoke action Copy",
+        "tags": [
+          "Dealer Product"
+        ],
+        "parameters": [
+          {
+            "name": "Location",
+            "in": "path",
+            "required": true,
+            "description": "Location",
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            }
+          },
+          {
+            "name": "Product",
+            "in": "path",
+            "required": true,
+            "description": "Product Number",
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          {
+            "name": "PlanningVersionExternal",
+            "in": "path",
+            "required": true,
+            "description": "Planning Version",
+            "schema": {
+              "type": "string",
+              "maxLength": 10
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Action parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Location": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "Product": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "PlanningVersionExternal": {
+                    "type": "string",
+                    "maxLength": 10
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SrvcPartsDealerProduct/{Location}/{Product}/{PlanningVersionExternal}/_Cluster": {
+      "parameters": [
+        {
+          "name": "Location",
+          "in": "path",
+          "required": true,
+          "description": "Location",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Product Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "PlanningVersionExternal",
+          "in": "path",
+          "required": true,
+          "description": "Planning Version",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _Cluster",
+        "tags": [
+          "Dealer Product",
+          "Dealer Product Cluster"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PlanningVersionExternal",
+                  "PlanningVersionExternal desc",
+                  "Product",
+                  "Product desc",
+                  "Location",
+                  "Location desc",
+                  "SrvcPartsClusterType",
+                  "SrvcPartsClusterType desc",
+                  "SrvcPartsClusterValueCode",
+                  "SrvcPartsClusterValueCode desc",
+                  "BusinessPartner",
+                  "BusinessPartner desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PlanningVersionExternal",
+                  "Product",
+                  "Location",
+                  "SrvcPartsClusterType",
+                  "SrvcPartsClusterValueCode",
+                  "BusinessPartner",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_DealerProduct"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of SrvcPartsDealerProdCluster_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _Cluster",
+        "tags": [
+          "Dealer Product",
+          "Dealer Product Cluster"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET SrvcPartsDealerProdCluster HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type": {
+        "type": "object",
+        "properties": {
+          "Location": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Location"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Product",
+            "description": "Product Number"
+          },
+          "PlanningVersionExternal": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Planning Version"
+          },
+          "SrvcPartsEconomicOrderQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Economic Order Qty",
+            "description": "Economic Order Quantity"
+          },
+          "SrvcPartsNrOfDaysEOQPlngDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "EOQ Period Days",
+            "description": "EOQ Period (Days)"
+          },
+          "SrvcPartsEOQSftyMod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ/SFT Calc.",
+            "description": "Statistical Calculation Model for EOQ/SFT"
+          },
+          "SrvcPartsLongEOQSftyMod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ/SFT Lst Calc.",
+            "description": "Last Statistical Calculation Model for EOQ/SFT"
+          },
+          "SrvcPartsEOQFixPeriod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Fix EOQ Period"
+          },
+          "SrvcPartsEOQCalculationType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ Calculation Type"
+          },
+          "SrvcPartsEOQSftyStkHasTimeSers": {
+            "type": "boolean",
+            "title": "EOQ / SFT Tme Series",
+            "description": "EOQ / Safety Stock Has Time Series"
+          },
+          "SrvcPartsNrOfMaxDaysEOQ": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max Days EOQ Period",
+            "description": "Maximum Number of Days of EOQ Period"
+          },
+          "SrvcPartsNrOfMaxDaysEOQParent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max EOQ Perd PLoc",
+            "description": "Maximum Number of Days of EOQ Period Parent Location"
+          },
+          "SrvcPartsNrOfMaxDaysReorderPt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max. Reord. Pt Range",
+            "description": "Maximum Reorder Point Range of Coverage in Days"
+          },
+          "SrvcPartsNrOfMinDaysEOQPeriod": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Min Days EOQ Period",
+            "description": "Minimum Number of Days of EOQ Period"
+          },
+          "ReplenishmentIndIsLocked": {
+            "type": "boolean",
+            "title": "Lock Replen. Ind.",
+            "description": "Exclusion Lock for Replenishment Indicator"
+          },
+          "SrvcPartsDRPReviewTimeDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Review Time (DRP)",
+            "description": "Plan Approval and Review Time (DRP)"
+          },
+          "SrvcPartsDplntReviewTimeDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Pl.Appr. Review Time",
+            "description": "Plan Approval and Review Time (Deployment"
+          },
+          "SrvcPartsDplntPlanningRunDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Time Btwn Dplnt Runs",
+            "description": "Time Between Two Deployment Planning Runs"
+          },
+          "SrvcPartsDRPPlanningRunDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Time Btwn DRP Runs",
+            "description": "Time Between Two DRP Planning Runs"
+          },
+          "SrvcPartsFixOrdgCostPullAmtVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Fixed Costs f. Pull",
+            "description": "Fixed Ordering Costs Per Product: Pull Deployment"
+          },
+          "SrvcPartsFixOrdgCostPushAmtVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Fixed Costs f. Push",
+            "description": "Fixed Ordering Costs Per Product: Push Deployment"
+          },
+          "SrvcPartsMinPurOrderQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Minimum PO Quantity",
+            "description": "Minimum Purchase Order Quantity"
+          },
+          "ReplenishmentStatusCode": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Replenishment Ind.",
+            "description": "Replenishment Indicator"
+          },
+          "ChangeOfRepIndDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Set Date Rpl. Ind.",
+            "description": "Set Date for Replenishment Indicator"
+          },
+          "SrvcPartsStkngStbltyDurnInHrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Stkng StPer (h)",
+            "description": "Stocking Stability Period in Hours"
+          },
+          "SrvcPartsStkngStbltyDurnTxt": {
+            "type": "string",
+            "maxLength": 41
+          },
+          "SrvcPartsStkngStbltyDurnHrsTxt": {
+            "type": "string",
+            "maxLength": 42
+          },
+          "SrvcPartsDstkngStbltyDurnInHrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Dstkng StPer (h)",
+            "description": "Destocking Stability Period in Hours"
+          },
+          "SrvcPrtsDstkngStbltyDurnTxt": {
+            "type": "string",
+            "maxLength": 41
+          },
+          "SrvcPrtsDstkngStbltyDurnHrsTxt": {
+            "type": "string",
+            "maxLength": 42
+          },
+          "SrvcPartsLocationIsStockedRgnl": {
+            "type": "boolean",
+            "title": "Regional Stocking",
+            "description": "Regional Stocking (Indicator)"
+          },
+          "SrvcPartsLocationExclusionRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Exclusion Reason",
+            "description": "Exclusion Reason for Location"
+          },
+          "SrvcPartsHrznFixedDmndIsTaken": {
+            "type": "boolean",
+            "title": "Hrzn for Fixed Dmnd",
+            "description": "Take Horizon for Fixed Demand into Consideration"
+          },
+          "SrvcPartsProcmtLeadTimeDetn": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Procmt Lead Time",
+            "description": "Procurement Lead Time"
+          },
+          "SrvcPartsNmbrOfDaysForHorizon": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 4,
+            "multipleOf": 1,
+            "minimum": -9999,
+            "maximum": 9999,
+            "example": 0,
+            "title": "Number of Days"
+          },
+          "SrvcPartsLocInitStockedDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Stock Set Date",
+            "description": "Date on Which the Product Was Initially Stocked"
+          },
+          "SrvcPartsSftyStkCalcMethod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "SFT Method",
+            "description": "Safety Stock Calculation Method"
+          },
+          "SrvcPartsSftyStkEOQLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Locking Reason",
+            "description": "Locking Reason for EOQ/SFT Calculation"
+          },
+          "SrvcPartsPlngLockEOQStrtDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Lock EOQ Start Date",
+            "description": "Planning Lock Start Date for EOQ"
+          },
+          "SrvcPartsPlngLockEOQEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Lock EOQ End Date",
+            "description": "Planning Lock End Date for EOQ"
+          },
+          "SrvcPartsRecmddStorQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 15,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -999999999999.999,
+            "maximum": 999999999999.999,
+            "example": 0,
+            "title": "Recommended Storage Quantity"
+          },
+          "SrvcPartsDeploymentPlng": {
+            "type": "integer",
+            "format": "uint8",
+            "title": "Dplnt Indicator",
+            "description": "Deployment Indicator"
+          },
+          "SrvcPartsDplntPlngStbltyDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "StbltyPerd Dplnt Ind",
+            "description": "Stability Period Deployment Indicator"
+          },
+          "SrvcPartsMltplrExprShptVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -999.99,
+            "maximum": 999.99,
+            "example": 0,
+            "title": "Demand Multiplier for Express Shipments"
+          },
+          "SrvcPartsDRPPlngLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Plng Lock End Date",
+            "description": "Planning Lock End Date for DRP"
+          },
+          "SrvcPartsDRPPlngLockStrtDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Plng Lock Start Date",
+            "description": "Planning Lock Start Date for DRP"
+          },
+          "SrvcPartsLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Lock End Deployment",
+            "description": "Planning Lock End Date for Deployment"
+          },
+          "SrvcPartsLockStartDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Lock Strt Deployment",
+            "description": "Planning Lock Start Date for Deployment"
+          },
+          "SrvcPartsLocLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Loc. Lock End Date",
+            "description": "Location Lock End Date for Deployment"
+          },
+          "SrvcPartsLocLockStrtDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Loc. Lock Start Date",
+            "description": "Location Lock Start Date for Deployment"
+          },
+          "SrvcPartsParLocRmngQtyIsKept": {
+            "type": "boolean",
+            "title": "Keep Remaining Qty at Parent Location",
+            "description": "Indicator Keep Remaining Quantity at Parent Location"
+          },
+          "SrvcPartsAddlGrossDemandVal": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Additional Gross Demand in Periods TSL",
+            "description": "Time-Related Supply Limit Additional Gross Demand in Periods"
+          },
+          "SrvcPartsMinNetDemandQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 4,
+            "multipleOf": 1.0e-4,
+            "minimum": -999999999.9999,
+            "maximum": 999999999.9999,
+            "example": 0,
+            "title": "Minimum Net Demand"
+          },
+          "SrvcPartsPseasnIsExcluded": {
+            "type": "boolean",
+            "title": "No SFT Shift",
+            "description": "Exclude from Pre-Season Safety Stock Shift Logic"
+          },
+          "SrvcPartsDRPNrOfMonthsRndng": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Months DRP Rounding",
+            "description": "Number of Months for DRP Rounding"
+          },
+          "SrvcPartsCnsldtdOrdering": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Cons. Ordering",
+            "description": "Consolidated Ordering"
+          },
+          "SrvcPartsMaximumGrossDemandVal": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Maximum Gross Demand in Periods TSL",
+            "description": "Maximum Gross Demand in Periods f. Time-Related Supply Limit"
+          },
+          "SrvcPartsAntcptdDemandCoverage": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Anticipat. Dmnd Cvrg",
+            "description": "Profile for Anticipated Demand Coverage"
+          },
+          "SrvcPartsAvgQtyStorBinQtyVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 12,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -9999999999.99,
+            "maximum": 9999999999.99,
+            "example": 0,
+            "title": "Average Qty of Product per Storage Bin",
+            "description": "Average Quantity of Product per Storage Bin"
+          },
+          "SrvcPartsWrhsSpaceSvngStorType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Warehouse Space Savings Storage Type"
+          },
+          "SrvcPartsSvngPreventedLossVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 10,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -99999999.99,
+            "maximum": 99999999.99,
+            "example": 0,
+            "title": "Saving per Prevented Loss"
+          },
+          "SrvcPartsManFreezeHrznDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Mnl Freeze Horizon",
+            "description": "Manual Freeze Horizon"
+          },
+          "SrvcPartsDRPPlngModeTrggrIsSet": {
+            "type": "boolean",
+            "title": "Determin. Plng Mode",
+            "description": "Trigger Determination of DRP Planning Mode"
+          },
+          "SrvcPartsDRPPlngMode": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Planning Mode",
+            "description": "DRP Planning Mode"
+          },
+          "SrvcPartsRndngMaxStockIsSet": {
+            "type": "boolean",
+            "title": "Rndng to Max Stk Lvl",
+            "description": "Rounding to Maximum Stock Level"
+          },
+          "SrvcPartsInventoryBalancing": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "No Invtry Balancing",
+            "description": "No Inventory Balancing"
+          },
+          "SrvcPartsCustInfoStkDcsnIsUsd": {
+            "type": "boolean",
+            "title": "Inform Customer",
+            "description": "Inform Customer About Stocking Decision"
+          },
+          "SrvcPartsOEMMngdInvtryIsRlvt": {
+            "type": "boolean",
+            "title": "Rlvt OEM-Mngd Invtry",
+            "description": "Relevant for OEM-Managed Inventory"
+          },
+          "NoSubOrdSupersessionIsAllwd": {
+            "type": "boolean",
+            "title": "No Subst. Ord. 1:1",
+            "description": "No Substitution Orders for 1:1 Supersession"
+          },
+          "NoSubOrdRemnftdIsAllwd": {
+            "type": "boolean",
+            "title": "No Subst. Ord. Rem.",
+            "description": "No Substitution Orders for Subst.of Remanufactured Products"
+          },
+          "SrvcPartsCustApprvlReplnmtOrd": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Dealer Approval Dealer Repl. Orders",
+            "description": "Dealer Approval for Dealer Replenishment Orders"
+          },
+          "SrvcPartsDRPLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for DRP Lock"
+          },
+          "SrvcPartsDeploymentLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for Deployment Lock"
+          },
+          "SrvcPartsLocationLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for Loc. Lock",
+            "description": "Reason for Location Lock"
+          },
+          "SrvcPartsSupplyChainAnalyst": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Supply Chain Analyst"
+          },
+          "SrvcPartsDRPPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "DRP Planner"
+          },
+          "SrvcPartsInventoryPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Inventory Planner"
+          },
+          "SrvcPartsForecastPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Forecast Planner"
+          },
+          "SrvcPartsPlanningBuyer": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Buyer"
+          },
+          "SrvcPartsSCMAnalystIsLocked": {
+            "type": "boolean",
+            "title": "SCA Lock",
+            "description": "Supply Chain Analyst Lock"
+          },
+          "BaseUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Base Unit of Measure"
+          },
+          "GoodsReceiptDuration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "GR processng time",
+            "description": "GR Processing Time"
+          },
+          "GoodsReceiptDurationDisplay": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "GR processng time",
+            "description": "GR Processing Time"
+          },
+          "SrvcPartsBPGdsRcptCostVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "GR Costs",
+            "description": "Goods Receiving Costs"
+          },
+          "CostFactorForStockHoldingVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -9.99,
+            "maximum": 9.99,
+            "example": 0,
+            "title": "Holding Cost Factor",
+            "description": "Cost Factor for Stockholding Costs"
+          },
+          "SafetyStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Safety Stock"
+          },
+          "ParLocSafetyStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "SFT Parent Location",
+            "description": "Safety Stock at Parent Location"
+          },
+          "ProductProcurementCostsVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Procurement Costs",
+            "description": "Procurement Costs for Product"
+          },
+          "MaximumStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Maximum Stock Level"
+          },
+          "ReorderThresholdQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Reorder Point"
+          },
+          "IsMarkedForDeletion": {
+            "type": "boolean",
+            "title": "Deletion flag"
+          },
+          "ServicePartsCreatedByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Created By",
+            "description": "Name of Person Responsible for Creating the Object"
+          },
+          "ServicePartsCreatedAtDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Created On/At",
+            "description": "Created: Date + Time"
+          },
+          "ServicePartsLastChangedByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "Name of Person Who Changed Object"
+          },
+          "ServicePartsLastChangeDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Created",
+            "description": "Version Created: Date + Time"
+          },
+          "SrvcPrtsCritltyInvtryRlvtVal": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "PlanningVersionName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Planning Vers. Text",
+            "description": "Short Text: Planning Version"
+          },
+          "BusinessPartner": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "AuthorizationGroup": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Authorization Group"
+          },
+          "IsBusinessPurposeCompleted": {
+            "type": "boolean",
+            "title": "Purpose Completed",
+            "description": "Business Purpose Completed Flag"
+          },
+          "StockInTransitQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Quantity"
+          },
+          "UnrestrictedWarehouseStockQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Quantity"
+          },
+          "StockInfoSendDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Stock Update",
+            "description": "Lastest Stock Update"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message"
+            }
+          },
+          "_Cluster": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type"
+            }
+          }
+        },
+        "title": "Dealer Product"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type-create": {
+        "type": "object",
+        "properties": {
+          "Location": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Location"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Product",
+            "description": "Product Number"
+          },
+          "PlanningVersionExternal": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Planning Version"
+          },
+          "SrvcPartsEconomicOrderQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Economic Order Qty",
+            "description": "Economic Order Quantity"
+          },
+          "SrvcPartsNrOfDaysEOQPlngDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "EOQ Period Days",
+            "description": "EOQ Period (Days)"
+          },
+          "SrvcPartsEOQSftyMod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ/SFT Calc.",
+            "description": "Statistical Calculation Model for EOQ/SFT"
+          },
+          "SrvcPartsLongEOQSftyMod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ/SFT Lst Calc.",
+            "description": "Last Statistical Calculation Model for EOQ/SFT"
+          },
+          "SrvcPartsEOQFixPeriod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Fix EOQ Period"
+          },
+          "SrvcPartsEOQCalculationType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ Calculation Type"
+          },
+          "SrvcPartsEOQSftyStkHasTimeSers": {
+            "type": "boolean",
+            "title": "EOQ / SFT Tme Series",
+            "description": "EOQ / Safety Stock Has Time Series"
+          },
+          "SrvcPartsNrOfMaxDaysEOQ": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max Days EOQ Period",
+            "description": "Maximum Number of Days of EOQ Period"
+          },
+          "SrvcPartsNrOfMaxDaysEOQParent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max EOQ Perd PLoc",
+            "description": "Maximum Number of Days of EOQ Period Parent Location"
+          },
+          "SrvcPartsNrOfMaxDaysReorderPt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max. Reord. Pt Range",
+            "description": "Maximum Reorder Point Range of Coverage in Days"
+          },
+          "SrvcPartsNrOfMinDaysEOQPeriod": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Min Days EOQ Period",
+            "description": "Minimum Number of Days of EOQ Period"
+          },
+          "ReplenishmentIndIsLocked": {
+            "type": "boolean",
+            "title": "Lock Replen. Ind.",
+            "description": "Exclusion Lock for Replenishment Indicator"
+          },
+          "SrvcPartsDRPReviewTimeDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Review Time (DRP)",
+            "description": "Plan Approval and Review Time (DRP)"
+          },
+          "SrvcPartsDplntReviewTimeDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Pl.Appr. Review Time",
+            "description": "Plan Approval and Review Time (Deployment"
+          },
+          "SrvcPartsDplntPlanningRunDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Time Btwn Dplnt Runs",
+            "description": "Time Between Two Deployment Planning Runs"
+          },
+          "SrvcPartsDRPPlanningRunDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Time Btwn DRP Runs",
+            "description": "Time Between Two DRP Planning Runs"
+          },
+          "SrvcPartsFixOrdgCostPullAmtVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Fixed Costs f. Pull",
+            "description": "Fixed Ordering Costs Per Product: Pull Deployment"
+          },
+          "SrvcPartsFixOrdgCostPushAmtVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Fixed Costs f. Push",
+            "description": "Fixed Ordering Costs Per Product: Push Deployment"
+          },
+          "SrvcPartsMinPurOrderQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Minimum PO Quantity",
+            "description": "Minimum Purchase Order Quantity"
+          },
+          "ReplenishmentStatusCode": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Replenishment Ind.",
+            "description": "Replenishment Indicator"
+          },
+          "SrvcPartsStkngStbltyDurnInHrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Stkng StPer (h)",
+            "description": "Stocking Stability Period in Hours"
+          },
+          "SrvcPartsStkngStbltyDurnTxt": {
+            "type": "string",
+            "maxLength": 41
+          },
+          "SrvcPartsStkngStbltyDurnHrsTxt": {
+            "type": "string",
+            "maxLength": 42
+          },
+          "SrvcPartsDstkngStbltyDurnInHrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Dstkng StPer (h)",
+            "description": "Destocking Stability Period in Hours"
+          },
+          "SrvcPrtsDstkngStbltyDurnTxt": {
+            "type": "string",
+            "maxLength": 41
+          },
+          "SrvcPrtsDstkngStbltyDurnHrsTxt": {
+            "type": "string",
+            "maxLength": 42
+          },
+          "SrvcPartsLocationIsStockedRgnl": {
+            "type": "boolean",
+            "title": "Regional Stocking",
+            "description": "Regional Stocking (Indicator)"
+          },
+          "SrvcPartsLocationExclusionRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Exclusion Reason",
+            "description": "Exclusion Reason for Location"
+          },
+          "SrvcPartsHrznFixedDmndIsTaken": {
+            "type": "boolean",
+            "title": "Hrzn for Fixed Dmnd",
+            "description": "Take Horizon for Fixed Demand into Consideration"
+          },
+          "SrvcPartsProcmtLeadTimeDetn": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Procmt Lead Time",
+            "description": "Procurement Lead Time"
+          },
+          "SrvcPartsNmbrOfDaysForHorizon": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 4,
+            "multipleOf": 1,
+            "minimum": -9999,
+            "maximum": 9999,
+            "example": 0,
+            "title": "Number of Days"
+          },
+          "SrvcPartsSftyStkCalcMethod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "SFT Method",
+            "description": "Safety Stock Calculation Method"
+          },
+          "SrvcPartsSftyStkEOQLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Locking Reason",
+            "description": "Locking Reason for EOQ/SFT Calculation"
+          },
+          "SrvcPartsPlngLockEOQStrtDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Lock EOQ Start Date",
+            "description": "Planning Lock Start Date for EOQ"
+          },
+          "SrvcPartsPlngLockEOQEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Lock EOQ End Date",
+            "description": "Planning Lock End Date for EOQ"
+          },
+          "SrvcPartsRecmddStorQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 15,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -999999999999.999,
+            "maximum": 999999999999.999,
+            "example": 0,
+            "title": "Recommended Storage Quantity"
+          },
+          "SrvcPartsDeploymentPlng": {
+            "type": "integer",
+            "format": "uint8",
+            "title": "Dplnt Indicator",
+            "description": "Deployment Indicator"
+          },
+          "SrvcPartsDplntPlngStbltyDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "StbltyPerd Dplnt Ind",
+            "description": "Stability Period Deployment Indicator"
+          },
+          "SrvcPartsMltplrExprShptVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -999.99,
+            "maximum": 999.99,
+            "example": 0,
+            "title": "Demand Multiplier for Express Shipments"
+          },
+          "SrvcPartsDRPPlngLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Plng Lock End Date",
+            "description": "Planning Lock End Date for DRP"
+          },
+          "SrvcPartsDRPPlngLockStrtDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Plng Lock Start Date",
+            "description": "Planning Lock Start Date for DRP"
+          },
+          "SrvcPartsLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Lock End Deployment",
+            "description": "Planning Lock End Date for Deployment"
+          },
+          "SrvcPartsLockStartDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Lock Strt Deployment",
+            "description": "Planning Lock Start Date for Deployment"
+          },
+          "SrvcPartsLocLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Loc. Lock End Date",
+            "description": "Location Lock End Date for Deployment"
+          },
+          "SrvcPartsLocLockStrtDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Loc. Lock Start Date",
+            "description": "Location Lock Start Date for Deployment"
+          },
+          "SrvcPartsParLocRmngQtyIsKept": {
+            "type": "boolean",
+            "title": "Keep Remaining Qty at Parent Location",
+            "description": "Indicator Keep Remaining Quantity at Parent Location"
+          },
+          "SrvcPartsAddlGrossDemandVal": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Additional Gross Demand in Periods TSL",
+            "description": "Time-Related Supply Limit Additional Gross Demand in Periods"
+          },
+          "SrvcPartsMinNetDemandQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 4,
+            "multipleOf": 1.0e-4,
+            "minimum": -999999999.9999,
+            "maximum": 999999999.9999,
+            "example": 0,
+            "title": "Minimum Net Demand"
+          },
+          "SrvcPartsPseasnIsExcluded": {
+            "type": "boolean",
+            "title": "No SFT Shift",
+            "description": "Exclude from Pre-Season Safety Stock Shift Logic"
+          },
+          "SrvcPartsDRPNrOfMonthsRndng": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Months DRP Rounding",
+            "description": "Number of Months for DRP Rounding"
+          },
+          "SrvcPartsCnsldtdOrdering": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Cons. Ordering",
+            "description": "Consolidated Ordering"
+          },
+          "SrvcPartsMaximumGrossDemandVal": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Maximum Gross Demand in Periods TSL",
+            "description": "Maximum Gross Demand in Periods f. Time-Related Supply Limit"
+          },
+          "SrvcPartsAntcptdDemandCoverage": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Anticipat. Dmnd Cvrg",
+            "description": "Profile for Anticipated Demand Coverage"
+          },
+          "SrvcPartsAvgQtyStorBinQtyVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 12,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -9999999999.99,
+            "maximum": 9999999999.99,
+            "example": 0,
+            "title": "Average Qty of Product per Storage Bin",
+            "description": "Average Quantity of Product per Storage Bin"
+          },
+          "SrvcPartsWrhsSpaceSvngStorType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Warehouse Space Savings Storage Type"
+          },
+          "SrvcPartsSvngPreventedLossVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 10,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -99999999.99,
+            "maximum": 99999999.99,
+            "example": 0,
+            "title": "Saving per Prevented Loss"
+          },
+          "SrvcPartsManFreezeHrznDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Mnl Freeze Horizon",
+            "description": "Manual Freeze Horizon"
+          },
+          "SrvcPartsDRPPlngModeTrggrIsSet": {
+            "type": "boolean",
+            "title": "Determin. Plng Mode",
+            "description": "Trigger Determination of DRP Planning Mode"
+          },
+          "SrvcPartsDRPPlngMode": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Planning Mode",
+            "description": "DRP Planning Mode"
+          },
+          "SrvcPartsRndngMaxStockIsSet": {
+            "type": "boolean",
+            "title": "Rndng to Max Stk Lvl",
+            "description": "Rounding to Maximum Stock Level"
+          },
+          "SrvcPartsInventoryBalancing": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "No Invtry Balancing",
+            "description": "No Inventory Balancing"
+          },
+          "SrvcPartsCustInfoStkDcsnIsUsd": {
+            "type": "boolean",
+            "title": "Inform Customer",
+            "description": "Inform Customer About Stocking Decision"
+          },
+          "SrvcPartsOEMMngdInvtryIsRlvt": {
+            "type": "boolean",
+            "title": "Rlvt OEM-Mngd Invtry",
+            "description": "Relevant for OEM-Managed Inventory"
+          },
+          "NoSubOrdSupersessionIsAllwd": {
+            "type": "boolean",
+            "title": "No Subst. Ord. 1:1",
+            "description": "No Substitution Orders for 1:1 Supersession"
+          },
+          "NoSubOrdRemnftdIsAllwd": {
+            "type": "boolean",
+            "title": "No Subst. Ord. Rem.",
+            "description": "No Substitution Orders for Subst.of Remanufactured Products"
+          },
+          "SrvcPartsCustApprvlReplnmtOrd": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Dealer Approval Dealer Repl. Orders",
+            "description": "Dealer Approval for Dealer Replenishment Orders"
+          },
+          "SrvcPartsDRPLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for DRP Lock"
+          },
+          "SrvcPartsDeploymentLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for Deployment Lock"
+          },
+          "SrvcPartsLocationLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for Loc. Lock",
+            "description": "Reason for Location Lock"
+          },
+          "SrvcPartsSupplyChainAnalyst": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Supply Chain Analyst"
+          },
+          "SrvcPartsDRPPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "DRP Planner"
+          },
+          "SrvcPartsInventoryPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Inventory Planner"
+          },
+          "SrvcPartsForecastPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Forecast Planner"
+          },
+          "SrvcPartsPlanningBuyer": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Buyer"
+          },
+          "SrvcPartsSCMAnalystIsLocked": {
+            "type": "boolean",
+            "title": "SCA Lock",
+            "description": "Supply Chain Analyst Lock"
+          },
+          "GoodsReceiptDuration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "GR processng time",
+            "description": "GR Processing Time"
+          },
+          "GoodsReceiptDurationDisplay": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "GR processng time",
+            "description": "GR Processing Time"
+          },
+          "SrvcPartsBPGdsRcptCostVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "GR Costs",
+            "description": "Goods Receiving Costs"
+          },
+          "CostFactorForStockHoldingVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -9.99,
+            "maximum": 9.99,
+            "example": 0,
+            "title": "Holding Cost Factor",
+            "description": "Cost Factor for Stockholding Costs"
+          },
+          "SafetyStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Safety Stock"
+          },
+          "ParLocSafetyStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "SFT Parent Location",
+            "description": "Safety Stock at Parent Location"
+          },
+          "ProductProcurementCostsVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Procurement Costs",
+            "description": "Procurement Costs for Product"
+          },
+          "MaximumStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Maximum Stock Level"
+          },
+          "ReorderThresholdQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Reorder Point"
+          },
+          "IsMarkedForDeletion": {
+            "type": "boolean",
+            "title": "Deletion flag"
+          },
+          "ServicePartsCreatedByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Created By",
+            "description": "Name of Person Responsible for Creating the Object"
+          },
+          "ServicePartsCreatedAtDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Created On/At",
+            "description": "Created: Date + Time"
+          },
+          "ServicePartsLastChangedByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "Name of Person Who Changed Object"
+          },
+          "ServicePartsLastChangeDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Created",
+            "description": "Version Created: Date + Time"
+          },
+          "SrvcPrtsCritltyInvtryRlvtVal": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "PlanningVersionName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Planning Vers. Text",
+            "description": "Short Text: Planning Version"
+          },
+          "BusinessPartner": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "AuthorizationGroup": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Authorization Group"
+          },
+          "IsBusinessPurposeCompleted": {
+            "type": "boolean",
+            "title": "Purpose Completed",
+            "description": "Business Purpose Completed Flag"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message-create"
+            }
+          },
+          "_Cluster": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type-create"
+            }
+          }
+        },
+        "required": [
+          "Location",
+          "Product",
+          "PlanningVersionExternal"
+        ],
+        "title": "Dealer Product (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type-update": {
+        "type": "object",
+        "properties": {
+          "SrvcPartsEconomicOrderQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Economic Order Qty",
+            "description": "Economic Order Quantity"
+          },
+          "SrvcPartsNrOfDaysEOQPlngDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "EOQ Period Days",
+            "description": "EOQ Period (Days)"
+          },
+          "SrvcPartsEOQSftyMod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ/SFT Calc.",
+            "description": "Statistical Calculation Model for EOQ/SFT"
+          },
+          "SrvcPartsLongEOQSftyMod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ/SFT Lst Calc.",
+            "description": "Last Statistical Calculation Model for EOQ/SFT"
+          },
+          "SrvcPartsEOQFixPeriod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Fix EOQ Period"
+          },
+          "SrvcPartsEOQCalculationType": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "EOQ Calculation Type"
+          },
+          "SrvcPartsEOQSftyStkHasTimeSers": {
+            "type": "boolean",
+            "title": "EOQ / SFT Tme Series",
+            "description": "EOQ / Safety Stock Has Time Series"
+          },
+          "SrvcPartsNrOfMaxDaysEOQ": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max Days EOQ Period",
+            "description": "Maximum Number of Days of EOQ Period"
+          },
+          "SrvcPartsNrOfMaxDaysEOQParent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max EOQ Perd PLoc",
+            "description": "Maximum Number of Days of EOQ Period Parent Location"
+          },
+          "SrvcPartsNrOfMaxDaysReorderPt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Max. Reord. Pt Range",
+            "description": "Maximum Reorder Point Range of Coverage in Days"
+          },
+          "SrvcPartsNrOfMinDaysEOQPeriod": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "multipleOf": 1,
+            "minimum": -999,
+            "maximum": 999,
+            "example": 0,
+            "title": "Min Days EOQ Period",
+            "description": "Minimum Number of Days of EOQ Period"
+          },
+          "ReplenishmentIndIsLocked": {
+            "type": "boolean",
+            "title": "Lock Replen. Ind.",
+            "description": "Exclusion Lock for Replenishment Indicator"
+          },
+          "SrvcPartsDRPReviewTimeDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Review Time (DRP)",
+            "description": "Plan Approval and Review Time (DRP)"
+          },
+          "SrvcPartsDplntReviewTimeDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Pl.Appr. Review Time",
+            "description": "Plan Approval and Review Time (Deployment"
+          },
+          "SrvcPartsDplntPlanningRunDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Time Btwn Dplnt Runs",
+            "description": "Time Between Two Deployment Planning Runs"
+          },
+          "SrvcPartsDRPPlanningRunDurn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Time Btwn DRP Runs",
+            "description": "Time Between Two DRP Planning Runs"
+          },
+          "SrvcPartsFixOrdgCostPullAmtVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Fixed Costs f. Pull",
+            "description": "Fixed Ordering Costs Per Product: Pull Deployment"
+          },
+          "SrvcPartsFixOrdgCostPushAmtVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Fixed Costs f. Push",
+            "description": "Fixed Ordering Costs Per Product: Push Deployment"
+          },
+          "SrvcPartsMinPurOrderQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Minimum PO Quantity",
+            "description": "Minimum Purchase Order Quantity"
+          },
+          "ReplenishmentStatusCode": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Replenishment Ind.",
+            "description": "Replenishment Indicator"
+          },
+          "SrvcPartsStkngStbltyDurnInHrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Stkng StPer (h)",
+            "description": "Stocking Stability Period in Hours"
+          },
+          "SrvcPartsStkngStbltyDurnTxt": {
+            "type": "string",
+            "maxLength": 41
+          },
+          "SrvcPartsStkngStbltyDurnHrsTxt": {
+            "type": "string",
+            "maxLength": 42
+          },
+          "SrvcPartsDstkngStbltyDurnInHrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "Dstkng StPer (h)",
+            "description": "Destocking Stability Period in Hours"
+          },
+          "SrvcPrtsDstkngStbltyDurnTxt": {
+            "type": "string",
+            "maxLength": 41
+          },
+          "SrvcPrtsDstkngStbltyDurnHrsTxt": {
+            "type": "string",
+            "maxLength": 42
+          },
+          "SrvcPartsLocationIsStockedRgnl": {
+            "type": "boolean",
+            "title": "Regional Stocking",
+            "description": "Regional Stocking (Indicator)"
+          },
+          "SrvcPartsLocationExclusionRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Exclusion Reason",
+            "description": "Exclusion Reason for Location"
+          },
+          "SrvcPartsHrznFixedDmndIsTaken": {
+            "type": "boolean",
+            "title": "Hrzn for Fixed Dmnd",
+            "description": "Take Horizon for Fixed Demand into Consideration"
+          },
+          "SrvcPartsProcmtLeadTimeDetn": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Procmt Lead Time",
+            "description": "Procurement Lead Time"
+          },
+          "SrvcPartsNmbrOfDaysForHorizon": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 4,
+            "multipleOf": 1,
+            "minimum": -9999,
+            "maximum": 9999,
+            "example": 0,
+            "title": "Number of Days"
+          },
+          "SrvcPartsSftyStkCalcMethod": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "SFT Method",
+            "description": "Safety Stock Calculation Method"
+          },
+          "SrvcPartsSftyStkEOQLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Locking Reason",
+            "description": "Locking Reason for EOQ/SFT Calculation"
+          },
+          "SrvcPartsPlngLockEOQStrtDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Lock EOQ Start Date",
+            "description": "Planning Lock Start Date for EOQ"
+          },
+          "SrvcPartsPlngLockEOQEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Lock EOQ End Date",
+            "description": "Planning Lock End Date for EOQ"
+          },
+          "SrvcPartsRecmddStorQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 15,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -999999999999.999,
+            "maximum": 999999999999.999,
+            "example": 0,
+            "title": "Recommended Storage Quantity"
+          },
+          "SrvcPartsDeploymentPlng": {
+            "type": "integer",
+            "format": "uint8",
+            "title": "Dplnt Indicator",
+            "description": "Deployment Indicator"
+          },
+          "SrvcPartsDplntPlngStbltyDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "StbltyPerd Dplnt Ind",
+            "description": "Stability Period Deployment Indicator"
+          },
+          "SrvcPartsMltplrExprShptVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 5,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -999.99,
+            "maximum": 999.99,
+            "example": 0,
+            "title": "Demand Multiplier for Express Shipments"
+          },
+          "SrvcPartsDRPPlngLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Plng Lock End Date",
+            "description": "Planning Lock End Date for DRP"
+          },
+          "SrvcPartsDRPPlngLockStrtDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Plng Lock Start Date",
+            "description": "Planning Lock Start Date for DRP"
+          },
+          "SrvcPartsLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Lock End Deployment",
+            "description": "Planning Lock End Date for Deployment"
+          },
+          "SrvcPartsLockStartDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Lock Strt Deployment",
+            "description": "Planning Lock Start Date for Deployment"
+          },
+          "SrvcPartsLocLockEndDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Loc. Lock End Date",
+            "description": "Location Lock End Date for Deployment"
+          },
+          "SrvcPartsLocLockStrtDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Loc. Lock Start Date",
+            "description": "Location Lock Start Date for Deployment"
+          },
+          "SrvcPartsParLocRmngQtyIsKept": {
+            "type": "boolean",
+            "title": "Keep Remaining Qty at Parent Location",
+            "description": "Indicator Keep Remaining Quantity at Parent Location"
+          },
+          "SrvcPartsAddlGrossDemandVal": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Additional Gross Demand in Periods TSL",
+            "description": "Time-Related Supply Limit Additional Gross Demand in Periods"
+          },
+          "SrvcPartsMinNetDemandQty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 4,
+            "multipleOf": 1.0e-4,
+            "minimum": -999999999.9999,
+            "maximum": 999999999.9999,
+            "example": 0,
+            "title": "Minimum Net Demand"
+          },
+          "SrvcPartsPseasnIsExcluded": {
+            "type": "boolean",
+            "title": "No SFT Shift",
+            "description": "Exclude from Pre-Season Safety Stock Shift Logic"
+          },
+          "SrvcPartsDRPNrOfMonthsRndng": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Months DRP Rounding",
+            "description": "Number of Months for DRP Rounding"
+          },
+          "SrvcPartsCnsldtdOrdering": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Cons. Ordering",
+            "description": "Consolidated Ordering"
+          },
+          "SrvcPartsMaximumGrossDemandVal": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Maximum Gross Demand in Periods TSL",
+            "description": "Maximum Gross Demand in Periods f. Time-Related Supply Limit"
+          },
+          "SrvcPartsAntcptdDemandCoverage": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Anticipat. Dmnd Cvrg",
+            "description": "Profile for Anticipated Demand Coverage"
+          },
+          "SrvcPartsAvgQtyStorBinQtyVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 12,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -9999999999.99,
+            "maximum": 9999999999.99,
+            "example": 0,
+            "title": "Average Qty of Product per Storage Bin",
+            "description": "Average Quantity of Product per Storage Bin"
+          },
+          "SrvcPartsWrhsSpaceSvngStorType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Warehouse Space Savings Storage Type"
+          },
+          "SrvcPartsSvngPreventedLossVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 10,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -99999999.99,
+            "maximum": 99999999.99,
+            "example": 0,
+            "title": "Saving per Prevented Loss"
+          },
+          "SrvcPartsManFreezeHrznDteTme": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Mnl Freeze Horizon",
+            "description": "Manual Freeze Horizon"
+          },
+          "SrvcPartsDRPPlngModeTrggrIsSet": {
+            "type": "boolean",
+            "title": "Determin. Plng Mode",
+            "description": "Trigger Determination of DRP Planning Mode"
+          },
+          "SrvcPartsDRPPlngMode": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Planning Mode",
+            "description": "DRP Planning Mode"
+          },
+          "SrvcPartsRndngMaxStockIsSet": {
+            "type": "boolean",
+            "title": "Rndng to Max Stk Lvl",
+            "description": "Rounding to Maximum Stock Level"
+          },
+          "SrvcPartsInventoryBalancing": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "No Invtry Balancing",
+            "description": "No Inventory Balancing"
+          },
+          "SrvcPartsCustInfoStkDcsnIsUsd": {
+            "type": "boolean",
+            "title": "Inform Customer",
+            "description": "Inform Customer About Stocking Decision"
+          },
+          "SrvcPartsOEMMngdInvtryIsRlvt": {
+            "type": "boolean",
+            "title": "Rlvt OEM-Mngd Invtry",
+            "description": "Relevant for OEM-Managed Inventory"
+          },
+          "NoSubOrdSupersessionIsAllwd": {
+            "type": "boolean",
+            "title": "No Subst. Ord. 1:1",
+            "description": "No Substitution Orders for 1:1 Supersession"
+          },
+          "NoSubOrdRemnftdIsAllwd": {
+            "type": "boolean",
+            "title": "No Subst. Ord. Rem.",
+            "description": "No Substitution Orders for Subst.of Remanufactured Products"
+          },
+          "SrvcPartsCustApprvlReplnmtOrd": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Dealer Approval Dealer Repl. Orders",
+            "description": "Dealer Approval for Dealer Replenishment Orders"
+          },
+          "SrvcPartsDRPLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for DRP Lock"
+          },
+          "SrvcPartsDeploymentLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for Deployment Lock"
+          },
+          "SrvcPartsLocationLockRsn": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Reason for Loc. Lock",
+            "description": "Reason for Location Lock"
+          },
+          "SrvcPartsSupplyChainAnalyst": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Supply Chain Analyst"
+          },
+          "SrvcPartsDRPPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "DRP Planner"
+          },
+          "SrvcPartsInventoryPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Inventory Planner"
+          },
+          "SrvcPartsForecastPlanner": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Forecast Planner"
+          },
+          "SrvcPartsPlanningBuyer": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Buyer"
+          },
+          "SrvcPartsSCMAnalystIsLocked": {
+            "type": "boolean",
+            "title": "SCA Lock",
+            "description": "Supply Chain Analyst Lock"
+          },
+          "GoodsReceiptDuration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "GR processng time",
+            "description": "GR Processing Time"
+          },
+          "GoodsReceiptDurationDisplay": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 11,
+            "multipleOf": 1,
+            "minimum": -99999999999,
+            "maximum": 99999999999,
+            "example": 0,
+            "title": "GR processng time",
+            "description": "GR Processing Time"
+          },
+          "SrvcPartsBPGdsRcptCostVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "GR Costs",
+            "description": "Goods Receiving Costs"
+          },
+          "CostFactorForStockHoldingVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 3,
+            "x-sap-scale": 2,
+            "multipleOf": 1.0e-2,
+            "minimum": -9.99,
+            "maximum": 9.99,
+            "example": 0,
+            "title": "Holding Cost Factor",
+            "description": "Cost Factor for Stockholding Costs"
+          },
+          "SafetyStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Safety Stock"
+          },
+          "ParLocSafetyStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "SFT Parent Location",
+            "description": "Safety Stock at Parent Location"
+          },
+          "ProductProcurementCostsVal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Procurement Costs",
+            "description": "Procurement Costs for Product"
+          },
+          "MaximumStockQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Maximum Stock Level"
+          },
+          "ReorderThresholdQuantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 13,
+            "x-sap-scale": 3,
+            "multipleOf": 1.0e-3,
+            "minimum": -9999999999.999,
+            "maximum": 9999999999.999,
+            "example": 0,
+            "title": "Reorder Point"
+          },
+          "IsMarkedForDeletion": {
+            "type": "boolean",
+            "title": "Deletion flag"
+          },
+          "ServicePartsCreatedByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Created By",
+            "description": "Name of Person Responsible for Creating the Object"
+          },
+          "ServicePartsCreatedAtDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Created On/At",
+            "description": "Created: Date + Time"
+          },
+          "ServicePartsLastChangedByUser": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "Name of Person Who Changed Object"
+          },
+          "ServicePartsLastChangeDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Created",
+            "description": "Version Created: Date + Time"
+          },
+          "SrvcPrtsCritltyInvtryRlvtVal": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "PlanningVersionName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Planning Vers. Text",
+            "description": "Short Text: Planning Version"
+          },
+          "BusinessPartner": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "AuthorizationGroup": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Authorization Group"
+          },
+          "IsBusinessPurposeCompleted": {
+            "type": "boolean",
+            "title": "Purpose Completed",
+            "description": "Business Purpose Completed Flag"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Dealer Product (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type": {
+        "type": "object",
+        "properties": {
+          "PlanningVersionExternal": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Planning Version"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Product",
+            "description": "Product Number"
+          },
+          "Location": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Location"
+          },
+          "SrvcPartsClusterType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Cluster Type"
+          },
+          "SrvcPartsClusterValueCode": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Cluster Value"
+          },
+          "BusinessPartner": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message"
+            }
+          },
+          "_DealerProduct": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type"
+          }
+        },
+        "title": "Dealer Product Cluster"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type-create": {
+        "type": "object",
+        "properties": {
+          "SrvcPartsClusterType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Cluster Type"
+          },
+          "SrvcPartsClusterValueCode": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Cluster Value"
+          },
+          "BusinessPartner": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message-create"
+            }
+          },
+          "_DealerProduct": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProduct_Type-create"
+          }
+        },
+        "required": [
+          "SrvcPartsClusterType"
+        ],
+        "title": "Dealer Product Cluster (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SrvcPartsDealerProdCluster_Type-update": {
+        "type": "object",
+        "properties": {
+          "SrvcPartsClusterValueCode": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Cluster Value"
+          },
+          "BusinessPartner": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer Number"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Dealer Product Cluster (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message-create": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_srvcpartsdealerproduct.v0001.SAP__Message-update": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for update)"
+      },
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {},
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": []
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

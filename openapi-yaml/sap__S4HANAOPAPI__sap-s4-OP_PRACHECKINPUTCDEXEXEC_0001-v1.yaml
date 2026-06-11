@@ -1,0 +1,673 @@
+openapi: 3.0.0
+info: {title: Production Revenue Accounting Check Input CDEX Execute, version: 1.0.0, description: 'This service is used to create CDEX check for further processing of Check input data. It also passes the CDEX company, owner number and CDEX check number values as the payload.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/04/a55d10935941ce955e72ab52f3fdaf/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Execute check input CDEX check using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_PRACHECKINPUTCDEXEXEC, format: plain}
+- name: Business Object
+  values:
+  - {text: PRA Inbound Check, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_pracheckinputcdexexec/srvd_a2x/sap/pracheckinputcdexexec/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Input CDEX Exec Header}
+paths:
+  /PRACheckInputCDEXHdrExec:
+    get:
+      summary: Get entities from PRACheckInputCDEXHdrExec
+      tags: [Input CDEX Exec Header]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRACheckInputCDEXCompany, PRACheckInputCDEXCompany desc, PRACheckInputOwnerNumber, PRACheckInputOwnerNumber desc, PRACheckInputCDEXCheckNumber, PRACheckInputCDEXCheckNumber desc, PRACheckInputRecordValue, PRACheckInputRecordValue desc, PRACheckInputActualCheckAmount, PRACheckInputActualCheckAmount desc, PRAIsCheckInputNetOut, PRAIsCheckInputNetOut desc, PRAIsCheckInputPayment, PRAIsCheckInputPayment desc, PRACheckInputEffectiveDateVal, PRACheckInputEffectiveDateVal desc, PRAChkInptTotLeaseGrossVolVal, PRAChkInptTotLeaseGrossVolVal desc, PRATotLeaseGrossSvrncTaxAmt, PRATotLeaseGrossSvrncTaxAmt desc, PRAChkInptTotalLeaseNetAmount, PRAChkInptTotalLeaseNetAmount desc, TotChrgReimbmtTaxLeaseGrossAmt, TotChrgReimbmtTaxLeaseGrossAmt desc, PRAChkInptTotalOwnerNetAmount, PRAChkInptTotalOwnerNetAmount desc, TotChrgReimbmtTaxOwnerAmount, TotChrgReimbmtTaxOwnerAmount desc, PRAChkInptTransDateValue, PRAChkInptTransDateValue desc, CreatedByUser, CreatedByUser desc, PRACreationDateTime, PRACreationDateTime desc, PRATransmissionCDEXDate, PRATransmissionCDEXDate desc, CompanyCodeCurrency, CompanyCodeCurrency desc, PRACashCompanyCode, PRACashCompanyCode desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRACheckInputCDEXCompany, PRACheckInputOwnerNumber, PRACheckInputCDEXCheckNumber, PRACheckInputRecordValue, PRACheckInputActualCheckAmount, PRAIsCheckInputNetOut, PRAIsCheckInputPayment, PRACheckInputEffectiveDateVal, PRAChkInptTotLeaseGrossVolVal, PRATotLeaseGrossSvrncTaxAmt, PRAChkInptTotalLeaseNetAmount, TotChrgReimbmtTaxLeaseGrossAmt, PRAChkInptTotalOwnerNetAmount, TotChrgReimbmtTaxOwnerAmount, PRAChkInptTransDateValue, CreatedByUser, PRACreationDateTime, PRATransmissionCDEXDate, CompanyCodeCurrency, PRACashCompanyCode, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of PRACheckInputCDEXHdrExec_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.PRACheckInputCDEXHdrExec_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRACheckInputCDEXHdrExec/SAP__self.ValidateCheck:
+    post:
+      summary: Invoke action ValidateCheck
+      tags: [Input CDEX Exec Header]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PRACheckInputCDEXCompany: {type: string, maxLength: 2}
+                PRACheckInputOwnerNumber: {type: string, maxLength: 12}
+                PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of ValidatePRAKeysResultHdr_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.ValidatePRAKeysResultHdr_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRACheckInputCDEXHdrExec/SAP__self.CreateCheck:
+    post:
+      summary: Invoke action CreateCheck
+      tags: [Input CDEX Exec Header]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PRACheckInputCDEXCompany: {type: string, maxLength: 2}
+                PRACheckInputOwnerNumber: {type: string, maxLength: 12}
+                PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of CreatePRAKeysResultHdr_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.CreatePRAKeysResultHdr_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PRACheckInputCDEXHdrExec/{PRACheckInputCDEXCompany}/{PRACheckInputOwnerNumber}/{PRACheckInputCDEXCheckNumber}:
+    parameters:
+    - name: PRACheckInputCDEXCompany
+      in: path
+      required: true
+      description: CDEX Company
+      schema: {type: string, maxLength: 2}
+    - name: PRACheckInputOwnerNumber
+      in: path
+      required: true
+      description: Owner Number
+      schema: {type: string, maxLength: 12}
+    - name: PRACheckInputCDEXCheckNumber
+      in: path
+      required: true
+      description: CDEX Check Number
+      schema: {type: string, maxLength: 14}
+    get:
+      summary: Get entity from PRACheckInputCDEXHdrExec by key
+      tags: [Input CDEX Exec Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PRACheckInputCDEXCompany, PRACheckInputOwnerNumber, PRACheckInputCDEXCheckNumber, PRACheckInputRecordValue, PRACheckInputActualCheckAmount, PRAIsCheckInputNetOut, PRAIsCheckInputPayment, PRACheckInputEffectiveDateVal, PRAChkInptTotLeaseGrossVolVal, PRATotLeaseGrossSvrncTaxAmt, PRAChkInptTotalLeaseNetAmount, TotChrgReimbmtTaxLeaseGrossAmt, PRAChkInptTotalOwnerNetAmount, TotChrgReimbmtTaxOwnerAmount, PRAChkInptTransDateValue, CreatedByUser, PRACreationDateTime, PRATransmissionCDEXDate, CompanyCodeCurrency, PRACashCompanyCode, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.PRACheckInputCDEXHdrExec_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET PRACheckInputCDEXHdrExec HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.PRACheckInputCDEXHdrExec_Type:
+      type: object
+      x-sap-object-node-type: PRAInboundCheckCDEXHdr
+      properties:
+        PRACheckInputCDEXCompany: {type: string, maxLength: 2, title: CDEX Company}
+        PRACheckInputOwnerNumber: {type: string, maxLength: 12, title: Owner Number}
+        PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14, title: 'Check #', description: CDEX Check Number}
+        PRACheckInputRecordValue: {type: string, maxLength: 5, title: Record Count}
+        PRACheckInputActualCheckAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Act Amt
+          description: Actual Check Amount
+        PRAIsCheckInputNetOut: {type: string, maxLength: 1, title: Net-Out Flag}
+        PRAIsCheckInputPayment: {type: string, maxLength: 1, title: Payment Flag}
+        PRACheckInputEffectiveDateVal: {type: string, maxLength: 4, title: Effective Date}
+        PRAChkInptTotLeaseGrossVolVal:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -9.99999999999E9
+          maximum: 9.99999999999E9
+          example: 0
+          title: Lse Gr Vol
+          description: Lease Gross Volume Hash Total
+        PRATotLeaseGrossSvrncTaxAmt:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 9
+          minimum: -999999999
+          maximum: 999999999
+          example: 0
+          title: Lse Gr Sev
+          description: Lease Gross Sev Tax Hash Total
+        PRAChkInptTotalLeaseNetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Lse Net
+          description: Lease Net Value Hash Total
+        TotChrgReimbmtTaxLeaseGrossAmt:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Lse Gr C/R/WPT
+          description: Lease Goss Value of C/R/WPT Hash Total
+        PRAChkInptTotalOwnerNetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Own Net
+          description: Owner Net Value Hash Total
+        TotChrgReimbmtTaxOwnerAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Own C/R/WPT
+          description: Owner Share of C/R/WPT Hash Total
+        PRAChkInptTransDateValue: {type: string, maxLength: 3, title: Transmission Date}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        PRACreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Short Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        PRATransmissionCDEXDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transmission Date}
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        PRACashCompanyCode: {type: string, maxLength: 4, title: Cash Company, description: Cash Company Code}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.SAP__Message'}
+      title: Input CDEX Exec Header
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.PRACheckInputCDEXHdrExec_Type-create:
+      type: object
+      x-sap-object-node-type: PRAInboundCheckCDEXHdr
+      properties:
+        PRACheckInputRecordValue: {type: string, maxLength: 5, title: Record Count}
+        PRACheckInputActualCheckAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Act Amt
+          description: Actual Check Amount
+        PRAIsCheckInputNetOut: {type: string, maxLength: 1, title: Net-Out Flag}
+        PRAIsCheckInputPayment: {type: string, maxLength: 1, title: Payment Flag}
+        PRACheckInputEffectiveDateVal: {type: string, maxLength: 4, title: Effective Date}
+        PRAChkInptTotLeaseGrossVolVal:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -9.99999999999E9
+          maximum: 9.99999999999E9
+          example: 0
+          title: Lse Gr Vol
+          description: Lease Gross Volume Hash Total
+        PRATotLeaseGrossSvrncTaxAmt:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 9
+          minimum: -999999999
+          maximum: 999999999
+          example: 0
+          title: Lse Gr Sev
+          description: Lease Gross Sev Tax Hash Total
+        PRAChkInptTotalLeaseNetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Lse Net
+          description: Lease Net Value Hash Total
+        TotChrgReimbmtTaxLeaseGrossAmt:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Lse Gr C/R/WPT
+          description: Lease Goss Value of C/R/WPT Hash Total
+        PRAChkInptTotalOwnerNetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Own Net
+          description: Owner Net Value Hash Total
+        TotChrgReimbmtTaxOwnerAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Own C/R/WPT
+          description: Owner Share of C/R/WPT Hash Total
+        PRAChkInptTransDateValue: {type: string, maxLength: 3, title: Transmission Date}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        PRACreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Short Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        PRATransmissionCDEXDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transmission Date}
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        PRACashCompanyCode: {type: string, maxLength: 4, title: Cash Company, description: Cash Company Code}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.SAP__Message-create'}
+      title: Input CDEX Exec Header (for create)
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.PRACheckInputCDEXHdrExec_Type-update:
+      type: object
+      x-sap-object-node-type: PRAInboundCheckCDEXHdr
+      properties:
+        PRACheckInputRecordValue: {type: string, maxLength: 5, title: Record Count}
+        PRACheckInputActualCheckAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Act Amt
+          description: Actual Check Amount
+        PRAIsCheckInputNetOut: {type: string, maxLength: 1, title: Net-Out Flag}
+        PRAIsCheckInputPayment: {type: string, maxLength: 1, title: Payment Flag}
+        PRACheckInputEffectiveDateVal: {type: string, maxLength: 4, title: Effective Date}
+        PRAChkInptTotLeaseGrossVolVal:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          x-sap-scale: 2
+          multipleOf: 0.01
+          minimum: -9.99999999999E9
+          maximum: 9.99999999999E9
+          example: 0
+          title: Lse Gr Vol
+          description: Lease Gross Volume Hash Total
+        PRATotLeaseGrossSvrncTaxAmt:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 9
+          minimum: -999999999
+          maximum: 999999999
+          example: 0
+          title: Lse Gr Sev
+          description: Lease Gross Sev Tax Hash Total
+        PRAChkInptTotalLeaseNetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Lse Net
+          description: Lease Net Value Hash Total
+        TotChrgReimbmtTaxLeaseGrossAmt:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Lse Gr C/R/WPT
+          description: Lease Goss Value of C/R/WPT Hash Total
+        PRAChkInptTotalOwnerNetAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Own Net
+          description: Owner Net Value Hash Total
+        TotChrgReimbmtTaxOwnerAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 12
+          minimum: -999999999999
+          maximum: 999999999999
+          example: 0
+          title: Own C/R/WPT
+          description: Owner Share of C/R/WPT Hash Total
+        PRAChkInptTransDateValue: {type: string, maxLength: 3, title: Transmission Date}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        PRACreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Short Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        PRATransmissionCDEXDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transmission Date}
+        CompanyCodeCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        PRACashCompanyCode: {type: string, maxLength: 4, title: Cash Company, description: Cash Company Code}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.SAP__Message-update'}
+      title: Input CDEX Exec Header (for update)
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.CreatePRAKeysResultHdr_Type:
+      type: object
+      properties:
+        PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14, title: 'Check #', description: CDEX Check Number}
+        PRACheckInputCDEXCompany: {type: string, maxLength: 2, title: CDEX Company}
+        PRACheckInputOwnerNumber: {type: string, maxLength: 12, title: Owner Number}
+        PRASystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        PRASystemMessageNumber: {type: string, maxLength: 3, title: Message Number, description: System Message Number}
+        PRASystemMessageText: {type: string, title: String}
+        PRASystemMessageType: {type: string, maxLength: 1, title: Message Type}
+      title: CreatePRAKeysResultHdr_Type
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.CreatePRAKeysResultHdr_Type-create:
+      type: object
+      properties:
+        PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14, title: 'Check #', description: CDEX Check Number}
+        PRACheckInputCDEXCompany: {type: string, maxLength: 2, title: CDEX Company}
+        PRACheckInputOwnerNumber: {type: string, maxLength: 12, title: Owner Number}
+        PRASystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        PRASystemMessageNumber: {type: string, maxLength: 3, title: Message Number, description: System Message Number}
+        PRASystemMessageText: {type: string, title: String}
+        PRASystemMessageType: {type: string, maxLength: 1, title: Message Type}
+      title: CreatePRAKeysResultHdr_Type (for create)
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.CreatePRAKeysResultHdr_Type-update:
+      type: object
+      properties:
+        PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14, title: 'Check #', description: CDEX Check Number}
+        PRACheckInputCDEXCompany: {type: string, maxLength: 2, title: CDEX Company}
+        PRACheckInputOwnerNumber: {type: string, maxLength: 12, title: Owner Number}
+        PRASystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        PRASystemMessageNumber: {type: string, maxLength: 3, title: Message Number, description: System Message Number}
+        PRASystemMessageText: {type: string, title: String}
+        PRASystemMessageType: {type: string, maxLength: 1, title: Message Type}
+      title: CreatePRAKeysResultHdr_Type (for update)
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.ValidatePRAKeysResultHdr_Type:
+      type: object
+      properties:
+        PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14, title: 'Check #', description: CDEX Check Number}
+        PRACheckInputCDEXCompany: {type: string, maxLength: 2, title: CDEX Company}
+        PRACheckInputOwnerNumber: {type: string, maxLength: 12, title: Owner Number}
+        PRASystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        PRASystemMessageNumber: {type: string, maxLength: 3, title: Message Number, description: System Message Number}
+        PRASystemMessageText: {type: string, title: String}
+        PRASystemMessageType: {type: string, maxLength: 1, title: Message Type}
+      title: ValidatePRAKeysResultHdr_Type
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.ValidatePRAKeysResultHdr_Type-create:
+      type: object
+      properties:
+        PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14, title: 'Check #', description: CDEX Check Number}
+        PRACheckInputCDEXCompany: {type: string, maxLength: 2, title: CDEX Company}
+        PRACheckInputOwnerNumber: {type: string, maxLength: 12, title: Owner Number}
+        PRASystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        PRASystemMessageNumber: {type: string, maxLength: 3, title: Message Number, description: System Message Number}
+        PRASystemMessageText: {type: string, title: String}
+        PRASystemMessageType: {type: string, maxLength: 1, title: Message Type}
+      title: ValidatePRAKeysResultHdr_Type (for create)
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.ValidatePRAKeysResultHdr_Type-update:
+      type: object
+      properties:
+        PRACheckInputCDEXCheckNumber: {type: string, maxLength: 14, title: 'Check #', description: CDEX Check Number}
+        PRACheckInputCDEXCompany: {type: string, maxLength: 2, title: CDEX Company}
+        PRACheckInputOwnerNumber: {type: string, maxLength: 12, title: Owner Number}
+        PRASystemMessageClass: {type: string, maxLength: 20, title: Message Class, description: Message identification}
+        PRASystemMessageNumber: {type: string, maxLength: 3, title: Message Number, description: System Message Number}
+        PRASystemMessageText: {type: string, title: String}
+        PRASystemMessageType: {type: string, maxLength: 1, title: Message Type}
+      title: ValidatePRAKeysResultHdr_Type (for update)
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_pracheckinputcdexexec.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

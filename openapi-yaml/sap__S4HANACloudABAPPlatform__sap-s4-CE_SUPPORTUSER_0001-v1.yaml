@@ -1,0 +1,310 @@
+openapi: 3.0.0
+info: {title: Support User - Read, version: 1.0.1, description: 'The service provides a list of support user request logs. Moreover, you can read associated user information.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/72/ed0fede8b5409d977491c392742a65/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read support user request logs using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Support User Request Log Read Integration (SAP_COM_0347), format: plain}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_IAM_SUSR_READ, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_iam_susr_read/srvd_a2x/sap/supportuser/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_iam_susr_read/srvd_a2x/sap/supportuser/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Support User Request Log}
+- {name: User}
+paths:
+  /SupportUsers:
+    get:
+      summary: Get entities from SupportUsers
+      tags: [Support User Request Log]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CAMSupportUserRequestUUID, CAMSupportUserRequestUUID desc, CAMSuppUserValdtyStartDateTime, CAMSuppUserValdtyStartDateTime desc, CAMSupportUser, CAMSupportUser desc, CAMSupportAccessLevel, CAMSupportAccessLevel desc, CAMSupportAccessCategory, CAMSupportAccessCategory desc, CAMSupportAccessCategoryText, CAMSupportAccessCategoryText desc, CAMSuppAddedAuthorizationMode, CAMSuppAddedAuthorizationMode desc, CAMSuppAddedAuthznModeText, CAMSuppAddedAuthznModeText desc, CAMSuppAddedAuthorizationUser, CAMSuppAddedAuthorizationUser desc, CAMSupportIncident, CAMSupportIncident desc, CAMSupportIncidentSystem, CAMSupportIncidentSystem desc, CAMSupportIncidentSystemText, CAMSupportIncidentSystemText desc, CAMSupportIncidentSystemNumber, CAMSupportIncidentSystemNumber desc, CAMSupportIncidentTicketNumber, CAMSupportIncidentTicketNumber desc, CAMSupportIncidentTicketYear, CAMSupportIncidentTicketYear desc, CAMSuppUserValdtyEndDateTime, CAMSuppUserValdtyEndDateTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CAMSupportUserRequestUUID, CAMSuppUserValdtyStartDateTime, CAMSupportUser, CAMSupportAccessLevel, CAMSupportAccessCategory, CAMSupportAccessCategoryText, CAMSuppAddedAuthorizationMode, CAMSuppAddedAuthznModeText, CAMSuppAddedAuthorizationUser, CAMSupportIncident, CAMSupportIncidentSystem, CAMSupportIncidentSystemText, CAMSupportIncidentSystemNumber, CAMSupportIncidentTicketNumber, CAMSupportIncidentTicketYear, CAMSuppUserValdtyEndDateTime]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SupportUser]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SupportUsersType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUsersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SupportUsers/{CAMSupportUserRequestUUID}:
+    parameters:
+    - name: CAMSupportUserRequestUUID
+      in: path
+      required: true
+      description: 16 Byte UUID in 16 Bytes (Raw Format)
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from SupportUsers by key
+      tags: [Support User Request Log]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CAMSupportUserRequestUUID, CAMSuppUserValdtyStartDateTime, CAMSupportUser, CAMSupportAccessLevel, CAMSupportAccessCategory, CAMSupportAccessCategoryText, CAMSuppAddedAuthorizationMode, CAMSuppAddedAuthznModeText, CAMSuppAddedAuthorizationUser, CAMSupportIncident, CAMSupportIncidentSystem, CAMSupportIncidentSystemText, CAMSupportIncidentSystemNumber, CAMSupportIncidentTicketNumber, CAMSupportIncidentTicketYear, CAMSuppUserValdtyEndDateTime]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SupportUser]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUsersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SupportUsers HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUserUsersType:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: User ID}
+        UserDescription: {type: string, maxLength: 80, title: Description, description: User Description}
+        IsTechnicalUser: {type: string, maxLength: 1}
+      title: User
+    com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUserUsersType-create:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: User ID}
+        UserDescription: {type: string, maxLength: 80, title: Description, description: User Description}
+        IsTechnicalUser: {type: string, maxLength: 1}
+      required: [UserID]
+      title: User (for create)
+    com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUserUsersType-update:
+      type: object
+      properties:
+        UserDescription: {type: string, maxLength: 80, title: Description, description: User Description}
+        IsTechnicalUser: {type: string, maxLength: 1}
+      title: User (for update)
+    com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUsersType:
+      type: object
+      properties:
+        CAMSupportUserRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID, description: 16 Byte UUID in 16 Bytes (Raw Format)}
+        CAMSuppUserValdtyStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Requested At, description: 'IAM: Requested At'}
+        CAMSupportUser: {type: string, maxLength: 12, title: SAP User ID, description: 'IAM: SAP Support User ID'}
+        CAMSupportAccessLevel: {type: string, maxLength: 22, title: Access Level, description: 'IAM: Access Level ID'}
+        CAMSupportAccessCategory: {type: string, maxLength: 10, title: Access Category, description: 'IAM: Access Category'}
+        CAMSupportAccessCategoryText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSuppAddedAuthorizationMode: {type: string, maxLength: 10, title: Add. Bus. Auth. Mode, description: 'IAM: Additional Business Authorization Mode'}
+        CAMSuppAddedAuthznModeText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSuppAddedAuthorizationUser: {type: string, maxLength: 12, title: Add. Bus. Auth. User, description: 'IAM: Additional Business Authorization User'}
+        CAMSupportIncident: {type: string, maxLength: 128, title: Incident ID, description: 'IAM: Incident ID'}
+        CAMSupportIncidentSystem: {type: string, maxLength: 10, title: Incident System Type, description: 'IAM: Incident System Type'}
+        CAMSupportIncidentSystemText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSupportIncidentSystemNumber: {type: string, maxLength: 10, title: Incident System Num., description: 'IAM: Incident System Number'}
+        CAMSupportIncidentTicketNumber: {type: string, maxLength: 64, title: Incident Number, description: 'IAM: Incident Number'}
+        CAMSupportIncidentTicketYear: {type: string, maxLength: 4, title: Incident Year, description: 'IAM: Incident Year'}
+        CAMSuppUserValdtyEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: 'IAM: Valid To'}
+        _SupportUser:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUserUsersType'}
+      title: Support User Request Log
+    com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUsersType-create:
+      type: object
+      properties:
+        CAMSupportUserRequestUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID, description: 16 Byte UUID in 16 Bytes (Raw Format)}
+        CAMSuppUserValdtyStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Requested At, description: 'IAM: Requested At'}
+        CAMSupportUser: {type: string, maxLength: 12, title: SAP User ID, description: 'IAM: SAP Support User ID'}
+        CAMSupportAccessLevel: {type: string, maxLength: 22, title: Access Level, description: 'IAM: Access Level ID'}
+        CAMSupportAccessCategory: {type: string, maxLength: 10, title: Access Category, description: 'IAM: Access Category'}
+        CAMSupportAccessCategoryText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSuppAddedAuthorizationMode: {type: string, maxLength: 10, title: Add. Bus. Auth. Mode, description: 'IAM: Additional Business Authorization Mode'}
+        CAMSuppAddedAuthznModeText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSuppAddedAuthorizationUser: {type: string, maxLength: 12, title: Add. Bus. Auth. User, description: 'IAM: Additional Business Authorization User'}
+        CAMSupportIncident: {type: string, maxLength: 128, title: Incident ID, description: 'IAM: Incident ID'}
+        CAMSupportIncidentSystem: {type: string, maxLength: 10, title: Incident System Type, description: 'IAM: Incident System Type'}
+        CAMSupportIncidentSystemText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSupportIncidentSystemNumber: {type: string, maxLength: 10, title: Incident System Num., description: 'IAM: Incident System Number'}
+        CAMSupportIncidentTicketNumber: {type: string, maxLength: 64, title: Incident Number, description: 'IAM: Incident Number'}
+        CAMSupportIncidentTicketYear: {type: string, maxLength: 4, title: Incident Year, description: 'IAM: Incident Year'}
+        CAMSuppUserValdtyEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: 'IAM: Valid To'}
+        _SupportUser:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUserUsersType-create'}
+      required: [CAMSupportUserRequestUUID]
+      title: Support User Request Log (for create)
+    com.sap.gateway.srvd_a2x.api_iam_susr_read.v0001.SupportUsersType-update:
+      type: object
+      properties:
+        CAMSuppUserValdtyStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Requested At, description: 'IAM: Requested At'}
+        CAMSupportUser: {type: string, maxLength: 12, title: SAP User ID, description: 'IAM: SAP Support User ID'}
+        CAMSupportAccessLevel: {type: string, maxLength: 22, title: Access Level, description: 'IAM: Access Level ID'}
+        CAMSupportAccessCategory: {type: string, maxLength: 10, title: Access Category, description: 'IAM: Access Category'}
+        CAMSupportAccessCategoryText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSuppAddedAuthorizationMode: {type: string, maxLength: 10, title: Add. Bus. Auth. Mode, description: 'IAM: Additional Business Authorization Mode'}
+        CAMSuppAddedAuthznModeText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSuppAddedAuthorizationUser: {type: string, maxLength: 12, title: Add. Bus. Auth. User, description: 'IAM: Additional Business Authorization User'}
+        CAMSupportIncident: {type: string, maxLength: 128, title: Incident ID, description: 'IAM: Incident ID'}
+        CAMSupportIncidentSystem: {type: string, maxLength: 10, title: Incident System Type, description: 'IAM: Incident System Type'}
+        CAMSupportIncidentSystemText: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+        CAMSupportIncidentSystemNumber: {type: string, maxLength: 10, title: Incident System Num., description: 'IAM: Incident System Number'}
+        CAMSupportIncidentTicketNumber: {type: string, maxLength: 64, title: Incident Number, description: 'IAM: Incident Number'}
+        CAMSupportIncidentTicketYear: {type: string, maxLength: 4, title: Incident Year, description: 'IAM: Incident Year'}
+        CAMSuppUserValdtyEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: 'IAM: Valid To'}
+      title: Support User Request Log (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

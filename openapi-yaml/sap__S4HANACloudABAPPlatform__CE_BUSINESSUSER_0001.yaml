@@ -1,0 +1,1038 @@
+openapi: 3.0.0
+info: {title: Business User - Read Logon Details, version: 1.0.3, description: 'The service provides business user details. Moreover, you can read assigned business catalogs, business roles, application jobs and filter for specific combinations.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/69/233e4be93a43e5b2ea72e7c6788838/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read logon details, such as user name, validity, group and assigned business roles using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Business User Logon Details Read Integration (SAP_COM_0889), format: plain}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: APS_IAM_API_BUSER_READ, format: plain}
+- name: Business Object
+  values:
+  - {text: Business User, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/aps_iam_api_buser_read/srvd_a2x/sap/businessuser/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Application Jobs}
+- {name: Business User Auto Lock Status}
+- {name: Business Catalogs}
+- {name: Business Roles}
+- {name: Apps}
+- {name: Business Users}
+paths:
+  /BusinessUserApplicationJobs:
+    get:
+      summary: Get entities from BusinessUserApplicationJobs
+      tags: [Application Jobs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, ApplicationJob, ApplicationJob desc, ApplicationJobDescription, ApplicationJobDescription desc, ApplicationJobTemplate, ApplicationJobTemplate desc, ApplicationJobTemplateText, ApplicationJobTemplateText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, ApplicationJob, ApplicationJobDescription, ApplicationJobTemplate, ApplicationJobTemplateText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserApplicationJobsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserApplicationJobs/{UserID}/{ApplicationJob}:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    - name: ApplicationJob
+      in: path
+      required: true
+      description: Application Job
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entity from BusinessUserApplicationJobs by key
+      tags: [Application Jobs]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, ApplicationJob, ApplicationJobDescription, ApplicationJobTemplate, ApplicationJobTemplateText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserAutoLockStatus:
+    get:
+      summary: Get entities from BusinessUserAutoLockStatus
+      tags: [Business User Auto Lock Status]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BusinessUserAutoLockStatus, BusinessUserAutoLockStatus desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BusinessUserAutoLockStatus]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserAutoLockStatusType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserAutoLockStatusType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserAutoLockStatus/{BusinessUserAutoLockStatus}:
+    parameters:
+    - name: BusinessUserAutoLockStatus
+      in: path
+      required: true
+      description: Business User Auto Lock Status
+      schema: {type: boolean}
+    get:
+      summary: Get entity from BusinessUserAutoLockStatus by key
+      tags: [Business User Auto Lock Status]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [BusinessUserAutoLockStatus]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserAutoLockStatusType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserBusinessCatalogs:
+    get:
+      summary: Get entities from BusinessUserBusinessCatalogs
+      tags: [Business Catalogs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, BusinessCatalogID, BusinessCatalogID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, BusinessCatalogID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserBusinessCatalogsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserBusinessCatalogs/{UserID}/{BusinessCatalogID}:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    - name: BusinessCatalogID
+      in: path
+      required: true
+      description: Business Catalog ID
+      schema: {type: string, maxLength: 35}
+    get:
+      summary: Get entity from BusinessUserBusinessCatalogs by key
+      tags: [Business Catalogs]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, BusinessCatalogID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserBusinessRoles:
+    get:
+      summary: Get entities from BusinessUserBusinessRoles
+      tags: [Business Roles]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, BusinessRoleID, BusinessRoleID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, BusinessRoleID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserBusinessRolesType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserBusinessRoles/{UserID}/{BusinessRoleID}:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    - name: BusinessRoleID
+      in: path
+      required: true
+      description: Business Role ID
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from BusinessUserBusinessRoles by key
+      tags: [Business Roles]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, BusinessRoleID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserIAMApps:
+    get:
+      summary: Get entities from BusinessUserIAMApps
+      tags: [Apps]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, AppID, AppID desc, AppType, AppType desc, IsActive, IsActive desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, AppID, AppType, IsActive]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserIAMAppsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUserIAMApps/{UserID}/{AppID}:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    - name: AppID
+      in: path
+      required: true
+      description: App ID
+      schema: {type: string, maxLength: 35}
+    get:
+      summary: Get entity from BusinessUserIAMApps by key
+      tags: [Apps]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, AppID, AppType, IsActive]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUsers:
+    get:
+      summary: Get entities from BusinessUsers
+      tags: [Business Users]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, UserName, UserName desc, Description, Description desc, FirstName, FirstName desc, LastName, LastName desc, EMailAddress, EMailAddress desc, GlobalUserID, GlobalUserID desc, BusinessUserGroup, BusinessUserGroup desc, PriceCategoryCode, PriceCategoryCode desc, PriceCategory, PriceCategory desc, LockStatus, LockStatus desc, Validity, Validity desc, IsLoggedOn, IsLoggedOn desc, NeverLoggedOn, NeverLoggedOn desc, ValidFromDate, ValidFromDate desc, ValidToDate, ValidToDate desc, LastLogonDateTime, LastLogonDateTime desc, CreationDateTime, CreationDateTime desc, CreationByUserID, CreationByUserID desc, CreationByUserName, CreationByUserName desc, CreationByUserDescription, CreationByUserDescription desc, CreationByEMailAddress, CreationByEMailAddress desc, CreationByGlobalUserID, CreationByGlobalUserID desc, LastChangedDateTime, LastChangedDateTime desc, LastChangedByUserID, LastChangedByUserID desc, LastChangedByUserName, LastChangedByUserName desc, LastChangedByUserDescription, LastChangedByUserDescription desc, LastChangedByEMailAddress, LastChangedByEMailAddress desc, LastChangedByGlobalUserID, LastChangedByGlobalUserID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserName, Description, FirstName, LastName, EMailAddress, GlobalUserID, BusinessUserGroup, PriceCategoryCode, PriceCategory, LockStatus, Validity, IsLoggedOn, NeverLoggedOn, ValidFromDate, ValidToDate, LastLogonDateTime, CreationDateTime, CreationByUserID, CreationByUserName, CreationByUserDescription, CreationByEMailAddress, CreationByGlobalUserID, LastChangedDateTime, LastChangedByUserID, LastChangedByUserName, LastChangedByUserDescription, LastChangedByEMailAddress, LastChangedByGlobalUserID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', ApplicationJobs, BusinessCatalogs, BusinessRoles, IAMApps]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUsersType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUsersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUsers/{UserID}:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entity from BusinessUsers by key
+      tags: [Business Users]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserName, Description, FirstName, LastName, EMailAddress, GlobalUserID, BusinessUserGroup, PriceCategoryCode, PriceCategory, LockStatus, Validity, IsLoggedOn, NeverLoggedOn, ValidFromDate, ValidToDate, LastLogonDateTime, CreationDateTime, CreationByUserID, CreationByUserName, CreationByUserDescription, CreationByEMailAddress, CreationByGlobalUserID, LastChangedDateTime, LastChangedByUserID, LastChangedByUserName, LastChangedByUserDescription, LastChangedByEMailAddress, LastChangedByGlobalUserID]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', ApplicationJobs, BusinessCatalogs, BusinessRoles, IAMApps]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUsersType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUsers/{UserID}/ApplicationJobs:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entities from related ApplicationJobs
+      tags: [Business Users, Application Jobs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, ApplicationJob, ApplicationJob desc, ApplicationJobDescription, ApplicationJobDescription desc, ApplicationJobTemplate, ApplicationJobTemplate desc, ApplicationJobTemplateText, ApplicationJobTemplateText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, ApplicationJob, ApplicationJobDescription, ApplicationJobTemplate, ApplicationJobTemplateText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserApplicationJobsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUsers/{UserID}/BusinessCatalogs:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entities from related BusinessCatalogs
+      tags: [Business Users, Business Catalogs]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, BusinessCatalogID, BusinessCatalogID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, BusinessCatalogID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserBusinessCatalogsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUsers/{UserID}/BusinessRoles:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entities from related BusinessRoles
+      tags: [Business Users, Business Roles]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, BusinessRoleID, BusinessRoleID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, BusinessRoleID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserBusinessRolesType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /BusinessUsers/{UserID}/IAMApps:
+    parameters:
+    - name: UserID
+      in: path
+      required: true
+      description: Business User ID
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entities from related IAMApps
+      tags: [Business Users, Apps]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, UserID desc, AppID, AppID desc, AppType, AppType desc, IsActive, IsActive desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [UserID, AppID, AppType, IsActive]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of BusinessUserIAMAppsType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET BusinessUserApplicationJobs HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        BusinessCatalogID: {type: string, maxLength: 35, title: Business Catalog ID, description: Business Catalog ID}
+      title: Business Catalogs
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType-create:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        BusinessCatalogID: {type: string, maxLength: 35, title: Business Catalog ID, description: Business Catalog ID}
+      required: [UserID, BusinessCatalogID]
+      title: Business Catalogs (for create)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType-update: {type: object, title: Business Catalogs (for update)}
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUsersType:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        UserName: {type: string, maxLength: 40, title: Business User Name, description: Business User Name}
+        Description: {type: string, maxLength: 81, title: Business User Description, description: Business User Description}
+        FirstName: {type: string, maxLength: 40, title: First Name, description: First Name}
+        LastName: {type: string, maxLength: 40, title: Last Name, description: Last Name}
+        EMailAddress: {type: string, maxLength: 241, title: Business User EMail, description: Business User EMail}
+        GlobalUserID: {type: string, maxLength: 36, title: Business User Global ID, description: Business User Global ID}
+        BusinessUserGroup: {type: string, maxLength: 12, title: Business User Group, description: Business User Group}
+        PriceCategoryCode: {type: string, maxLength: 30, title: Price Category Code, description: Price Category Code}
+        PriceCategory: {type: string, maxLength: 80, title: Price Category, description: Price Category}
+        LockStatus: {type: boolean, title: Lock Status, description: Business User Lock Status}
+        Validity: {type: boolean, title: Validity, description: Business User Validity}
+        IsLoggedOn: {type: boolean, title: Is Logged On, description: Business User Is Logged On}
+        NeverLoggedOn: {type: boolean, title: Never Logged On, description: Business User Never Logged On}
+        ValidFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Valid To}
+        ValidToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Valid To}
+        LastLogonDateTime: {type: string, nullable: true, format: date, example: '2017-04-13', title: Last Logon DateTime, description: Last Logon DateTime}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Creation DateTime, description: Creation DateTime}
+        CreationByUserID: {type: string, maxLength: 12, title: Creation By User ID, description: Creation by User ID}
+        CreationByUserName: {type: string, maxLength: 40, title: Creation By User Name, description: Creation by User Name}
+        CreationByUserDescription: {type: string, maxLength: 80, title: Creation By User Description, description: Creation by User Description}
+        CreationByEMailAddress: {type: string, maxLength: 241, title: Creation By EMail, description: Creation by EMail Address}
+        CreationByGlobalUserID: {type: string, maxLength: 36, title: Creation By GlobalUserID, description: Creation by GlobalUserID}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+        ApplicationJobs:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType'}
+        BusinessCatalogs:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType'}
+        BusinessRoles:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType'}
+        IAMApps:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType'}
+      title: Business Users
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUsersType-create:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        UserName: {type: string, maxLength: 40, title: Business User Name, description: Business User Name}
+        Description: {type: string, maxLength: 81, title: Business User Description, description: Business User Description}
+        FirstName: {type: string, maxLength: 40, title: First Name, description: First Name}
+        LastName: {type: string, maxLength: 40, title: Last Name, description: Last Name}
+        EMailAddress: {type: string, maxLength: 241, title: Business User EMail, description: Business User EMail}
+        GlobalUserID: {type: string, maxLength: 36, title: Business User Global ID, description: Business User Global ID}
+        BusinessUserGroup: {type: string, maxLength: 12, title: Business User Group, description: Business User Group}
+        PriceCategoryCode: {type: string, maxLength: 30, title: Price Category Code, description: Price Category Code}
+        PriceCategory: {type: string, maxLength: 80, title: Price Category, description: Price Category}
+        LockStatus: {type: boolean, title: Lock Status, description: Business User Lock Status}
+        Validity: {type: boolean, title: Validity, description: Business User Validity}
+        IsLoggedOn: {type: boolean, title: Is Logged On, description: Business User Is Logged On}
+        NeverLoggedOn: {type: boolean, title: Never Logged On, description: Business User Never Logged On}
+        ValidFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Valid To}
+        ValidToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Valid To}
+        LastLogonDateTime: {type: string, nullable: true, format: date, example: '2017-04-13', title: Last Logon DateTime, description: Last Logon DateTime}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Creation DateTime, description: Creation DateTime}
+        CreationByUserID: {type: string, maxLength: 12, title: Creation By User ID, description: Creation by User ID}
+        CreationByUserName: {type: string, maxLength: 40, title: Creation By User Name, description: Creation by User Name}
+        CreationByUserDescription: {type: string, maxLength: 80, title: Creation By User Description, description: Creation by User Description}
+        CreationByEMailAddress: {type: string, maxLength: 241, title: Creation By EMail, description: Creation by EMail Address}
+        CreationByGlobalUserID: {type: string, maxLength: 36, title: Creation By GlobalUserID, description: Creation by GlobalUserID}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+        ApplicationJobs:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType-create'}
+        BusinessCatalogs:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessCatalogsType-create'}
+        BusinessRoles:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType-create'}
+        IAMApps:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType-create'}
+      required: [UserID]
+      title: Business Users (for create)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUsersType-update:
+      type: object
+      properties:
+        UserName: {type: string, maxLength: 40, title: Business User Name, description: Business User Name}
+        Description: {type: string, maxLength: 81, title: Business User Description, description: Business User Description}
+        FirstName: {type: string, maxLength: 40, title: First Name, description: First Name}
+        LastName: {type: string, maxLength: 40, title: Last Name, description: Last Name}
+        EMailAddress: {type: string, maxLength: 241, title: Business User EMail, description: Business User EMail}
+        GlobalUserID: {type: string, maxLength: 36, title: Business User Global ID, description: Business User Global ID}
+        BusinessUserGroup: {type: string, maxLength: 12, title: Business User Group, description: Business User Group}
+        PriceCategoryCode: {type: string, maxLength: 30, title: Price Category Code, description: Price Category Code}
+        PriceCategory: {type: string, maxLength: 80, title: Price Category, description: Price Category}
+        LockStatus: {type: boolean, title: Lock Status, description: Business User Lock Status}
+        Validity: {type: boolean, title: Validity, description: Business User Validity}
+        IsLoggedOn: {type: boolean, title: Is Logged On, description: Business User Is Logged On}
+        NeverLoggedOn: {type: boolean, title: Never Logged On, description: Business User Never Logged On}
+        ValidFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Valid To}
+        ValidToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Valid To}
+        LastLogonDateTime: {type: string, nullable: true, format: date, example: '2017-04-13', title: Last Logon DateTime, description: Last Logon DateTime}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Creation DateTime, description: Creation DateTime}
+        CreationByUserID: {type: string, maxLength: 12, title: Creation By User ID, description: Creation by User ID}
+        CreationByUserName: {type: string, maxLength: 40, title: Creation By User Name, description: Creation by User Name}
+        CreationByUserDescription: {type: string, maxLength: 80, title: Creation By User Description, description: Creation by User Description}
+        CreationByEMailAddress: {type: string, maxLength: 241, title: Creation By EMail, description: Creation by EMail Address}
+        CreationByGlobalUserID: {type: string, maxLength: 36, title: Creation By GlobalUserID, description: Creation by GlobalUserID}
+        LastChangedDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Last Changed DateTime, description: Last Changed DateTime}
+        LastChangedByUserID: {type: string, maxLength: 12, title: Last Changed By User ID, description: Last Changed by User ID}
+        LastChangedByUserName: {type: string, maxLength: 40, title: Last Changed By User Name, description: Last Changed by User Name}
+        LastChangedByUserDescription: {type: string, maxLength: 80, title: Last Changed By User Description, description: Last Changed by User Description}
+        LastChangedByEMailAddress: {type: string, maxLength: 241, title: Last Changed By EMail, description: Last Changed by EMail Address}
+        LastChangedByGlobalUserID: {type: string, maxLength: 36, title: Last Changed By GlobalUserID, description: Last Changed by GlobalUserID}
+      title: Business Users (for update)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        BusinessRoleID: {type: string, maxLength: 40, title: Business Role ID, description: Business Role ID}
+      title: Business Roles
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType-create:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        BusinessRoleID: {type: string, maxLength: 40, title: Business Role ID, description: Business Role ID}
+      required: [UserID, BusinessRoleID]
+      title: Business Roles (for create)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserBusinessRolesType-update: {type: object, title: Business Roles (for update)}
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        ApplicationJob: {type: string, maxLength: 32, title: Application Job, description: Application Job}
+        ApplicationJobDescription: {type: string, maxLength: 120, title: Application Job Description, description: Application Job Description}
+        ApplicationJobTemplate: {type: string, maxLength: 40, title: Application Job Template, description: Application Job Template}
+        ApplicationJobTemplateText: {type: string, maxLength: 120, title: Application Job Template Text, description: Application Job Template Text}
+      title: Application Jobs
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType-create:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        ApplicationJob: {type: string, maxLength: 32, title: Application Job, description: Application Job}
+        ApplicationJobDescription: {type: string, maxLength: 120, title: Application Job Description, description: Application Job Description}
+        ApplicationJobTemplate: {type: string, maxLength: 40, title: Application Job Template, description: Application Job Template}
+        ApplicationJobTemplateText: {type: string, maxLength: 120, title: Application Job Template Text, description: Application Job Template Text}
+      required: [UserID, ApplicationJob]
+      title: Application Jobs (for create)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserApplicationJobsType-update:
+      type: object
+      properties:
+        ApplicationJobDescription: {type: string, maxLength: 120, title: Application Job Description, description: Application Job Description}
+        ApplicationJobTemplate: {type: string, maxLength: 40, title: Application Job Template, description: Application Job Template}
+        ApplicationJobTemplateText: {type: string, maxLength: 120, title: Application Job Template Text, description: Application Job Template Text}
+      title: Application Jobs (for update)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserAutoLockStatusType:
+      type: object
+      properties:
+        BusinessUserAutoLockStatus: {type: boolean, title: Business User Auto Lock Status, description: Business User Auto Lock Status}
+      title: Business User Auto Lock Status
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserAutoLockStatusType-create:
+      type: object
+      properties:
+        BusinessUserAutoLockStatus: {type: boolean, title: Business User Auto Lock Status, description: Business User Auto Lock Status}
+      required: [BusinessUserAutoLockStatus]
+      title: Business User Auto Lock Status (for create)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserAutoLockStatusType-update: {type: object, title: Business User Auto Lock Status (for update)}
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        AppID: {type: string, maxLength: 35, title: App ID, description: App ID}
+        AppType: {type: string, maxLength: 60, title: App Type, description: App Type}
+        IsActive: {type: boolean, title: Is Active, description: Is Active}
+      title: Apps
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType-create:
+      type: object
+      properties:
+        UserID: {type: string, maxLength: 12, title: Business User ID, description: Business User ID}
+        AppID: {type: string, maxLength: 35, title: App ID, description: App ID}
+        AppType: {type: string, maxLength: 60, title: App Type, description: App Type}
+        IsActive: {type: boolean, title: Is Active, description: Is Active}
+      required: [UserID, AppID]
+      title: Apps (for create)
+    com.sap.gateway.srvd_a2x.aps_iam_api_buser_read.v0001.BusinessUserIAMAppsType-update:
+      type: object
+      properties:
+        AppType: {type: string, maxLength: 60, title: App Type, description: App Type}
+        IsActive: {type: boolean, title: Is Active, description: Is Active}
+      title: Apps (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []

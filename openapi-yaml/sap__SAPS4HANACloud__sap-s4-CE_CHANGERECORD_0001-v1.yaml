@@ -1,0 +1,2603 @@
+openapi: 3.0.0
+info:
+  title: Change Record
+  version: 1.1.0
+  description: "You can create, read and update Change Record as header objects. You canalso assign (write), read, update and delete the following objects belonging to Change Records:\r\n - Bill of Material\r\n - Characteristic\r\n - Class\r\n - Document\r\n - Product\r\n - Sales Order BOM\r\n - Production Routing"
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/74/24c8b8b64e4928a3205a5188bcfdba/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, and modify Change Records
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Product Lifecycle Management - Change Record Integration (SAP_COM_0339), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Product Change Management with Change Records (64E)](https://me.sap.com/processnavigator/SolP/64E " Link To BP ")', format: markdown}
+  - {text: '[Engineering Change Management with Change Records (1NF)](https://me.sap.com/processnavigator/SolP/1NF " Link To BP ")', format: markdown}
+  - {text: '[Product Change Management with Change Records – Process Industries (5QC)](https://me.sap.com/processnavigator/SolP/5QC " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_CHANGERECORD_2, format: plain}
+- name: Business Object
+  values:
+  - {text: Change Record, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_changerecord_2/srvd_a2x/sap/changerecord/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_changerecord_2/srvd_a2x/sap/changerecord/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Change Record Header}
+- {name: BOM Assignments to Change Records}
+- {name: Charac Assignments to Change Records}
+- {name: Class Assignments to Change Records}
+- {name: Document Assignments to Change Records}
+- {name: Material Assignments to Change Records}
+- {name: Sales Order BOM Assignments to CR}
+- {name: Production Routing Assignments to CR}
+paths:
+  /ChangeRecord:
+    get:
+      summary: Get entities from ChangeRecord
+      tags: [Change Record Header]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecord, ChangeRecord desc, ChangeRecordType, ChangeRecordType desc, ChangeRecordStatus, ChangeRecordStatus desc, ChangeNumber, ChangeNumber desc, ChangeRecordLifecycleStatus, ChangeRecordLifecycleStatus desc, ChgRecdReasonForChange, ChgRecdReasonForChange desc, ChgRecdExpectedCompletionDate, ChgRecdExpectedCompletionDate desc, ChgRecdEngEffectiveDate, ChgRecdEngEffectiveDate desc, ChgRecdMfgEffectiveDate, ChgRecdMfgEffectiveDate desc, Partner, Partner desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, LastChangedByUser, LastChangedByUser desc, LastChangeDateTime, LastChangeDateTime desc, ChgRecordDescriptionText, ChgRecordDescriptionText desc, ChangeRecordTypeDesc, ChangeRecordTypeDesc desc, ChangeRecordStatusDescription, ChangeRecordStatusDescription desc, ChangeRecordLifecycleStatusTxt, ChangeRecordLifecycleStatusTxt desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ChangeRecord_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ChangeRecord
+      tags: [Change Record Header]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ChangeRecord by key
+      tags: [Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ChangeRecord
+      tags: [Change Record Header]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/SAP__self.UpdateUserStatus:
+    post:
+      summary: Invoke action UpdateUserStatus
+      tags: [Change Record Header]
+      parameters:
+      - name: ChangeRecordUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordStatusNext: {type: string, maxLength: 2}
+                ChangeRecordAction: {type: string, maxLength: 4}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/SAP__self.GetNextItemProcessStatuses:
+    post:
+      summary: Invoke action GetNextItemProcessStatuses
+      tags: [Change Record Header]
+      parameters:
+      - name: ChangeRecordUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                _ChangeRecordItems:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemUUIDP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of ChgRecGetNextItemProcStssR_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChgRecGetNextItemProcStssR_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/_ReferenceBOM:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReferenceBOM
+      tags: [Change Record Header, BOM Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Material, Material desc, Plant, Plant desc, BillOfMaterialVariantUsage, BillOfMaterialVariantUsage desc, BillOfMaterialVariant, BillOfMaterialVariant desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, Plant, BillOfMaterialVariantUsage, BillOfMaterialVariant, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceBOM_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReferenceBOM
+      tags: [Change Record Header, BOM Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/_ReferenceCharc:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReferenceCharc
+      tags: [Change Record Header, Charac Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Characteristic, Characteristic desc, CharcDataType, CharcDataType desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Characteristic, CharcDataType, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceCharacteristics_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReferenceCharc
+      tags: [Change Record Header, Charac Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/_ReferenceClass:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReferenceClass
+      tags: [Change Record Header, Class Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Class, Class desc, ClassType, ClassType desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Class, ClassType, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceClass_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReferenceClass
+      tags: [Change Record Header, Class Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/_ReferenceDocument:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReferenceDocument
+      tags: [Change Record Header, Document Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, DocumentInfoRecord, DocumentInfoRecord desc, DocumentType, DocumentType desc, DocumentPart, DocumentPart desc, DocumentVersion, DocumentVersion desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, DocumentInfoRecord, DocumentType, DocumentPart, DocumentVersion, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceDocument_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReferenceDocument
+      tags: [Change Record Header, Document Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/_ReferenceMaterial:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReferenceMaterial
+      tags: [Change Record Header, Material Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Material, Material desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceMaterial_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReferenceMaterial
+      tags: [Change Record Header, Material Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/_ReferenceOrdBOM:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReferenceOrdBOM
+      tags: [Change Record Header, Sales Order BOM Assignments to CR]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Material, Material desc, Plant, Plant desc, BillOfMaterialVariantUsage, BillOfMaterialVariantUsage desc, BillOfMaterialVariant, BillOfMaterialVariant desc, SalesOrder, SalesOrder desc, SalesOrderItem, SalesOrderItem desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, Plant, BillOfMaterialVariantUsage, BillOfMaterialVariant, SalesOrder, SalesOrderItem, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceOrdBOM_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReferenceOrdBOM
+      tags: [Change Record Header, Sales Order BOM Assignments to CR]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ChangeRecord/{ChangeRecordUUID}/_ReferenceProdnRouting:
+    parameters:
+    - name: ChangeRecordUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related _ReferenceProdnRouting
+      tags: [Change Record Header, Production Routing Assignments to CR]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, BillOfOperationsGroup, BillOfOperationsGroup desc, BillOfOperationsVariant, BillOfOperationsVariant desc, Material, Material desc, Plant, Plant desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, BillOfOperationsGroup, BillOfOperationsVariant, Material, Plant, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceProdnRouting_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _ReferenceProdnRouting
+      tags: [Change Record Header, Production Routing Assignments to CR]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceBOM:
+    get:
+      summary: Get entities from ReferenceBOM
+      tags: [BOM Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Material, Material desc, Plant, Plant desc, BillOfMaterialVariantUsage, BillOfMaterialVariantUsage desc, BillOfMaterialVariant, BillOfMaterialVariant desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, Plant, BillOfMaterialVariantUsage, BillOfMaterialVariant, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceBOM_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceBOM/{ChangeRecordReferenceUUID}:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReferenceBOM by key
+      tags: [BOM Assignments to Change Records]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, Plant, BillOfMaterialVariantUsage, BillOfMaterialVariant, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReferenceBOM
+      tags: [BOM Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReferenceBOM
+      tags: [BOM Assignments to Change Records]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceBOM/{ChangeRecordReferenceUUID}/SAP__self.UpdateItemProcessStatus:
+    post:
+      summary: Invoke action UpdateItemProcessStatus
+      tags: [BOM Assignments to Change Records]
+      parameters:
+      - name: ChangeRecordReferenceUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordItemProcgStatus: {type: string, maxLength: 2}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceBOM/{ChangeRecordReferenceUUID}/_ChangeRecordTP:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ChangeRecordTP
+      tags: [BOM Assignments to Change Records, Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceCharacteristics:
+    get:
+      summary: Get entities from ReferenceCharacteristics
+      tags: [Charac Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Characteristic, Characteristic desc, CharcDataType, CharcDataType desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Characteristic, CharcDataType, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceCharacteristics_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceCharacteristics/{ChangeRecordReferenceUUID}:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReferenceCharacteristics by key
+      tags: [Charac Assignments to Change Records]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Characteristic, CharcDataType, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReferenceCharacteristics
+      tags: [Charac Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReferenceCharacteristics
+      tags: [Charac Assignments to Change Records]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceCharacteristics/{ChangeRecordReferenceUUID}/SAP__self.UpdateItemProcessStatus:
+    post:
+      summary: Invoke action UpdateItemProcessStatus
+      tags: [Charac Assignments to Change Records]
+      parameters:
+      - name: ChangeRecordReferenceUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordItemProcgStatus: {type: string, maxLength: 2}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceCharacteristics/{ChangeRecordReferenceUUID}/_ChangeRecordTP:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ChangeRecordTP
+      tags: [Charac Assignments to Change Records, Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceClass:
+    get:
+      summary: Get entities from ReferenceClass
+      tags: [Class Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Class, Class desc, ClassType, ClassType desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Class, ClassType, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceClass_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceClass/{ChangeRecordReferenceUUID}:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReferenceClass by key
+      tags: [Class Assignments to Change Records]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Class, ClassType, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReferenceClass
+      tags: [Class Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReferenceClass
+      tags: [Class Assignments to Change Records]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceClass/{ChangeRecordReferenceUUID}/SAP__self.UpdateItemProcessStatus:
+    post:
+      summary: Invoke action UpdateItemProcessStatus
+      tags: [Class Assignments to Change Records]
+      parameters:
+      - name: ChangeRecordReferenceUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordItemProcgStatus: {type: string, maxLength: 2}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceClass/{ChangeRecordReferenceUUID}/_ChangeRecordTP:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ChangeRecordTP
+      tags: [Class Assignments to Change Records, Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceDocument:
+    get:
+      summary: Get entities from ReferenceDocument
+      tags: [Document Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, DocumentInfoRecord, DocumentInfoRecord desc, DocumentType, DocumentType desc, DocumentPart, DocumentPart desc, DocumentVersion, DocumentVersion desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, DocumentInfoRecord, DocumentType, DocumentPart, DocumentVersion, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceDocument_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceDocument/{ChangeRecordReferenceUUID}:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReferenceDocument by key
+      tags: [Document Assignments to Change Records]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, DocumentInfoRecord, DocumentType, DocumentPart, DocumentVersion, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReferenceDocument
+      tags: [Document Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReferenceDocument
+      tags: [Document Assignments to Change Records]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceDocument/{ChangeRecordReferenceUUID}/SAP__self.UpdateItemProcessStatus:
+    post:
+      summary: Invoke action UpdateItemProcessStatus
+      tags: [Document Assignments to Change Records]
+      parameters:
+      - name: ChangeRecordReferenceUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordItemProcgStatus: {type: string, maxLength: 2}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceDocument/{ChangeRecordReferenceUUID}/_ChangeRecordTP:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ChangeRecordTP
+      tags: [Document Assignments to Change Records, Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceMaterial:
+    get:
+      summary: Get entities from ReferenceMaterial
+      tags: [Material Assignments to Change Records]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Material, Material desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceMaterial_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceMaterial/{ChangeRecordReferenceUUID}:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReferenceMaterial by key
+      tags: [Material Assignments to Change Records]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReferenceMaterial
+      tags: [Material Assignments to Change Records]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReferenceMaterial
+      tags: [Material Assignments to Change Records]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceMaterial/{ChangeRecordReferenceUUID}/SAP__self.UpdateItemProcessStatus:
+    post:
+      summary: Invoke action UpdateItemProcessStatus
+      tags: [Material Assignments to Change Records]
+      parameters:
+      - name: ChangeRecordReferenceUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordItemProcgStatus: {type: string, maxLength: 2}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceMaterial/{ChangeRecordReferenceUUID}/_ChangeRecordTP:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ChangeRecordTP
+      tags: [Material Assignments to Change Records, Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceOrdBOM:
+    get:
+      summary: Get entities from ReferenceOrdBOM
+      tags: [Sales Order BOM Assignments to CR]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, Material, Material desc, Plant, Plant desc, BillOfMaterialVariantUsage, BillOfMaterialVariantUsage desc, BillOfMaterialVariant, BillOfMaterialVariant desc, SalesOrder, SalesOrder desc, SalesOrderItem, SalesOrderItem desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, Plant, BillOfMaterialVariantUsage, BillOfMaterialVariant, SalesOrder, SalesOrderItem, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceOrdBOM_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceOrdBOM/{ChangeRecordReferenceUUID}:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReferenceOrdBOM by key
+      tags: [Sales Order BOM Assignments to CR]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, Material, Plant, BillOfMaterialVariantUsage, BillOfMaterialVariant, SalesOrder, SalesOrderItem, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReferenceOrdBOM
+      tags: [Sales Order BOM Assignments to CR]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReferenceOrdBOM
+      tags: [Sales Order BOM Assignments to CR]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceOrdBOM/{ChangeRecordReferenceUUID}/SAP__self.UpdateItemProcessStatus:
+    post:
+      summary: Invoke action UpdateItemProcessStatus
+      tags: [Sales Order BOM Assignments to CR]
+      parameters:
+      - name: ChangeRecordReferenceUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordItemProcgStatus: {type: string, maxLength: 2}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceOrdBOM/{ChangeRecordReferenceUUID}/_ChangeRecordTP:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ChangeRecordTP
+      tags: [Sales Order BOM Assignments to CR, Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceProdnRouting:
+    get:
+      summary: Get entities from ReferenceProdnRouting
+      tags: [Production Routing Assignments to CR]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordReferenceUUID desc, ChangeRecordUUID, ChangeRecordUUID desc, ChangeRecordReferenceType, ChangeRecordReferenceType desc, BillOfOperationsGroup, BillOfOperationsGroup desc, BillOfOperationsVariant, BillOfOperationsVariant desc, Material, Material desc, Plant, Plant desc, ChangeRecordItemRelevance, ChangeRecordItemRelevance desc, ChgRecdNextItemProcgStatus, ChgRecdNextItemProcgStatus desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, BillOfOperationsGroup, BillOfOperationsVariant, Material, Plant, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ReferenceProdnRouting_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceProdnRouting/{ChangeRecordReferenceUUID}:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ReferenceProdnRouting by key
+      tags: [Production Routing Assignments to CR]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordReferenceUUID, ChangeRecordUUID, ChangeRecordReferenceType, BillOfOperationsGroup, BillOfOperationsVariant, Material, Plant, ChangeRecordItemRelevance, ChgRecdNextItemProcgStatus, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ChangeRecordTP]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ReferenceProdnRouting
+      tags: [Production Routing Assignments to CR]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from ReferenceProdnRouting
+      tags: [Production Routing Assignments to CR]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceProdnRouting/{ChangeRecordReferenceUUID}/SAP__self.UpdateItemProcessStatus:
+    post:
+      summary: Invoke action UpdateItemProcessStatus
+      tags: [Production Routing Assignments to CR]
+      parameters:
+      - name: ChangeRecordReferenceUUID
+        in: path
+        required: true
+        description: NodeID
+        schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeRecordItemProcgStatus: {type: string, maxLength: 2}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /ReferenceProdnRouting/{ChangeRecordReferenceUUID}/_ChangeRecordTP:
+    parameters:
+    - name: ChangeRecordReferenceUUID
+      in: path
+      required: true
+      description: NodeID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _ChangeRecordTP
+      tags: [Production Routing Assignments to CR, Change Record Header]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ChangeRecordUUID, ChangeRecord, ChangeRecordType, ChangeRecordStatus, ChangeNumber, ChangeRecordLifecycleStatus, ChgRecdReasonForChange, ChgRecdExpectedCompletionDate, ChangeRecordDetailDescription, ChgRecdEngEffectiveDate, ChgRecdMfgEffectiveDate, Partner, CreatedByUser, CreationDateTime, LastChangedByUser, LastChangeDateTime, ChgRecordDescriptionText, ChangeRecordTypeDesc, ChangeRecordStatusDescription, ChangeRecordLifecycleStatusTxt, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ReferenceBOM, _ReferenceCharc, _ReferenceClass, _ReferenceDocument, _ReferenceMaterial, _ReferenceOrdBOM, _ReferenceProdnRouting]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ChangeRecord HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Class: {type: string, maxLength: 18, title: Class, description: Class number}
+        ClassType: {type: string, maxLength: 3, title: Class Type}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+      title: Class Assignments to Change Records
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Class: {type: string, maxLength: 18, title: Class, description: Class number}
+        ClassType: {type: string, maxLength: 3, title: Class Type}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      required: [ChangeRecordReferenceUUID, ChangeRecordItemRelevance]
+      title: Class Assignments to Change Records (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type-update:
+      type: object
+      properties:
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Class: {type: string, maxLength: 18, title: Class, description: Class number}
+        ClassType: {type: string, maxLength: 3, title: Class Type}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: Class Assignments to Change Records (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        BillOfMaterialVariantUsage: {type: string, maxLength: 1, title: BOM Usage}
+        BillOfMaterialVariant: {type: string, maxLength: 2, title: Alternative BOM}
+        SalesOrder: {type: string, maxLength: 10, title: Sales Order}
+        SalesOrderItem: {type: string, maxLength: 6, title: Item, description: Sales Order Item}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+      title: Sales Order BOM Assignments to CR
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        BillOfMaterialVariantUsage: {type: string, maxLength: 1, title: BOM Usage}
+        BillOfMaterialVariant: {type: string, maxLength: 2, title: Alternative BOM}
+        SalesOrder: {type: string, maxLength: 10, title: Sales Order}
+        SalesOrderItem: {type: string, maxLength: 6, title: Item, description: Sales Order Item}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      required: [ChangeRecordReferenceUUID, ChangeRecordItemRelevance]
+      title: Sales Order BOM Assignments to CR (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type-update:
+      type: object
+      properties:
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        BillOfMaterialVariantUsage: {type: string, maxLength: 1, title: BOM Usage}
+        BillOfMaterialVariant: {type: string, maxLength: 2, title: Alternative BOM}
+        SalesOrder: {type: string, maxLength: 10, title: Sales Order}
+        SalesOrderItem: {type: string, maxLength: 6, title: Item, description: Sales Order Item}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: Sales Order BOM Assignments to CR (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        DocumentInfoRecord: {type: string, maxLength: 25, title: Document, description: Document Number}
+        DocumentType: {type: string, maxLength: 3, title: Document Type}
+        DocumentPart: {type: string, maxLength: 3, title: Document Part}
+        DocumentVersion: {type: string, maxLength: 2, title: Document Version}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+      title: Document Assignments to Change Records
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        DocumentInfoRecord: {type: string, maxLength: 25, title: Document, description: Document Number}
+        DocumentType: {type: string, maxLength: 3, title: Document Type}
+        DocumentPart: {type: string, maxLength: 3, title: Document Part}
+        DocumentVersion: {type: string, maxLength: 2, title: Document Version}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      required: [ChangeRecordReferenceUUID, ChangeRecordItemRelevance]
+      title: Document Assignments to Change Records (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type-update:
+      type: object
+      properties:
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        DocumentInfoRecord: {type: string, maxLength: 25, title: Document, description: Document Number}
+        DocumentType: {type: string, maxLength: 3, title: Document Type}
+        DocumentPart: {type: string, maxLength: 3, title: Document Part}
+        DocumentVersion: {type: string, maxLength: 2, title: Document Version}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: Document Assignments to Change Records (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+      title: Material Assignments to Change Records
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      required: [ChangeRecordReferenceUUID, ChangeRecordItemRelevance]
+      title: Material Assignments to Change Records (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type-update:
+      type: object
+      properties:
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: Material Assignments to Change Records (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        BillOfMaterialVariantUsage: {type: string, maxLength: 1, title: BOM Usage}
+        BillOfMaterialVariant: {type: string, maxLength: 2, title: Alternative BOM}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+      title: BOM Assignments to Change Records
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        BillOfMaterialVariantUsage: {type: string, maxLength: 1, title: BOM Usage}
+        BillOfMaterialVariant: {type: string, maxLength: 2, title: Alternative BOM}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      required: [ChangeRecordReferenceUUID, ChangeRecordItemRelevance]
+      title: BOM Assignments to Change Records (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type-update:
+      type: object
+      properties:
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        BillOfMaterialVariantUsage: {type: string, maxLength: 1, title: BOM Usage}
+        BillOfMaterialVariant: {type: string, maxLength: 2, title: Alternative BOM}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: BOM Assignments to Change Records (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        BillOfOperationsGroup: {type: string, maxLength: 8, title: Group, description: Key for Task List Group}
+        BillOfOperationsVariant: {type: string, maxLength: 2, title: Group Counter}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+      title: Production Routing Assignments to CR
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        BillOfOperationsGroup: {type: string, maxLength: 8, title: Group, description: Key for Task List Group}
+        BillOfOperationsVariant: {type: string, maxLength: 2, title: Group Counter}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      required: [ChangeRecordReferenceUUID, ChangeRecordItemRelevance]
+      title: Production Routing Assignments to CR (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type-update:
+      type: object
+      properties:
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        BillOfOperationsGroup: {type: string, maxLength: 8, title: Group, description: Key for Task List Group}
+        BillOfOperationsVariant: {type: string, maxLength: 2, title: Group Counter}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Plant: {type: string, maxLength: 4, title: Plant}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: Production Routing Assignments to CR (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type:
+      type: object
+      properties:
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecord: {type: string, maxLength: 20, title: Change Record, description: Change Record ID}
+        ChangeRecordType: {type: string, maxLength: 3, title: Record Type, description: Change Record Type}
+        ChangeRecordStatus: {type: string, maxLength: 2, title: Record Status, description: Change Record Header Status}
+        ChangeNumber: {type: string, maxLength: 12, title: Change Number}
+        ChangeRecordLifecycleStatus: {type: string, maxLength: 2, title: Issue Lifecycle, description: Issue Lifecycle Status Code}
+        ChgRecdReasonForChange: {type: string, maxLength: 40, title: Reason for Change}
+        ChgRecdExpectedCompletionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exp Completion Date, description: Expected Completion Date}
+        ChangeRecordDetailDescription: {type: string, title: Detailed Description, description: Change Record General Info}
+        ChgRecdEngEffectiveDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Eng Effective Date, description: Engineering Effective Date}
+        ChgRecdMfgEffectiveDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Mfg Effective Date, description: Manufacturing Effective Date}
+        Partner: {type: string, maxLength: 10, title: Change Responsible, description: Change Record Change Responsible (Person)}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Created On, description: Created on}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Changed On}
+        ChgRecordDescriptionText: {type: string, maxLength: 40, title: Issue Text}
+        ChangeRecordTypeDesc: {type: string, maxLength: 40}
+        ChangeRecordStatusDescription: {type: string, maxLength: 30}
+        ChangeRecordLifecycleStatusTxt: {type: string, maxLength: 60}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ReferenceBOM:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type'}
+        _ReferenceCharc:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type'}
+        _ReferenceClass:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type'}
+        _ReferenceDocument:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type'}
+        _ReferenceMaterial:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type'}
+        _ReferenceOrdBOM:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type'}
+        _ReferenceProdnRouting:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type'}
+      title: Change Record Header
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create:
+      type: object
+      properties:
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecord: {type: string, maxLength: 20, title: Change Record, description: Change Record ID}
+        ChangeRecordType: {type: string, maxLength: 3, title: Record Type, description: Change Record Type}
+        ChangeNumber: {type: string, maxLength: 12, title: Change Number}
+        ChgRecdReasonForChange: {type: string, maxLength: 40, title: Reason for Change}
+        ChgRecdExpectedCompletionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exp Completion Date, description: Expected Completion Date}
+        ChangeRecordDetailDescription: {type: string, title: Detailed Description, description: Change Record General Info}
+        ChgRecdEngEffectiveDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Eng Effective Date, description: Engineering Effective Date}
+        ChgRecdMfgEffectiveDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Mfg Effective Date, description: Manufacturing Effective Date}
+        Partner: {type: string, maxLength: 10, title: Change Responsible, description: Change Record Change Responsible (Person)}
+        ChgRecordDescriptionText: {type: string, maxLength: 40, title: Issue Text}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ReferenceBOM:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceBOM_Type-create'}
+        _ReferenceCharc:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type-create'}
+        _ReferenceClass:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceClass_Type-create'}
+        _ReferenceDocument:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceDocument_Type-create'}
+        _ReferenceMaterial:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceMaterial_Type-create'}
+        _ReferenceOrdBOM:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceOrdBOM_Type-create'}
+        _ReferenceProdnRouting:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceProdnRouting_Type-create'}
+      required: [ChangeRecordUUID]
+      title: Change Record Header (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-update:
+      type: object
+      properties:
+        ChangeRecord: {type: string, maxLength: 20, title: Change Record, description: Change Record ID}
+        ChangeNumber: {type: string, maxLength: 12, title: Change Number}
+        ChgRecdReasonForChange: {type: string, maxLength: 40, title: Reason for Change}
+        ChgRecdExpectedCompletionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exp Completion Date, description: Expected Completion Date}
+        ChangeRecordDetailDescription: {type: string, title: Detailed Description, description: Change Record General Info}
+        ChgRecdEngEffectiveDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Eng Effective Date, description: Engineering Effective Date}
+        ChgRecdMfgEffectiveDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Mfg Effective Date, description: Manufacturing Effective Date}
+        Partner: {type: string, maxLength: 10, title: Change Responsible, description: Change Record Change Responsible (Person)}
+        ChgRecordDescriptionText: {type: string, maxLength: 40, title: Issue Text}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: Change Record Header (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Characteristic: {type: string, maxLength: 30, title: Characteristic Name}
+        CharcDataType: {type: string, maxLength: 4, title: Format, description: Data type of characteristic}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type'}
+      title: Charac Assignments to Change Records
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Characteristic: {type: string, maxLength: 30, title: Characteristic Name}
+        CharcDataType: {type: string, maxLength: 4, title: Format, description: Data type of characteristic}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create'}
+        _ChangeRecordTP: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChangeRecord_Type-create'}
+      required: [ChangeRecordReferenceUUID, ChangeRecordItemRelevance]
+      title: Charac Assignments to Change Records (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ReferenceCharacteristics_Type-update:
+      type: object
+      properties:
+        ChangeRecordReferenceType: {type: string, maxLength: 3, title: Object Type}
+        Characteristic: {type: string, maxLength: 30, title: Characteristic Name}
+        CharcDataType: {type: string, maxLength: 4, title: Format, description: Data type of characteristic}
+        ChangeRecordItemRelevance: {type: string, maxLength: 3}
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Processing Status, description: Item Processing Status}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update'}
+      title: Charac Assignments to Change Records (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChgRecGetNextItemProcStssR_Type:
+      type: object
+      properties:
+        _Statuses:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemDataR'}
+      title: ChgRecGetNextItemProcStssR_Type
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChgRecGetNextItemProcStssR_Type-create:
+      type: object
+      properties:
+        _Statuses:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemDataR-create'}
+      title: ChgRecGetNextItemProcStssR_Type (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.ChgRecGetNextItemProcStssR_Type-update:
+      type: object
+      properties:
+        _Statuses:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemDataR-update'}
+      title: ChgRecGetNextItemProcStssR_Type (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemUUIDP:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordItemType: {type: string, maxLength: 30, title: Chg Item Type, description: Change Item Type of Change Record}
+      title: D_ChgRecGetProcStatusItemUUIDP
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemUUIDP-create:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordItemType: {type: string, maxLength: 30, title: Chg Item Type, description: Change Item Type of Change Record}
+      title: D_ChgRecGetProcStatusItemUUIDP (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemUUIDP-update:
+      type: object
+      properties:
+        ChangeRecordReferenceUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: NodeID}
+        ChangeRecordItemType: {type: string, maxLength: 30, title: Chg Item Type, description: Change Item Type of Change Record}
+      title: D_ChgRecGetProcStatusItemUUIDP (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemDataR:
+      type: object
+      properties:
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Valid Procg. Status, description: Valid Processing Status}
+        ProcessingStatusDesc: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+      title: D_ChgRecGetProcStatusItemDataR
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemDataR-create:
+      type: object
+      properties:
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Valid Procg. Status, description: Valid Processing Status}
+        ProcessingStatusDesc: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+      title: D_ChgRecGetProcStatusItemDataR (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.D_ChgRecGetProcStatusItemDataR-update:
+      type: object
+      properties:
+        ChgRecdNextItemProcgStatus: {type: string, maxLength: 2, title: Valid Procg. Status, description: Valid Processing Status}
+        ProcessingStatusDesc: {type: string, maxLength: 60, title: Short Description, description: Short Text for Fixed Values}
+      title: D_ChgRecGetProcStatusItemDataR (for update)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_changerecord_2.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {'OV4:API_CHANGERECORD_2': ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: ['OV4:API_CHANGERECORD_2']
+- BasicAuth: []

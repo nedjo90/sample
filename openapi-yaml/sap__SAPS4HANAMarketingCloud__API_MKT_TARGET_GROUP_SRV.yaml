@@ -1,0 +1,530 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Target Groups', version: 1.0.0, description: 'The service can be used by external applications to get a list of static, dynamic, and live target groups. In addition, this service can be used to read the details of a specific target group, to create a static target group including assigning Interaction Contacts as target group members, and to rebuild a specific dynamic target group. Reading the Interaction Contact members of a specific Interaction Contact Origin is possible for a static or dynamic target group.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Create, read and rebuild target groups
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Target Group Integration (SAP_COM_0205), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Offer and Coupon Management in Marketing (1HQ)](https://me.sap.com/processnavigator/SolP/1HQ " Link To BP ")', format: markdown}
+  - {text: '[Segmentation and Campaign Execution by Email and Text Message (JC2)](https://me.sap.com/processnavigator/SolP/JC2 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Target Group, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_TARGET_GROUP_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: TargetGroups}
+- {name: TargetGroupInteractionContacts}
+paths:
+  /TargetGroups:
+    get:
+      summary: Get entities from TargetGroups
+      tags: [TargetGroups]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, TargetGroupUUID desc, TargetGroup, TargetGroup desc, TargetGroupName, TargetGroupName desc, TargetGroupDescription, TargetGroupDescription desc, TargetGroupLifeCycleStatus, TargetGroupLifeCycleStatus desc, TargetGroupMemberCount, TargetGroupMemberCount desc, ChangedOnDateTime, ChangedOnDateTime desc, LastChangedByUser, LastChangedByUser desc, CreationDateTime, CreationDateTime desc, CreatedByUser, CreatedByUser desc, TargetGroupMainResponsible, TargetGroupMainResponsible desc, TargetGroupMemberType, TargetGroupMemberType desc, TargetGroupMemberTypeName, TargetGroupMemberTypeName desc, TargetGroupOrigin, TargetGroupOrigin desc, TargetGroupOriginName, TargetGroupOriginName desc, IsTargetGroupVersioningActive, IsTargetGroupVersioningActive desc, TargetGroupVersion, TargetGroupVersion desc, TargetGroupLastRebuildDateTime, TargetGroupLastRebuildDateTime desc, TargetGroupCategory, TargetGroupCategory desc, TargetGroupCategoryName, TargetGroupCategoryName desc, TargetGroupIsControlGroup, TargetGroupIsControlGroup desc, TargetGroupControlGroup, TargetGroupControlGroup desc, MarketingArea, MarketingArea desc, MarketingAreaName, MarketingAreaName desc, SegmentationObject, SegmentationObject desc, SegmentationObjectName, SegmentationObjectName desc, TargetGroupType, TargetGroupType desc, TargetGroupTypeName, TargetGroupTypeName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, TargetGroup, TargetGroupName, TargetGroupDescription, TargetGroupLifeCycleStatus, TargetGroupMemberCount, ChangedOnDateTime, LastChangedByUser, CreationDateTime, CreatedByUser, TargetGroupMainResponsible, TargetGroupMemberType, TargetGroupMemberTypeName, TargetGroupOrigin, TargetGroupOriginName, IsTargetGroupVersioningActive, TargetGroupVersion, TargetGroupLastRebuildDateTime, TargetGroupCategory, TargetGroupCategoryName, TargetGroupIsControlGroup, TargetGroupControlGroup, MarketingArea, MarketingAreaName, SegmentationObject, SegmentationObjectName, TargetGroupType, TargetGroupTypeName, TargetGroupInteractionContacts]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupInteractionContacts]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of TargetGroupEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to TargetGroups
+      tags: [TargetGroups]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: TargetGroupEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TargetGroups(guid'{TargetGroupUUID}'):
+    parameters:
+    - name: TargetGroupUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from TargetGroups by key
+      tags: [TargetGroups]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupUUID, TargetGroup, TargetGroupName, TargetGroupDescription, TargetGroupLifeCycleStatus, TargetGroupMemberCount, ChangedOnDateTime, LastChangedByUser, CreationDateTime, CreatedByUser, TargetGroupMainResponsible, TargetGroupMemberType, TargetGroupMemberTypeName, TargetGroupOrigin, TargetGroupOriginName, IsTargetGroupVersioningActive, TargetGroupVersion, TargetGroupLastRebuildDateTime, TargetGroupCategory, TargetGroupCategoryName, TargetGroupIsControlGroup, TargetGroupControlGroup, MarketingArea, MarketingAreaName, SegmentationObject, SegmentationObjectName, TargetGroupType, TargetGroupTypeName, TargetGroupInteractionContacts]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupInteractionContacts]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: TargetGroupEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TargetGroups(guid'{TargetGroupUUID}')/TargetGroupInteractionContacts:
+    parameters:
+    - name: TargetGroupUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related TargetGroupInteractionContacts
+      tags: [TargetGroups, TargetGroupInteractionContacts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+        required: true
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupMemberUUID, TargetGroupMemberUUID desc, InteractionContactUUID, InteractionContactUUID desc, TargetGroupUUID, TargetGroupUUID desc, InteractionContactId, InteractionContactId desc, InteractionContactOrigin, InteractionContactOrigin desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupMemberUUID, InteractionContactUUID, TargetGroupUUID, InteractionContactId, InteractionContactOrigin]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of TargetGroupInteractionContactEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related TargetGroupInteractionContacts
+      tags: [TargetGroups, TargetGroupInteractionContacts]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: TargetGroupInteractionContactEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TargetGroupInteractionContacts:
+    get:
+      summary: Get entities from TargetGroupInteractionContacts
+      tags: [TargetGroupInteractionContacts]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+        required: true
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupMemberUUID, TargetGroupMemberUUID desc, InteractionContactUUID, InteractionContactUUID desc, TargetGroupUUID, TargetGroupUUID desc, InteractionContactId, InteractionContactId desc, InteractionContactOrigin, InteractionContactOrigin desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupMemberUUID, InteractionContactUUID, TargetGroupUUID, InteractionContactId, InteractionContactOrigin]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of TargetGroupInteractionContactEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to TargetGroupInteractionContacts
+      tags: [TargetGroupInteractionContacts]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: TargetGroupInteractionContactEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TargetGroupInteractionContacts(guid'{TargetGroupMemberUUID}'):
+    parameters:
+    - name: TargetGroupMemberUUID
+      in: path
+      required: true
+      description: UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from TargetGroupInteractionContacts by key
+      tags: [TargetGroupInteractionContacts]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TargetGroupMemberUUID, InteractionContactUUID, TargetGroupUUID, InteractionContactId, InteractionContactOrigin]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: TargetGroupInteractionContactEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /RebuildTargetGroup:
+    post:
+      summary: Invoke action RebuildTargetGroup
+      tags: [Service Operations]
+      parameters:
+      - name: TargetGroupUUID
+        in: query
+        required: true
+        description: "UUID  \n(Value needs to be enclosed in single quotes and prefixed with `guid`, e.g. `guid'01234567-0123-0123-0123-0123456789ab'`)"
+        schema: {type: string, pattern: '^guid''[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: TextCT
+                type: object
+                properties:
+                  d:
+                    type: object
+                    properties:
+                      RebuildTargetGroup: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TextCT'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET TargetGroups HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_TARGET_GROUP_SRV.TargetGroupEntityType:
+      type: object
+      properties:
+        TargetGroupUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        TargetGroup: {type: string, maxLength: 10, title: Target Group}
+        TargetGroupName: {type: string, maxLength: 40, title: Name}
+        TargetGroupDescription: {type: string, maxLength: 1000, title: Description}
+        TargetGroupLifeCycleStatus: {type: string, maxLength: 1, title: Status}
+        TargetGroupMemberCount: {type: integer, format: int32, title: Member Count}
+        ChangedOnDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Change Date Time}
+        LastChangedByUser: {type: string, maxLength: 12, title: Last Changed By User}
+        CreationDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Creation Date Time}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By User}
+        TargetGroupMainResponsible: {type: string, maxLength: 12, title: Owner}
+        TargetGroupMemberType: {type: string, maxLength: 2, title: Member Type}
+        TargetGroupMemberTypeName: {type: string, maxLength: 60, title: Member Type Name}
+        TargetGroupOrigin: {type: string, maxLength: 2, title: Origin}
+        TargetGroupOriginName: {type: string, maxLength: 60, title: Origin Name}
+        IsTargetGroupVersioningActive: {type: string, maxLength: 1, title: Versioning}
+        TargetGroupVersion: {type: integer, format: int32, title: Version}
+        TargetGroupLastRebuildDateTime: {type: string, nullable: true, example: /Date(1492098664000)/, title: Last Rebuilt At}
+        TargetGroupCategory: {type: string, maxLength: 1, title: Category}
+        TargetGroupCategoryName: {type: string, maxLength: 60, title: Category Name}
+        TargetGroupIsControlGroup: {type: boolean, title: Is Control Group}
+        TargetGroupControlGroup: {type: string, maxLength: 10, title: Control Group ID}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, maxLength: 120, title: Marketing Area}
+        SegmentationObject: {type: string, maxLength: 30, title: Segm. Object}
+        SegmentationObjectName: {type: string, maxLength: 40, title: Segmentation Object Name}
+        TargetGroupType: {type: string, maxLength: 2, title: Type}
+        TargetGroupTypeName: {type: string, maxLength: 60, title: Type Name}
+        TargetGroupInteractionContacts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType'}
+      title: TargetGroupEntityType
+    API_MKT_TARGET_GROUP_SRV.TargetGroupEntityType-create:
+      type: object
+      properties:
+        TargetGroupName: {type: string, maxLength: 40, title: Name}
+        TargetGroupDescription: {type: string, maxLength: 1000, title: Description}
+        TargetGroupMemberType: {type: string, maxLength: 2, title: Member Type}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        TargetGroupInteractionContacts:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType-create'}
+      title: TargetGroupEntityType (for create)
+    API_MKT_TARGET_GROUP_SRV.TargetGroupEntityType-update: {type: object, title: TargetGroupEntityType (for update)}
+    API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType:
+      type: object
+      properties:
+        TargetGroupMemberUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        InteractionContactUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contact UUID}
+        TargetGroupUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Target Group UUID}
+        InteractionContactId: {type: string, maxLength: 255, title: External Contact ID}
+        InteractionContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+      title: TargetGroupInteractionContactEntityType
+    API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType-create:
+      type: object
+      properties:
+        InteractionContactUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contact UUID}
+        InteractionContactId: {type: string, maxLength: 255, title: External Contact ID}
+        InteractionContactOrigin: {type: string, maxLength: 20, title: Origin of Contact}
+      title: TargetGroupInteractionContactEntityType (for create)
+    API_MKT_TARGET_GROUP_SRV.TargetGroupInteractionContactEntityType-update: {type: object, title: TargetGroupInteractionContactEntityType (for update)}
+    API_MKT_TARGET_GROUP_SRV.TextCT:
+      type: object
+      properties:
+        LatestVersion: {type: integer, format: int32, title: Latest Version}
+        Text: {type: string, title: Text}
+      title: TextCT
+    API_MKT_TARGET_GROUP_SRV.TextCT-create: {type: object, title: TextCT (for create)}
+    API_MKT_TARGET_GROUP_SRV.TextCT-update: {type: object, title: TextCT (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_TARGET_GROUP_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_TARGET_GROUP_SRV_0001]
+- BasicAuth: []

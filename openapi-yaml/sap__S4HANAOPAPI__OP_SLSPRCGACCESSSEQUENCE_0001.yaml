@@ -1,0 +1,1135 @@
+openapi: 3.0.0
+info: {title: Access Sequence for Pricing in Sales – Read, version: 1.0.1, description: Consumer of this inbound service can read the access sequences inside your system by sending OData requests.}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/df/34f53fa1bc4d0ca0bb7dd8b25c7aec/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read access sequences that the system uses to find valid condition records for pricing in sales
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SLSPRCGACCESSSEQUENCE, format: plain}
+- name: Business Object
+  values:
+  - {text: Sales Pricing Access Sequence, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_slsprcgaccesssequence/srvd_a2x/sap/slsprcgaccesssequence/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Accesses}
+- {name: Fields}
+- {name: Access Sequences}
+- {name: Access Sequence Descriptions}
+paths:
+  /SalesPricingAccess:
+    get:
+      summary: Get entities from SalesPricingAccess
+      tags: [Accesses]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionUsage desc, ConditionApplication, ConditionApplication desc, AccessSequence, AccessSequence desc, AccessNumberOfAccessSequence, AccessNumberOfAccessSequence desc, ConditionTable, ConditionTable desc, ConditionRequirement, ConditionRequirement desc, PrcgConditionAccessIsExclusive, PrcgConditionAccessIsExclusive desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, ConditionRequirement, PrcgConditionAccessIsExclusive]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccessField, _SalesPricingAccessSequence]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SalesPricingAccessType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SalesPricingAccess/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/{AccessNumberOfAccessSequence}:
+    parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    - name: AccessNumberOfAccessSequence
+      in: path
+      required: true
+      description: Access sequence - Access number
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get entity from SalesPricingAccess by key
+      tags: [Accesses]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, ConditionRequirement, PrcgConditionAccessIsExclusive]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccessField, _SalesPricingAccessSequence]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /SalesPricingAccess/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/{AccessNumberOfAccessSequence}/_SalesPricingAccessField
+  : parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    - name: AccessNumberOfAccessSequence
+      in: path
+      required: true
+      description: Access sequence - Access number
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get entities from related _SalesPricingAccessField
+      tags: [Accesses, Fields]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionUsage desc, ConditionApplication, ConditionApplication desc, AccessSequence, AccessSequence desc, AccessNumberOfAccessSequence, AccessNumberOfAccessSequence desc, ConditionTable, ConditionTable desc, PricingConditionField, PricingConditionField desc, PrcgCndnAccDocumentStructure, PrcgCndnAccDocumentStructure desc, PrcgCndnAccessDocumentField, PrcgCndnAccessDocumentField desc, PrcgCndnAccConstantValueSource, PrcgCndnAccConstantValueSource desc, PrcgCndnValueInitialIsAllowed, PrcgCndnValueInitialIsAllowed desc, PricingConditionAccessType, PricingConditionAccessType desc, PricingConditionAccessPriority, PricingConditionAccessPriority desc, PrcgConditionAccessDirection, PrcgConditionAccessDirection desc, PrcgCndnAccessDistanceValue, PrcgCndnAccessDistanceValue desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, PricingConditionField, PrcgCndnAccDocumentStructure, PrcgCndnAccessDocumentField, PrcgCndnAccConstantValueSource, PrcgCndnValueInitialIsAllowed, PricingConditionAccessType, PricingConditionAccessPriority, PrcgConditionAccessDirection, PrcgCndnAccessDistanceValue]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccess]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SalesPricingAccessFieldType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /SalesPricingAccess/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/{AccessNumberOfAccessSequence}/_SalesPricingAccessSequence
+  : parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    - name: AccessNumberOfAccessSequence
+      in: path
+      required: true
+      description: Access sequence - Access number
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get related _SalesPricingAccessSequence
+      tags: [Accesses, Access Sequences]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccess, _Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SalesPricingAccessField:
+    get:
+      summary: Get entities from SalesPricingAccessField
+      tags: [Fields]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionUsage desc, ConditionApplication, ConditionApplication desc, AccessSequence, AccessSequence desc, AccessNumberOfAccessSequence, AccessNumberOfAccessSequence desc, ConditionTable, ConditionTable desc, PricingConditionField, PricingConditionField desc, PrcgCndnAccDocumentStructure, PrcgCndnAccDocumentStructure desc, PrcgCndnAccessDocumentField, PrcgCndnAccessDocumentField desc, PrcgCndnAccConstantValueSource, PrcgCndnAccConstantValueSource desc, PrcgCndnValueInitialIsAllowed, PrcgCndnValueInitialIsAllowed desc, PricingConditionAccessType, PricingConditionAccessType desc, PricingConditionAccessPriority, PricingConditionAccessPriority desc, PrcgConditionAccessDirection, PrcgConditionAccessDirection desc, PrcgCndnAccessDistanceValue, PrcgCndnAccessDistanceValue desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, PricingConditionField, PrcgCndnAccDocumentStructure, PrcgCndnAccessDocumentField, PrcgCndnAccConstantValueSource, PrcgCndnValueInitialIsAllowed, PricingConditionAccessType, PricingConditionAccessPriority, PrcgConditionAccessDirection, PrcgCndnAccessDistanceValue]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccess]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SalesPricingAccessFieldType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /SalesPricingAccessField/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/{AccessNumberOfAccessSequence}/{ConditionTable}/{PricingConditionField}
+  : parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    - name: AccessNumberOfAccessSequence
+      in: path
+      required: true
+      description: Access sequence - Access number
+      schema: {type: string, maxLength: 3}
+    - name: ConditionTable
+      in: path
+      required: true
+      description: Three-digit character field for IDocs
+      schema: {type: string, maxLength: 3}
+    - name: PricingConditionField
+      in: path
+      required: true
+      description: Field for condition table
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entity from SalesPricingAccessField by key
+      tags: [Fields]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, PricingConditionField, PrcgCndnAccDocumentStructure, PrcgCndnAccessDocumentField, PrcgCndnAccConstantValueSource, PrcgCndnValueInitialIsAllowed, PricingConditionAccessType, PricingConditionAccessPriority, PrcgConditionAccessDirection, PrcgCndnAccessDistanceValue]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccess]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /SalesPricingAccessField/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/{AccessNumberOfAccessSequence}/{ConditionTable}/{PricingConditionField}/_SalesPricingAccess
+  : parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    - name: AccessNumberOfAccessSequence
+      in: path
+      required: true
+      description: Access sequence - Access number
+      schema: {type: string, maxLength: 3}
+    - name: ConditionTable
+      in: path
+      required: true
+      description: Three-digit character field for IDocs
+      schema: {type: string, maxLength: 3}
+    - name: PricingConditionField
+      in: path
+      required: true
+      description: Field for condition table
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get related _SalesPricingAccess
+      tags: [Fields, Accesses]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, ConditionRequirement, PrcgConditionAccessIsExclusive]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccessField, _SalesPricingAccessSequence]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SalesPricingAccessSequence:
+    get:
+      summary: Get entities from SalesPricingAccessSequence
+      tags: [Access Sequences]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionUsage desc, ConditionApplication, ConditionApplication desc, AccessSequence, AccessSequence desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccess, _Text]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SalesPricingAccessSequenceType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SalesPricingAccessSequence/{ConditionUsage}/{ConditionApplication}/{AccessSequence}:
+    parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    get:
+      summary: Get entity from SalesPricingAccessSequence by key
+      tags: [Access Sequences]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccess, _Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SalesPricingAccessSequence/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/_SalesPricingAccess:
+    parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    get:
+      summary: Get entities from related _SalesPricingAccess
+      tags: [Access Sequences, Accesses]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionUsage desc, ConditionApplication, ConditionApplication desc, AccessSequence, AccessSequence desc, AccessNumberOfAccessSequence, AccessNumberOfAccessSequence desc, ConditionTable, ConditionTable desc, ConditionRequirement, ConditionRequirement desc, PrcgConditionAccessIsExclusive, PrcgConditionAccessIsExclusive desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, ConditionRequirement, PrcgConditionAccessIsExclusive]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccessField, _SalesPricingAccessSequence]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SalesPricingAccessType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SalesPricingAccessSequence/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/_Text:
+    parameters:
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+      x-sap-object-node-type-reference: PricingConditionUsage
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+      x-sap-object-node-type-reference: PricingConditionApplication
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+      x-sap-object-node-type-reference: SalesPricingAccessSequence
+    get:
+      summary: Get entities from related _Text
+      tags: [Access Sequences, Access Sequence Descriptions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, ConditionUsage, ConditionUsage desc, ConditionApplication, ConditionApplication desc, AccessSequence, AccessSequence desc, AccessSequenceText, AccessSequenceText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ConditionUsage, ConditionApplication, AccessSequence, AccessSequenceText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccessSequence]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SlsPricingAccessSequenceTextType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SlsPricingAccessSequenceText:
+    get:
+      summary: Get entities from SlsPricingAccessSequenceText
+      tags: [Access Sequence Descriptions]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, Language desc, ConditionUsage, ConditionUsage desc, ConditionApplication, ConditionApplication desc, AccessSequence, AccessSequence desc, AccessSequenceText, AccessSequenceText desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ConditionUsage, ConditionApplication, AccessSequence, AccessSequenceText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccessSequence]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SlsPricingAccessSequenceTextType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SlsPricingAccessSequenceText/{Language}/{ConditionUsage}/{ConditionApplication}/{AccessSequence}:
+    parameters:
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+    get:
+      summary: Get entity from SlsPricingAccessSequenceText by key
+      tags: [Access Sequence Descriptions]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Language, ConditionUsage, ConditionApplication, AccessSequence, AccessSequenceText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccessSequence]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /SlsPricingAccessSequenceText/{Language}/{ConditionUsage}/{ConditionApplication}/{AccessSequence}/_SalesPricingAccessSequence
+  : parameters:
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    - name: ConditionUsage
+      in: path
+      required: true
+      description: Usage of the condition table
+      schema: {type: string, maxLength: 1}
+    - name: ConditionApplication
+      in: path
+      required: true
+      description: Application
+      schema: {type: string, maxLength: 2}
+    - name: AccessSequence
+      in: path
+      required: true
+      description: Access Sequence
+      schema: {type: string, maxLength: 4}
+    get:
+      summary: Get related _SalesPricingAccessSequence
+      tags: [Access Sequence Descriptions, Access Sequences]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionUsage, ConditionApplication, AccessSequence]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SalesPricingAccess, _Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SalesPricingAccess HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType:
+      type: object
+      properties:
+        ConditionUsage: {type: string, maxLength: 1, x-sap-object-node-type-reference: PricingConditionUsage, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, x-sap-object-node-type-reference: PricingConditionApplication, title: Application}
+        AccessSequence: {type: string, maxLength: 4, x-sap-object-node-type-reference: SalesPricingAccessSequence, title: Access Sequence}
+        _SalesPricingAccess:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType'}
+        _Text:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType'}
+      title: Access Sequences
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType-create:
+      type: object
+      properties:
+        ConditionUsage: {type: string, maxLength: 1, x-sap-object-node-type-reference: PricingConditionUsage, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, x-sap-object-node-type-reference: PricingConditionApplication, title: Application}
+        AccessSequence: {type: string, maxLength: 4, x-sap-object-node-type-reference: SalesPricingAccessSequence, title: Access Sequence}
+        _SalesPricingAccess:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType-create'}
+        _Text:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType-create'}
+      required: [ConditionUsage, ConditionApplication, AccessSequence]
+      title: Access Sequences (for create)
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType-update: {type: object, title: Access Sequences (for update)}
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType:
+      type: object
+      properties:
+        ConditionUsage: {type: string, maxLength: 1, x-sap-object-node-type-reference: PricingConditionUsage, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, x-sap-object-node-type-reference: PricingConditionApplication, title: Application}
+        AccessSequence: {type: string, maxLength: 4, x-sap-object-node-type-reference: SalesPricingAccessSequence, title: Access Sequence}
+        AccessNumberOfAccessSequence: {type: string, maxLength: 3, title: Access, description: Access sequence - Access number}
+        ConditionTable: {type: string, maxLength: 3, title: Not used, description: Three-digit character field for IDocs}
+        ConditionRequirement: {type: string, maxLength: 7, title: Requirement}
+        PrcgConditionAccessIsExclusive: {type: boolean, title: Exclusive Access, description: 'Indicator: Exclusive Condition Access'}
+        _SalesPricingAccessField:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType'}
+        _SalesPricingAccessSequence: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType'}
+      title: Accesses
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType-create:
+      type: object
+      properties:
+        ConditionUsage: {type: string, maxLength: 1, x-sap-object-node-type-reference: PricingConditionUsage, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, x-sap-object-node-type-reference: PricingConditionApplication, title: Application}
+        AccessSequence: {type: string, maxLength: 4, x-sap-object-node-type-reference: SalesPricingAccessSequence, title: Access Sequence}
+        AccessNumberOfAccessSequence: {type: string, maxLength: 3, title: Access, description: Access sequence - Access number}
+        ConditionTable: {type: string, maxLength: 3, title: Not used, description: Three-digit character field for IDocs}
+        ConditionRequirement: {type: string, maxLength: 7, title: Requirement}
+        PrcgConditionAccessIsExclusive: {type: boolean, title: Exclusive Access, description: 'Indicator: Exclusive Condition Access'}
+        _SalesPricingAccessField:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType-create'}
+        _SalesPricingAccessSequence: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType-create'}
+      required: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence]
+      title: Accesses (for create)
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType-update:
+      type: object
+      properties:
+        ConditionTable: {type: string, maxLength: 3, title: Not used, description: Three-digit character field for IDocs}
+        ConditionRequirement: {type: string, maxLength: 7, title: Requirement}
+        PrcgConditionAccessIsExclusive: {type: boolean, title: Exclusive Access, description: 'Indicator: Exclusive Condition Access'}
+      title: Accesses (for update)
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        ConditionUsage: {type: string, maxLength: 1, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, title: Application}
+        AccessSequence: {type: string, maxLength: 4, title: Access Sequence}
+        AccessSequenceText: {type: string, maxLength: 30, title: Description}
+        _SalesPricingAccessSequence: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType'}
+      title: Access Sequence Descriptions
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType-create:
+      type: object
+      properties:
+        Language: {type: string, maxLength: 2, title: Language Key}
+        ConditionUsage: {type: string, maxLength: 1, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, title: Application}
+        AccessSequence: {type: string, maxLength: 4, title: Access Sequence}
+        AccessSequenceText: {type: string, maxLength: 30, title: Description}
+        _SalesPricingAccessSequence: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessSequenceType-create'}
+      required: [Language, ConditionUsage, ConditionApplication, AccessSequence]
+      title: Access Sequence Descriptions (for create)
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SlsPricingAccessSequenceTextType-update:
+      type: object
+      properties:
+        AccessSequenceText: {type: string, maxLength: 30, title: Description}
+      title: Access Sequence Descriptions (for update)
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType:
+      type: object
+      properties:
+        ConditionUsage: {type: string, maxLength: 1, x-sap-object-node-type-reference: PricingConditionUsage, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, x-sap-object-node-type-reference: PricingConditionApplication, title: Application}
+        AccessSequence: {type: string, maxLength: 4, x-sap-object-node-type-reference: SalesPricingAccessSequence, title: Access Sequence}
+        AccessNumberOfAccessSequence: {type: string, maxLength: 3, title: Access, description: Access sequence - Access number}
+        ConditionTable: {type: string, maxLength: 3, title: Not used, description: Three-digit character field for IDocs}
+        PricingConditionField: {type: string, maxLength: 30, title: Condition Field, description: Field for condition table}
+        PrcgCndnAccDocumentStructure: {type: string, maxLength: 30, title: Document Structure, description: Table Name of the Document Structure}
+        PrcgCndnAccessDocumentField: {type: string, maxLength: 30, title: Document Field, description: Table Field for Document Structure}
+        PrcgCndnAccConstantValueSource: {type: string, maxLength: 50, title: Const. Value Source, description: Constant Value Source}
+        PrcgCndnValueInitialIsAllowed: {type: boolean, title: Initial Val. Allowed, description: Initial Value Allowed}
+        PricingConditionAccessType: {type: string, maxLength: 1, title: Access Type, description: Processing Type in Access}
+        PricingConditionAccessPriority: {type: string, maxLength: 2, title: Characteristic Prio., description: Characteristic Values}
+        PrcgConditionAccessDirection: {type: string, maxLength: 1, title: Direction, description: Direction of Hierarchy Evaluation}
+        PrcgCndnAccessDistanceValue: {type: string, maxLength: 6, title: Distance, description: Distance (Measured in Number of Hierarchy Levels)}
+        _SalesPricingAccess: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType'}
+      title: Fields
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType-create:
+      type: object
+      properties:
+        ConditionUsage: {type: string, maxLength: 1, x-sap-object-node-type-reference: PricingConditionUsage, title: Usage, description: Usage of the condition table}
+        ConditionApplication: {type: string, maxLength: 2, x-sap-object-node-type-reference: PricingConditionApplication, title: Application}
+        AccessSequence: {type: string, maxLength: 4, x-sap-object-node-type-reference: SalesPricingAccessSequence, title: Access Sequence}
+        AccessNumberOfAccessSequence: {type: string, maxLength: 3, title: Access, description: Access sequence - Access number}
+        ConditionTable: {type: string, maxLength: 3, title: Not used, description: Three-digit character field for IDocs}
+        PricingConditionField: {type: string, maxLength: 30, title: Condition Field, description: Field for condition table}
+        PrcgCndnAccDocumentStructure: {type: string, maxLength: 30, title: Document Structure, description: Table Name of the Document Structure}
+        PrcgCndnAccessDocumentField: {type: string, maxLength: 30, title: Document Field, description: Table Field for Document Structure}
+        PrcgCndnAccConstantValueSource: {type: string, maxLength: 50, title: Const. Value Source, description: Constant Value Source}
+        PrcgCndnValueInitialIsAllowed: {type: boolean, title: Initial Val. Allowed, description: Initial Value Allowed}
+        PricingConditionAccessType: {type: string, maxLength: 1, title: Access Type, description: Processing Type in Access}
+        PricingConditionAccessPriority: {type: string, maxLength: 2, title: Characteristic Prio., description: Characteristic Values}
+        PrcgConditionAccessDirection: {type: string, maxLength: 1, title: Direction, description: Direction of Hierarchy Evaluation}
+        PrcgCndnAccessDistanceValue: {type: string, maxLength: 6, title: Distance, description: Distance (Measured in Number of Hierarchy Levels)}
+        _SalesPricingAccess: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessType-create'}
+      required: [ConditionUsage, ConditionApplication, AccessSequence, AccessNumberOfAccessSequence, ConditionTable, PricingConditionField]
+      title: Fields (for create)
+    com.sap.gateway.srvd_a2x.api_slsprcgaccesssequence.v0001.SalesPricingAccessFieldType-update:
+      type: object
+      properties:
+        PrcgCndnAccDocumentStructure: {type: string, maxLength: 30, title: Document Structure, description: Table Name of the Document Structure}
+        PrcgCndnAccessDocumentField: {type: string, maxLength: 30, title: Document Field, description: Table Field for Document Structure}
+        PrcgCndnAccConstantValueSource: {type: string, maxLength: 50, title: Const. Value Source, description: Constant Value Source}
+        PrcgCndnValueInitialIsAllowed: {type: boolean, title: Initial Val. Allowed, description: Initial Value Allowed}
+        PricingConditionAccessType: {type: string, maxLength: 1, title: Access Type, description: Processing Type in Access}
+        PricingConditionAccessPriority: {type: string, maxLength: 2, title: Characteristic Prio., description: Characteristic Values}
+        PrcgConditionAccessDirection: {type: string, maxLength: 1, title: Direction, description: Direction of Hierarchy Evaluation}
+        PrcgCndnAccessDistanceValue: {type: string, maxLength: 6, title: Distance, description: Distance (Measured in Number of Hierarchy Levels)}
+      title: Fields (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

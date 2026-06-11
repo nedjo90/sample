@@ -1,0 +1,3394 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Communication Arrangement - Read",
+    "version": "1.0.4",
+    "description": "The service provides communication arrangement details. Moreover, you can read assigned inbound users, outbound users, inbound services and outbound services."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/3c/cd9a56e00441de93d8b519861dc56d/frameset.htm"
+  },
+  "x-sap-api-type": "ODATAV4",
+  "x-sap-shortText": "Read communication arrangements using this synchronous inbound service",
+  "x-sap-software-min-version": "2602",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Communication Arrangement Read Integration (SAP_COM_0A07)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Service Group Name",
+      "values": [
+        {
+          "text": "APS_COM_API_CA_READ",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata4/sap/aps_com_api_ca_read/srvd_a2x/sap/communicationarrangement/0001",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    },
+    {
+      "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/aps_com_api_ca_read/srvd_a2x/sap/communicationarrangement/0001"
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Inbound Services"
+    },
+    {
+      "name": "Inbound Users"
+    },
+    {
+      "name": "Outbound Services"
+    },
+    {
+      "name": "Outbound Users"
+    },
+    {
+      "name": "Outbound User Scopes"
+    },
+    {
+      "name": "COM: Communication Arrangement - Outbound Resource"
+    },
+    {
+      "name": "Communication Arrangements"
+    }
+  ],
+  "paths": {
+    "/CommArrangementsInboundServ": {
+      "get": {
+        "summary": "Get entities from CommArrangementsInboundServ",
+        "tags": [
+          "Inbound Services"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "ServiceUUID",
+                  "ServiceUUID desc",
+                  "ServiceNumber",
+                  "ServiceNumber desc",
+                  "ServiceID",
+                  "ServiceID desc",
+                  "ServiceType",
+                  "ServiceType desc",
+                  "IsHidden",
+                  "IsHidden desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "ServiceUUID",
+                  "ServiceNumber",
+                  "ServiceID",
+                  "ServiceType",
+                  "IsHidden"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrangementsInboundServType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsInboundServ/{CommunicationArrangementUUID}/{ServiceUUID}": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "ServiceUUID",
+          "in": "path",
+          "required": true,
+          "description": "Inbound Service UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommArrangementsInboundServ by key",
+        "tags": [
+          "Inbound Services"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "ServiceUUID",
+                  "ServiceNumber",
+                  "ServiceID",
+                  "ServiceType",
+                  "IsHidden"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsInboundUsers": {
+      "get": {
+        "summary": "Get entities from CommArrangementsInboundUsers",
+        "tags": [
+          "Inbound Users"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "UserID",
+                  "UserID desc",
+                  "UserName",
+                  "UserName desc",
+                  "OAuth2ClientID",
+                  "OAuth2ClientID desc",
+                  "OAuth2GrantType",
+                  "OAuth2GrantType desc",
+                  "AuthMethod",
+                  "AuthMethod desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "OAuth2GrantType",
+                  "AuthMethod"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrangementsInboundUsersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsInboundUsers/{CommunicationArrangementUUID}/{UserID}": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "UserID",
+          "in": "path",
+          "required": true,
+          "description": "Communication User ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 12
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommArrangementsInboundUsers by key",
+        "tags": [
+          "Inbound Users"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "OAuth2GrantType",
+                  "AuthMethod"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsOutboundServ": {
+      "get": {
+        "summary": "Get entities from CommArrangementsOutboundServ",
+        "tags": [
+          "Outbound Services"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "ServiceUUID",
+                  "ServiceUUID desc",
+                  "ServiceNumber",
+                  "ServiceNumber desc",
+                  "ServiceID",
+                  "ServiceID desc",
+                  "ServiceType",
+                  "ServiceType desc",
+                  "Status",
+                  "Status desc",
+                  "IsActive",
+                  "IsActive desc",
+                  "TCPPort",
+                  "TCPPort desc",
+                  "SOAPWSRMVersion",
+                  "SOAPWSRMVersion desc",
+                  "JobTimezoneCode",
+                  "JobTimezoneCode desc",
+                  "JobStartTime",
+                  "JobStartTime desc",
+                  "JobPackageSize",
+                  "JobPackageSize desc",
+                  "JobRecurrenceValue",
+                  "JobRecurrenceValue desc",
+                  "JobFrequency",
+                  "JobFrequency desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "ServiceUUID",
+                  "ServiceNumber",
+                  "ServiceID",
+                  "ServiceType",
+                  "Status",
+                  "IsActive",
+                  "URL",
+                  "TCPPort",
+                  "SOAPWSRMVersion",
+                  "JobTimezoneCode",
+                  "JobStartTime",
+                  "JobPackageSize",
+                  "JobRecurrenceValue",
+                  "JobFrequency"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrangementsOutboundServType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsOutboundServ/{CommunicationArrangementUUID}/{ServiceUUID}": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "ServiceUUID",
+          "in": "path",
+          "required": true,
+          "description": "Inbound Service UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommArrangementsOutboundServ by key",
+        "tags": [
+          "Outbound Services"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "ServiceUUID",
+                  "ServiceNumber",
+                  "ServiceID",
+                  "ServiceType",
+                  "Status",
+                  "IsActive",
+                  "URL",
+                  "TCPPort",
+                  "SOAPWSRMVersion",
+                  "JobTimezoneCode",
+                  "JobStartTime",
+                  "JobPackageSize",
+                  "JobRecurrenceValue",
+                  "JobFrequency"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsOutboundUsers": {
+      "get": {
+        "summary": "Get entities from CommArrangementsOutboundUsers",
+        "tags": [
+          "Outbound Users"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "UserName",
+                  "UserName desc",
+                  "OAuth2ClientID",
+                  "OAuth2ClientID desc",
+                  "CertificateID",
+                  "CertificateID desc",
+                  "AuthMethod",
+                  "AuthMethod desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "CertificateID",
+                  "AuthMethod"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "AdditionalScopes",
+                  "OutboundResource"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrangementsOutboundUsersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsOutboundUsers/{CommunicationArrangementUUID}/{UserName}/{OAuth2ClientID}": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "UserName",
+          "in": "path",
+          "required": true,
+          "description": "Communication User Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        },
+        {
+          "name": "OAuth2ClientID",
+          "in": "path",
+          "required": true,
+          "description": "OAuth 2.0 Client ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommArrangementsOutboundUsers by key",
+        "tags": [
+          "Outbound Users"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "CertificateID",
+                  "AuthMethod"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "AdditionalScopes",
+                  "OutboundResource"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsOutboundUsers/{CommunicationArrangementUUID}/{UserName}/{OAuth2ClientID}/AdditionalScopes": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "UserName",
+          "in": "path",
+          "required": true,
+          "description": "Communication User Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        },
+        {
+          "name": "OAuth2ClientID",
+          "in": "path",
+          "required": true,
+          "description": "OAuth 2.0 Client ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related AdditionalScopes",
+        "tags": [
+          "Outbound Users",
+          "Outbound User Scopes"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "UserName",
+                  "UserName desc",
+                  "OAuth2ClientID",
+                  "OAuth2ClientID desc",
+                  "AdditionalScopeAssignmentUUID",
+                  "AdditionalScopeAssignmentUUID desc",
+                  "AdditionalScope",
+                  "AdditionalScope desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "AdditionalScopeAssignmentUUID",
+                  "AdditionalScope"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrOutboundUserAddScopesType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrangementsOutboundUsers/{CommunicationArrangementUUID}/{UserName}/{OAuth2ClientID}/OutboundResource": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "UserName",
+          "in": "path",
+          "required": true,
+          "description": "Communication User Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        },
+        {
+          "name": "OAuth2ClientID",
+          "in": "path",
+          "required": true,
+          "description": "OAuth 2.0 Client ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related OutboundResource",
+        "tags": [
+          "Outbound Users",
+          "COM: Communication Arrangement - Outbound Resource"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "UserName",
+                  "UserName desc",
+                  "OAuth2ClientID",
+                  "OAuth2ClientID desc",
+                  "AdditionalScopeAssignmentUUID",
+                  "AdditionalScopeAssignmentUUID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "AdditionalScopeAssignmentUUID",
+                  "OutboundResource"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrOutboundUserResourceType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrOutboundUserAddScopes": {
+      "get": {
+        "summary": "Get entities from CommArrOutboundUserAddScopes",
+        "tags": [
+          "Outbound User Scopes"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "UserName",
+                  "UserName desc",
+                  "OAuth2ClientID",
+                  "OAuth2ClientID desc",
+                  "AdditionalScopeAssignmentUUID",
+                  "AdditionalScopeAssignmentUUID desc",
+                  "AdditionalScope",
+                  "AdditionalScope desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "AdditionalScopeAssignmentUUID",
+                  "AdditionalScope"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrOutboundUserAddScopesType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrOutboundUserAddScopes/{CommunicationArrangementUUID}/{UserName}/{OAuth2ClientID}/{AdditionalScopeAssignmentUUID}": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "UserName",
+          "in": "path",
+          "required": true,
+          "description": "Communication User Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        },
+        {
+          "name": "OAuth2ClientID",
+          "in": "path",
+          "required": true,
+          "description": "OAuth 2.0 Client ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        },
+        {
+          "name": "AdditionalScopeAssignmentUUID",
+          "in": "path",
+          "required": true,
+          "description": "Additional Scope Assignment UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommArrOutboundUserAddScopes by key",
+        "tags": [
+          "Outbound User Scopes"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "AdditionalScopeAssignmentUUID",
+                  "AdditionalScope"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrOutboundUserResource": {
+      "get": {
+        "summary": "Get entities from CommArrOutboundUserResource",
+        "tags": [
+          "COM: Communication Arrangement - Outbound Resource"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "UserName",
+                  "UserName desc",
+                  "OAuth2ClientID",
+                  "OAuth2ClientID desc",
+                  "AdditionalScopeAssignmentUUID",
+                  "AdditionalScopeAssignmentUUID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "AdditionalScopeAssignmentUUID",
+                  "OutboundResource"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrOutboundUserResourceType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommArrOutboundUserResource/{CommunicationArrangementUUID}/{UserName}/{OAuth2ClientID}/{AdditionalScopeAssignmentUUID}": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "UserName",
+          "in": "path",
+          "required": true,
+          "description": "Communication User Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        },
+        {
+          "name": "OAuth2ClientID",
+          "in": "path",
+          "required": true,
+          "description": "OAuth 2.0 Client ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 254
+          }
+        },
+        {
+          "name": "AdditionalScopeAssignmentUUID",
+          "in": "path",
+          "required": true,
+          "description": "Resource Assignment UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommArrOutboundUserResource by key",
+        "tags": [
+          "COM: Communication Arrangement - Outbound Resource"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "AdditionalScopeAssignmentUUID",
+                  "OutboundResource"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationArrangements": {
+      "get": {
+        "summary": "Get entities from CommunicationArrangements",
+        "tags": [
+          "Communication Arrangements"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "CommunicationArrangementName",
+                  "CommunicationArrangementName desc",
+                  "CommunicationSystemID",
+                  "CommunicationSystemID desc",
+                  "CommunicationSystemName",
+                  "CommunicationSystemName desc",
+                  "CommunicationScenarioID",
+                  "CommunicationScenarioID desc",
+                  "CommunicationScenarioName",
+                  "CommunicationScenarioName desc",
+                  "LastChangedDateTime",
+                  "LastChangedDateTime desc",
+                  "LastChangedByUserID",
+                  "LastChangedByUserID desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "LastChangedByUserDescription",
+                  "LastChangedByUserDescription desc",
+                  "LastChangedByEMailAddress",
+                  "LastChangedByEMailAddress desc",
+                  "LastChangedByGlobalUserID",
+                  "LastChangedByGlobalUserID desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementName",
+                  "CommunicationSystemID",
+                  "CommunicationSystemName",
+                  "CommunicationScenarioID",
+                  "CommunicationScenarioName",
+                  "LastChangedDateTime",
+                  "LastChangedByUserID",
+                  "LastChangedByUserName",
+                  "LastChangedByUserDescription",
+                  "LastChangedByEMailAddress",
+                  "LastChangedByGlobalUserID"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "InboundServices",
+                  "InboundUser",
+                  "OutboundServices",
+                  "OutboundUser"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommunicationArrangementsType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommunicationArrangementsType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationArrangements/{CommunicationArrangementUUID}": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommunicationArrangements by key",
+        "tags": [
+          "Communication Arrangements"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementName",
+                  "CommunicationSystemID",
+                  "CommunicationSystemName",
+                  "CommunicationScenarioID",
+                  "CommunicationScenarioName",
+                  "LastChangedDateTime",
+                  "LastChangedByUserID",
+                  "LastChangedByUserName",
+                  "LastChangedByUserDescription",
+                  "LastChangedByEMailAddress",
+                  "LastChangedByGlobalUserID"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "InboundServices",
+                  "InboundUser",
+                  "OutboundServices",
+                  "OutboundUser"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommunicationArrangementsType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationArrangements/{CommunicationArrangementUUID}/InboundServices": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related InboundServices",
+        "tags": [
+          "Communication Arrangements",
+          "Inbound Services"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "ServiceUUID",
+                  "ServiceUUID desc",
+                  "ServiceNumber",
+                  "ServiceNumber desc",
+                  "ServiceID",
+                  "ServiceID desc",
+                  "ServiceType",
+                  "ServiceType desc",
+                  "IsHidden",
+                  "IsHidden desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "ServiceUUID",
+                  "ServiceNumber",
+                  "ServiceID",
+                  "ServiceType",
+                  "IsHidden"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrangementsInboundServType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationArrangements/{CommunicationArrangementUUID}/InboundUser": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related InboundUser",
+        "tags": [
+          "Communication Arrangements",
+          "Inbound Users"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "OAuth2GrantType",
+                  "AuthMethod"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationArrangements/{CommunicationArrangementUUID}/OutboundServices": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related OutboundServices",
+        "tags": [
+          "Communication Arrangements",
+          "Outbound Services"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "CommunicationArrangementUUID desc",
+                  "ServiceUUID",
+                  "ServiceUUID desc",
+                  "ServiceNumber",
+                  "ServiceNumber desc",
+                  "ServiceID",
+                  "ServiceID desc",
+                  "ServiceType",
+                  "ServiceType desc",
+                  "Status",
+                  "Status desc",
+                  "IsActive",
+                  "IsActive desc",
+                  "TCPPort",
+                  "TCPPort desc",
+                  "SOAPWSRMVersion",
+                  "SOAPWSRMVersion desc",
+                  "JobTimezoneCode",
+                  "JobTimezoneCode desc",
+                  "JobStartTime",
+                  "JobStartTime desc",
+                  "JobPackageSize",
+                  "JobPackageSize desc",
+                  "JobRecurrenceValue",
+                  "JobRecurrenceValue desc",
+                  "JobFrequency",
+                  "JobFrequency desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "ServiceUUID",
+                  "ServiceNumber",
+                  "ServiceID",
+                  "ServiceType",
+                  "Status",
+                  "IsActive",
+                  "URL",
+                  "TCPPort",
+                  "SOAPWSRMVersion",
+                  "JobTimezoneCode",
+                  "JobStartTime",
+                  "JobPackageSize",
+                  "JobRecurrenceValue",
+                  "JobFrequency"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of CommArrangementsOutboundServType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationArrangements/{CommunicationArrangementUUID}/OutboundUser": {
+      "parameters": [
+        {
+          "name": "CommunicationArrangementUUID",
+          "in": "path",
+          "required": true,
+          "description": "Communication Arrangement UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related OutboundUser",
+        "tags": [
+          "Communication Arrangements",
+          "Outbound Users"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationArrangementUUID",
+                  "UserName",
+                  "OAuth2ClientID",
+                  "CertificateID",
+                  "AuthMethod"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "AdditionalScopes",
+                  "OutboundResource"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET CommArrangementsInboundServ HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "CertificateID": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Certificate ID",
+            "description": "Certificate ID"
+          },
+          "AuthMethod": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Authentication Method",
+            "description": "Authentication Method"
+          },
+          "AdditionalScopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType"
+            }
+          },
+          "OutboundResource": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType"
+            }
+          }
+        },
+        "title": "Outbound Users"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType-create": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "CertificateID": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Certificate ID",
+            "description": "Certificate ID"
+          },
+          "AuthMethod": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Authentication Method",
+            "description": "Authentication Method"
+          },
+          "AdditionalScopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType-create"
+            }
+          },
+          "OutboundResource": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType-create"
+            }
+          }
+        },
+        "required": [
+          "CommunicationArrangementUUID",
+          "UserName",
+          "OAuth2ClientID"
+        ],
+        "title": "Outbound Users (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType-update": {
+        "type": "object",
+        "properties": {
+          "CertificateID": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Certificate ID",
+            "description": "Certificate ID"
+          },
+          "AuthMethod": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Authentication Method",
+            "description": "Authentication Method"
+          }
+        },
+        "title": "Outbound Users (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommunicationArrangementsType": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "CommunicationArrangementName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Arrangement Name",
+            "description": "Communication Arrangement Name"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          },
+          "CommunicationSystemName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication System Name",
+            "description": "Communication System Name"
+          },
+          "CommunicationScenarioID": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Communication Scenario ID",
+            "description": "Communication Scenario ID"
+          },
+          "CommunicationScenarioName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Scenario Name",
+            "description": "Communication Scenario Name"
+          },
+          "LastChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Changed DateTime",
+            "description": "Last Changed DateTime"
+          },
+          "LastChangedByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Last Changed By User ID",
+            "description": "Last Changed by User ID"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Last Changed By User Name",
+            "description": "Last Changed by User Name"
+          },
+          "LastChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Last Changed By User Description",
+            "description": "Last Changed by User Description"
+          },
+          "LastChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Last Changed By EMail",
+            "description": "Last Changed by EMail Address"
+          },
+          "LastChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Last Changed By GlobalUserID",
+            "description": "Last Changed by GlobalUserID"
+          },
+          "InboundServices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType"
+            }
+          },
+          "InboundUser": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType"
+              }
+            ]
+          },
+          "OutboundServices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType"
+            }
+          },
+          "OutboundUser": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType"
+              }
+            ]
+          }
+        },
+        "title": "Communication Arrangements"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommunicationArrangementsType-create": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "CommunicationArrangementName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Arrangement Name",
+            "description": "Communication Arrangement Name"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          },
+          "CommunicationSystemName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication System Name",
+            "description": "Communication System Name"
+          },
+          "CommunicationScenarioID": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Communication Scenario ID",
+            "description": "Communication Scenario ID"
+          },
+          "CommunicationScenarioName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Scenario Name",
+            "description": "Communication Scenario Name"
+          },
+          "LastChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Changed DateTime",
+            "description": "Last Changed DateTime"
+          },
+          "LastChangedByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Last Changed By User ID",
+            "description": "Last Changed by User ID"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Last Changed By User Name",
+            "description": "Last Changed by User Name"
+          },
+          "LastChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Last Changed By User Description",
+            "description": "Last Changed by User Description"
+          },
+          "LastChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Last Changed By EMail",
+            "description": "Last Changed by EMail Address"
+          },
+          "LastChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Last Changed By GlobalUserID",
+            "description": "Last Changed by GlobalUserID"
+          },
+          "InboundServices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType-create"
+            }
+          },
+          "InboundUser": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType-create"
+              }
+            ]
+          },
+          "OutboundServices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType-create"
+            }
+          },
+          "OutboundUser": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundUsersType-create"
+              }
+            ]
+          }
+        },
+        "required": [
+          "CommunicationArrangementUUID"
+        ],
+        "title": "Communication Arrangements (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommunicationArrangementsType-update": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Arrangement Name",
+            "description": "Communication Arrangement Name"
+          },
+          "CommunicationSystemID": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Communication System ID",
+            "description": "Communication System ID"
+          },
+          "CommunicationSystemName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication System Name",
+            "description": "Communication System Name"
+          },
+          "CommunicationScenarioID": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Communication Scenario ID",
+            "description": "Communication Scenario ID"
+          },
+          "CommunicationScenarioName": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Communication Scenario Name",
+            "description": "Communication Scenario Name"
+          },
+          "LastChangedDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last Changed DateTime",
+            "description": "Last Changed DateTime"
+          },
+          "LastChangedByUserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Last Changed By User ID",
+            "description": "Last Changed by User ID"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Last Changed By User Name",
+            "description": "Last Changed by User Name"
+          },
+          "LastChangedByUserDescription": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Last Changed By User Description",
+            "description": "Last Changed by User Description"
+          },
+          "LastChangedByEMailAddress": {
+            "type": "string",
+            "maxLength": 241,
+            "title": "Last Changed By EMail",
+            "description": "Last Changed by EMail Address"
+          },
+          "LastChangedByGlobalUserID": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Last Changed By GlobalUserID",
+            "description": "Last Changed by GlobalUserID"
+          }
+        },
+        "title": "Communication Arrangements (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "AdditionalScopeAssignmentUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Resource Assignment UUID",
+            "description": "Resource Assignment UUID"
+          },
+          "OutboundResource": {
+            "type": "string",
+            "title": "Resource",
+            "description": "Resource"
+          }
+        },
+        "title": "COM: Communication Arrangement - Outbound Resource"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType-create": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "AdditionalScopeAssignmentUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Resource Assignment UUID",
+            "description": "Resource Assignment UUID"
+          },
+          "OutboundResource": {
+            "type": "string",
+            "title": "Resource",
+            "description": "Resource"
+          }
+        },
+        "required": [
+          "CommunicationArrangementUUID",
+          "UserName",
+          "OAuth2ClientID",
+          "AdditionalScopeAssignmentUUID"
+        ],
+        "title": "COM: Communication Arrangement - Outbound Resource (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserResourceType-update": {
+        "type": "object",
+        "properties": {
+          "OutboundResource": {
+            "type": "string",
+            "title": "Resource",
+            "description": "Resource"
+          }
+        },
+        "title": "COM: Communication Arrangement - Outbound Resource (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "AdditionalScopeAssignmentUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Additional Scope Assignment UUID",
+            "description": "Additional Scope Assignment UUID"
+          },
+          "AdditionalScope": {
+            "type": "string",
+            "maxLength": 512,
+            "title": "Additional Scope",
+            "description": "Additional Scope"
+          }
+        },
+        "title": "Outbound User Scopes"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType-create": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "AdditionalScopeAssignmentUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Additional Scope Assignment UUID",
+            "description": "Additional Scope Assignment UUID"
+          },
+          "AdditionalScope": {
+            "type": "string",
+            "maxLength": 512,
+            "title": "Additional Scope",
+            "description": "Additional Scope"
+          }
+        },
+        "required": [
+          "CommunicationArrangementUUID",
+          "UserName",
+          "OAuth2ClientID",
+          "AdditionalScopeAssignmentUUID"
+        ],
+        "title": "Outbound User Scopes (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrOutboundUserAddScopesType-update": {
+        "type": "object",
+        "properties": {
+          "AdditionalScope": {
+            "type": "string",
+            "maxLength": 512,
+            "title": "Additional Scope",
+            "description": "Additional Scope"
+          }
+        },
+        "title": "Outbound User Scopes (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "ServiceUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Inbound Service UUID",
+            "description": "Inbound Service UUID"
+          },
+          "ServiceNumber": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Service Number",
+            "description": "Outbound Service Number"
+          },
+          "ServiceID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Outbound Service ID",
+            "description": "Outbound Service ID"
+          },
+          "ServiceType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Outbound Service Type",
+            "description": "Outbound Service Type"
+          },
+          "Status": {
+            "type": "string",
+            "maxLength": 8,
+            "title": "Outbound Service Status",
+            "description": "Outbound Service Status"
+          },
+          "IsActive": {
+            "type": "boolean",
+            "title": "Outbound Service Active",
+            "description": "Outbound Service Active"
+          },
+          "URL": {
+            "type": "string",
+            "maxLength": 511,
+            "title": "Outbound Service URL",
+            "description": "Outbound Service URL"
+          },
+          "TCPPort": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Service TCP Port",
+            "description": "Outbound Service TCP Port"
+          },
+          "SOAPWSRMVersion": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Outbound SOAP WSRM Version",
+            "description": "Outbound Service SOAP WSRM Version"
+          },
+          "JobTimezoneCode": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Outbound Job Timezone Code",
+            "description": "Outbound Service Job Timezone Code"
+          },
+          "JobStartTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "Outbound Job Start Time",
+            "description": "Outbound Service Job Start Time"
+          },
+          "JobPackageSize": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Job Package Size",
+            "description": "Outbound Service Job Package Size"
+          },
+          "JobRecurrenceValue": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Job Recurrence Value",
+            "description": "Outbound Service Job Recurrence Value"
+          },
+          "JobFrequency": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Outbound Job Frequency",
+            "description": "Outbound Service Job Frequency"
+          }
+        },
+        "title": "Outbound Services"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType-create": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "ServiceUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Inbound Service UUID",
+            "description": "Inbound Service UUID"
+          },
+          "ServiceNumber": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Service Number",
+            "description": "Outbound Service Number"
+          },
+          "ServiceID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Outbound Service ID",
+            "description": "Outbound Service ID"
+          },
+          "ServiceType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Outbound Service Type",
+            "description": "Outbound Service Type"
+          },
+          "Status": {
+            "type": "string",
+            "maxLength": 8,
+            "title": "Outbound Service Status",
+            "description": "Outbound Service Status"
+          },
+          "IsActive": {
+            "type": "boolean",
+            "title": "Outbound Service Active",
+            "description": "Outbound Service Active"
+          },
+          "URL": {
+            "type": "string",
+            "maxLength": 511,
+            "title": "Outbound Service URL",
+            "description": "Outbound Service URL"
+          },
+          "TCPPort": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Service TCP Port",
+            "description": "Outbound Service TCP Port"
+          },
+          "SOAPWSRMVersion": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Outbound SOAP WSRM Version",
+            "description": "Outbound Service SOAP WSRM Version"
+          },
+          "JobTimezoneCode": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Outbound Job Timezone Code",
+            "description": "Outbound Service Job Timezone Code"
+          },
+          "JobStartTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "Outbound Job Start Time",
+            "description": "Outbound Service Job Start Time"
+          },
+          "JobPackageSize": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Job Package Size",
+            "description": "Outbound Service Job Package Size"
+          },
+          "JobRecurrenceValue": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Job Recurrence Value",
+            "description": "Outbound Service Job Recurrence Value"
+          },
+          "JobFrequency": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Outbound Job Frequency",
+            "description": "Outbound Service Job Frequency"
+          }
+        },
+        "required": [
+          "CommunicationArrangementUUID",
+          "ServiceUUID"
+        ],
+        "title": "Outbound Services (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsOutboundServType-update": {
+        "type": "object",
+        "properties": {
+          "ServiceNumber": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Service Number",
+            "description": "Outbound Service Number"
+          },
+          "ServiceID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Outbound Service ID",
+            "description": "Outbound Service ID"
+          },
+          "ServiceType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Outbound Service Type",
+            "description": "Outbound Service Type"
+          },
+          "Status": {
+            "type": "string",
+            "maxLength": 8,
+            "title": "Outbound Service Status",
+            "description": "Outbound Service Status"
+          },
+          "IsActive": {
+            "type": "boolean",
+            "title": "Outbound Service Active",
+            "description": "Outbound Service Active"
+          },
+          "URL": {
+            "type": "string",
+            "maxLength": 511,
+            "title": "Outbound Service URL",
+            "description": "Outbound Service URL"
+          },
+          "TCPPort": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Service TCP Port",
+            "description": "Outbound Service TCP Port"
+          },
+          "SOAPWSRMVersion": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Outbound SOAP WSRM Version",
+            "description": "Outbound Service SOAP WSRM Version"
+          },
+          "JobTimezoneCode": {
+            "type": "string",
+            "maxLength": 6,
+            "title": "Outbound Job Timezone Code",
+            "description": "Outbound Service Job Timezone Code"
+          },
+          "JobStartTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "Outbound Job Start Time",
+            "description": "Outbound Service Job Start Time"
+          },
+          "JobPackageSize": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Job Package Size",
+            "description": "Outbound Service Job Package Size"
+          },
+          "JobRecurrenceValue": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Outbound Job Recurrence Value",
+            "description": "Outbound Service Job Recurrence Value"
+          },
+          "JobFrequency": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Outbound Job Frequency",
+            "description": "Outbound Service Job Frequency"
+          }
+        },
+        "title": "Outbound Services (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "ServiceUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Inbound Service UUID",
+            "description": "Inbound Service UUID"
+          },
+          "ServiceNumber": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Inbound Service Number",
+            "description": "Inbound Service Number"
+          },
+          "ServiceID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Inbound Service ID",
+            "description": "Inbound Service ID"
+          },
+          "ServiceType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Inbound Service Type",
+            "description": "Inbound Service Type"
+          },
+          "IsHidden": {
+            "type": "boolean",
+            "title": "Inbound Service Hidden",
+            "description": "Inbound Service Hidden"
+          }
+        },
+        "title": "Inbound Services"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType-create": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "ServiceUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Inbound Service UUID",
+            "description": "Inbound Service UUID"
+          },
+          "ServiceNumber": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Inbound Service Number",
+            "description": "Inbound Service Number"
+          },
+          "ServiceID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Inbound Service ID",
+            "description": "Inbound Service ID"
+          },
+          "ServiceType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Inbound Service Type",
+            "description": "Inbound Service Type"
+          },
+          "IsHidden": {
+            "type": "boolean",
+            "title": "Inbound Service Hidden",
+            "description": "Inbound Service Hidden"
+          }
+        },
+        "required": [
+          "CommunicationArrangementUUID",
+          "ServiceUUID"
+        ],
+        "title": "Inbound Services (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundServType-update": {
+        "type": "object",
+        "properties": {
+          "ServiceNumber": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Inbound Service Number",
+            "description": "Inbound Service Number"
+          },
+          "ServiceID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Inbound Service ID",
+            "description": "Inbound Service ID"
+          },
+          "ServiceType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Inbound Service Type",
+            "description": "Inbound Service Type"
+          },
+          "IsHidden": {
+            "type": "boolean",
+            "title": "Inbound Service Hidden",
+            "description": "Inbound Service Hidden"
+          }
+        },
+        "title": "Inbound Services (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "OAuth2GrantType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "OAuth 2.0 Grant Type",
+            "description": "OAuth 2.0 Grant Type"
+          },
+          "AuthMethod": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Authentication Method",
+            "description": "Authentication Method"
+          }
+        },
+        "title": "Inbound Users"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType-create": {
+        "type": "object",
+        "properties": {
+          "CommunicationArrangementUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Communication Arrangement UUID",
+            "description": "Communication Arrangement UUID"
+          },
+          "UserID": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Communication User ID",
+            "description": "Communication User ID"
+          },
+          "UserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "OAuth2GrantType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "OAuth 2.0 Grant Type",
+            "description": "OAuth 2.0 Grant Type"
+          },
+          "AuthMethod": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Authentication Method",
+            "description": "Authentication Method"
+          }
+        },
+        "required": [
+          "CommunicationArrangementUUID",
+          "UserID"
+        ],
+        "title": "Inbound Users (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.aps_com_api_ca_read.v0001.CommArrangementsInboundUsersType-update": {
+        "type": "object",
+        "properties": {
+          "UserName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication User Name",
+            "description": "Communication User Name"
+          },
+          "OAuth2ClientID": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "OAuth 2.0 Client ID",
+            "description": "OAuth 2.0 Client ID"
+          },
+          "OAuth2GrantType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "OAuth 2.0 Grant Type",
+            "description": "OAuth 2.0 Grant Type"
+          },
+          "AuthMethod": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Authentication Method",
+            "description": "Authentication Method"
+          }
+        },
+        "title": "Inbound Users (for update)"
+      },
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "BasicAuth": []
+    }
+  ]
+}

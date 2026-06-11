@@ -1,0 +1,2792 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Marketing: Landing Page Value Help",
+    "version": "1.0.0",
+    "description": "This service allows you to use value help for several landing page entities. It bundles existing value help offerings into one API. Examples of entities include Country, Region, Department, Gender, and Marketing Area."
+  },
+  "x-sap-api-type": "ODATA",
+  "x-sap-shortText": "Provide value help for various entities relevant for landing pages",
+  "x-sap-software-min-version": "2408",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Marketing - External Landing Page Data Integration (SAP_COM_0342)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Scope Items",
+      "values": [
+        {
+          "text": "[Permission Marketing (1T1)](https://me.sap.com/processnavigator/SolP/1T1 \" Link To BP \")",
+          "format": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Marketing Landing Page",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata/sap/API_MKT_LANDING_PAGE_VALUEHELP_SRV",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "CommunicationCategories"
+    },
+    {
+      "name": "Countries"
+    },
+    {
+      "name": "Departments"
+    },
+    {
+      "name": "Functions"
+    },
+    {
+      "name": "Genders"
+    },
+    {
+      "name": "Industries"
+    },
+    {
+      "name": "ItemsOfInterest"
+    },
+    {
+      "name": "Languages"
+    },
+    {
+      "name": "MaritalStatuses"
+    },
+    {
+      "name": "MarketingAreas"
+    },
+    {
+      "name": "Regions"
+    },
+    {
+      "name": "FormsOfAddress"
+    },
+    {
+      "name": "Origins"
+    },
+    {
+      "name": "InteractionTypes"
+    }
+  ],
+  "paths": {
+    "/CommunicationCategories": {
+      "get": {
+        "summary": "Get entities from CommunicationCategories",
+        "tags": [
+          "CommunicationCategories"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationCategory",
+                  "CommunicationCategoryName",
+                  "IsNewsletter",
+                  "MarketingArea"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of CommunicationCategoryType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.CommunicationCategoryType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/CommunicationCategories('{CommunicationCategory}')": {
+      "parameters": [
+        {
+          "name": "CommunicationCategory",
+          "in": "path",
+          "required": true,
+          "description": "Comm Category ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from CommunicationCategories by key",
+        "tags": [
+          "CommunicationCategories"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CommunicationCategory",
+                  "CommunicationCategoryName",
+                  "IsNewsletter",
+                  "MarketingArea"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "CommunicationCategoryType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.CommunicationCategoryType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Countries": {
+      "get": {
+        "summary": "Get entities from Countries",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Country",
+                  "CountryName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of CountryType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.CountryType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Countries(Country='{Country}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "Country",
+          "in": "path",
+          "required": true,
+          "description": "Country/Region",
+          "schema": {
+            "type": "string",
+            "maxLength": 3
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Countries by key",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Country",
+                  "CountryName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "CountryType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.CountryType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Departments": {
+      "get": {
+        "summary": "Get entities from Departments",
+        "tags": [
+          "Departments"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Department",
+                  "DepartmentName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of DepartmentType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.DepartmentType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Departments(Department='{Department}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "Department",
+          "in": "path",
+          "required": true,
+          "description": "Department",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Departments by key",
+        "tags": [
+          "Departments"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Department",
+                  "DepartmentName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DepartmentType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.DepartmentType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Functions": {
+      "get": {
+        "summary": "Get entities from Functions",
+        "tags": [
+          "Functions"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InteractionContactFunction",
+                  "InteractionContactFunctionName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of FunctionType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.FunctionType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Functions(InteractionContactFunction='{InteractionContactFunction}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "InteractionContactFunction",
+          "in": "path",
+          "required": true,
+          "description": "Function",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Functions by key",
+        "tags": [
+          "Functions"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InteractionContactFunction",
+                  "InteractionContactFunctionName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "FunctionType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.FunctionType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Genders": {
+      "get": {
+        "summary": "Get entities from Genders",
+        "tags": [
+          "Genders"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "GenderCode",
+                  "GenderCodeName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of GenderType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.GenderType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Genders(GenderCode='{GenderCode}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "GenderCode",
+          "in": "path",
+          "required": true,
+          "description": "Lower Value",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Genders by key",
+        "tags": [
+          "Genders"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "GenderCode",
+                  "GenderCodeName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenderType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.GenderType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Industries": {
+      "get": {
+        "summary": "Get entities from Industries",
+        "tags": [
+          "Industries"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Industry",
+                  "IndustryName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of IndustryType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.IndustryType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Industries(Industry='{Industry}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "Industry",
+          "in": "path",
+          "required": true,
+          "description": "Industry",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Industries by key",
+        "tags": [
+          "Industries"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Industry",
+                  "IndustryName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "IndustryType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.IndustryType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ItemsOfInterest": {
+      "get": {
+        "summary": "Get entities from ItemsOfInterest",
+        "tags": [
+          "ItemsOfInterest"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ItemOfInterest",
+                  "ItemOfInterestName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of ItemOfInterestType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.ItemOfInterestType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ItemsOfInterest(ItemOfInterest='{ItemOfInterest}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "ItemOfInterest",
+          "in": "path",
+          "required": true,
+          "description": "Item of Interest",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ItemsOfInterest by key",
+        "tags": [
+          "ItemsOfInterest"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ItemOfInterest",
+                  "ItemOfInterestName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "ItemOfInterestType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.ItemOfInterestType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Languages": {
+      "get": {
+        "summary": "Get entities from Languages",
+        "tags": [
+          "Languages"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "LanguageISOCode",
+                  "LanguageName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of LanguageType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.LanguageType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Languages(LanguageISOCode='{LanguageISOCode}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "LanguageISOCode",
+          "in": "path",
+          "required": true,
+          "description": "Language Code",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Languages by key",
+        "tags": [
+          "Languages"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "LanguageISOCode",
+                  "LanguageName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "LanguageType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.LanguageType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MaritalStatuses": {
+      "get": {
+        "summary": "Get entities from MaritalStatuses",
+        "tags": [
+          "MaritalStatuses"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MaritalStatus",
+                  "MaritalStatusName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of MaritalStatusType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.MaritalStatusType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MaritalStatuses(MaritalStatus='{MaritalStatus}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "MaritalStatus",
+          "in": "path",
+          "required": true,
+          "description": "Marital Status",
+          "schema": {
+            "type": "string",
+            "maxLength": 1
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from MaritalStatuses by key",
+        "tags": [
+          "MaritalStatuses"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MaritalStatus",
+                  "MaritalStatusName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "MaritalStatusType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.MaritalStatusType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MarketingAreas": {
+      "get": {
+        "summary": "Get entities from MarketingAreas",
+        "tags": [
+          "MarketingAreas"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingArea",
+                  "MarketingAreaName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of MarketingAreaType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.MarketingAreaType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MarketingAreas(MarketingArea='{MarketingArea}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "MarketingArea",
+          "in": "path",
+          "required": true,
+          "description": "Marketing Area ID",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from MarketingAreas by key",
+        "tags": [
+          "MarketingAreas"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MarketingArea",
+                  "MarketingAreaName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "MarketingAreaType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.MarketingAreaType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Regions": {
+      "get": {
+        "summary": "Get entities from Regions",
+        "tags": [
+          "Regions"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Region",
+                  "RegionName",
+                  "Country",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of RegionType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.RegionType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Regions(Region='{Region}',Country='{Country}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "Region",
+          "in": "path",
+          "required": true,
+          "description": "Region",
+          "schema": {
+            "type": "string",
+            "maxLength": 3
+          }
+        },
+        {
+          "name": "Country",
+          "in": "path",
+          "required": true,
+          "description": "Country/Region",
+          "schema": {
+            "type": "string",
+            "maxLength": 3
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Regions by key",
+        "tags": [
+          "Regions"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Region",
+                  "RegionName",
+                  "Country",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "RegionType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.RegionType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/FormsOfAddress": {
+      "get": {
+        "summary": "Get entities from FormsOfAddress",
+        "tags": [
+          "FormsOfAddress"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FormOfAddress",
+                  "FormOfAddressName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of FormOfAddressType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.FormOfAddressType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/FormsOfAddress(FormOfAddress='{FormOfAddress}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "FormOfAddress",
+          "in": "path",
+          "required": true,
+          "description": "Title Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from FormsOfAddress by key",
+        "tags": [
+          "FormsOfAddress"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "FormOfAddress",
+                  "FormOfAddressName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "FormOfAddressType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.FormOfAddressType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Origins": {
+      "get": {
+        "summary": "Get entities from Origins",
+        "tags": [
+          "Origins"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InteractionContactOrigin",
+                  "InteractionContactOriginName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of OriginType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.OriginType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/Origins(InteractionContactOrigin='{InteractionContactOrigin}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "InteractionContactOrigin",
+          "in": "path",
+          "required": true,
+          "description": "Origin of Contact",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from Origins by key",
+        "tags": [
+          "Origins"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InteractionContactOrigin",
+                  "InteractionContactOriginName",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "OriginType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.OriginType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/InteractionTypes": {
+      "get": {
+        "summary": "Get entities from InteractionTypes",
+        "tags": [
+          "InteractionTypes"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InteractionType",
+                  "InteractionTypeName",
+                  "CommunicationMedium",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Wrapper",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "title": "Collection of InteractionTypeType",
+                      "type": "object",
+                      "properties": {
+                        "__count": {
+                          "$ref": "#/components/schemas/count"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.InteractionTypeType"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/InteractionTypes(InteractionType='{InteractionType}',CommunicationMedium='{CommunicationMedium}',Language='{Language}')": {
+      "parameters": [
+        {
+          "name": "InteractionType",
+          "in": "path",
+          "required": true,
+          "description": "Interaction Type",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        {
+          "name": "CommunicationMedium",
+          "in": "path",
+          "required": true,
+          "description": "Communication Medium",
+          "schema": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from InteractionTypes by key",
+        "tags": [
+          "InteractionTypes"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "InteractionType",
+                  "InteractionTypeName",
+                  "CommunicationMedium",
+                  "Language"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "InteractionTypeType",
+                  "type": "object",
+                  "properties": {
+                    "d": {
+                      "$ref": "#/components/schemas/API_MKT_LANDING_PAGE_VALUEHELP_SRV.InteractionTypeType"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET CommunicationCategories HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.CommunicationCategoryType": {
+        "type": "object",
+        "properties": {
+          "CommunicationCategory": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Comm Category ID"
+          },
+          "CommunicationCategoryName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Communication Category Name"
+          },
+          "IsNewsletter": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "TRUE"
+          },
+          "MarketingArea": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Marketing Area ID"
+          }
+        },
+        "title": "CommunicationCategoryType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.CommunicationCategoryType-create": {
+        "type": "object",
+        "title": "CommunicationCategoryType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.CommunicationCategoryType-update": {
+        "type": "object",
+        "title": "CommunicationCategoryType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.CountryType": {
+        "type": "object",
+        "properties": {
+          "Country": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Country/Region"
+          },
+          "CountryName": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Country/Region Name"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "CountryType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.CountryType-create": {
+        "type": "object",
+        "title": "CountryType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.CountryType-update": {
+        "type": "object",
+        "title": "CountryType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.DepartmentType": {
+        "type": "object",
+        "properties": {
+          "Department": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Department"
+          },
+          "DepartmentName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Department"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "DepartmentType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.DepartmentType-create": {
+        "type": "object",
+        "title": "DepartmentType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.DepartmentType-update": {
+        "type": "object",
+        "title": "DepartmentType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.FunctionType": {
+        "type": "object",
+        "properties": {
+          "InteractionContactFunction": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Function"
+          },
+          "InteractionContactFunctionName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Function"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "FunctionType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.FunctionType-create": {
+        "type": "object",
+        "title": "FunctionType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.FunctionType-update": {
+        "type": "object",
+        "title": "FunctionType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.GenderType": {
+        "type": "object",
+        "properties": {
+          "GenderCode": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Lower Value"
+          },
+          "GenderCodeName": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Short Description"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "GenderType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.GenderType-create": {
+        "type": "object",
+        "title": "GenderType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.GenderType-update": {
+        "type": "object",
+        "title": "GenderType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.IndustryType": {
+        "type": "object",
+        "properties": {
+          "Industry": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Industry"
+          },
+          "IndustryName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Industry"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "IndustryType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.IndustryType-create": {
+        "type": "object",
+        "title": "IndustryType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.IndustryType-update": {
+        "type": "object",
+        "title": "IndustryType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.ItemOfInterestType": {
+        "type": "object",
+        "properties": {
+          "ItemOfInterest": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Item of Interest"
+          },
+          "ItemOfInterestName": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Interest Name"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "ItemOfInterestType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.ItemOfInterestType-create": {
+        "type": "object",
+        "title": "ItemOfInterestType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.ItemOfInterestType-update": {
+        "type": "object",
+        "title": "ItemOfInterestType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.LanguageType": {
+        "type": "object",
+        "properties": {
+          "LanguageISOCode": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Code"
+          },
+          "LanguageName": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Name"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "LanguageType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.LanguageType-create": {
+        "type": "object",
+        "title": "LanguageType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.LanguageType-update": {
+        "type": "object",
+        "title": "LanguageType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.MaritalStatusType": {
+        "type": "object",
+        "properties": {
+          "MaritalStatus": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Marital Status"
+          },
+          "MaritalStatusName": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Short name"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "MaritalStatusType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.MaritalStatusType-create": {
+        "type": "object",
+        "title": "MaritalStatusType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.MaritalStatusType-update": {
+        "type": "object",
+        "title": "MaritalStatusType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.MarketingAreaType": {
+        "type": "object",
+        "properties": {
+          "MarketingArea": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Marketing Area ID"
+          },
+          "MarketingAreaName": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Marketing Area"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "MarketingAreaType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.MarketingAreaType-create": {
+        "type": "object",
+        "title": "MarketingAreaType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.MarketingAreaType-update": {
+        "type": "object",
+        "title": "MarketingAreaType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.RegionType": {
+        "type": "object",
+        "properties": {
+          "Region": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Region"
+          },
+          "RegionName": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Description"
+          },
+          "Country": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Country/Region"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "RegionType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.RegionType-create": {
+        "type": "object",
+        "title": "RegionType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.RegionType-update": {
+        "type": "object",
+        "title": "RegionType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.FormOfAddressType": {
+        "type": "object",
+        "properties": {
+          "FormOfAddress": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Title Key"
+          },
+          "FormOfAddressName": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Title"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "FormOfAddressType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.FormOfAddressType-create": {
+        "type": "object",
+        "title": "FormOfAddressType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.FormOfAddressType-update": {
+        "type": "object",
+        "title": "FormOfAddressType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.OriginType": {
+        "type": "object",
+        "properties": {
+          "InteractionContactOrigin": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Origin of Contact"
+          },
+          "InteractionContactOriginName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Description"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "OriginType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.OriginType-create": {
+        "type": "object",
+        "title": "OriginType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.OriginType-update": {
+        "type": "object",
+        "title": "OriginType (for update)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.InteractionTypeType": {
+        "type": "object",
+        "properties": {
+          "InteractionType": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Interaction Type"
+          },
+          "InteractionTypeName": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Description"
+          },
+          "CommunicationMedium": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Communication Medium"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language"
+          }
+        },
+        "title": "InteractionTypeType"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.InteractionTypeType-create": {
+        "type": "object",
+        "title": "InteractionTypeType (for create)"
+      },
+      "API_MKT_LANDING_PAGE_VALUEHELP_SRV.InteractionTypeType-update": {
+        "type": "object",
+        "title": "InteractionTypeType (for update)"
+      },
+      "count": {
+        "type": "string",
+        "description": "The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "object",
+                "required": [
+                  "lang",
+                  "value"
+                ],
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$inlinecount",
+        "in": "query",
+        "description": "Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "allpages",
+            "none"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {
+              "API_MKT_LANDING_PAGE_VALUEHELP_SRV_0001": ""
+            },
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": [
+        "API_MKT_LANDING_PAGE_VALUEHELP_SRV_0001"
+      ]
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

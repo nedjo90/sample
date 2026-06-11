@@ -1,0 +1,529 @@
+openapi: 3.0.0
+info: {title: Funds Management Functional Area, version: 1.0.1, description: This service enables you to read the Funds Management Functional Area master data from SAP S/4HANA system. This service is based on the OData protocol and can be consumed in SAP Fiori apps and other user interfaces.}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/3a/2e49a244b24721b3648183d9b3c4f3/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read Funds Management Functional Area master data synchronously using this inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Functional Area, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_FNDSMGMTFUNCTIONALAREA
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* PSM Funds Management Functional Area (PSM_S4C_FM_FUNCTIONAL_AREA)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Funds Management Functional Area}
+- {name: Fnds Management Functional Area Text}
+paths:
+  /FundsMgmtFunctionalArea:
+    get:
+      summary: Get entities from FundsMgmtFunctionalArea
+      tags: [Funds Management Functional Area]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, FunctionalArea desc, FunctionalAreaAuthznGrp, FunctionalAreaAuthznGrp desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, ValidityStartDate, ValidityStartDate desc, ValidityEndDate, ValidityEndDate desc, ExpirationDate, ExpirationDate desc, FunctionalAreaSubdivisionID, FunctionalAreaSubdivisionID desc, FunctionalArea1Subdivision, FunctionalArea1Subdivision desc, FunctionalArea2Subdivision, FunctionalArea2Subdivision desc, FunctionalArea3Subdivision, FunctionalArea3Subdivision desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, FunctionalAreaAuthznGrp, CreationDate, CreationTime, LastChangeDate, LastChangeTime, ValidityStartDate, ValidityEndDate, ExpirationDate, FunctionalAreaSubdivisionID, FunctionalArea1Subdivision, FunctionalArea2Subdivision, FunctionalArea3Subdivision, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Text]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of FundsMgmtFunctionalArea_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsMgmtFunctionalArea('{FunctionalArea}'):
+    parameters:
+    - name: FunctionalArea
+      in: path
+      required: true
+      description: Functional Area
+      schema: {type: string, maxLength: 16}
+    get:
+      summary: Get entity from FundsMgmtFunctionalArea by key
+      tags: [Funds Management Functional Area]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, FunctionalAreaAuthznGrp, CreationDate, CreationTime, LastChangeDate, LastChangeTime, ValidityStartDate, ValidityEndDate, ExpirationDate, FunctionalAreaSubdivisionID, FunctionalArea1Subdivision, FunctionalArea2Subdivision, FunctionalArea3Subdivision, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: FundsMgmtFunctionalArea_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsMgmtFunctionalArea('{FunctionalArea}')/to_Text:
+    parameters:
+    - name: FunctionalArea
+      in: path
+      required: true
+      description: Functional Area
+      schema: {type: string, maxLength: 16}
+    get:
+      summary: Get entities from related to_Text
+      tags: [Funds Management Functional Area, Fnds Management Functional Area Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, FunctionalArea desc, Language, Language desc, FunctionalAreaName, FunctionalAreaName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, Language, FunctionalAreaName, to_FundsMgmtFunctionalArea]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsMgmtFunctionalArea]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of FundsMgmtFunctionalAreaText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsMgmtFunctionalAreaText:
+    get:
+      summary: Get entities from FundsMgmtFunctionalAreaText
+      tags: [Fnds Management Functional Area Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, FunctionalArea desc, Language, Language desc, FunctionalAreaName, FunctionalAreaName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, Language, FunctionalAreaName, to_FundsMgmtFunctionalArea]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsMgmtFunctionalArea]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of FundsMgmtFunctionalAreaText_Type
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsMgmtFunctionalAreaText(FunctionalArea='{FunctionalArea}',Language='{Language}'):
+    parameters:
+    - name: FunctionalArea
+      in: path
+      required: true
+      description: Functional Area
+      schema: {type: string, maxLength: 16}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from FundsMgmtFunctionalAreaText by key
+      tags: [Fnds Management Functional Area Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, Language, FunctionalAreaName, to_FundsMgmtFunctionalArea]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_FundsMgmtFunctionalArea]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: FundsMgmtFunctionalAreaText_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /FundsMgmtFunctionalAreaText(FunctionalArea='{FunctionalArea}',Language='{Language}')/to_FundsMgmtFunctionalArea:
+    parameters:
+    - name: FunctionalArea
+      in: path
+      required: true
+      description: Functional Area
+      schema: {type: string, maxLength: 16}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related to_FundsMgmtFunctionalArea
+      tags: [Fnds Management Functional Area Text, Funds Management Functional Area]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [FunctionalArea, FunctionalAreaAuthznGrp, CreationDate, CreationTime, LastChangeDate, LastChangeTime, ValidityStartDate, ValidityEndDate, ExpirationDate, FunctionalAreaSubdivisionID, FunctionalArea1Subdivision, FunctionalArea2Subdivision, FunctionalArea3Subdivision, to_Text]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_Text]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: FundsMgmtFunctionalArea_Type
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET FundsMgmtFunctionalArea HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type:
+      type: object
+      properties:
+        FunctionalArea: {type: string, maxLength: 16, title: Functional Area}
+        FunctionalAreaAuthznGrp: {type: string, nullable: true, maxLength: 10, title: Authorization Group, description: 'FM: Authorization Group of Functional Area'}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created on Date, description: Functional Area Created on Date}
+        CreationTime: {type: string, nullable: true, example: PT15H51M04S, title: Created at Time, description: Functional Area Created at Time}
+        LastChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Changed on Date, description: Functional Area Last Changed on Date}
+        LastChangeTime: {type: string, nullable: true, example: PT15H51M04S, title: Changed at Time, description: Functional Area Changed at Time}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Functional Area Validity Start Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity End Date, description: Functional Area Validity End Date}
+        ExpirationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Expiration Date, description: Functional Area Expiration Date}
+        FunctionalAreaSubdivisionID: {type: string, nullable: true, maxLength: 10, title: Subdivision ID, description: Master Data Subdivision ID}
+        FunctionalArea1Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 1, description: Substring 1 of Functional Area}
+        FunctionalArea2Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 2, description: Substring 2 of Functional Area}
+        FunctionalArea3Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 3, description: Substring 3 of Functional Area}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type'}
+      title: Funds Management Functional Area
+    cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type-create:
+      type: object
+      properties:
+        FunctionalArea: {type: string, maxLength: 16, title: Functional Area}
+        FunctionalAreaAuthznGrp: {type: string, nullable: true, maxLength: 10, title: Authorization Group, description: 'FM: Authorization Group of Functional Area'}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created on Date, description: Functional Area Created on Date}
+        CreationTime: {type: string, nullable: true, example: PT15H51M04S, title: Created at Time, description: Functional Area Created at Time}
+        LastChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Changed on Date, description: Functional Area Last Changed on Date}
+        LastChangeTime: {type: string, nullable: true, example: PT15H51M04S, title: Changed at Time, description: Functional Area Changed at Time}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Functional Area Validity Start Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity End Date, description: Functional Area Validity End Date}
+        ExpirationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Expiration Date, description: Functional Area Expiration Date}
+        FunctionalAreaSubdivisionID: {type: string, nullable: true, maxLength: 10, title: Subdivision ID, description: Master Data Subdivision ID}
+        FunctionalArea1Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 1, description: Substring 1 of Functional Area}
+        FunctionalArea2Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 2, description: Substring 2 of Functional Area}
+        FunctionalArea3Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 3, description: Substring 3 of Functional Area}
+        to_Text:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type-create'}
+      required: [FunctionalArea]
+      title: Funds Management Functional Area (for create)
+    cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type-update:
+      type: object
+      properties:
+        FunctionalAreaAuthznGrp: {type: string, nullable: true, maxLength: 10, title: Authorization Group, description: 'FM: Authorization Group of Functional Area'}
+        CreationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Created on Date, description: Functional Area Created on Date}
+        CreationTime: {type: string, nullable: true, example: PT15H51M04S, title: Created at Time, description: Functional Area Created at Time}
+        LastChangeDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Changed on Date, description: Functional Area Last Changed on Date}
+        LastChangeTime: {type: string, nullable: true, example: PT15H51M04S, title: Changed at Time, description: Functional Area Changed at Time}
+        ValidityStartDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity Start Date, description: Functional Area Validity Start Date}
+        ValidityEndDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Validity End Date, description: Functional Area Validity End Date}
+        ExpirationDate: {type: string, nullable: true, example: /Date(1492041600000)/, title: Expiration Date, description: Functional Area Expiration Date}
+        FunctionalAreaSubdivisionID: {type: string, nullable: true, maxLength: 10, title: Subdivision ID, description: Master Data Subdivision ID}
+        FunctionalArea1Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 1, description: Substring 1 of Functional Area}
+        FunctionalArea2Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 2, description: Substring 2 of Functional Area}
+        FunctionalArea3Subdivision: {type: string, nullable: true, maxLength: 10, title: FN Substring 3, description: Substring 3 of Functional Area}
+      title: Funds Management Functional Area (for update)
+    cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type:
+      type: object
+      properties:
+        FunctionalArea: {type: string, maxLength: 16, title: Functional Area}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        FunctionalAreaName: {type: string, nullable: true, maxLength: 25, title: Functional Area Name, description: Name of the Functional Area}
+        to_FundsMgmtFunctionalArea: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type'}
+      title: Fnds Management Functional Area Text
+    cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type-create:
+      type: object
+      properties:
+        FunctionalArea: {type: string, maxLength: 16, title: Functional Area}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        FunctionalAreaName: {type: string, nullable: true, maxLength: 25, title: Functional Area Name, description: Name of the Functional Area}
+        to_FundsMgmtFunctionalArea: {$ref: '#/components/schemas/cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalArea_Type-create'}
+      required: [FunctionalArea, Language]
+      title: Fnds Management Functional Area Text (for create)
+    cds_api_fndsmgmtfunctionalarea.FundsMgmtFunctionalAreaText_Type-update:
+      type: object
+      properties:
+        FunctionalAreaName: {type: string, nullable: true, maxLength: 25, title: Functional Area Name, description: Name of the Functional Area}
+      title: Fnds Management Functional Area Text (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

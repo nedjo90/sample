@@ -1,0 +1,345 @@
+openapi: 3.0.0
+info: {title: Joint Interest Billing Class Mapping, version: 1.0.0, description: 'This service contains a Joint Interest Billing Class (JIB) Mapping node. The JIB codes, such as JIB class, JIB subclass A, and JIB subclass B, are used in the JIB process to categorize the joint venture operator''s expense types, which are billed to its partners. The error messages are displayed for invalid authorization, unconfigured company codes and JIB codes, and invalid or overlapping account ranges.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/fc/59a3f2fd7e47979b3fc3840db2cd94/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read, create, update, and delete joint interest billing class mapping using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_JNTINTRSTBILLINGCLASSMAP, format: plain}
+- name: Business Object
+  values:
+  - {text: Joint Interest Billing Class Mapping, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_jntintrstbillingclassmap/srvd_a2x/sap/jntintrstbillingclassmapping/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: JIB Class Mapping}
+paths:
+  /JntIntrstBillingClassMapping:
+    get:
+      summary: Get entities from JntIntrstBillingClassMapping
+      tags: [JIB Class Mapping]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, CompanyCode desc, JntIntrstBillgClass, JntIntrstBillgClass desc, JntIntrstBillgSubClass, JntIntrstBillgSubClass desc, AssetTransactionType, AssetTransactionType desc, AccountFrom, AccountFrom desc, AccountTo, AccountTo desc, JointInterestBillingClassNew, JointInterestBillingClassNew desc, JntInterestBillingSubclassNew, JntInterestBillingSubclassNew desc, JntIntrstBillgSubClass2, JntIntrstBillgSubClass2 desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, JntIntrstBillgClass, JntIntrstBillgSubClass, AssetTransactionType, AccountFrom, AccountTo, JointInterestBillingClassNew, JntInterestBillingSubclassNew, JntIntrstBillgSubClass2, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of JntIntrstBillingClassMap_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to JntIntrstBillingClassMapping
+      tags: [JIB Class Mapping]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /JntIntrstBillingClassMapping/{CompanyCode}/{JntIntrstBillgClass}/{JntIntrstBillgSubClass}/{AssetTransactionType}/{AccountFrom}
+  : parameters:
+    - name: CompanyCode
+      in: path
+      required: true
+      description: Company Code
+      schema: {type: string, maxLength: 4}
+    - name: JntIntrstBillgClass
+      in: path
+      required: true
+      description: JIB/JIBE Class
+      schema: {type: string, maxLength: 3}
+    - name: JntIntrstBillgSubClass
+      in: path
+      required: true
+      description: JIB/JIBE Subclass A
+      schema: {type: string, maxLength: 5}
+    - name: AssetTransactionType
+      in: path
+      required: true
+      description: Asset transaction type
+      schema: {type: string, maxLength: 3}
+    - name: AccountFrom
+      in: path
+      required: true
+      description: Account From
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from JntIntrstBillingClassMapping by key
+      tags: [JIB Class Mapping]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CompanyCode, JntIntrstBillgClass, JntIntrstBillgSubClass, AssetTransactionType, AccountFrom, AccountTo, JointInterestBillingClassNew, JntInterestBillingSubclassNew, JntIntrstBillgSubClass2, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in JntIntrstBillingClassMapping
+      tags: [JIB Class Mapping]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from JntIntrstBillingClassMapping
+      tags: [JIB Class Mapping]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET JntIntrstBillingClassMapping HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type:
+      type: object
+      properties:
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        JntIntrstBillgClass: {type: string, maxLength: 3, title: JIB/JIBE Class}
+        JntIntrstBillgSubClass: {type: string, maxLength: 5, title: JIB/JIBE Subclass A}
+        AssetTransactionType: {type: string, maxLength: 3, title: Transaction type, description: Asset transaction type}
+        AccountFrom: {type: string, maxLength: 10, title: Account from, description: Account From}
+        AccountTo: {type: string, maxLength: 10, title: Account to, description: Account To}
+        JointInterestBillingClassNew: {type: string, maxLength: 3, title: JIB/JIBE Class, description: JIB/JIBE class overwrite}
+        JntInterestBillingSubclassNew: {type: string, maxLength: 5, title: JIB/JIBE Subclass A}
+        JntIntrstBillgSubClass2: {type: string, maxLength: 24, title: JIB/JIBE Subclass B, description: JV Subclass B}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.SAP__Message'}
+      title: JIB Class Mapping
+    com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type-create:
+      type: object
+      properties:
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        JntIntrstBillgClass: {type: string, maxLength: 3, title: JIB/JIBE Class}
+        JntIntrstBillgSubClass: {type: string, maxLength: 5, title: JIB/JIBE Subclass A}
+        AssetTransactionType: {type: string, maxLength: 3, title: Transaction type, description: Asset transaction type}
+        AccountFrom: {type: string, maxLength: 10, title: Account from, description: Account From}
+        AccountTo: {type: string, maxLength: 10, title: Account to, description: Account To}
+        JointInterestBillingClassNew: {type: string, maxLength: 3, title: JIB/JIBE Class, description: JIB/JIBE class overwrite}
+        JntInterestBillingSubclassNew: {type: string, maxLength: 5, title: JIB/JIBE Subclass A}
+        JntIntrstBillgSubClass2: {type: string, maxLength: 24, title: JIB/JIBE Subclass B, description: JV Subclass B}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.SAP__Message-create'}
+      required: [CompanyCode, JntIntrstBillgClass, JntIntrstBillgSubClass, AssetTransactionType, AccountFrom]
+      title: JIB Class Mapping (for create)
+    com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.JntIntrstBillingClassMap_Type-update:
+      type: object
+      properties:
+        AccountTo: {type: string, maxLength: 10, title: Account to, description: Account To}
+        JointInterestBillingClassNew: {type: string, maxLength: 3, title: JIB/JIBE Class, description: JIB/JIBE class overwrite}
+        JntInterestBillingSubclassNew: {type: string, maxLength: 5, title: JIB/JIBE Subclass A}
+        JntIntrstBillgSubClass2: {type: string, maxLength: 24, title: JIB/JIBE Subclass B, description: JV Subclass B}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.SAP__Message-update'}
+      title: JIB Class Mapping (for update)
+    com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_jntintrstbillingclassmap.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

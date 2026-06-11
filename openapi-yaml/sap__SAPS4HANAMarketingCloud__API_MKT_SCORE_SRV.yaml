@@ -1,0 +1,1089 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Scores', version: 1.0.0, description: This service reads score metadata and score values and can be used to import externally calculated score values into Marketing Cloud.}
+x-sap-api-type: ODATA
+x-sap-shortText: API to import externally calculated score values into Marketing Cloud
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Marketing - Scores Integration (SAP_COM_0307), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 " Link To BP ")', format: markdown}
+  - {text: '[Marketing Lead Management (JC0)](https://me.sap.com/processnavigator/SolP/JC0 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Contact, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_SCORE_SRV
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Scores}
+- {name: ScoreModels}
+- {name: ScoreTargetObjects}
+- {name: ScoreValues}
+- {name: ScoreParameterConfigurations}
+- {name: ScoreModelFits}
+- {name: ScoreModelFitAttributes}
+paths:
+  /Scores:
+    get:
+      summary: Get entities from Scores
+      tags: [Scores]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreName, MarketingScorePurpose, MarketingScorePurposeName, MktgScoreValuesArePersisted, MktgScoreValuesAreImportable, ScoreModels]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ScoreModels]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Scores('{MarketingScore}'):
+    parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entity from Scores by key
+      tags: [Scores]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreName, MarketingScorePurpose, MarketingScorePurposeName, MktgScoreValuesArePersisted, MktgScoreValuesAreImportable, ScoreModels]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ScoreModels]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ScoreEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Scores('{MarketingScore}')/ScoreModels:
+    parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 32}
+    get:
+      summary: Get entities from related ScoreModels
+      tags: [Scores, ScoreModels]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModelUUID, MarketingScoreModel, MarketingScoreModelName, MarketingScoreModelOwner, MarketingScoreModelOwnerName, LastChangeDateTime, MarketingArea, MarketingAreaName, MktgScoreValuesArePersisted, MktgScoreValuesHistoryNumberOfDays, ScoreValues, ScoreParameterConfigurations, ScoreModelFits, TargetObjects]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ScoreValues, ScoreParameterConfigurations, ScoreModelFits, TargetObjects]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreModelEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related ScoreModels
+      tags: [Scores, ScoreModels]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ScoreModelEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreModels:
+    get:
+      summary: Get entities from ScoreModels
+      tags: [ScoreModels]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModelUUID, MarketingScoreModel, MarketingScoreModelName, MarketingScoreModelOwner, MarketingScoreModelOwnerName, LastChangeDateTime, MarketingArea, MarketingAreaName, MktgScoreValuesArePersisted, MktgScoreValuesHistoryNumberOfDays, ScoreValues, ScoreParameterConfigurations, ScoreModelFits, TargetObjects]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ScoreValues, ScoreParameterConfigurations, ScoreModelFits, TargetObjects]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreModelEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ScoreModels
+      tags: [ScoreModels]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ScoreModelEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreModels(MarketingScore='{MarketingScore}',MarketingScoreModel='{MarketingScoreModel}'):
+    parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: Score ID
+      schema: {type: string, maxLength: 32}
+    - name: MarketingScoreModel
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from ScoreModels by key
+      tags: [ScoreModels]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModelUUID, MarketingScoreModel, MarketingScoreModelName, MarketingScoreModelOwner, MarketingScoreModelOwnerName, LastChangeDateTime, MarketingArea, MarketingAreaName, MktgScoreValuesArePersisted, MktgScoreValuesHistoryNumberOfDays, ScoreValues, ScoreParameterConfigurations, ScoreModelFits, TargetObjects]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ScoreValues, ScoreParameterConfigurations, ScoreModelFits, TargetObjects]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ScoreModelEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreModels(MarketingScore='{MarketingScore}',MarketingScoreModel='{MarketingScoreModel}')/ScoreValues:
+    parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: Score ID
+      schema: {type: string, maxLength: 32}
+    - name: MarketingScoreModel
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related ScoreValues
+      tags: [ScoreModels, ScoreValues]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScoreValue, MarketingScoreValue desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MarketingScoreDateTime, MarketingScoredObjectUUID, MarketingScoredObjectID, MarketingScoredObjectOrigin, MarketingScoreValue]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreValueEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related ScoreValues
+      tags: [ScoreModels, ScoreValues]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ScoreValueEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreModels(MarketingScore='{MarketingScore}',MarketingScoreModel='{MarketingScoreModel}')/ScoreParameterConfigurations:
+    parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: Score ID
+      schema: {type: string, maxLength: 32}
+    - name: MarketingScoreModel
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related ScoreParameterConfigurations
+      tags: [ScoreModels, ScoreParameterConfigurations]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MktgScoreParameter, MktgScoreParameterName, MktgScoreParameterValue, MktgScoreParameterValueName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreParameterConfiguration
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreParameterConfiguration'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreModels(MarketingScore='{MarketingScore}',MarketingScoreModel='{MarketingScoreModel}')/ScoreModelFits:
+    parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: Score ID
+      schema: {type: string, maxLength: 32}
+    - name: MarketingScoreModel
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related ScoreModelFits
+      tags: [ScoreModels, ScoreModelFits]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MarketingScoreModelFitUUID, MarketingScoreModelFitName, MktgScoreImplementation, MktgScoreImplementationName, MktgScoreModelFitIsPublished, MktgScoreModelFitLastTrainedAt, ScoreModelFitAttributes]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ScoreModelFitAttributes]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreModelFit
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelFit'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreModels(MarketingScore='{MarketingScore}',MarketingScoreModel='{MarketingScoreModel}')/TargetObjects:
+    parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: Score ID
+      schema: {type: string, maxLength: 32}
+    - name: MarketingScoreModel
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related TargetObjects
+      tags: [ScoreModels, ScoreTargetObjects]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MtkgScoreTargetObjectType, MtkgScoreTargetObjectTypeName, MtkgScoreTargetObject, MtkgScoreTargetObjectName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreTargetObjectEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreTargetObjectEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreTargetObjects:
+    get:
+      summary: Get entities from ScoreTargetObjects
+      tags: [ScoreTargetObjects]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MtkgScoreTargetObjectType, MtkgScoreTargetObjectTypeName, MtkgScoreTargetObject, MtkgScoreTargetObjectName]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreTargetObjectEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreTargetObjectEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /ScoreTargetObjects(MarketingScore='{MarketingScore}',MarketingScoreModel='{MarketingScoreModel}',MtkgScoreTargetObjectType='{MtkgScoreTargetObjectType}')
+  : parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: Score ID
+      schema: {type: string, maxLength: 32}
+    - name: MarketingScoreModel
+      in: path
+      required: true
+      description: ID
+      schema: {type: string, maxLength: 40}
+    - name: MtkgScoreTargetObjectType
+      in: path
+      required: true
+      description: Target Object Type
+      schema: {type: string, maxLength: 30}
+    get:
+      summary: Get entity from ScoreTargetObjects by key
+      tags: [ScoreTargetObjects]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MtkgScoreTargetObjectType, MtkgScoreTargetObjectTypeName, MtkgScoreTargetObject, MtkgScoreTargetObjectName]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ScoreTargetObjectEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreTargetObjectEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreValues:
+    get:
+      summary: Get entities from ScoreValues
+      tags: [ScoreValues]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScoreValue, MarketingScoreValue desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MarketingScoreDateTime, MarketingScoredObjectUUID, MarketingScoredObjectID, MarketingScoredObjectOrigin, MarketingScoreValue]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreValueEntityType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to ScoreValues
+      tags: [ScoreValues]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema:
+                title: ScoreValueEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /ScoreValues(MarketingScore='{MarketingScore}',MarketingScoreModel='{MarketingScoreModel}',MarketingScoreDateTime=datetimeoffset'{MarketingScoreDateTime}',MarketingScoredObjectUUID=guid'{MarketingScoredObjectUUID}')
+  : parameters:
+    - name: MarketingScore
+      in: path
+      required: true
+      description: Score ID
+      schema: {type: string, maxLength: 32}
+    - name: MarketingScoreModel
+      in: path
+      required: true
+      description: Model ID
+      schema: {type: string, maxLength: 10}
+    - name: MarketingScoreDateTime
+      in: path
+      required: true
+      description: Changed On
+      schema: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?$', example: '2017-04-13T23:59'}
+    - name: MarketingScoredObjectUUID
+      in: path
+      required: true
+      description: Scored Object UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from ScoreValues by key
+      tags: [ScoreValues]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MarketingScoreDateTime, MarketingScoredObjectUUID, MarketingScoredObjectID, MarketingScoredObjectOrigin, MarketingScoreValue]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ScoreValueEntityType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ScoreModelFits(guid'{MarketingScoreModelFitUUID}')/ScoreModelFitAttributes:
+    parameters:
+    - name: MarketingScoreModelFitUUID
+      in: path
+      required: true
+      description: Model Fit UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related ScoreModelFitAttributes
+      tags: [ScoreModelFits, ScoreModelFitAttributes]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [MarketingScore, MarketingScoreModel, MarketingScoreModelFitUUID, MktgScoreModelFitAttribute, MktgScoreModelFitAttributeName, MktgScoreModelFitAttribType, MktgScoreModelFitAttribTypeName, MktgScoreModelFitAttribIsMandatory, MktgScoreModelFitAttribIsForTrain, MktgScoreModelFitAttribUsedInTrain]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ScoreModelFitAttribute
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelFitAttribute'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET Scores HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_SCORE_SRV.ScoreEntityType:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: ID}
+        MarketingScoreName: {type: string, maxLength: 40, title: Name}
+        MarketingScorePurpose: {type: string, nullable: true, maxLength: 6, title: Purpose}
+        MarketingScorePurposeName: {type: string, nullable: true, maxLength: 255, title: Purpose Name}
+        MktgScoreValuesArePersisted: {type: boolean, title: Is Score Enabled For Persistence}
+        MktgScoreValuesAreImportable: {type: boolean, title: Enabled for Import}
+        ScoreModels:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType'}
+      title: ScoreEntityType
+    API_MKT_SCORE_SRV.ScoreEntityType-create:
+      type: object
+      properties:
+        ScoreModels:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelEntityType-create'}
+      title: ScoreEntityType (for create)
+    API_MKT_SCORE_SRV.ScoreEntityType-update: {type: object, title: ScoreEntityType (for update)}
+    API_MKT_SCORE_SRV.ScoreModelEntityType:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModelUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID}
+        MarketingScoreModel: {type: string, maxLength: 10, title: ID}
+        MarketingScoreModelName: {type: string, maxLength: 40, title: Name}
+        MarketingScoreModelOwner: {type: string, nullable: true, maxLength: 12, title: Owner}
+        MarketingScoreModelOwnerName: {type: string, nullable: true, maxLength: 80, title: Owner Name}
+        LastChangeDateTime: {type: string, example: /Date(1492098664000)/, title: Last Change Date Time}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        MarketingAreaName: {type: string, maxLength: 120, title: Marketing Area}
+        MktgScoreValuesArePersisted: {type: boolean, title: Model Persisted}
+        MktgScoreValuesHistoryNumberOfDays: {type: integer, format: int32, title: Number of Days}
+        ScoreValues:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType'}
+        ScoreParameterConfigurations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreParameterConfiguration'}
+        ScoreModelFits:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelFit'}
+        TargetObjects:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreTargetObjectEntityType'}
+      title: ScoreModelEntityType
+    API_MKT_SCORE_SRV.ScoreModelEntityType-create:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModelName: {type: string, maxLength: 40, title: Name}
+        MarketingArea: {type: string, maxLength: 40, title: Marketing Area ID}
+        MktgScoreValuesHistoryNumberOfDays: {type: integer, format: int32, title: Number of Days}
+        ScoreValues:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreValueEntityType-create'}
+        ScoreParameterConfigurations:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreParameterConfiguration-create'}
+        ScoreModelFits:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelFit-create'}
+        TargetObjects:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreTargetObjectEntityType-create'}
+      required: [MarketingScore]
+      title: ScoreModelEntityType (for create)
+    API_MKT_SCORE_SRV.ScoreModelEntityType-update:
+      type: object
+      properties:
+        MarketingScoreModelName: {type: string, maxLength: 40, title: Name}
+        MktgScoreValuesHistoryNumberOfDays: {type: integer, format: int32, title: Number of Days}
+      title: ScoreModelEntityType (for update)
+    API_MKT_SCORE_SRV.ScoreTargetObjectEntityType:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModel: {type: string, maxLength: 40, title: ID}
+        MtkgScoreTargetObjectType: {type: string, maxLength: 30, title: Target Object Type}
+        MtkgScoreTargetObjectTypeName: {type: string, maxLength: 255, title: Object Type Name}
+        MtkgScoreTargetObject: {type: string, maxLength: 255, title: Target Object}
+        MtkgScoreTargetObjectName: {type: string, maxLength: 255, title: Target Object Name}
+      title: ScoreTargetObjectEntityType
+    API_MKT_SCORE_SRV.ScoreTargetObjectEntityType-create: {type: object, title: ScoreTargetObjectEntityType (for create)}
+    API_MKT_SCORE_SRV.ScoreTargetObjectEntityType-update: {type: object, title: ScoreTargetObjectEntityType (for update)}
+    API_MKT_SCORE_SRV.ScoreValueEntityType:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModel: {type: string, maxLength: 10, title: Model ID}
+        MarketingScoreDateTime: {type: string, example: /Date(1492098664000)/, title: Changed On}
+        MarketingScoredObjectUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Scored Object UUID}
+        MarketingScoredObjectID: {type: string, nullable: true, maxLength: 255, title: External ID of Scored Object}
+        MarketingScoredObjectOrigin: {type: string, nullable: true, maxLength: 20, title: Origin ID of Scored Object}
+        MarketingScoreValue: {type: string, format: decimal, x-sap-precision: 34, x-sap-scale: 14, multipleOf: 1.0E-14, example: '0', title: Score Value}
+      title: ScoreValueEntityType
+    API_MKT_SCORE_SRV.ScoreValueEntityType-create:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModel: {type: string, maxLength: 10, title: Model ID}
+        MarketingScoreDateTime: {type: string, example: /Date(1492098664000)/, title: Changed On}
+        MarketingScoredObjectUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Scored Object UUID}
+        MarketingScoreValue: {type: string, format: decimal, x-sap-precision: 34, x-sap-scale: 14, multipleOf: 1.0E-14, example: '0', title: Score Value}
+      required: [MarketingScore, MarketingScoreModel, MarketingScoreDateTime, MarketingScoredObjectUUID]
+      title: ScoreValueEntityType (for create)
+    API_MKT_SCORE_SRV.ScoreValueEntityType-update:
+      type: object
+      properties:
+        MarketingScoreValue: {type: string, format: decimal, x-sap-precision: 34, x-sap-scale: 14, multipleOf: 1.0E-14, example: '0', title: Score Value}
+      title: ScoreValueEntityType (for update)
+    API_MKT_SCORE_SRV.ScoreParameterConfiguration:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModel: {type: string, maxLength: 10, title: ID}
+        MktgScoreParameter: {type: string, maxLength: 60, title: Model Parameter}
+        MktgScoreParameterName: {type: string, title: Model Parameter}
+        MktgScoreParameterValue: {type: string, title: Model Param. Value}
+        MktgScoreParameterValueName: {type: string, title: Model Param. Value}
+      title: ScoreParameterConfiguration
+    API_MKT_SCORE_SRV.ScoreParameterConfiguration-create: {type: object, title: ScoreParameterConfiguration (for create)}
+    API_MKT_SCORE_SRV.ScoreParameterConfiguration-update: {type: object, title: ScoreParameterConfiguration (for update)}
+    API_MKT_SCORE_SRV.ScoreModelFit:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModel: {type: string, maxLength: 10, title: ID}
+        MarketingScoreModelFitUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Model Fit UUID}
+        MarketingScoreModelFitName: {type: string, maxLength: 40, title: Model Fit Name}
+        MktgScoreImplementation: {type: string, maxLength: 60, title: Model Fit Implmntn}
+        MktgScoreImplementationName: {type: string, title: Model Fit Implmntn}
+        MktgScoreModelFitIsPublished: {type: boolean, title: Model Fit Is Published}
+        MktgScoreModelFitLastTrainedAt: {type: string, example: /Date(1492098664000)/, title: Last Trained On}
+        ScoreModelFitAttributes:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelFitAttribute'}
+      title: ScoreModelFit
+    API_MKT_SCORE_SRV.ScoreModelFit-create:
+      type: object
+      properties:
+        ScoreModelFitAttributes:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_SCORE_SRV.ScoreModelFitAttribute-create'}
+      title: ScoreModelFit (for create)
+    API_MKT_SCORE_SRV.ScoreModelFit-update: {type: object, title: ScoreModelFit (for update)}
+    API_MKT_SCORE_SRV.ScoreModelFitAttribute:
+      type: object
+      properties:
+        MarketingScore: {type: string, maxLength: 32, title: Score ID}
+        MarketingScoreModel: {type: string, maxLength: 10, title: ID}
+        MarketingScoreModelFitUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Model Fit UUID}
+        MktgScoreModelFitAttribute: {type: string, maxLength: 117, title: Model Fit Attribute}
+        MktgScoreModelFitAttributeName: {type: string, maxLength: 60, title: Model Fit Attribute}
+        MktgScoreModelFitAttribType: {type: string, maxLength: 10, title: Attribute Type}
+        MktgScoreModelFitAttribTypeName: {type: string, maxLength: 60, title: Attribute Type}
+        MktgScoreModelFitAttribIsMandatory: {type: boolean, title: Attribute Is Mandatory}
+        MktgScoreModelFitAttribIsForTrain: {type: boolean, title: Attribute Is for Training}
+        MktgScoreModelFitAttribUsedInTrain: {type: boolean, title: Attribute is Used in Training}
+      title: ScoreModelFitAttribute
+    API_MKT_SCORE_SRV.ScoreModelFitAttribute-create: {type: object, title: ScoreModelFitAttribute (for create)}
+    API_MKT_SCORE_SRV.ScoreModelFitAttribute-update: {type: object, title: ScoreModelFitAttribute (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_SCORE_SRV_0001: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_SCORE_SRV_0001]
+- BasicAuth: []

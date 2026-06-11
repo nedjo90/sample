@@ -1,0 +1,921 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Credit Integration Service",
+    "description": "Receive information about companies or business partners from the credit agency, or change your product settings at the credit agency.",
+    "version": "2.0"
+  },
+  "externalDocs": {
+    "description": "API for SAP S/⁠4HANA Cloud for Credit Integration",
+    "url": "https://help.sap.com/docs/SAP_S4HANA_FINANCE_CLOUD_FOR_CREDIT_INTEGRATION/0348d4e7ad064e83a2ab309ea99ee144/3f7510a6899f4eac945863522181e4c3.html"
+  },
+  "x-sap-shortText": "Access the data base of credit agencies connected to the credit integration solution",
+  "servers": [
+    {
+      "url": "https://{caiServiceEndpoint}/CAIService/V1",
+      "description": "Credit Integration API Endpoint",
+      "variables": {
+        "caiServiceEndpoint": {
+          "description": "Endpoints found in the key of the cai-service instance (which consists of {provider}-{app}.cfapps.{host})",
+          "default": ""
+        },
+        "provider": {
+          "description": "Provider Name",
+          "default": ""
+        },
+        "app": {
+          "description": "Application Name",
+          "default": "cr-cai-service-proxy"
+        },
+        "host": {
+          "description": "Cloud Landscape (host)",
+          "default": ""
+        },
+        "authURL": {
+          "description": "url property found in the uaa object of the cai-service instance key.",
+          "default": ""
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "Latest Credit Report"
+    },
+    {
+      "name": "Company Search"
+    },
+    {
+      "name": "Cancel Monitoring"
+    }
+  ],
+  "security": [
+    {
+      "OAuth2": []
+    }
+  ],
+  "paths": {
+    "/LatestCreditReport/{companyID}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "companyID",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Identification number of the company at the credit agency."
+        },
+        {
+          "in": "query",
+          "name": "productID",
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the credit agency product."
+        },
+        {
+          "in": "query",
+          "name": "ratingProcedure",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Technical name of the rating procedure."
+        },
+        {
+          "in": "query",
+          "name": "logicalSystem",
+          "schema": {
+            "type": "string"
+          },
+          "description": "Logical system ID of your SAP Credit Management system."
+        }
+      ],
+      "get": {
+        "summary": "Get the latest credit report for a company.",
+        "description": "Retrieves the latest credit report which includes the json/xml document. In your request, send the companyID and the productID, or the companyID, ratingProcedure, and logicalSystem.",
+        "tags": ["Latest Credit Report"],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditReport"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Credit report not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "items": {
+                    "$ref": "#/components/schemas/ReturnMessage"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BusinessError"
+          },
+          "500": {
+            "$ref": "#/components/responses/TechnicalError"
+          }
+        }
+      }
+    },
+    "/CompanySearch": {
+      "post": {
+        "summary": "Sends a list of companies matching the search criteria.",
+        "description": "Search for a company in the data base of a credit agency. As a result, you receive the company ID of matching companies, as well as further details such as address data.",
+        "tags": ["Company Search"],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/User"
+          },
+          {
+            "$ref": "#/components/parameters/UserLanguageCodeISO"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanySearchParameterValues"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CompanySearchResult"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BusinessError"
+          },
+          "500": {
+            "$ref": "#/components/responses/TechnicalError"
+          }
+        }
+      }
+    },
+    "/CancelMonitoring": {
+      "post": {
+        "tags": ["Cancel Monitoring"],
+        "summary": "Cancels the monitoring setting for a company at the agency.",
+        "description": "Cancel monitoring products you have activated at a credit agency.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/User"
+          },
+          {
+            "$ref": "#/components/parameters/UserLanguageCodeISO"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/monitoringForCancellation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CancelMonitoringResult"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BusinessError"
+          },
+          "500": {
+            "$ref": "#/components/responses/TechnicalError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "User": {
+        "name": "user",
+        "in": "header",
+        "description": "This header parameter contains the user. This user must be assigned to a user group, which is authorized for the credit agency and country.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "john.doe@sap.com or any other user type"
+        }
+      },
+      "UserLanguageCodeISO": {
+        "name": "languagecodeiso",
+        "in": "header",
+        "description": "This is the language in which language-dependent fields are returned, such as labels or messages (ISO 639-1).",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        }
+      },
+      "CountryCodeISO": {
+        "name": "countrycodeiso",
+        "in": "header",
+        "description": "The country of the company about which the customer requests information (ISO 3166).",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        }
+      }
+    },
+    "responses": {
+      "BusinessError": {
+        "description": "Business error. This error message contains information for the end user.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ReturnMessage"
+              }
+            },
+            "example": [
+              {
+                "messageCode": "58",
+                "messageText": "Product is unknown. Please enter a valid product."
+              }
+            ]
+          }
+        }
+      },
+      "TechnicalError": {
+        "description": "Technical error. This error message contains information for the administrator and will be logged. The end user only receives generic information that an error occurred.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ReturnMessage"
+            },
+            "examples": {
+              "Message": {
+                "value": {
+                  "messageCode": "55",
+                  "messageText": "The server is not available."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "CompanySearchParameterValues": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agencyID": {
+            "type": "string",
+            "pattern": "^[A-Z]",
+            "example": "DNB"
+          },
+          "countryCodeISO": {
+            "type": "string",
+            "pattern": "^[A-Z]",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Country of the company (ISO 3166).",
+            "example": "DE"
+          },
+          "companyName": {
+            "type": "string",
+            "example": "K&G"
+          },
+          "companyID": {
+            "type": "string",
+            "example": 123456789
+          },
+          "postalCode": {
+            "type": "string",
+            "example": 69190
+          },
+          "region": {
+            "type": "string",
+            "example": "08"
+          },
+          "city": {
+            "type": "string",
+            "example": "Walldorf"
+          },
+          "street": {
+            "type": "string",
+            "example": "Dietmar-Hopp-Allee"
+          },
+          "houseNumber": {
+            "type": "string",
+            "example": 16
+          },
+          "registrationNumber": {
+            "type": "string",
+            "example": "XXX"
+          },
+          "vatNumber": {
+            "type": "string",
+            "example": "XXX"
+          },
+          "legalFormCode": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "example": "john.doe@sap.com"
+          },
+          "website": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          }
+        },
+        "required": ["agencyID", "countryCodeISO"]
+      },
+      "CompanySearchResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "$ref": "#/components/schemas/Company"
+          },
+          "companyStatus": {
+            "type": "string",
+            "description": "Describes whether a company is active or not. Example values are \"Active\", \"Inactive\", \"Dissolved\".",
+            "example": "Active"
+          },
+          "officeType": {
+            "type": "string",
+            "description": "Indicates whether the company is a head office or a subsidiary. Example values are \"Head Office\", \"Branch\", \"Subsidiary\".",
+            "example": "Head Office"
+          },
+          "formattedAddress": {
+            "type": "string",
+            "description": "Provides an address string which is composed according to country-specific formatting rules.",
+            "example": "Dietmar-Hopp-Allee 16, 69190 Walldorf, Deutschland"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "john.doe@sap.com"
+          },
+          "website": {
+            "type": "string",
+            "format": "url",
+            "example": "https://www.sap.com"
+          }
+        }
+      },
+      "CreditReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reportID": {
+            "type": "string",
+            "description": "Identifies the credit report that is provided by the credit agency.",
+            "example": "XXX"
+          },
+          "companyID": {
+            "type": "string",
+            "description": "Identifies the provided credit agency product.",
+            "example": "R50"
+          },
+          "productID": {
+            "type": "string",
+            "description": "Identifies the provided credit agency product.",
+            "example": "R50"
+          },
+          "companyName": {
+            "type": "string",
+            "example": "K&G"
+          },
+          "productName": {
+            "type": "string",
+            "description": "Identifies the provided credit agency product.",
+            "example": "R50"
+          },
+          "agencyAccountID": {
+            "type": "string",
+            "description": "User account at the agency."
+          },
+          "agencyAccountAlias": {
+            "type": "string",
+            "description": "User account alias"
+          },
+          "companyFoundationDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Date notation as defined by RFC 3339.",
+            "example": "2019-05-28"
+          },
+          "legalFormCode": {
+            "type": "string",
+            "example": "GmbH"
+          },
+          "legalFormDescription": {
+            "type": "string",
+            "example": "GmbH"
+          },
+          "industrySectorCode": {
+            "type": "string",
+            "description": "Technical industry sector code used by your credit agency.",
+            "example": "I20"
+          },
+          "industrySectorName": {
+            "type": "string",
+            "description": "Description of the industry sector.",
+            "example": "Metal"
+          },
+          "companyStatus": {
+            "type": "string",
+            "description": "Describes whether a company is active or not. Example values are \"Active\", \"Inactive\", \"Dissolved\".",
+            "maxLength": 50,
+            "example": "Active"
+          },
+          "creditLimitAmount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Calculated and proposed credit limit for the company.",
+            "example": 100000
+          },
+          "creditLimitCurrencyISO": {
+            "type": "string",
+            "example": "EUR"
+          },
+          "creditRatingCode": {
+            "type": "string",
+            "description": "The technical credit rating code you give the company (in case your credit agency uses a rating scale).",
+            "example": "C4"
+          },
+          "creditRatingDescription": {
+            "type": "string",
+            "example": "good"
+          },
+          "creditRatingValidityEndDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Defines the date until which the rating is valid, as long as no monitoring notification updates this date. For example, the date can be the end of the monitoring duration. Date-time notation as defined by RFC 3339.",
+            "example": "2019-05-28"
+          },
+          "xmlDocumentID": {
+            "type": "string",
+            "description": "Credit agency product in XML format (base64 encoded). Size must be less than 1 megabyte.",
+            "example": "XXX"
+          },
+          "pdfDocumentID": {
+            "type": "string",
+            "format": "byte",
+            "description": "Credit agency product in PDF format (base64 encoded). Size must be less than 5 megabytes.",
+            "example": "XXX"
+          },
+          "jsonDocumentID": {
+            "type": "string",
+            "description": "Credit agency product in JSON format (base64 encoded). Size must be less than 1 megabyte."
+          },
+          "reference": {
+            "type": "string"
+          },
+          "financialStatementData": {
+            "$ref": "#/components/schemas/FinancialStatementData"
+          },
+          "creditRatingScore": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditScore"
+            }
+          },
+          "xmlDocument": {
+            "type": "string",
+            "description": "Credit agency product in XML format."
+          },
+          "jsonDocument": {
+            "type": "string",
+            "description": "Credit agency product in JSON format."
+          }
+        }
+      },
+      "CreditScore": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Technical type of a score. Can be used in addition to rating, for example, payment index.",
+            "example": "PaymentIndex"
+          },
+          "value": {
+            "type": "string",
+            "example": "13"
+          }
+        }
+      },
+      "FinancialStatementData": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "The formulas in the description of each KPI descibes how SAP S/4HANA Cloud for Credit Integration would expect the KPI to be calculated.",
+        "properties": {
+          "financialStatementDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of the financial statement the KPIs are based on. Date-time notation as defined by RFC 3339.",
+            "example": "2019-12-31"
+          },
+          "cashRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: Cash and cash equivalents / Current liabilities. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 1.2
+          },
+          "quickRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: (CE + MS + AR) / CL where CE = Cash and cash equivalents, MS = Marketable securities, AR = Accounts Receivable and CL = Current Liabilities. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 1.3
+          },
+          "currentRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: Current Assets / Current Liabilities. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 1.2
+          },
+          "workingCapital": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Formula: Current Assets - Current Liabilities. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 1000000
+          },
+          "currencyISO": {
+            "type": "string",
+            "description": "Currency of the working Capital. Must be filled if workingCapital is filled.",
+            "nullable": true,
+            "example": "EUR"
+          },
+          "grossProfitMargin": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: ( (Net Sales - COGS) / Net Sales ) * 100 where COGS = Costs of goods sold. Value in %. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 20.55
+          },
+          "returnOnAssets": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: ( Net Income / Total Assets ) * 100. Value in %. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 7.1
+          },
+          "returnOnEquity": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: ( Net Income / Average Shareholders' Equity ) * 100. Value in %. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 18.5
+          },
+          "debtToAssetsRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: (Short-Term Debt + Long-Term Debt) / Total Assets. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 0.5
+          },
+          "debtToEquityRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: Total Liabilities / Total Shareholders' Equity. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 0.9
+          },
+          "operatingMargin": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: ( Operating Earnings / Revenue ) * 100. Value in %. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 27.4
+          },
+          "longTermDebtToCapitalizationRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: Long-Term Debt / ( Long-Term Debt + Common Stock + Preferred Stock ). Omit or set to null if not available.",
+            "nullable": true,
+            "example": 0.1
+          },
+          "equityRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: Total Equity / Total Assets. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 0.75
+          },
+          "cashTurnoverRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: Revenue / Cash and Cash Equivalents. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 2.82
+          },
+          "workingCapitalTurnoverRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: Net Annual Sales / Working Capital. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 5.4
+          },
+          "interestCoverageRatio": {
+            "type": "number",
+            "format": "float",
+            "description": "Formula: EBIT / Interest Expense where EBIT = Earnings before interest and taxes. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 8.22
+          },
+          "numberOfEmployees": {
+            "type": "integer",
+            "description": "Number of employees. Omit or set to null if not available.",
+            "nullable": true,
+            "example": 8000
+          }
+        }
+      },
+      "Company": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "companyID": {
+            "type": "string",
+            "example": 123456789,
+            "description": "Identification number of the company at the credit agency."
+          },
+          "companyName": {
+            "type": "string",
+            "example": "K&G"
+          },
+          "street": {
+            "type": "string",
+            "example": "Dietmar-Hopp-Allee"
+          },
+          "houseNumber": {
+            "type": "string",
+            "example": 16
+          },
+          "postalCode": {
+            "type": "string",
+            "example": 69190
+          },
+          "city": {
+            "type": "string",
+            "example": "Walldorf"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region or region code of the company.",
+            "example": "08"
+          },
+          "registrationNumber": {
+            "type": "string",
+            "description": "Registration number of the company (for example, at the commercial register).",
+            "example": "XXX"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT identification number of the company.",
+            "example": "XXX"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "example": "XXX"
+          },
+          "legalFormCode": {
+            "type": "string",
+            "description": "Describes the legal form of a company (for example, SE, AG, or GmbH).",
+            "example": "GmbH"
+          },
+          "countryCodeISO": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Country of the company (ISO 3166).",
+            "example": "DE"
+          }
+        }
+      },
+      "monitoringForCancellation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agencyID": {
+            "type": "string",
+            "pattern": "^[A-Z]",
+            "example": "DNB"
+          },
+          "countryCodeISO": {
+            "type": "string",
+            "pattern": "^[A-Z]",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Country of the company (ISO 3166).",
+            "example": "DE"
+          },
+          "companyID": {
+            "type": "string",
+            "description": "Identification number of the company at the credit agency.",
+            "example": 123456789
+          },
+          "parentProductCode": {
+            "type": "string",
+            "description": "Product code of the credit agency product which is combined with the monitoring product when it is activated."
+          },
+          "monitoringProductCode": {
+            "type": "string",
+            "description": "Product code of the monitoring product."
+          }
+        },
+        "required": ["agencyID", "countryCodeISO", "companyID"]
+      },
+      "LatestReportResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agencyID": {
+            "type": "string",
+            "example": "DNB"
+          },
+          "companyID": {
+            "type": "string",
+            "description": "Identification number of the company at the credit agency.",
+            "example": 123456789
+          },
+          "countryCodeISO": {
+            "type": "string",
+            "description": "Country of the company (ISO 3166).",
+            "example": "DE"
+          },
+          "activationID": {
+            "type": "string",
+            "description": "Identifier for the specific activation of the monitoring provided by the agency.",
+            "example": 4711
+          },
+          "parentProductCode": {
+            "type": "string",
+            "description": "Product code of the credit agency product which is combined with the monitoring product when it is activated."
+          },
+          "monitoringProductCode": {
+            "type": "string",
+            "description": "Product code of the monitoring product."
+          },
+          "isMonitoringCancellationSuccessfulAtAgency": {
+            "type": "boolean",
+            "example": "true or false"
+          },
+          "monitoringCancellationErrorMessage": {
+            "type": "string",
+            "description": "Text of the error message which occurred during the cancellation of the monitoring. "
+          },
+          "backendUpdateMessages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/backendUpdateMessage"
+            }
+          }
+        }
+      },
+      "CancelMonitoringResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agencyID": {
+            "type": "string",
+            "example": "DNB"
+          },
+          "companyID": {
+            "type": "string",
+            "description": "Identification number of the company at the credit agency.",
+            "example": 123456789
+          },
+          "countryCodeISO": {
+            "type": "string",
+            "description": "Country of the company (ISO 3166).",
+            "example": "DE"
+          },
+          "activationID": {
+            "type": "string",
+            "description": "Identifier for the specific activation of the monitoring provided by the agency.",
+            "example": 4711
+          },
+          "parentProductCode": {
+            "type": "string",
+            "description": "Product code of the credit agency product which is combined with the monitoring product when it is activated."
+          },
+          "monitoringProductCode": {
+            "type": "string",
+            "description": "Product code of the monitoring product."
+          },
+          "isMonitoringCancellationSuccessfulAtAgency": {
+            "type": "boolean",
+            "example": "true or false"
+          },
+          "monitoringCancellationErrorMessage": {
+            "type": "string",
+            "description": "Text of the error message which occurred during the cancellation of the monitoring. "
+          },
+          "backendUpdateMessages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/backendUpdateMessage"
+            }
+          }
+        }
+      },
+      "ReturnMessage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageCode": {
+            "type": "string"
+          },
+          "messageText": {
+            "type": "string"
+          }
+        }
+      },
+      "Messages": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["WARNING", "INFO", "ERROR", "SUCCESS"],
+            "example": "INFO"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "backendUpdateMessage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "logicalSystem": {
+            "type": "string",
+            "description": "ERP logical system"
+          },
+          "isCreditManagementSystemUpdateSuccessful": {
+            "type": "boolean"
+          },
+          "messageCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2": {
+        "type": "oauth2",
+        "description": "OAuth client credentials (client ID and secret) are required along with the authentication url. These are clientid, clientsecret and url properties, and can be found in the uaa object of the cai-service instance key.",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://{authURL}/oauth/token?grant_type=client_credentials",
+            "scopes": {}
+          }
+        }
+      }
+    }
+  }
+}

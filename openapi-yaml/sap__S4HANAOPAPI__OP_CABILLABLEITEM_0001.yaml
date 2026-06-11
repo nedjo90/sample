@@ -1,0 +1,1867 @@
+openapi: 3.0.0
+info: {title: Convergent Invoicing Billable Item, version: 1.1.1, description: 'This API enables you to read billable items in Convergent Invoicing. You can read entire billable items or only parts of the data, using the provided filters.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/57/ec40b89d124bc486b8ebd2ab4630e9/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read Billable Items in Convergent Invoicing using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_CABILLABLEITEM, format: plain}
+- name: Business Object
+  values:
+  - {text: Contract Accounting Billable Item, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_cabillableitem/srvd_a2x/sap/cabillableitem/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Convergent Invoicing: Billable Items (CINV_BILLABLEITEMS_MAIN)\r\n* Convergent Invoicing: Billable Items - Payment Data Item (CINV_BILLABLEITEMS_PAYMENT)\r\n* Convergent Invoicing: Billable Items - Tax Item (CINV_BILLABLEITEMS_TAX)\r\n* Convergent Invoicing: Billable Items - Attachment Item (CINV_BILLABLEITEMS_TEXT)\r\n* Convergent Invoicing: Consumption Item (CINV_CONSUMPTIONITEMS)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/ce819b8557194ae0aa180ba4ac6a04de.html)\r\n\r\nNote: Please make sure to match the release selected in SAP Business Accelerator Hub with the Feature Pack (FPS) on help page."
+tags:
+- {name: Billable Item Data Package}
+- {name: Billable Item}
+paths:
+  /CABllbleItmDataPackage:
+    get:
+      summary: Get entities from CABllbleItmDataPackage
+      tags: [Billable Item Data Package]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CABllbleItmClass, CABllbleItmClass desc, CABllbleItmDataPackageID, CABllbleItmDataPackageID desc, CreatedByUser, CreatedByUser desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CABllbleItmDataPackageExtRef, CABllbleItmDataPackageExtRef desc, CABllbleItmDataPackageText, CABllbleItmDataPackageText desc, LogicalSystem, LogicalSystem desc, CABllbleItmNumber, CABllbleItmNumber desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CABllbleItmClass, CABllbleItmDataPackageID, CreatedByUser, CreationDate, CreationTime, CABllbleItmDataPackageExtRef, CABllbleItmDataPackageText, LogicalSystem, CABllbleItmNumber]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CABllbleItmDataPackage_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CABllbleItmDataPackage/{CABllbleItmClass}/{CABllbleItmDataPackageID}:
+    parameters:
+    - name: CABllbleItmClass
+      in: path
+      required: true
+      description: Billable Item Class
+      schema: {type: string, maxLength: 4}
+    - name: CABllbleItmDataPackageID
+      in: path
+      required: true
+      description: ID of a data package of billable items
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from CABllbleItmDataPackage by key
+      tags: [Billable Item Data Package]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CABllbleItmClass, CABllbleItmDataPackageID, CreatedByUser, CreationDate, CreationTime, CABllbleItmDataPackageExtRef, CABllbleItmDataPackageText, LogicalSystem, CABllbleItmNumber]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CABllbleItmMain:
+    get:
+      summary: Get entities from CABllbleItmMain
+      tags: [Billable Item]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CABllbleItmSourceTransId, CABllbleItmSourceTransId desc, CABllbleItmSourceTransType, CABllbleItmSourceTransType desc, CABllbleItmPackageUUID, CABllbleItmPackageUUID desc, CABllbleItmPackNo, CABllbleItmPackNo desc, ContractAccount, ContractAccount desc, CABillgDocCreationDate, CABillgDocCreationDate desc, CABillgDocument, CABillgDocument desc, CABillgGroupingBillableItem, CABillgGroupingBillableItem desc, CABllbleItmBillgDocSqncNo, CABllbleItmBillgDocSqncNo desc, CABillgDocCreationTime, CABillgDocCreationTime desc, CABillgDocIsReversed, CABillgDocIsReversed desc, CABillgDocIsReversal, CABillgDocIsReversal desc, CABllbleItmSourceTransItmID, CABllbleItmSourceTransItmID desc, CABllbleItmPackageNrOfItms, CABllbleItmPackageNrOfItms desc, CABllbleItmClass, CABllbleItmClass desc, CABllbleItmStatus, CABllbleItmStatus desc, CABillgSubprocess, CABillgSubprocess desc, CABllbleItmType, CABllbleItmType desc, CAIsPrepaid, CAIsPrepaid desc, CABillgIsPrepaidBalanceChg, CABillgIsPrepaidBalanceChg desc, CABllbleItmPrimary, CABllbleItmPrimary desc, CABllbleItmPrimaryType, CABllbleItmPrimaryType desc, CACnsmpnItmClass, CACnsmpnItmClass desc, CAApplicationArea, CAApplicationArea desc, BusinessPartner, BusinessPartner desc, CAInvcgMasterDataType, CAInvcgMasterDataType desc, CAContract, CAContract desc, CAProviderContractItemNumber, CAProviderContractItemNumber desc, CASubApplication, CASubApplication desc, CAPrepaidAccount, CAPrepaidAccount desc, CAMasterAgreement, CAMasterAgreement desc, CAAltvMDOriginalIsEnbld, CAAltvMDOriginalIsEnbld desc, CABusinessPartnerOriginal, CABusinessPartnerOriginal desc, CAContractAccountOriginal, CAContractAccountOriginal desc, CABillgBaseDate, CABillgBaseDate desc, CABillgFirstDate, CABillgFirstDate desc, CABllbleItmDate, CABllbleItmDate desc, CABllbleItmTime, CABllbleItmTime desc, CABllbleItmStartDate, CABllbleItmStartDate desc, CABllbleItmEndDate, CABllbleItmEndDate desc, CABllbleItmCreationDate, CABllbleItmCreationDate desc, CABllbleItmCreationTime, CABllbleItmCreationTime desc, CABllbleItmCreationMode, CABllbleItmCreationMode desc, CABllbleItmDataPackageID, CABllbleItmDataPackageID desc, CABllbleItmTransferDate, CABllbleItmTransferDate desc, CABllbleItmTransferTime, CABllbleItmTransferTime desc, CABllbleItmUUID, CABllbleItmUUID desc, CABllbleItmAmount, CABllbleItmAmount desc, CABllbleItmCurrency, CABllbleItmCurrency desc, CABllbleItmQty, CABllbleItmQty desc, CABllbleItmQtyUnit, CABllbleItmQtyUnit desc, CABllbleItmQtyUnitISOCode, CABllbleItmQtyUnitISOCode desc, CASubAreaForParallelization, CASubAreaForParallelization desc, CABllbleItmExcptnHistIsExstc, CABllbleItmExcptnHistIsExstc desc, CABllbleItmChgHistIsExstc, CABllbleItmChgHistIsExstc desc, CABllbleItmIsReversal, CABllbleItmIsReversal desc, CABllbleItmIsReversed, CABllbleItmIsReversed desc, CABllbleItmSrceTransCrrtnCat, CABllbleItmSrceTransCrrtnCat desc, CABillgDocPrevious, CABillgDocPrevious desc, CAInvcgIsItemPostingRelevant, CAInvcgIsItemPostingRelevant desc, CAInvcgIsItemPrintingRelevant, CAInvcgIsItemPrintingRelevant desc, CAInvcgIsNotBPRelevant, CAInvcgIsNotBPRelevant desc, CAInvcgSubstituteGroupPrinting, CAInvcgSubstituteGroupPrinting desc, Division, Division desc, CompanyCode, CompanyCode desc, BusinessArea, BusinessArea desc, Segment, Segment desc, ProfitCenter, ProfitCenter desc, CAMainTransaction, CAMainTransaction desc, CASubTransaction, CASubTransaction desc, CAAccountDeterminationCode, CAAccountDeterminationCode desc, CATaxIsIncluded, CATaxIsIncluded desc, CATaxDetnType, CATaxDetnType desc, CATaxDateType, CATaxDateType desc, CAExternalTaxDate, CAExternalTaxDate desc, CATaxDeterminationCode, CATaxDeterminationCode desc, TaxCode, TaxCode desc, CAOtherTaxCode, CAOtherTaxCode desc, TaxJurisdiction, TaxJurisdiction desc, CAIsDownPaymentRequest, CAIsDownPaymentRequest desc, CAStatisticalItemCode, CAStatisticalItemCode desc, CAPaymentMethod, CAPaymentMethod desc, CABllbleItmExternalReference, CABllbleItmExternalReference desc, CABllbleItmGroupingPaymentData, CABllbleItmGroupingPaymentData desc, CABllbleItmGroupingTaxData, CABllbleItmGroupingTaxData desc, CABllbleItmGroupingTextData, CABllbleItmGroupingTextData desc, CABillgDeferredRevenueCategory, CABillgDeferredRevenueCategory desc, CABillgDeferredRevenueDate, CABillgDeferredRevenueDate desc, CARevnRecgnPostingType, CARevnRecgnPostingType desc, CAInvcgAccrualPostingType, CAInvcgAccrualPostingType desc, CABllbleItmControlOfUnit, CABllbleItmControlOfUnit desc, CABllbleItmSimlnSts, CABllbleItmSimlnSts desc, CAInvcgTargetProcess, CAInvcgTargetProcess desc, CAInvoicingDocument, CAInvoicingDocument desc, CADependentItemReason, CADependentItemReason desc, CABllbleItmExceptionDate, CABllbleItmExceptionDate desc, CABllbleItmExceptionTime, CABllbleItmExceptionTime desc, CABllbleItmExceptionReason, CABllbleItmExceptionReason desc, CABllbleItmExceptionUserName, CABllbleItmExceptionUserName desc, CABllbleItmTaxAmount, CABllbleItmTaxAmount desc, CABllbleItmTaxAmountType, CABllbleItmTaxAmountType desc, CABllbleItmTaxAmountTaxCode, CABllbleItmTaxAmountTaxCode desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CABllbleItmSourceTransId, CABllbleItmSourceTransType, CABllbleItmPackageUUID, CABllbleItmPackNo, ContractAccount, CABillgDocCreationDate, CABillgDocument, CABillgGroupingBillableItem, CABllbleItmBillgDocSqncNo, CABillgDocCreationTime, CABillgDocIsReversed, CABillgDocIsReversal, CABllbleItmSourceTransItmID, CABllbleItmPackageNrOfItms, CABllbleItmClass, CABllbleItmStatus, CABillgSubprocess, CABllbleItmType, CAIsPrepaid, CABillgIsPrepaidBalanceChg, CABllbleItmPrimary, CABllbleItmPrimaryType, CACnsmpnItmClass, CAApplicationArea, BusinessPartner, CAInvcgMasterDataType, CAContract, CAProviderContractItemNumber, CASubApplication, CAPrepaidAccount, CAMasterAgreement, CAAltvMDOriginalIsEnbld, CABusinessPartnerOriginal, CAContractAccountOriginal, CABillgBaseDate, CABillgFirstDate, CABllbleItmDate, CABllbleItmTime, CABllbleItmStartDate, CABllbleItmEndDate, CABllbleItmCreationDate, CABllbleItmCreationTime, CABllbleItmCreationMode, CABllbleItmDataPackageID, CABllbleItmTransferDate, CABllbleItmTransferTime, CABllbleItmUUID, CABllbleItmAmount, CABllbleItmCurrency, CABllbleItmQty, CABllbleItmQtyUnit, CABllbleItmQtyUnitISOCode, CASubAreaForParallelization, CABllbleItmExcptnHistIsExstc, CABllbleItmChgHistIsExstc, CABllbleItmIsReversal, CABllbleItmIsReversed, CABllbleItmSrceTransCrrtnCat, CABillgDocPrevious, CAInvcgIsItemPostingRelevant, CAInvcgIsItemPrintingRelevant, CAInvcgIsNotBPRelevant, CAInvcgSubstituteGroupPrinting, Division, CompanyCode, BusinessArea, Segment, ProfitCenter, CAMainTransaction, CASubTransaction, CAAccountDeterminationCode, CATaxIsIncluded, CATaxDetnType, CATaxDateType, CAExternalTaxDate, CATaxDeterminationCode, TaxCode, CAOtherTaxCode, TaxJurisdiction, CAIsDownPaymentRequest, CAStatisticalItemCode, CAPaymentMethod, CABllbleItmExternalReference, CABllbleItmGroupingPaymentData, CABllbleItmGroupingTaxData, CABllbleItmGroupingTextData, CABillgDeferredRevenueCategory, CABillgDeferredRevenueDate, CARevnRecgnPostingType, CAInvcgAccrualPostingType, CABllbleItmControlOfUnit, CABllbleItmSimlnSts, CAInvcgTargetProcess, CAInvoicingDocument, CADependentItemReason, CABllbleItmExceptionDate, CABllbleItmExceptionTime, CABllbleItmExceptionReason, CABllbleItmExceptionUserName, CABllbleItmTaxAmount, CABllbleItmTaxAmountType, CABllbleItmTaxAmountTaxCode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CABllbleItmDataPackage]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of CABllbleItmMain_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmMain_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /CABllbleItmMain/SAP__self.Create:
+    post:
+      summary: Invoke action Create
+      tags: [Billable Item]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                CABllbleItmClass: {type: string, maxLength: 4}
+                _AdditionalParameter: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateAddlParamP'}
+                _Main:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateMainP'}
+                _Payment:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreatePaymentP'}
+                _RatedConsumption:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateCnsmpnP'}
+                _Tax:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTaxP'}
+                _Text:
+                  type: array
+                  items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTextP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: Collection of CABllbleItmMain_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmMain_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /CABllbleItmMain/{CABllbleItmSourceTransId}/{CABllbleItmSourceTransType}/{CABllbleItmPackageUUID}/{CABllbleItmPackNo}/{ContractAccount}
+  : parameters:
+    - name: CABllbleItmSourceTransId
+      in: path
+      required: true
+      description: Source Transaction ID
+      schema: {type: string, maxLength: 22}
+    - name: CABllbleItmSourceTransType
+      in: path
+      required: true
+      description: Source Transaction Type
+      schema: {type: string, maxLength: 5}
+      x-sap-object-node-type-reference: CABllbleItmSrceTransType
+    - name: CABllbleItmPackageUUID
+      in: path
+      required: true
+      description: GUID of Package of Billable Items
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: CABllbleItmPackNo
+      in: path
+      required: true
+      description: Sequence Number of Billable Item in Package
+      schema: {type: string, maxLength: 8}
+    - name: ContractAccount
+      in: path
+      required: true
+      description: Contract Account Number for Billing and Invoicing
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entity from CABllbleItmMain by key
+      tags: [Billable Item]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CABllbleItmSourceTransId, CABllbleItmSourceTransType, CABllbleItmPackageUUID, CABllbleItmPackNo, ContractAccount, CABillgDocCreationDate, CABillgDocument, CABillgGroupingBillableItem, CABllbleItmBillgDocSqncNo, CABillgDocCreationTime, CABillgDocIsReversed, CABillgDocIsReversal, CABllbleItmSourceTransItmID, CABllbleItmPackageNrOfItms, CABllbleItmClass, CABllbleItmStatus, CABillgSubprocess, CABllbleItmType, CAIsPrepaid, CABillgIsPrepaidBalanceChg, CABllbleItmPrimary, CABllbleItmPrimaryType, CACnsmpnItmClass, CAApplicationArea, BusinessPartner, CAInvcgMasterDataType, CAContract, CAProviderContractItemNumber, CASubApplication, CAPrepaidAccount, CAMasterAgreement, CAAltvMDOriginalIsEnbld, CABusinessPartnerOriginal, CAContractAccountOriginal, CABillgBaseDate, CABillgFirstDate, CABllbleItmDate, CABllbleItmTime, CABllbleItmStartDate, CABllbleItmEndDate, CABllbleItmCreationDate, CABllbleItmCreationTime, CABllbleItmCreationMode, CABllbleItmDataPackageID, CABllbleItmTransferDate, CABllbleItmTransferTime, CABllbleItmUUID, CABllbleItmAmount, CABllbleItmCurrency, CABllbleItmQty, CABllbleItmQtyUnit, CABllbleItmQtyUnitISOCode, CASubAreaForParallelization, CABllbleItmExcptnHistIsExstc, CABllbleItmChgHistIsExstc, CABllbleItmIsReversal, CABllbleItmIsReversed, CABllbleItmSrceTransCrrtnCat, CABillgDocPrevious, CAInvcgIsItemPostingRelevant, CAInvcgIsItemPrintingRelevant, CAInvcgIsNotBPRelevant, CAInvcgSubstituteGroupPrinting, Division, CompanyCode, BusinessArea, Segment, ProfitCenter, CAMainTransaction, CASubTransaction, CAAccountDeterminationCode, CATaxIsIncluded, CATaxDetnType, CATaxDateType, CAExternalTaxDate, CATaxDeterminationCode, TaxCode, CAOtherTaxCode, TaxJurisdiction, CAIsDownPaymentRequest, CAStatisticalItemCode, CAPaymentMethod, CABllbleItmExternalReference, CABllbleItmGroupingPaymentData, CABllbleItmGroupingTaxData, CABllbleItmGroupingTextData, CABillgDeferredRevenueCategory, CABillgDeferredRevenueDate, CARevnRecgnPostingType, CAInvcgAccrualPostingType, CABllbleItmControlOfUnit, CABllbleItmSimlnSts, CAInvcgTargetProcess, CAInvoicingDocument, CADependentItemReason, CABllbleItmExceptionDate, CABllbleItmExceptionTime, CABllbleItmExceptionReason, CABllbleItmExceptionUserName, CABllbleItmTaxAmount, CABllbleItmTaxAmountType, CABllbleItmTaxAmountTaxCode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CABllbleItmDataPackage]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmMain_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /CABllbleItmMain/{CABllbleItmSourceTransId}/{CABllbleItmSourceTransType}/{CABllbleItmPackageUUID}/{CABllbleItmPackNo}/{ContractAccount}/_CABllbleItmDataPackage
+  : parameters:
+    - name: CABllbleItmSourceTransId
+      in: path
+      required: true
+      description: Source Transaction ID
+      schema: {type: string, maxLength: 22}
+    - name: CABllbleItmSourceTransType
+      in: path
+      required: true
+      description: Source Transaction Type
+      schema: {type: string, maxLength: 5}
+      x-sap-object-node-type-reference: CABllbleItmSrceTransType
+    - name: CABllbleItmPackageUUID
+      in: path
+      required: true
+      description: GUID of Package of Billable Items
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: CABllbleItmPackNo
+      in: path
+      required: true
+      description: Sequence Number of Billable Item in Package
+      schema: {type: string, maxLength: 8}
+    - name: ContractAccount
+      in: path
+      required: true
+      description: Contract Account Number for Billing and Invoicing
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get related _CABllbleItmDataPackage
+      tags: [Billable Item, Billable Item Data Package]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CABllbleItmClass, CABllbleItmDataPackageID, CreatedByUser, CreationDate, CreationTime, CABllbleItmDataPackageExtRef, CABllbleItmDataPackageText, LogicalSystem, CABllbleItmNumber]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET CABllbleItmDataPackage HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type:
+      type: object
+      properties:
+        CABllbleItmClass: {type: string, maxLength: 4, title: Billable Item Class}
+        CABllbleItmDataPackageID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Data Package, description: ID of a data package of billable items}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created At, description: Time at Which the Object Was Created}
+        CABllbleItmDataPackageExtRef: {type: string, maxLength: 32, title: External Reference, description: External Reference of a Data Package of Billable Items}
+        CABllbleItmDataPackageText: {type: string, maxLength: 60, title: Description, description: Short Description for a Data Pkg. of billable Items}
+        LogicalSystem: {type: string, maxLength: 10, title: Logical system}
+        CABllbleItmNumber: {type: integer, format: int32, title: Number of Items, description: Number of Billable Items}
+      title: Billable Item Data Package
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type-create:
+      type: object
+      properties:
+        CABllbleItmClass: {type: string, maxLength: 4, title: Billable Item Class}
+        CABllbleItmDataPackageID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Data Package, description: ID of a data package of billable items}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created At, description: Time at Which the Object Was Created}
+        CABllbleItmDataPackageExtRef: {type: string, maxLength: 32, title: External Reference, description: External Reference of a Data Package of Billable Items}
+        CABllbleItmDataPackageText: {type: string, maxLength: 60, title: Description, description: Short Description for a Data Pkg. of billable Items}
+        LogicalSystem: {type: string, maxLength: 10, title: Logical system}
+        CABllbleItmNumber: {type: integer, format: int32, title: Number of Items, description: Number of Billable Items}
+      required: [CABllbleItmClass, CABllbleItmDataPackageID]
+      title: Billable Item Data Package (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type-update:
+      type: object
+      properties:
+        CreatedByUser: {type: string, maxLength: 12, title: Created By}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created At, description: Time at Which the Object Was Created}
+        CABllbleItmDataPackageExtRef: {type: string, maxLength: 32, title: External Reference, description: External Reference of a Data Package of Billable Items}
+        CABllbleItmDataPackageText: {type: string, maxLength: 60, title: Description, description: Short Description for a Data Pkg. of billable Items}
+        LogicalSystem: {type: string, maxLength: 10, title: Logical system}
+        CABllbleItmNumber: {type: integer, format: int32, title: Number of Items, description: Number of Billable Items}
+      title: Billable Item Data Package (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmMain_Type:
+      type: object
+      properties:
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, x-sap-object-node-type-reference: CABllbleItmSrceTransType, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmPackageUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Pkg of Bill.Items, description: GUID of Package of Billable Items}
+        CABllbleItmPackNo: {type: string, maxLength: 8, title: Sequence Number, description: Sequence Number of Billable Item in Package}
+        ContractAccount: {type: string, maxLength: 12, title: Contract Account, description: Contract Account Number for Billing and Invoicing}
+        CABillgDocCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Billed On, description: Date on Which Billing Document Was Created}
+        CABillgDocument: {type: string, maxLength: 12, title: Billing Document, description: Number of Billing Document}
+        CABillgGroupingBillableItem: {type: string, maxLength: 8, title: Billable Items Group, description: Grouping of Billable Items in Billing Document}
+        CABllbleItmBillgDocSqncNo: {type: string, maxLength: 8, title: Sequence Number, description: Sequence Number of Billed Item of Billing Document}
+        CABillgDocCreationTime: {type: string, format: time, example: '15:51:04', title: Billed At, description: Time at Which Billing Document Was Created}
+        CABillgDocIsReversed: {type: boolean, title: Reversed Bill. Doc., description: Billing Document Is Reversed}
+        CABillgDocIsReversal: {type: boolean, title: Reversal Document, description: Billing Document Is a Reversal Document}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+        CABllbleItmPackageNrOfItms: {type: integer, format: int32, title: Number of Items, description: Number of Billable Main Items of Package}
+        CABllbleItmClass: {type: string, maxLength: 4, title: Billable Item Class}
+        CABllbleItmStatus: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBillableItemStatus, title: Status, description: Status of Billable Item}
+        CABillgSubprocess: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgBillingSubProcess, title: Subprocess, description: Subprocess of Billing}
+        CABllbleItmType: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgBillableItemType, title: Billable Item Type, description: Type of Billable Item}
+        CAIsPrepaid: {type: boolean, title: Prepaid}
+        CABillgIsPrepaidBalanceChg: {type: boolean, title: Prepaid Refill, description: Prepaid Account Balance Change}
+        CABllbleItmPrimary: {type: boolean, title: Primary Item, description: Primary Billable Item}
+        CABllbleItmPrimaryType: {type: string, maxLength: 2, x-sap-object-node-type-reference: ContrAcctgBllbleItmPrimaryType, title: Relationship Type, description: Type of Relationship to Primary Item}
+        CACnsmpnItmClass: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgConsumptionItemClass, title: Consumpt. Item Class, description: Consumption Item Class}
+        CAApplicationArea: {type: string, maxLength: 1, title: Application Area}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number for Billing and Invoicing}
+        CAInvcgMasterDataType: {type: string, maxLength: 1, title: Master Data Type, description: Type of Master Record for Convergent Invoicing}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CASubApplication: {type: string, maxLength: 1, title: Subapplication, description: Subapplication in Contract Accounts Receivable and Payable}
+        CAPrepaidAccount: {type: string, maxLength: 12, title: Prepaid Account}
+        CAMasterAgreement: {type: string, maxLength: 10, title: Master Agreement, description: Identification of Master Agreement}
+        CAAltvMDOriginalIsEnbld: {type: boolean, title: Original Master Data, description: Alternative Original Master Data}
+        CABusinessPartnerOriginal: {type: string, maxLength: 10, title: Original BPartner, description: Original Business Partner Number}
+        CAContractAccountOriginal: {type: string, maxLength: 12, title: Original Cont.Acct, description: Original Contract Account Number}
+        CABillgBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Billing}
+        CABillgFirstDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Bill Starting From, description: Target Date for Billing}
+        CABllbleItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Billable Item}
+        CABllbleItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Billable Item}
+        CABllbleItmStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: From Date, description: Start Date of Usage Period}
+        CABllbleItmEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: To Date, description: End Date of Usage Period}
+        CABllbleItmCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        CABllbleItmCreationTime: {type: string, format: time, example: '15:51:04', title: Created At}
+        CABllbleItmCreationMode: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmCrtnMode, title: Creation Mode, description: Mode of Creation of Billable Item}
+        CABllbleItmDataPackageID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Data Package, description: ID of a data package of billable items}
+        CABllbleItmTransferDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transfer Date, description: Transfer Date of Billable Item}
+        CABllbleItmTransferTime: {type: string, format: time, example: '15:51:04', title: Transfer Time, description: Transfer Time of Billable Item}
+        CABllbleItmUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Bill.Item GUID, description: GUID of a Billable Item}
+        CABllbleItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Billable Item Amt
+          description: Amount of Billable Item
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CABllbleItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Billing Quantity
+          description: Billing Quantity of Billable Item
+        CABllbleItmQtyUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit for the Billing Quantity of Billable Items}
+        CABllbleItmQtyUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Code for Billing Quantity UoM of Billable Item}
+        CASubAreaForParallelization: {type: string, maxLength: 3, title: Subarea, description: Subarea for Parallelization in Mass Processing}
+        CABllbleItmExcptnHistIsExstc: {type: boolean, title: Exception History, description: History Record Exists for Exception}
+        CABllbleItmChgHistIsExstc: {type: boolean, title: Change History, description: History Record Exists for Change}
+        CABllbleItmIsReversal: {type: boolean, title: Rev. Billable Item, description: Reversal Item for Billable Item}
+        CABllbleItmIsReversed: {type: boolean, title: Reversed Bill.Item, description: Reversed Billable Item}
+        CABllbleItmSrceTransCrrtnCat: {type: string, maxLength: 2, title: SrcTransCorrCat, description: Correction Category of Source Transaction}
+        CABillgDocPrevious: {type: string, maxLength: 12, title: Preceding Document, description: Document Number of Previous Billing Document}
+        CAInvcgIsItemPostingRelevant: {type: boolean, title: Relevant to Posting, description: Item Is Relevant for Posting}
+        CAInvcgIsItemPrintingRelevant: {type: boolean, title: Print-Relevnt, description: Item Is Relevant for Printing}
+        CAInvcgIsNotBPRelevant: {type: boolean, title: No BP Item, description: Not Relevant for Business Partner Items}
+        CAInvcgSubstituteGroupPrinting: {type: string, maxLength: 4, title: Substitute Group, description: Substitute Group for Invoice Printing}
+        Division: {type: string, maxLength: 2, title: Division}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CAMainTransaction: {type: string, maxLength: 4, title: Main Transaction, description: Main Transaction for Line Item}
+        CASubTransaction: {type: string, maxLength: 4, title: Subtransaction, description: Subtransaction for Document Item}
+        CAAccountDeterminationCode: {type: string, maxLength: 2, title: Account Determin. ID, description: Account Determination ID}
+        CATaxIsIncluded: {type: boolean, title: Gross, description: Tax Included in Amount}
+        CATaxDetnType: {type: string, maxLength: 2, title: Tax Calculation, description: Type of Tax Calculation}
+        CATaxDateType: {type: string, maxLength: 2, title: Type of Tax Date}
+        CAExternalTaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: External Tax Date}
+        CATaxDeterminationCode: {type: string, maxLength: 2, title: Tax Determination, description: 'Indicator: Tax Determination Code'}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        TaxJurisdiction: {type: string, maxLength: 15, title: Tax Jurisdiction}
+        CAIsDownPaymentRequest: {type: boolean, title: Down Payment, description: Item is a Down Payment/Down Payment Request}
+        CAStatisticalItemCode: {type: string, maxLength: 1, title: Statistical key, description: Type of statistical item}
+        CAPaymentMethod: {type: string, maxLength: 1, title: Payment Method}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABillgDeferredRevenueCategory: {type: string, maxLength: 2, title: Def.RevenueCat., description: Category of Deferred Revenues}
+        CABillgDeferredRevenueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transfer date, description: Transfer Posting Date for Delayed Revenues}
+        CARevnRecgnPostingType: {type: string, maxLength: 4, title: Acc./Def.Post. Type, description: Type of Accrual/Deferral Posting - Summary Procedure}
+        CAInvcgAccrualPostingType: {type: string, maxLength: 4, x-sap-object-node-type-reference: CAInvcgAccrualPostingType, title: Acc./Def.Post. Type, description: Type of Accrual/Deferral Posting - Individual Procedure}
+        CABllbleItmControlOfUnit: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmCtrlOfUnit, title: Inv. Unit Cntrl, description: Control of Billing and Invoicing Unit}
+        CABllbleItmSimlnSts: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmSimlnSts, title: Sim. Billable Item, description: Billable Item Is Simulated}
+        CAInvcgTargetProcess: {type: string, maxLength: 4, title: Target Process, description: Target Process That Invoices the Source Document}
+        CAInvoicingDocument: {type: string, maxLength: 12, title: Invoicing Document, description: Number of Invoicing Document}
+        CADependentItemReason: {type: string, maxLength: 8, title: Dep. Item Reason, description: Dependent Item Reason}
+        CABllbleItmExceptionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exception Date}
+        CABllbleItmExceptionTime: {type: string, format: time, example: '15:51:04', title: Time of Exception}
+        CABllbleItmExceptionReason: {type: string, maxLength: 2, x-sap-object-node-type-reference: ContrAcctgBllbleItmExcptnRsn, title: Excepn/Revrsl R, description: Exception/Reversal Reason for Billable Items}
+        CABllbleItmExceptionUserName: {type: string, maxLength: 12, title: User for Exception, description: Name of User Who Excepted the Item}
+        CABllbleItmTaxAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+        CABllbleItmTaxAmountType: {type: string, maxLength: 1, title: Tax Amount Type, description: Billable Item Tax Amount Type}
+        CABllbleItmTaxAmountTaxCode: {type: string, maxLength: 2, title: BIT Tax Code, description: Tax Code for Billable Item Tax Amount}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.SAP__Message'}
+        _CABllbleItmDataPackage:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type'}
+      title: Billable Item
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmMain_Type-create:
+      type: object
+      properties:
+        CABillgDocCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Billed On, description: Date on Which Billing Document Was Created}
+        CABillgDocument: {type: string, maxLength: 12, title: Billing Document, description: Number of Billing Document}
+        CABillgGroupingBillableItem: {type: string, maxLength: 8, title: Billable Items Group, description: Grouping of Billable Items in Billing Document}
+        CABllbleItmBillgDocSqncNo: {type: string, maxLength: 8, title: Sequence Number, description: Sequence Number of Billed Item of Billing Document}
+        CABillgDocCreationTime: {type: string, format: time, example: '15:51:04', title: Billed At, description: Time at Which Billing Document Was Created}
+        CABillgDocIsReversed: {type: boolean, title: Reversed Bill. Doc., description: Billing Document Is Reversed}
+        CABillgDocIsReversal: {type: boolean, title: Reversal Document, description: Billing Document Is a Reversal Document}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+        CABllbleItmPackageNrOfItms: {type: integer, format: int32, title: Number of Items, description: Number of Billable Main Items of Package}
+        CABllbleItmStatus: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBillableItemStatus, title: Status, description: Status of Billable Item}
+        CABillgSubprocess: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgBillingSubProcess, title: Subprocess, description: Subprocess of Billing}
+        CABllbleItmType: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgBillableItemType, title: Billable Item Type, description: Type of Billable Item}
+        CAIsPrepaid: {type: boolean, title: Prepaid}
+        CABillgIsPrepaidBalanceChg: {type: boolean, title: Prepaid Refill, description: Prepaid Account Balance Change}
+        CABllbleItmPrimary: {type: boolean, title: Primary Item, description: Primary Billable Item}
+        CABllbleItmPrimaryType: {type: string, maxLength: 2, x-sap-object-node-type-reference: ContrAcctgBllbleItmPrimaryType, title: Relationship Type, description: Type of Relationship to Primary Item}
+        CACnsmpnItmClass: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgConsumptionItemClass, title: Consumpt. Item Class, description: Consumption Item Class}
+        CAApplicationArea: {type: string, maxLength: 1, title: Application Area}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number for Billing and Invoicing}
+        CAInvcgMasterDataType: {type: string, maxLength: 1, title: Master Data Type, description: Type of Master Record for Convergent Invoicing}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CASubApplication: {type: string, maxLength: 1, title: Subapplication, description: Subapplication in Contract Accounts Receivable and Payable}
+        CAPrepaidAccount: {type: string, maxLength: 12, title: Prepaid Account}
+        CAMasterAgreement: {type: string, maxLength: 10, title: Master Agreement, description: Identification of Master Agreement}
+        CAAltvMDOriginalIsEnbld: {type: boolean, title: Original Master Data, description: Alternative Original Master Data}
+        CABusinessPartnerOriginal: {type: string, maxLength: 10, title: Original BPartner, description: Original Business Partner Number}
+        CAContractAccountOriginal: {type: string, maxLength: 12, title: Original Cont.Acct, description: Original Contract Account Number}
+        CABillgBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Billing}
+        CABillgFirstDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Bill Starting From, description: Target Date for Billing}
+        CABllbleItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Billable Item}
+        CABllbleItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Billable Item}
+        CABllbleItmStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: From Date, description: Start Date of Usage Period}
+        CABllbleItmEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: To Date, description: End Date of Usage Period}
+        CABllbleItmCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        CABllbleItmCreationTime: {type: string, format: time, example: '15:51:04', title: Created At}
+        CABllbleItmCreationMode: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmCrtnMode, title: Creation Mode, description: Mode of Creation of Billable Item}
+        CABllbleItmTransferDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transfer Date, description: Transfer Date of Billable Item}
+        CABllbleItmTransferTime: {type: string, format: time, example: '15:51:04', title: Transfer Time, description: Transfer Time of Billable Item}
+        CABllbleItmUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Bill.Item GUID, description: GUID of a Billable Item}
+        CABllbleItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Billable Item Amt
+          description: Amount of Billable Item
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CABllbleItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Billing Quantity
+          description: Billing Quantity of Billable Item
+        CABllbleItmQtyUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit for the Billing Quantity of Billable Items}
+        CABllbleItmQtyUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Code for Billing Quantity UoM of Billable Item}
+        CASubAreaForParallelization: {type: string, maxLength: 3, title: Subarea, description: Subarea for Parallelization in Mass Processing}
+        CABllbleItmExcptnHistIsExstc: {type: boolean, title: Exception History, description: History Record Exists for Exception}
+        CABllbleItmChgHistIsExstc: {type: boolean, title: Change History, description: History Record Exists for Change}
+        CABllbleItmIsReversal: {type: boolean, title: Rev. Billable Item, description: Reversal Item for Billable Item}
+        CABllbleItmIsReversed: {type: boolean, title: Reversed Bill.Item, description: Reversed Billable Item}
+        CABllbleItmSrceTransCrrtnCat: {type: string, maxLength: 2, title: SrcTransCorrCat, description: Correction Category of Source Transaction}
+        CABillgDocPrevious: {type: string, maxLength: 12, title: Preceding Document, description: Document Number of Previous Billing Document}
+        CAInvcgIsItemPostingRelevant: {type: boolean, title: Relevant to Posting, description: Item Is Relevant for Posting}
+        CAInvcgIsItemPrintingRelevant: {type: boolean, title: Print-Relevnt, description: Item Is Relevant for Printing}
+        CAInvcgIsNotBPRelevant: {type: boolean, title: No BP Item, description: Not Relevant for Business Partner Items}
+        CAInvcgSubstituteGroupPrinting: {type: string, maxLength: 4, title: Substitute Group, description: Substitute Group for Invoice Printing}
+        Division: {type: string, maxLength: 2, title: Division}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CAMainTransaction: {type: string, maxLength: 4, title: Main Transaction, description: Main Transaction for Line Item}
+        CASubTransaction: {type: string, maxLength: 4, title: Subtransaction, description: Subtransaction for Document Item}
+        CAAccountDeterminationCode: {type: string, maxLength: 2, title: Account Determin. ID, description: Account Determination ID}
+        CATaxIsIncluded: {type: boolean, title: Gross, description: Tax Included in Amount}
+        CATaxDetnType: {type: string, maxLength: 2, title: Tax Calculation, description: Type of Tax Calculation}
+        CATaxDateType: {type: string, maxLength: 2, title: Type of Tax Date}
+        CAExternalTaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: External Tax Date}
+        CATaxDeterminationCode: {type: string, maxLength: 2, title: Tax Determination, description: 'Indicator: Tax Determination Code'}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        TaxJurisdiction: {type: string, maxLength: 15, title: Tax Jurisdiction}
+        CAIsDownPaymentRequest: {type: boolean, title: Down Payment, description: Item is a Down Payment/Down Payment Request}
+        CAStatisticalItemCode: {type: string, maxLength: 1, title: Statistical key, description: Type of statistical item}
+        CAPaymentMethod: {type: string, maxLength: 1, title: Payment Method}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABillgDeferredRevenueCategory: {type: string, maxLength: 2, title: Def.RevenueCat., description: Category of Deferred Revenues}
+        CABillgDeferredRevenueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transfer date, description: Transfer Posting Date for Delayed Revenues}
+        CARevnRecgnPostingType: {type: string, maxLength: 4, title: Acc./Def.Post. Type, description: Type of Accrual/Deferral Posting - Summary Procedure}
+        CAInvcgAccrualPostingType: {type: string, maxLength: 4, x-sap-object-node-type-reference: CAInvcgAccrualPostingType, title: Acc./Def.Post. Type, description: Type of Accrual/Deferral Posting - Individual Procedure}
+        CABllbleItmControlOfUnit: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmCtrlOfUnit, title: Inv. Unit Cntrl, description: Control of Billing and Invoicing Unit}
+        CABllbleItmSimlnSts: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmSimlnSts, title: Sim. Billable Item, description: Billable Item Is Simulated}
+        CAInvcgTargetProcess: {type: string, maxLength: 4, title: Target Process, description: Target Process That Invoices the Source Document}
+        CAInvoicingDocument: {type: string, maxLength: 12, title: Invoicing Document, description: Number of Invoicing Document}
+        CADependentItemReason: {type: string, maxLength: 8, title: Dep. Item Reason, description: Dependent Item Reason}
+        CABllbleItmExceptionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exception Date}
+        CABllbleItmExceptionTime: {type: string, format: time, example: '15:51:04', title: Time of Exception}
+        CABllbleItmExceptionReason: {type: string, maxLength: 2, x-sap-object-node-type-reference: ContrAcctgBllbleItmExcptnRsn, title: Excepn/Revrsl R, description: Exception/Reversal Reason for Billable Items}
+        CABllbleItmExceptionUserName: {type: string, maxLength: 12, title: User for Exception, description: Name of User Who Excepted the Item}
+        CABllbleItmTaxAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+        CABllbleItmTaxAmountType: {type: string, maxLength: 1, title: Tax Amount Type, description: Billable Item Tax Amount Type}
+        CABllbleItmTaxAmountTaxCode: {type: string, maxLength: 2, title: BIT Tax Code, description: Tax Code for Billable Item Tax Amount}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.SAP__Message-create'}
+        _CABllbleItmDataPackage:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmDataPackage_Type-create'}
+      title: Billable Item (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.CABllbleItmMain_Type-update:
+      type: object
+      properties:
+        CABillgDocCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Billed On, description: Date on Which Billing Document Was Created}
+        CABillgDocument: {type: string, maxLength: 12, title: Billing Document, description: Number of Billing Document}
+        CABillgGroupingBillableItem: {type: string, maxLength: 8, title: Billable Items Group, description: Grouping of Billable Items in Billing Document}
+        CABllbleItmBillgDocSqncNo: {type: string, maxLength: 8, title: Sequence Number, description: Sequence Number of Billed Item of Billing Document}
+        CABillgDocCreationTime: {type: string, format: time, example: '15:51:04', title: Billed At, description: Time at Which Billing Document Was Created}
+        CABillgDocIsReversed: {type: boolean, title: Reversed Bill. Doc., description: Billing Document Is Reversed}
+        CABillgDocIsReversal: {type: boolean, title: Reversal Document, description: Billing Document Is a Reversal Document}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+        CABllbleItmPackageNrOfItms: {type: integer, format: int32, title: Number of Items, description: Number of Billable Main Items of Package}
+        CABllbleItmStatus: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBillableItemStatus, title: Status, description: Status of Billable Item}
+        CABillgSubprocess: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgBillingSubProcess, title: Subprocess, description: Subprocess of Billing}
+        CABllbleItmType: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgBillableItemType, title: Billable Item Type, description: Type of Billable Item}
+        CAIsPrepaid: {type: boolean, title: Prepaid}
+        CABillgIsPrepaidBalanceChg: {type: boolean, title: Prepaid Refill, description: Prepaid Account Balance Change}
+        CABllbleItmPrimary: {type: boolean, title: Primary Item, description: Primary Billable Item}
+        CABllbleItmPrimaryType: {type: string, maxLength: 2, x-sap-object-node-type-reference: ContrAcctgBllbleItmPrimaryType, title: Relationship Type, description: Type of Relationship to Primary Item}
+        CACnsmpnItmClass: {type: string, maxLength: 4, x-sap-object-node-type-reference: ContrAcctgConsumptionItemClass, title: Consumpt. Item Class, description: Consumption Item Class}
+        CAApplicationArea: {type: string, maxLength: 1, title: Application Area}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number for Billing and Invoicing}
+        CAInvcgMasterDataType: {type: string, maxLength: 1, title: Master Data Type, description: Type of Master Record for Convergent Invoicing}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CASubApplication: {type: string, maxLength: 1, title: Subapplication, description: Subapplication in Contract Accounts Receivable and Payable}
+        CAPrepaidAccount: {type: string, maxLength: 12, title: Prepaid Account}
+        CAMasterAgreement: {type: string, maxLength: 10, title: Master Agreement, description: Identification of Master Agreement}
+        CAAltvMDOriginalIsEnbld: {type: boolean, title: Original Master Data, description: Alternative Original Master Data}
+        CABusinessPartnerOriginal: {type: string, maxLength: 10, title: Original BPartner, description: Original Business Partner Number}
+        CAContractAccountOriginal: {type: string, maxLength: 12, title: Original Cont.Acct, description: Original Contract Account Number}
+        CABillgBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Billing}
+        CABillgFirstDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Bill Starting From, description: Target Date for Billing}
+        CABllbleItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Billable Item}
+        CABllbleItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Billable Item}
+        CABllbleItmStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: From Date, description: Start Date of Usage Period}
+        CABllbleItmEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: To Date, description: End Date of Usage Period}
+        CABllbleItmCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On}
+        CABllbleItmCreationTime: {type: string, format: time, example: '15:51:04', title: Created At}
+        CABllbleItmCreationMode: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmCrtnMode, title: Creation Mode, description: Mode of Creation of Billable Item}
+        CABllbleItmTransferDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transfer Date, description: Transfer Date of Billable Item}
+        CABllbleItmTransferTime: {type: string, format: time, example: '15:51:04', title: Transfer Time, description: Transfer Time of Billable Item}
+        CABllbleItmUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Bill.Item GUID, description: GUID of a Billable Item}
+        CABllbleItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Billable Item Amt
+          description: Amount of Billable Item
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CABllbleItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Billing Quantity
+          description: Billing Quantity of Billable Item
+        CABllbleItmQtyUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit for the Billing Quantity of Billable Items}
+        CABllbleItmQtyUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Code for Billing Quantity UoM of Billable Item}
+        CASubAreaForParallelization: {type: string, maxLength: 3, title: Subarea, description: Subarea for Parallelization in Mass Processing}
+        CABllbleItmExcptnHistIsExstc: {type: boolean, title: Exception History, description: History Record Exists for Exception}
+        CABllbleItmChgHistIsExstc: {type: boolean, title: Change History, description: History Record Exists for Change}
+        CABllbleItmIsReversal: {type: boolean, title: Rev. Billable Item, description: Reversal Item for Billable Item}
+        CABllbleItmIsReversed: {type: boolean, title: Reversed Bill.Item, description: Reversed Billable Item}
+        CABllbleItmSrceTransCrrtnCat: {type: string, maxLength: 2, title: SrcTransCorrCat, description: Correction Category of Source Transaction}
+        CABillgDocPrevious: {type: string, maxLength: 12, title: Preceding Document, description: Document Number of Previous Billing Document}
+        CAInvcgIsItemPostingRelevant: {type: boolean, title: Relevant to Posting, description: Item Is Relevant for Posting}
+        CAInvcgIsItemPrintingRelevant: {type: boolean, title: Print-Relevnt, description: Item Is Relevant for Printing}
+        CAInvcgIsNotBPRelevant: {type: boolean, title: No BP Item, description: Not Relevant for Business Partner Items}
+        CAInvcgSubstituteGroupPrinting: {type: string, maxLength: 4, title: Substitute Group, description: Substitute Group for Invoice Printing}
+        Division: {type: string, maxLength: 2, title: Division}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CAMainTransaction: {type: string, maxLength: 4, title: Main Transaction, description: Main Transaction for Line Item}
+        CASubTransaction: {type: string, maxLength: 4, title: Subtransaction, description: Subtransaction for Document Item}
+        CAAccountDeterminationCode: {type: string, maxLength: 2, title: Account Determin. ID, description: Account Determination ID}
+        CATaxIsIncluded: {type: boolean, title: Gross, description: Tax Included in Amount}
+        CATaxDetnType: {type: string, maxLength: 2, title: Tax Calculation, description: Type of Tax Calculation}
+        CATaxDateType: {type: string, maxLength: 2, title: Type of Tax Date}
+        CAExternalTaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: External Tax Date}
+        CATaxDeterminationCode: {type: string, maxLength: 2, title: Tax Determination, description: 'Indicator: Tax Determination Code'}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        TaxJurisdiction: {type: string, maxLength: 15, title: Tax Jurisdiction}
+        CAIsDownPaymentRequest: {type: boolean, title: Down Payment, description: Item is a Down Payment/Down Payment Request}
+        CAStatisticalItemCode: {type: string, maxLength: 1, title: Statistical key, description: Type of statistical item}
+        CAPaymentMethod: {type: string, maxLength: 1, title: Payment Method}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABillgDeferredRevenueCategory: {type: string, maxLength: 2, title: Def.RevenueCat., description: Category of Deferred Revenues}
+        CABillgDeferredRevenueDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Transfer date, description: Transfer Posting Date for Delayed Revenues}
+        CARevnRecgnPostingType: {type: string, maxLength: 4, title: Acc./Def.Post. Type, description: Type of Accrual/Deferral Posting - Summary Procedure}
+        CAInvcgAccrualPostingType: {type: string, maxLength: 4, x-sap-object-node-type-reference: CAInvcgAccrualPostingType, title: Acc./Def.Post. Type, description: Type of Accrual/Deferral Posting - Individual Procedure}
+        CABllbleItmControlOfUnit: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmCtrlOfUnit, title: Inv. Unit Cntrl, description: Control of Billing and Invoicing Unit}
+        CABllbleItmSimlnSts: {type: string, maxLength: 1, x-sap-object-node-type-reference: ContrAcctgBllbleItmSimlnSts, title: Sim. Billable Item, description: Billable Item Is Simulated}
+        CAInvcgTargetProcess: {type: string, maxLength: 4, title: Target Process, description: Target Process That Invoices the Source Document}
+        CAInvoicingDocument: {type: string, maxLength: 12, title: Invoicing Document, description: Number of Invoicing Document}
+        CADependentItemReason: {type: string, maxLength: 8, title: Dep. Item Reason, description: Dependent Item Reason}
+        CABllbleItmExceptionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Exception Date}
+        CABllbleItmExceptionTime: {type: string, format: time, example: '15:51:04', title: Time of Exception}
+        CABllbleItmExceptionReason: {type: string, maxLength: 2, x-sap-object-node-type-reference: ContrAcctgBllbleItmExcptnRsn, title: Excepn/Revrsl R, description: Exception/Reversal Reason for Billable Items}
+        CABllbleItmExceptionUserName: {type: string, maxLength: 12, title: User for Exception, description: Name of User Who Excepted the Item}
+        CABllbleItmTaxAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+        CABllbleItmTaxAmountType: {type: string, maxLength: 1, title: Tax Amount Type, description: Billable Item Tax Amount Type}
+        CABllbleItmTaxAmountTaxCode: {type: string, maxLength: 2, title: BIT Tax Code, description: Tax Code for Billable Item Tax Amount}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.SAP__Message-update'}
+      title: Billable Item (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateAddlParamP:
+      type: object
+      properties:
+        CABllbleItmDataPackageExtRef: {type: string, maxLength: 32, title: External Reference, description: External Reference of a Data Package of Billable Items}
+        CABllbleItmDataPackageText: {type: string, maxLength: 60, title: Description, description: Short Description for a Data Pkg. of billable Items}
+      title: D_CABllbleItmCreateAddlParamP
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateAddlParamP-create:
+      type: object
+      properties:
+        CABllbleItmDataPackageExtRef: {type: string, maxLength: 32, title: External Reference, description: External Reference of a Data Package of Billable Items}
+        CABllbleItmDataPackageText: {type: string, maxLength: 60, title: Description, description: Short Description for a Data Pkg. of billable Items}
+      title: D_CABllbleItmCreateAddlParamP (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateAddlParamP-update:
+      type: object
+      properties:
+        CABllbleItmDataPackageExtRef: {type: string, maxLength: 32, title: External Reference, description: External Reference of a Data Package of Billable Items}
+        CABllbleItmDataPackageText: {type: string, maxLength: 60, title: Description, description: Short Description for a Data Pkg. of billable Items}
+      title: D_CABllbleItmCreateAddlParamP (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreatePaymentP:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CAPaymentMethod: {type: string, maxLength: 1, title: Payment Method}
+        CABillgPaymentAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Max. Payment Amount
+          description: Maximum Available Payment Amount of Payment Type
+        TransactionCurrency: {type: string, maxLength: 3, title: Currency, description: Transaction Currency}
+        CABillgDocPaymentItemPriority: {type: string, maxLength: 4, title: Priority, description: Priority of Payment Type}
+        CAPaymentBillingStatus: {type: string, maxLength: 1, title: Settlement Status}
+        CABillgPaymentReference: {type: string, maxLength: 30, title: Payment Reference}
+        PaymentCardType: {type: string, maxLength: 4, title: Payment Card Type}
+        PaytCardByPaytServiceProvider: {type: string, maxLength: 25, title: Card number, description: 'Payment cards: Card number'}
+        PaymentCardValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Card valid from, description: 'Payment cards: Valid from'}
+        PaymentCardValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Card Valid To, description: 'Payment Cards: Valid To'}
+        PaymentCardHolderName: {type: string, maxLength: 40, title: Cardholder, description: 'Payment cards: Name of cardholder'}
+        CAAuthznByDigitalPaytSrvc: {type: string, maxLength: 25, title: Authorization No., description: 'Payment cards: Authorization number'}
+        CAAuthorizationByAcquirer: {type: string, maxLength: 25, title: Auth.Reference No., description: 'Payment Cards: Authorization Reference Number'}
+        AuthorizationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Authorization Date, description: 'Payment cards: Authorization date'}
+        AuthorizationTime: {type: string, format: time, example: '15:51:04', title: Authorization Time, description: 'Payment cards: Authorization time'}
+        AuthorizedAmountInAuthznCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Authorized Amount
+          description: 'Payment cards: Authorized amount'
+        AuthorizationCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        MerchantByClearingHouse: {type: string, maxLength: 15, title: Merchant ID, description: 'Payment cards: Merchant ID at the clearing house'}
+        AuthorizationExpirationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Auth. Exp. Date, description: 'Payment Cards: Authorization Expiry Date'}
+        AuthorizationExpirationTime: {type: string, format: time, example: '15:51:04', title: Auth. Exp. Time, description: 'Payment Cards: Authorization Expiration Time'}
+        CAPaymentIDAuthznWithBilling: {type: string, maxLength: 40, title: Payment ID, description: 'Payment Cards: Payment ID (Authorization with Settlement)'}
+        CASettlementPaymentAdviceRef: {type: string, maxLength: 40, title: Pymt Adv. Note Ref., description: 'Payment Card: Payment Advice Note Reference with Settlement'}
+        PaymentCardAuthznRelationID: {type: string, maxLength: 44, title: Auth. Rel. ID, description: Unique identifier of a previous successful authorization}
+        DigitalPaymentFraudRisk: {type: string, maxLength: 15, title: Fraud Risk Code, description: Code of Fraud Risk}
+        PaymentServiceProvider: {type: string, maxLength: 4, title: Payt Service Prov., description: Payment Service Providers}
+        PaymentRefByPaytSrvcProvider: {type: string, maxLength: 35, title: PSP Payment Ref., description: Payment Reference of Payment Service Provider}
+        DigitalPaymentType: {type: string, maxLength: 2, title: Payment Type, description: Digital Payments Payment Type}
+        PaymentByDigitalPaymentService: {type: string, maxLength: 44, title: Transaction/Payt ID, description: Transaction/Payment ID of SAP Digital Payments}
+      title: D_CABllbleItmCreatePaymentP
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreatePaymentP-create:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CAPaymentMethod: {type: string, maxLength: 1, title: Payment Method}
+        CABillgPaymentAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Max. Payment Amount
+          description: Maximum Available Payment Amount of Payment Type
+        TransactionCurrency: {type: string, maxLength: 3, title: Currency, description: Transaction Currency}
+        CABillgDocPaymentItemPriority: {type: string, maxLength: 4, title: Priority, description: Priority of Payment Type}
+        CAPaymentBillingStatus: {type: string, maxLength: 1, title: Settlement Status}
+        CABillgPaymentReference: {type: string, maxLength: 30, title: Payment Reference}
+        PaymentCardType: {type: string, maxLength: 4, title: Payment Card Type}
+        PaytCardByPaytServiceProvider: {type: string, maxLength: 25, title: Card number, description: 'Payment cards: Card number'}
+        PaymentCardValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Card valid from, description: 'Payment cards: Valid from'}
+        PaymentCardValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Card Valid To, description: 'Payment Cards: Valid To'}
+        PaymentCardHolderName: {type: string, maxLength: 40, title: Cardholder, description: 'Payment cards: Name of cardholder'}
+        CAAuthznByDigitalPaytSrvc: {type: string, maxLength: 25, title: Authorization No., description: 'Payment cards: Authorization number'}
+        CAAuthorizationByAcquirer: {type: string, maxLength: 25, title: Auth.Reference No., description: 'Payment Cards: Authorization Reference Number'}
+        AuthorizationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Authorization Date, description: 'Payment cards: Authorization date'}
+        AuthorizationTime: {type: string, format: time, example: '15:51:04', title: Authorization Time, description: 'Payment cards: Authorization time'}
+        AuthorizedAmountInAuthznCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Authorized Amount
+          description: 'Payment cards: Authorized amount'
+        AuthorizationCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        MerchantByClearingHouse: {type: string, maxLength: 15, title: Merchant ID, description: 'Payment cards: Merchant ID at the clearing house'}
+        AuthorizationExpirationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Auth. Exp. Date, description: 'Payment Cards: Authorization Expiry Date'}
+        AuthorizationExpirationTime: {type: string, format: time, example: '15:51:04', title: Auth. Exp. Time, description: 'Payment Cards: Authorization Expiration Time'}
+        CAPaymentIDAuthznWithBilling: {type: string, maxLength: 40, title: Payment ID, description: 'Payment Cards: Payment ID (Authorization with Settlement)'}
+        CASettlementPaymentAdviceRef: {type: string, maxLength: 40, title: Pymt Adv. Note Ref., description: 'Payment Card: Payment Advice Note Reference with Settlement'}
+        PaymentCardAuthznRelationID: {type: string, maxLength: 44, title: Auth. Rel. ID, description: Unique identifier of a previous successful authorization}
+        DigitalPaymentFraudRisk: {type: string, maxLength: 15, title: Fraud Risk Code, description: Code of Fraud Risk}
+        PaymentServiceProvider: {type: string, maxLength: 4, title: Payt Service Prov., description: Payment Service Providers}
+        PaymentRefByPaytSrvcProvider: {type: string, maxLength: 35, title: PSP Payment Ref., description: Payment Reference of Payment Service Provider}
+        DigitalPaymentType: {type: string, maxLength: 2, title: Payment Type, description: Digital Payments Payment Type}
+        PaymentByDigitalPaymentService: {type: string, maxLength: 44, title: Transaction/Payt ID, description: Transaction/Payment ID of SAP Digital Payments}
+      title: D_CABllbleItmCreatePaymentP (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreatePaymentP-update:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CAPaymentMethod: {type: string, maxLength: 1, title: Payment Method}
+        CABillgPaymentAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Max. Payment Amount
+          description: Maximum Available Payment Amount of Payment Type
+        TransactionCurrency: {type: string, maxLength: 3, title: Currency, description: Transaction Currency}
+        CABillgDocPaymentItemPriority: {type: string, maxLength: 4, title: Priority, description: Priority of Payment Type}
+        CAPaymentBillingStatus: {type: string, maxLength: 1, title: Settlement Status}
+        CABillgPaymentReference: {type: string, maxLength: 30, title: Payment Reference}
+        PaymentCardType: {type: string, maxLength: 4, title: Payment Card Type}
+        PaytCardByPaytServiceProvider: {type: string, maxLength: 25, title: Card number, description: 'Payment cards: Card number'}
+        PaymentCardValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Card valid from, description: 'Payment cards: Valid from'}
+        PaymentCardValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Card Valid To, description: 'Payment Cards: Valid To'}
+        PaymentCardHolderName: {type: string, maxLength: 40, title: Cardholder, description: 'Payment cards: Name of cardholder'}
+        CAAuthznByDigitalPaytSrvc: {type: string, maxLength: 25, title: Authorization No., description: 'Payment cards: Authorization number'}
+        CAAuthorizationByAcquirer: {type: string, maxLength: 25, title: Auth.Reference No., description: 'Payment Cards: Authorization Reference Number'}
+        AuthorizationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Authorization Date, description: 'Payment cards: Authorization date'}
+        AuthorizationTime: {type: string, format: time, example: '15:51:04', title: Authorization Time, description: 'Payment cards: Authorization time'}
+        AuthorizedAmountInAuthznCrcy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 15
+          minimum: -999999999999999
+          maximum: 999999999999999
+          example: 0
+          title: Authorized Amount
+          description: 'Payment cards: Authorized amount'
+        AuthorizationCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        MerchantByClearingHouse: {type: string, maxLength: 15, title: Merchant ID, description: 'Payment cards: Merchant ID at the clearing house'}
+        AuthorizationExpirationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Auth. Exp. Date, description: 'Payment Cards: Authorization Expiry Date'}
+        AuthorizationExpirationTime: {type: string, format: time, example: '15:51:04', title: Auth. Exp. Time, description: 'Payment Cards: Authorization Expiration Time'}
+        CAPaymentIDAuthznWithBilling: {type: string, maxLength: 40, title: Payment ID, description: 'Payment Cards: Payment ID (Authorization with Settlement)'}
+        CASettlementPaymentAdviceRef: {type: string, maxLength: 40, title: Pymt Adv. Note Ref., description: 'Payment Card: Payment Advice Note Reference with Settlement'}
+        PaymentCardAuthznRelationID: {type: string, maxLength: 44, title: Auth. Rel. ID, description: Unique identifier of a previous successful authorization}
+        DigitalPaymentFraudRisk: {type: string, maxLength: 15, title: Fraud Risk Code, description: Code of Fraud Risk}
+        PaymentServiceProvider: {type: string, maxLength: 4, title: Payt Service Prov., description: Payment Service Providers}
+        PaymentRefByPaytSrvcProvider: {type: string, maxLength: 35, title: PSP Payment Ref., description: Payment Reference of Payment Service Provider}
+        DigitalPaymentType: {type: string, maxLength: 2, title: Payment Type, description: Digital Payments Payment Type}
+        PaymentByDigitalPaymentService: {type: string, maxLength: 44, title: Transaction/Payt ID, description: Transaction/Payment ID of SAP Digital Payments}
+      title: D_CABllbleItmCreatePaymentP (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTaxP:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CATaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Tax Date}
+        CATaxBaseAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Base Amount
+        CATaxAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CATaxRateInPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 6
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -999.999
+          maximum: 999.999
+          example: 0
+          title: Tax Percentage
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        CATransactionKeyAccountDetn: {type: string, maxLength: 3, title: Automatic Posting, description: Transaction key for account determination}
+        CAConditionType: {type: string, maxLength: 4, title: Condition Type}
+        CABllbleItmExternalTaxID: {type: string, maxLength: 12, title: External Tax ID, description: External Tax ID When Adopting Billable Items}
+        CABllbleItmExternalTaxSubID: {type: string, maxLength: 12, title: Ext.Supplement.TaxID, description: External Supplemental Tax ID for Transfer of Billable Items}
+      title: D_CABllbleItmCreateTaxP
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTaxP-create:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CATaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Tax Date}
+        CATaxBaseAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Base Amount
+        CATaxAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CATaxRateInPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 6
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -999.999
+          maximum: 999.999
+          example: 0
+          title: Tax Percentage
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        CATransactionKeyAccountDetn: {type: string, maxLength: 3, title: Automatic Posting, description: Transaction key for account determination}
+        CAConditionType: {type: string, maxLength: 4, title: Condition Type}
+        CABllbleItmExternalTaxID: {type: string, maxLength: 12, title: External Tax ID, description: External Tax ID When Adopting Billable Items}
+        CABllbleItmExternalTaxSubID: {type: string, maxLength: 12, title: Ext.Supplement.TaxID, description: External Supplemental Tax ID for Transfer of Billable Items}
+      title: D_CABllbleItmCreateTaxP (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTaxP-update:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CATaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Tax Date}
+        CATaxBaseAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Base Amount
+        CATaxAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Tax Amount
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CATaxRateInPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 6
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -999.999
+          maximum: 999.999
+          example: 0
+          title: Tax Percentage
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        CATransactionKeyAccountDetn: {type: string, maxLength: 3, title: Automatic Posting, description: Transaction key for account determination}
+        CAConditionType: {type: string, maxLength: 4, title: Condition Type}
+        CABllbleItmExternalTaxID: {type: string, maxLength: 12, title: External Tax ID, description: External Tax ID When Adopting Billable Items}
+        CABllbleItmExternalTaxSubID: {type: string, maxLength: 12, title: Ext.Supplement.TaxID, description: External Supplemental Tax ID for Transfer of Billable Items}
+      title: D_CABllbleItmCreateTaxP (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateCnsmpnP:
+      type: object
+      properties:
+        CACnsmpnItmClass: {type: string, maxLength: 4, title: Consumpt. Item Class, description: Consumption Item Class}
+        CACnsmpnItmIDType: {type: string, maxLength: 5, title: Type of Cons.Item ID, description: Type of Consumption Item ID}
+        CACnsmpnItmID: {type: string, maxLength: 32, title: Consumption Item ID}
+        CACnsmpnItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Consumption Items}
+        CACnsmpnItmType: {type: string, maxLength: 4, title: Cons. Item Type, description: Consumption Item Type}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        ContractAccount: {type: string, maxLength: 12, title: Contract Account, description: Contract Account Number}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CAAccessUserID: {type: string, maxLength: 50, title: Consumer ID, description: Consumer ID of Consumption Item}
+        CAAccessUserIDType: {type: string, maxLength: 2, title: Consumer ID Type}
+        CAAccessServiceID: {type: string, maxLength: 12, title: Service ID, description: Service ID of Consumption Item}
+        CACnsmpnItmConsumptionDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Consumpt. Date, description: Consumption Date Time Stamp}
+        CACnsmpnItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Consumption Item}
+        CACnsmpnItmFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date From, description: Start of Consumption Period (Date)}
+        CACnsmpnItmToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date To, description: End of Consumption Period (Date)}
+        CACnsmpnItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Consumption Item}
+        CACnsmpnItmStartTime: {type: string, format: time, example: '15:51:04', title: Time From, description: Time of the Start of the Usage Period}
+        CACnsmpnItmEndTime: {type: string, format: time, example: '15:51:04', title: Time To, description: Time of the End of the Usage Period}
+        CARatingBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Rating}
+        CAFirstRatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating From, description: Target Date for Rating}
+        CARatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating Date, description: Date of Rating}
+        CARatingTime: {type: string, format: time, example: '15:51:04', title: Time of Rating}
+        CACnsmpnItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Cons. Item Amount
+          description: Amount of Consumption Item
+        CACnsmpnItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency for Amounts of the Consumption Item}
+        CACnsmpnItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Quantity Consumed
+          description: Quantity Consumed for the Consumption Item
+        CACnsmpnItmQuantityUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure for Quantity Consumed}
+        CACnsmpnItmQuantityUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Unit Code of Consumption Quantity}
+        CACnsmpnItmIsSimulated: {type: boolean, title: Simul. Cons. Item, description: Consumption Item Is Simulated}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+      title: D_CABllbleItmCreateCnsmpnP
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateCnsmpnP-create:
+      type: object
+      properties:
+        CACnsmpnItmClass: {type: string, maxLength: 4, title: Consumpt. Item Class, description: Consumption Item Class}
+        CACnsmpnItmIDType: {type: string, maxLength: 5, title: Type of Cons.Item ID, description: Type of Consumption Item ID}
+        CACnsmpnItmID: {type: string, maxLength: 32, title: Consumption Item ID}
+        CACnsmpnItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Consumption Items}
+        CACnsmpnItmType: {type: string, maxLength: 4, title: Cons. Item Type, description: Consumption Item Type}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        ContractAccount: {type: string, maxLength: 12, title: Contract Account, description: Contract Account Number}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CAAccessUserID: {type: string, maxLength: 50, title: Consumer ID, description: Consumer ID of Consumption Item}
+        CAAccessUserIDType: {type: string, maxLength: 2, title: Consumer ID Type}
+        CAAccessServiceID: {type: string, maxLength: 12, title: Service ID, description: Service ID of Consumption Item}
+        CACnsmpnItmConsumptionDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Consumpt. Date, description: Consumption Date Time Stamp}
+        CACnsmpnItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Consumption Item}
+        CACnsmpnItmFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date From, description: Start of Consumption Period (Date)}
+        CACnsmpnItmToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date To, description: End of Consumption Period (Date)}
+        CACnsmpnItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Consumption Item}
+        CACnsmpnItmStartTime: {type: string, format: time, example: '15:51:04', title: Time From, description: Time of the Start of the Usage Period}
+        CACnsmpnItmEndTime: {type: string, format: time, example: '15:51:04', title: Time To, description: Time of the End of the Usage Period}
+        CARatingBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Rating}
+        CAFirstRatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating From, description: Target Date for Rating}
+        CARatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating Date, description: Date of Rating}
+        CARatingTime: {type: string, format: time, example: '15:51:04', title: Time of Rating}
+        CACnsmpnItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Cons. Item Amount
+          description: Amount of Consumption Item
+        CACnsmpnItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency for Amounts of the Consumption Item}
+        CACnsmpnItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Quantity Consumed
+          description: Quantity Consumed for the Consumption Item
+        CACnsmpnItmQuantityUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure for Quantity Consumed}
+        CACnsmpnItmQuantityUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Unit Code of Consumption Quantity}
+        CACnsmpnItmIsSimulated: {type: boolean, title: Simul. Cons. Item, description: Consumption Item Is Simulated}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+      title: D_CABllbleItmCreateCnsmpnP (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateCnsmpnP-update:
+      type: object
+      properties:
+        CACnsmpnItmClass: {type: string, maxLength: 4, title: Consumpt. Item Class, description: Consumption Item Class}
+        CACnsmpnItmIDType: {type: string, maxLength: 5, title: Type of Cons.Item ID, description: Type of Consumption Item ID}
+        CACnsmpnItmID: {type: string, maxLength: 32, title: Consumption Item ID}
+        CACnsmpnItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Consumption Items}
+        CACnsmpnItmType: {type: string, maxLength: 4, title: Cons. Item Type, description: Consumption Item Type}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number}
+        ContractAccount: {type: string, maxLength: 12, title: Contract Account, description: Contract Account Number}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CAAccessUserID: {type: string, maxLength: 50, title: Consumer ID, description: Consumer ID of Consumption Item}
+        CAAccessUserIDType: {type: string, maxLength: 2, title: Consumer ID Type}
+        CAAccessServiceID: {type: string, maxLength: 12, title: Service ID, description: Service ID of Consumption Item}
+        CACnsmpnItmConsumptionDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Consumpt. Date, description: Consumption Date Time Stamp}
+        CACnsmpnItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Consumption Item}
+        CACnsmpnItmFromDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date From, description: Start of Consumption Period (Date)}
+        CACnsmpnItmToDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date To, description: End of Consumption Period (Date)}
+        CACnsmpnItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Consumption Item}
+        CACnsmpnItmStartTime: {type: string, format: time, example: '15:51:04', title: Time From, description: Time of the Start of the Usage Period}
+        CACnsmpnItmEndTime: {type: string, format: time, example: '15:51:04', title: Time To, description: Time of the End of the Usage Period}
+        CARatingBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Rating}
+        CAFirstRatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating From, description: Target Date for Rating}
+        CARatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating Date, description: Date of Rating}
+        CARatingTime: {type: string, format: time, example: '15:51:04', title: Time of Rating}
+        CACnsmpnItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Cons. Item Amount
+          description: Amount of Consumption Item
+        CACnsmpnItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency for Amounts of the Consumption Item}
+        CACnsmpnItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Quantity Consumed
+          description: Quantity Consumed for the Consumption Item
+        CACnsmpnItmQuantityUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit of Measure for Quantity Consumed}
+        CACnsmpnItmQuantityUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Unit Code of Consumption Quantity}
+        CACnsmpnItmIsSimulated: {type: boolean, title: Simul. Cons. Item, description: Consumption Item Is Simulated}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+      title: D_CABllbleItmCreateCnsmpnP (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateMainP:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CABillgSubprocess: {type: string, maxLength: 4, title: Subprocess, description: Subprocess of Billing}
+        CABllbleItmType: {type: string, maxLength: 4, title: Billable Item Type, description: Type of Billable Item}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number for Billing and Invoicing}
+        ContractAccount: {type: string, maxLength: 12, title: Contract Account, description: Contract Account Number for Billing and Invoicing}
+        ContractAccountExtReference: {type: string, maxLength: 20, title: CtrAcct in LegacySys, description: Contract Account Number in Legacy System}
+        BusinessPartnerIDByExtSystem: {type: string, maxLength: 20, title: External BP Number, description: Business Partner Number in External System}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CASubApplication: {type: string, maxLength: 1, title: Subapplication, description: Subapplication in Contract Accounts Receivable and Payable}
+        CAProviderContractItemUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contr.Item ID, description: External GUID of Provider Contract Items}
+        CABllbleItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Billable Item}
+        CABllbleItmStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: From Date, description: Start Date of Usage Period}
+        CABllbleItmEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: To Date, description: End Date of Usage Period}
+        CABllbleItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Billable Item}
+        CABllbleItmStartTime: {type: string, format: time, example: '15:51:04', title: Time From, description: Time of the Start of the Usage Period}
+        CABllbleItmEndTime: {type: string, format: time, example: '15:51:04', title: End Time, description: Time of the End of the Usage Period}
+        CARatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating Date, description: Date of Rating}
+        CABillgBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Billing}
+        CABillgFirstDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Bill Starting From, description: Target Date for Billing}
+        CABllbleItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Billable Item Amt
+          description: Amount of Billable Item
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CABllbleItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Billing Quantity
+          description: Billing Quantity of Billable Item
+        CABllbleItmQtyUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit for the Billing Quantity of Billable Items}
+        CABllbleItmQtyUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Code for Billing Quantity UoM of Billable Item}
+        CATaxIsIncluded: {type: boolean, title: Gross, description: Tax Included in Amount}
+        CATaxDetnType: {type: string, maxLength: 2, title: Tax Calculation, description: Type of Tax Calculation}
+        CATaxDateType: {type: string, maxLength: 2, title: Type of Tax Date}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CATaxDeterminationCode: {type: string, maxLength: 2, title: Tax Determination, description: 'Indicator: Tax Determination Code'}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        TaxJurisdiction: {type: string, maxLength: 15, title: Tax Jurisdiction}
+        CAExternalTaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: External Tax Date}
+        CAAltvTaxDeterminationCode: {type: string, maxLength: 2, title: Alt. Tax Determ.Code, description: Alternative Tax Determination Code for Foreign Deliveries}
+        CAAltvTaxCode: {type: string, maxLength: 2, title: Alternative Tax Code, description: Alternative Tax Code for Deliveries Abroad}
+        CATaxCountry: {type: string, maxLength: 3, title: Country/Region, description: Country/Region for Tax Report}
+        CABllbleItmExternalTaxID: {type: string, maxLength: 12, title: External Tax ID, description: External Tax ID When Adopting Billable Items}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+        CABllbleItmControlOfUnit: {type: string, maxLength: 1, title: Inv. Unit Cntrl, description: Control of Billing and Invoicing Unit}
+        CABllbleItmSimlnSts: {type: string, maxLength: 1, title: Sim. Billable Item, description: Billable Item Is Simulated}
+        CABllbleItmMainText: {type: string, maxLength: 50, title: Billable Item Text, description: Text of Main Billable Item (50 Characters)}
+        Material: {type: string, maxLength: 40, title: Material, description: Material No.}
+        ConditionType: {type: string, maxLength: 4, title: Condition Type}
+        CABllbleItmIsReversal: {type: boolean, title: Rev. Billable Item, description: Reversal Item for Billable Item}
+        CABllbleItmExceptionReason: {type: string, maxLength: 2, title: Excepn/Revrsl R, description: Exception/Reversal Reason for Billable Items}
+        CAInvcgIsItemPostingRelevant: {type: boolean, title: Relevant to Posting, description: Item Is Relevant for Posting}
+        CAInvcgIsItemPrintingRelevant: {type: boolean, title: Print-Relevnt, description: Item Is Relevant for Printing}
+        CAInvcgSubstituteGroupPrinting: {type: string, maxLength: 4, title: Substitute Group, description: Substitute Group for Invoice Printing}
+        Division: {type: string, maxLength: 2, title: Division}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CAMainTransaction: {type: string, maxLength: 4, title: Main Transaction, description: Main Transaction for Line Item}
+        CASubTransaction: {type: string, maxLength: 4, title: Subtransaction, description: Subtransaction for Document Item}
+        CAAccountDeterminationCode: {type: string, maxLength: 2, title: Account Determin. ID, description: Account Determination ID}
+        CAInvcgIsNotBPRelevant: {type: boolean, title: No BP Item, description: Not Relevant for Business Partner Items}
+        CAIsDownPaymentRequest: {type: boolean, title: Down Payment, description: Item is a Down Payment/Down Payment Request}
+        CAPostingArea8120ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey3: {type: string, maxLength: 12, title: Key 3, description: Third External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey4: {type: string, maxLength: 12, title: Key 4, description: Fourth External Key for Posting Area 8120}
+        CAPostingArea8121ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey3: {type: string, maxLength: 12, title: Key 3, description: Third External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey4: {type: string, maxLength: 12, title: Key 4, description: Fourth External Key for Posting Area 8121}
+        CAPostingArea8122ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: First External Key}
+        CAPostingArea8122ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key}
+        CAInvcgOffsettingReferenceKey: {type: string, maxLength: 20, title: Offsetting Reference, description: Offsetting Reference Key}
+        CAInvcgOffsettingCategory: {type: string, maxLength: 3, title: Offsetting Category}
+        CAInvcgOffsettingProcedure: {type: string, maxLength: 2, title: Offsetting Procedure}
+        CAInvcgOffsettingAction: {type: string, maxLength: 1, title: Action Offsetting, description: Action Code for Offsetting}
+        CAInvcgOffsettingGroup: {type: string, maxLength: 6, title: Offsetting Group, description: Grouping of Offsetting Items}
+        CADependentItemType: {type: string, maxLength: 8, title: Dep. Item Type, description: Dependent Item Type}
+        CABllbleItmSrceTransTypeCrrtd: {type: string, maxLength: 5, title: CorrSrcTransType, description: Type of Corrected Source Transaction}
+        CABllbleItmSrceTransIDCrrtd: {type: string, maxLength: 22, title: Corr.SourceTransID, description: Source Transaction ID of the Corrected Source Transaction}
+        CABllbleItmSrceTransItmIDCrrtd: {type: string, maxLength: 10, title: CorrSrceTransItemID, description: Source Trans. Item ID of the Corrected Source Transaction}
+        CABllbleItmSrceTransCrrtnCat: {type: string, maxLength: 2, title: SrcTransCorrCat, description: Correction Category of Source Transaction}
+        CABllbleItmCostType: {type: string, maxLength: 8, title: BIT Cost Type, description: Billable Item Cost Type}
+        CABllbleItmCostSubType: {type: string, maxLength: 8, title: Item Cost Subtype, description: Billable Item Cost Subtype}
+        CARevenueAccountingServiceType: {type: string, maxLength: 6, title: Service Type, description: Service Type for Revenue Accounting}
+        CAIsRevenueAccountingRelevant: {type: string, maxLength: 1, title: Rev. Acctg Relevant, description: Relevant for Revenue Accounting}
+        RAOriginalDocItemType: {type: string, maxLength: 4, title: OrigItemType, description: Original Item Type}
+        RAOriginalDocItemID: {type: string, maxLength: 35, title: OriginalItemID, description: Original Item ID}
+        RevenueAccountingRefType: {type: string, maxLength: 3, title: Reference Type, description: Reference Type for Revenue Accounting}
+        RevenueAccountingReference: {type: string, maxLength: 30, title: Reference ID, description: Reference ID for Revenue Accounting}
+        RAItemType: {type: string, maxLength: 2, title: RAI Type, description: Type of Revenue Accounting Item}
+        CAAmountPerUnitAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount per Quantity
+        CAAmountPerUnitCurrency: {type: string, maxLength: 3, title: Crcy Amt per Qty, description: Currency of Amount per Quantity}
+        CAAmountPerUnitQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Qty Amt per Qty
+          description: Quantity of Amount per Quantity
+        CAAmountPerUnitQuantityUnit: {type: string, maxLength: 3, title: UoM Amount, description: Unit of Measure for Amount per Quantity}
+        CAAmountPerUnitQtyUnitISOCode: {type: string, maxLength: 3, title: UoM Amount, description: ISO Code for UoM of Amount per Quantity}
+        CAIntcoType: {type: string, maxLength: 4, title: Int. Settlement Type, description: Intercompany Settlement Type}
+        CAIntcoSubtype: {type: string, maxLength: 4, title: IntercoSettlmnSubtyp, description: Intercompany Settlement Subtype}
+        CAIntcoCompanyCodeRequesting: {type: string, maxLength: 4, title: Requesting CCode, description: Requesting Company Code}
+        CAIntcoCompanyCodeSupplying: {type: string, maxLength: 4, title: Supplying CCode, description: Supplying Company Code}
+      title: D_CABllbleItmCreateMainP
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateMainP-create:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CABillgSubprocess: {type: string, maxLength: 4, title: Subprocess, description: Subprocess of Billing}
+        CABllbleItmType: {type: string, maxLength: 4, title: Billable Item Type, description: Type of Billable Item}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number for Billing and Invoicing}
+        ContractAccount: {type: string, maxLength: 12, title: Contract Account, description: Contract Account Number for Billing and Invoicing}
+        ContractAccountExtReference: {type: string, maxLength: 20, title: CtrAcct in LegacySys, description: Contract Account Number in Legacy System}
+        BusinessPartnerIDByExtSystem: {type: string, maxLength: 20, title: External BP Number, description: Business Partner Number in External System}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CASubApplication: {type: string, maxLength: 1, title: Subapplication, description: Subapplication in Contract Accounts Receivable and Payable}
+        CAProviderContractItemUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contr.Item ID, description: External GUID of Provider Contract Items}
+        CABllbleItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Billable Item}
+        CABllbleItmStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: From Date, description: Start Date of Usage Period}
+        CABllbleItmEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: To Date, description: End Date of Usage Period}
+        CABllbleItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Billable Item}
+        CABllbleItmStartTime: {type: string, format: time, example: '15:51:04', title: Time From, description: Time of the Start of the Usage Period}
+        CABllbleItmEndTime: {type: string, format: time, example: '15:51:04', title: End Time, description: Time of the End of the Usage Period}
+        CARatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating Date, description: Date of Rating}
+        CABillgBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Billing}
+        CABillgFirstDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Bill Starting From, description: Target Date for Billing}
+        CABllbleItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Billable Item Amt
+          description: Amount of Billable Item
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CABllbleItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Billing Quantity
+          description: Billing Quantity of Billable Item
+        CABllbleItmQtyUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit for the Billing Quantity of Billable Items}
+        CABllbleItmQtyUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Code for Billing Quantity UoM of Billable Item}
+        CATaxIsIncluded: {type: boolean, title: Gross, description: Tax Included in Amount}
+        CATaxDetnType: {type: string, maxLength: 2, title: Tax Calculation, description: Type of Tax Calculation}
+        CATaxDateType: {type: string, maxLength: 2, title: Type of Tax Date}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CATaxDeterminationCode: {type: string, maxLength: 2, title: Tax Determination, description: 'Indicator: Tax Determination Code'}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        TaxJurisdiction: {type: string, maxLength: 15, title: Tax Jurisdiction}
+        CAExternalTaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: External Tax Date}
+        CAAltvTaxDeterminationCode: {type: string, maxLength: 2, title: Alt. Tax Determ.Code, description: Alternative Tax Determination Code for Foreign Deliveries}
+        CAAltvTaxCode: {type: string, maxLength: 2, title: Alternative Tax Code, description: Alternative Tax Code for Deliveries Abroad}
+        CATaxCountry: {type: string, maxLength: 3, title: Country/Region, description: Country/Region for Tax Report}
+        CABllbleItmExternalTaxID: {type: string, maxLength: 12, title: External Tax ID, description: External Tax ID When Adopting Billable Items}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+        CABllbleItmControlOfUnit: {type: string, maxLength: 1, title: Inv. Unit Cntrl, description: Control of Billing and Invoicing Unit}
+        CABllbleItmSimlnSts: {type: string, maxLength: 1, title: Sim. Billable Item, description: Billable Item Is Simulated}
+        CABllbleItmMainText: {type: string, maxLength: 50, title: Billable Item Text, description: Text of Main Billable Item (50 Characters)}
+        Material: {type: string, maxLength: 40, title: Material, description: Material No.}
+        ConditionType: {type: string, maxLength: 4, title: Condition Type}
+        CABllbleItmIsReversal: {type: boolean, title: Rev. Billable Item, description: Reversal Item for Billable Item}
+        CABllbleItmExceptionReason: {type: string, maxLength: 2, title: Excepn/Revrsl R, description: Exception/Reversal Reason for Billable Items}
+        CAInvcgIsItemPostingRelevant: {type: boolean, title: Relevant to Posting, description: Item Is Relevant for Posting}
+        CAInvcgIsItemPrintingRelevant: {type: boolean, title: Print-Relevnt, description: Item Is Relevant for Printing}
+        CAInvcgSubstituteGroupPrinting: {type: string, maxLength: 4, title: Substitute Group, description: Substitute Group for Invoice Printing}
+        Division: {type: string, maxLength: 2, title: Division}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CAMainTransaction: {type: string, maxLength: 4, title: Main Transaction, description: Main Transaction for Line Item}
+        CASubTransaction: {type: string, maxLength: 4, title: Subtransaction, description: Subtransaction for Document Item}
+        CAAccountDeterminationCode: {type: string, maxLength: 2, title: Account Determin. ID, description: Account Determination ID}
+        CAInvcgIsNotBPRelevant: {type: boolean, title: No BP Item, description: Not Relevant for Business Partner Items}
+        CAIsDownPaymentRequest: {type: boolean, title: Down Payment, description: Item is a Down Payment/Down Payment Request}
+        CAPostingArea8120ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey3: {type: string, maxLength: 12, title: Key 3, description: Third External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey4: {type: string, maxLength: 12, title: Key 4, description: Fourth External Key for Posting Area 8120}
+        CAPostingArea8121ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey3: {type: string, maxLength: 12, title: Key 3, description: Third External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey4: {type: string, maxLength: 12, title: Key 4, description: Fourth External Key for Posting Area 8121}
+        CAPostingArea8122ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: First External Key}
+        CAPostingArea8122ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key}
+        CAInvcgOffsettingReferenceKey: {type: string, maxLength: 20, title: Offsetting Reference, description: Offsetting Reference Key}
+        CAInvcgOffsettingCategory: {type: string, maxLength: 3, title: Offsetting Category}
+        CAInvcgOffsettingProcedure: {type: string, maxLength: 2, title: Offsetting Procedure}
+        CAInvcgOffsettingAction: {type: string, maxLength: 1, title: Action Offsetting, description: Action Code for Offsetting}
+        CAInvcgOffsettingGroup: {type: string, maxLength: 6, title: Offsetting Group, description: Grouping of Offsetting Items}
+        CADependentItemType: {type: string, maxLength: 8, title: Dep. Item Type, description: Dependent Item Type}
+        CABllbleItmSrceTransTypeCrrtd: {type: string, maxLength: 5, title: CorrSrcTransType, description: Type of Corrected Source Transaction}
+        CABllbleItmSrceTransIDCrrtd: {type: string, maxLength: 22, title: Corr.SourceTransID, description: Source Transaction ID of the Corrected Source Transaction}
+        CABllbleItmSrceTransItmIDCrrtd: {type: string, maxLength: 10, title: CorrSrceTransItemID, description: Source Trans. Item ID of the Corrected Source Transaction}
+        CABllbleItmSrceTransCrrtnCat: {type: string, maxLength: 2, title: SrcTransCorrCat, description: Correction Category of Source Transaction}
+        CABllbleItmCostType: {type: string, maxLength: 8, title: BIT Cost Type, description: Billable Item Cost Type}
+        CABllbleItmCostSubType: {type: string, maxLength: 8, title: Item Cost Subtype, description: Billable Item Cost Subtype}
+        CARevenueAccountingServiceType: {type: string, maxLength: 6, title: Service Type, description: Service Type for Revenue Accounting}
+        CAIsRevenueAccountingRelevant: {type: string, maxLength: 1, title: Rev. Acctg Relevant, description: Relevant for Revenue Accounting}
+        RAOriginalDocItemType: {type: string, maxLength: 4, title: OrigItemType, description: Original Item Type}
+        RAOriginalDocItemID: {type: string, maxLength: 35, title: OriginalItemID, description: Original Item ID}
+        RevenueAccountingRefType: {type: string, maxLength: 3, title: Reference Type, description: Reference Type for Revenue Accounting}
+        RevenueAccountingReference: {type: string, maxLength: 30, title: Reference ID, description: Reference ID for Revenue Accounting}
+        RAItemType: {type: string, maxLength: 2, title: RAI Type, description: Type of Revenue Accounting Item}
+        CAAmountPerUnitAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount per Quantity
+        CAAmountPerUnitCurrency: {type: string, maxLength: 3, title: Crcy Amt per Qty, description: Currency of Amount per Quantity}
+        CAAmountPerUnitQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Qty Amt per Qty
+          description: Quantity of Amount per Quantity
+        CAAmountPerUnitQuantityUnit: {type: string, maxLength: 3, title: UoM Amount, description: Unit of Measure for Amount per Quantity}
+        CAAmountPerUnitQtyUnitISOCode: {type: string, maxLength: 3, title: UoM Amount, description: ISO Code for UoM of Amount per Quantity}
+        CAIntcoType: {type: string, maxLength: 4, title: Int. Settlement Type, description: Intercompany Settlement Type}
+        CAIntcoSubtype: {type: string, maxLength: 4, title: IntercoSettlmnSubtyp, description: Intercompany Settlement Subtype}
+        CAIntcoCompanyCodeRequesting: {type: string, maxLength: 4, title: Requesting CCode, description: Requesting Company Code}
+        CAIntcoCompanyCodeSupplying: {type: string, maxLength: 4, title: Supplying CCode, description: Supplying Company Code}
+      title: D_CABllbleItmCreateMainP (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateMainP-update:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmSourceTransItmID: {type: string, maxLength: 10, title: Source Trans. Itm ID, description: Source Transaction Item ID}
+        CABllbleItmGroupingPaymentData: {type: string, maxLength: 8, title: Pmt Data Grouping, description: Grouping of Payment Data Items}
+        CABllbleItmGroupingTaxData: {type: string, maxLength: 8, title: Tax Grouping, description: Grouping of Tax Items}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CABillgSubprocess: {type: string, maxLength: 4, title: Subprocess, description: Subprocess of Billing}
+        CABllbleItmType: {type: string, maxLength: 4, title: Billable Item Type, description: Type of Billable Item}
+        BusinessPartner: {type: string, maxLength: 10, title: Business Partner, description: Business Partner Number for Billing and Invoicing}
+        ContractAccount: {type: string, maxLength: 12, title: Contract Account, description: Contract Account Number for Billing and Invoicing}
+        ContractAccountExtReference: {type: string, maxLength: 20, title: CtrAcct in LegacySys, description: Contract Account Number in Legacy System}
+        BusinessPartnerIDByExtSystem: {type: string, maxLength: 20, title: External BP Number, description: Business Partner Number in External System}
+        CAContract: {type: string, maxLength: 20, title: Contract, description: Reference Specifications from Contract}
+        CAProviderContractItemNumber: {type: string, maxLength: 6, title: Contract Item, description: 'Contract: Item Number'}
+        CASubApplication: {type: string, maxLength: 1, title: Subapplication, description: Subapplication in Contract Accounts Receivable and Payable}
+        CAProviderContractItemUUID: {type: string, nullable: true, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Contr.Item ID, description: External GUID of Provider Contract Items}
+        CABllbleItmDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Date of Origin, description: Date of Origin of Billable Item}
+        CABllbleItmStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: From Date, description: Start Date of Usage Period}
+        CABllbleItmEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: To Date, description: End Date of Usage Period}
+        CABllbleItmTime: {type: string, format: time, example: '15:51:04', title: Time of Origin, description: Time of Origin of Billable Item}
+        CABllbleItmStartTime: {type: string, format: time, example: '15:51:04', title: Time From, description: Time of the Start of the Usage Period}
+        CABllbleItmEndTime: {type: string, format: time, example: '15:51:04', title: End Time, description: Time of the End of the Usage Period}
+        CARatingDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Rating Date, description: Date of Rating}
+        CABillgBaseDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Baseline Date, description: Baseline Date for Period Assignment in Billing}
+        CABillgFirstDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Bill Starting From, description: Target Date for Billing}
+        CABllbleItmAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Billable Item Amt
+          description: Amount of Billable Item
+        CABllbleItmCurrency: {type: string, maxLength: 3, title: Currency, description: Currency of Billable Item}
+        CABllbleItmQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Billing Quantity
+          description: Billing Quantity of Billable Item
+        CABllbleItmQtyUnit: {type: string, maxLength: 3, title: Unit of Measure, description: Unit for the Billing Quantity of Billable Items}
+        CABllbleItmQtyUnitISOCode: {type: string, maxLength: 3, title: ISO Unit of Measure, description: ISO Code for Billing Quantity UoM of Billable Item}
+        CATaxIsIncluded: {type: boolean, title: Gross, description: Tax Included in Amount}
+        CATaxDetnType: {type: string, maxLength: 2, title: Tax Calculation, description: Type of Tax Calculation}
+        CATaxDateType: {type: string, maxLength: 2, title: Type of Tax Date}
+        TaxCode: {type: string, maxLength: 2, title: Tax Code, description: Tax on sales/purchases code}
+        CATaxDeterminationCode: {type: string, maxLength: 2, title: Tax Determination, description: 'Indicator: Tax Determination Code'}
+        CAOtherTaxCode: {type: string, maxLength: 2, title: Tax Code Other Taxes, description: Tax Code for Other Taxes}
+        TaxJurisdiction: {type: string, maxLength: 15, title: Tax Jurisdiction}
+        CAExternalTaxDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: External Tax Date}
+        CAAltvTaxDeterminationCode: {type: string, maxLength: 2, title: Alt. Tax Determ.Code, description: Alternative Tax Determination Code for Foreign Deliveries}
+        CAAltvTaxCode: {type: string, maxLength: 2, title: Alternative Tax Code, description: Alternative Tax Code for Deliveries Abroad}
+        CATaxCountry: {type: string, maxLength: 3, title: Country/Region, description: Country/Region for Tax Report}
+        CABllbleItmExternalTaxID: {type: string, maxLength: 12, title: External Tax ID, description: External Tax ID When Adopting Billable Items}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+        CABllbleItmControlOfUnit: {type: string, maxLength: 1, title: Inv. Unit Cntrl, description: Control of Billing and Invoicing Unit}
+        CABllbleItmSimlnSts: {type: string, maxLength: 1, title: Sim. Billable Item, description: Billable Item Is Simulated}
+        CABllbleItmMainText: {type: string, maxLength: 50, title: Billable Item Text, description: Text of Main Billable Item (50 Characters)}
+        Material: {type: string, maxLength: 40, title: Material, description: Material No.}
+        ConditionType: {type: string, maxLength: 4, title: Condition Type}
+        CABllbleItmIsReversal: {type: boolean, title: Rev. Billable Item, description: Reversal Item for Billable Item}
+        CABllbleItmExceptionReason: {type: string, maxLength: 2, title: Excepn/Revrsl R, description: Exception/Reversal Reason for Billable Items}
+        CAInvcgIsItemPostingRelevant: {type: boolean, title: Relevant to Posting, description: Item Is Relevant for Posting}
+        CAInvcgIsItemPrintingRelevant: {type: boolean, title: Print-Relevnt, description: Item Is Relevant for Printing}
+        CAInvcgSubstituteGroupPrinting: {type: string, maxLength: 4, title: Substitute Group, description: Substitute Group for Invoice Printing}
+        Division: {type: string, maxLength: 2, title: Division}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        BusinessArea: {type: string, maxLength: 4, title: Business Area}
+        Segment: {type: string, maxLength: 10, title: Segment, description: Segment for Segmental Reporting}
+        ProfitCenter: {type: string, maxLength: 10, title: Profit Center}
+        CAMainTransaction: {type: string, maxLength: 4, title: Main Transaction, description: Main Transaction for Line Item}
+        CASubTransaction: {type: string, maxLength: 4, title: Subtransaction, description: Subtransaction for Document Item}
+        CAAccountDeterminationCode: {type: string, maxLength: 2, title: Account Determin. ID, description: Account Determination ID}
+        CAInvcgIsNotBPRelevant: {type: boolean, title: No BP Item, description: Not Relevant for Business Partner Items}
+        CAIsDownPaymentRequest: {type: boolean, title: Down Payment, description: Item is a Down Payment/Down Payment Request}
+        CAPostingArea8120ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey3: {type: string, maxLength: 12, title: Key 3, description: Third External Key for Posting Area 8120}
+        CAPostingArea8120ExternalKey4: {type: string, maxLength: 12, title: Key 4, description: Fourth External Key for Posting Area 8120}
+        CAPostingArea8121ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey3: {type: string, maxLength: 12, title: Key 3, description: Third External Key for Posting Area 8121}
+        CAPostingArea8121ExternalKey4: {type: string, maxLength: 12, title: Key 4, description: Fourth External Key for Posting Area 8121}
+        CAPostingArea8122ExternalKey1: {type: string, maxLength: 12, title: Key 1, description: First External Key}
+        CAPostingArea8122ExternalKey2: {type: string, maxLength: 12, title: Key 2, description: Second External Key}
+        CAInvcgOffsettingReferenceKey: {type: string, maxLength: 20, title: Offsetting Reference, description: Offsetting Reference Key}
+        CAInvcgOffsettingCategory: {type: string, maxLength: 3, title: Offsetting Category}
+        CAInvcgOffsettingProcedure: {type: string, maxLength: 2, title: Offsetting Procedure}
+        CAInvcgOffsettingAction: {type: string, maxLength: 1, title: Action Offsetting, description: Action Code for Offsetting}
+        CAInvcgOffsettingGroup: {type: string, maxLength: 6, title: Offsetting Group, description: Grouping of Offsetting Items}
+        CADependentItemType: {type: string, maxLength: 8, title: Dep. Item Type, description: Dependent Item Type}
+        CABllbleItmSrceTransTypeCrrtd: {type: string, maxLength: 5, title: CorrSrcTransType, description: Type of Corrected Source Transaction}
+        CABllbleItmSrceTransIDCrrtd: {type: string, maxLength: 22, title: Corr.SourceTransID, description: Source Transaction ID of the Corrected Source Transaction}
+        CABllbleItmSrceTransItmIDCrrtd: {type: string, maxLength: 10, title: CorrSrceTransItemID, description: Source Trans. Item ID of the Corrected Source Transaction}
+        CABllbleItmSrceTransCrrtnCat: {type: string, maxLength: 2, title: SrcTransCorrCat, description: Correction Category of Source Transaction}
+        CABllbleItmCostType: {type: string, maxLength: 8, title: BIT Cost Type, description: Billable Item Cost Type}
+        CABllbleItmCostSubType: {type: string, maxLength: 8, title: Item Cost Subtype, description: Billable Item Cost Subtype}
+        CARevenueAccountingServiceType: {type: string, maxLength: 6, title: Service Type, description: Service Type for Revenue Accounting}
+        CAIsRevenueAccountingRelevant: {type: string, maxLength: 1, title: Rev. Acctg Relevant, description: Relevant for Revenue Accounting}
+        RAOriginalDocItemType: {type: string, maxLength: 4, title: OrigItemType, description: Original Item Type}
+        RAOriginalDocItemID: {type: string, maxLength: 35, title: OriginalItemID, description: Original Item ID}
+        RevenueAccountingRefType: {type: string, maxLength: 3, title: Reference Type, description: Reference Type for Revenue Accounting}
+        RevenueAccountingReference: {type: string, maxLength: 30, title: Reference ID, description: Reference ID for Revenue Accounting}
+        RAItemType: {type: string, maxLength: 2, title: RAI Type, description: Type of Revenue Accounting Item}
+        CAAmountPerUnitAmount:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Amount per Quantity
+        CAAmountPerUnitCurrency: {type: string, maxLength: 3, title: Crcy Amt per Qty, description: Currency of Amount per Quantity}
+        CAAmountPerUnitQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 31
+          x-sap-scale: 14
+          multipleOf: 1.0E-14
+          example: 0
+          title: Qty Amt per Qty
+          description: Quantity of Amount per Quantity
+        CAAmountPerUnitQuantityUnit: {type: string, maxLength: 3, title: UoM Amount, description: Unit of Measure for Amount per Quantity}
+        CAAmountPerUnitQtyUnitISOCode: {type: string, maxLength: 3, title: UoM Amount, description: ISO Code for UoM of Amount per Quantity}
+        CAIntcoType: {type: string, maxLength: 4, title: Int. Settlement Type, description: Intercompany Settlement Type}
+        CAIntcoSubtype: {type: string, maxLength: 4, title: IntercoSettlmnSubtyp, description: Intercompany Settlement Subtype}
+        CAIntcoCompanyCodeRequesting: {type: string, maxLength: 4, title: Requesting CCode, description: Requesting Company Code}
+        CAIntcoCompanyCodeSupplying: {type: string, maxLength: 4, title: Supplying CCode, description: Supplying Company Code}
+      title: D_CABllbleItmCreateMainP (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTextP:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+      title: D_CABllbleItmCreateTextP
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTextP-create:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+      title: D_CABllbleItmCreateTextP (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.D_CABllbleItmCreateTextP-update:
+      type: object
+      properties:
+        CABllbleItmSourceTransType: {type: string, maxLength: 5, title: Source Trans. Type, description: Source Transaction Type}
+        CABllbleItmSourceTransId: {type: string, maxLength: 22, title: Source Trans.ID, description: Source Transaction ID}
+        CABllbleItmGroupingTextData: {type: string, maxLength: 8, title: Attachment Grouping, description: Grouping of Attachment Items}
+        CABllbleItmFieldDrvtnSchema: {type: string, maxLength: 5, title: Field Deriv. Schema, description: Field Derivation Schema for Billable Items}
+        CABllbleItmExternalReference: {type: string, maxLength: 32, title: BillableItm Ext.Ref., description: External Reference of Billable Item (32 Places)}
+      title: D_CABllbleItmCreateTextP (for update)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_cabillableitem.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

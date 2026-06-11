@@ -1,0 +1,742 @@
+openapi: 3.0.0
+info: {title: Storage Class Assessment, version: 1.0.0, description: 'The storage class is the classification of hazardous substances and mixtures intended for storage according to specific hazard indicators. This information is used for additional operations, such as the generation of safety data sheets for unpackaged products. This service can create and release a new version of a storage class assessment or read the storage class assessment data and provide it for further use by external systems.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/5d/ff96b9f9fe464e83537adfd36d8ebc/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read or create and release a new version of the storage class assessment of an unpackaged product or raw material according to TRGS 510 with this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_STORAGECLASS, format: plain}
+- name: Business Object
+  values:
+  - {text: Storage Class Assessment, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_storageclass/srvd_a2x/sap/storageclassassessment/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Storage Class Assessment}
+- {name: Storage Class Classification}
+- {name: Storage Class Note}
+paths:
+  /StorageClassAssessment:
+    get:
+      summary: Get entities from StorageClassAssessment
+      tags: [Storage Class Assessment]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, CmplRqRsltUUID desc, ChemicalComplianceInfo, ChemicalComplianceInfo desc, CmplRqVers, CmplRqVers desc, ComplianceRequirement, ComplianceRequirement desc, CmplRqRsltProcessingStatus, CmplRqRsltProcessingStatus desc, CmplRqRsltProcessor, CmplRqRsltProcessor desc, ReleasedByUser, ReleasedByUser desc, ValidityStartDateTime, ValidityStartDateTime desc, ValidityEndDateTime, ValidityEndDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, ChemicalComplianceInfo, CmplRqVers, ComplianceRequirement, CmplRqRsltProcessingStatus, CmplRqRsltProcessor, ReleasedByUser, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClassClfn, _CmplRqRsltStorageClassNote]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of StorageClassAssessment_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassAssessment/SAP__self.CreateAndReleaseVersion:
+    post:
+      summary: Invoke action CreateAndReleaseVersion
+      tags: [Storage Class Assessment]
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChemicalComplianceInfo: {type: string, maxLength: 12}
+                CmplRqVers: {type: string, maxLength: 40}
+                _CmplRqRsltStorageClassClfn: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStorClassClfnCrteP'}
+                _CmplRqRsltStorageClassNotes: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStrClassNoteCrteP'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassAssessment/{CmplRqRsltUUID}:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from StorageClassAssessment by key
+      tags: [Storage Class Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, ChemicalComplianceInfo, CmplRqVers, ComplianceRequirement, CmplRqRsltProcessingStatus, CmplRqRsltProcessor, ReleasedByUser, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClassClfn, _CmplRqRsltStorageClassNote]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassAssessment/{CmplRqRsltUUID}/_CmplRqRsltStorageClassClfn:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltStorageClassClfn
+      tags: [Storage Class Assessment, Storage Class Classification]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [StorageClassClfnUUID, CmplRqRsltUUID, StorageClassClfnPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClass]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassAssessment/{CmplRqRsltUUID}/_CmplRqRsltStorageClassNote:
+    parameters:
+    - name: CmplRqRsltUUID
+      in: path
+      required: true
+      description: Compliance Assessment UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltStorageClassNote
+      tags: [Storage Class Assessment, Storage Class Note]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PCPrptyNoteUUID, StorClassNote]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClass]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassClassification:
+    get:
+      summary: Get entities from StorageClassClassification
+      tags: [Storage Class Classification]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [StorageClassClfnUUID, StorageClassClfnUUID desc, CmplRqRsltUUID, CmplRqRsltUUID desc, StorageClassClfnPhrs, StorageClassClfnPhrs desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [StorageClassClfnUUID, CmplRqRsltUUID, StorageClassClfnPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClass]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of StorageClassClassification_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassClassification/{StorageClassClfnUUID}:
+    parameters:
+    - name: StorageClassClfnUUID
+      in: path
+      required: true
+      description: Storage Class
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from StorageClassClassification by key
+      tags: [Storage Class Classification]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [StorageClassClfnUUID, CmplRqRsltUUID, StorageClassClfnPhrs]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClass]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassClassification/{StorageClassClfnUUID}/_CmplRqRsltStorageClass:
+    parameters:
+    - name: StorageClassClfnUUID
+      in: path
+      required: true
+      description: Storage Class
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltStorageClass
+      tags: [Storage Class Classification, Storage Class Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, ChemicalComplianceInfo, CmplRqVers, ComplianceRequirement, CmplRqRsltProcessingStatus, CmplRqRsltProcessor, ReleasedByUser, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClassClfn, _CmplRqRsltStorageClassNote]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassNote:
+    get:
+      summary: Get entities from StorageClassNote
+      tags: [Storage Class Note]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PCPrptyNoteUUID, PCPrptyNoteUUID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PCPrptyNoteUUID, StorClassNote]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClass]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of StorageClassNote_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassNote/{PCPrptyNoteUUID}:
+    parameters:
+    - name: PCPrptyNoteUUID
+      in: path
+      required: true
+      description: UUID of Note
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from StorageClassNote by key
+      tags: [Storage Class Note]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PCPrptyNoteUUID, StorClassNote]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClass]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /StorageClassNote/{PCPrptyNoteUUID}/_CmplRqRsltStorageClass:
+    parameters:
+    - name: PCPrptyNoteUUID
+      in: path
+      required: true
+      description: UUID of Note
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get related _CmplRqRsltStorageClass
+      tags: [Storage Class Note, Storage Class Assessment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [CmplRqRsltUUID, ChemicalComplianceInfo, CmplRqVers, ComplianceRequirement, CmplRqRsltProcessingStatus, CmplRqRsltProcessor, ReleasedByUser, ValidityStartDateTime, ValidityEndDateTime, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _CmplRqRsltStorageClassClfn, _CmplRqRsltStorageClassNote]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET StorageClassAssessment HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type:
+      type: object
+      x-sap-object-node-type: StorageClassAssessment
+      properties:
+        CmplRqRsltUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compliance Assessment UUID}
+        ChemicalComplianceInfo: {type: string, maxLength: 12, title: Chemical Compliance Info, description: Chemical Compliance Information}
+        CmplRqVers: {type: string, maxLength: 40, title: Compliance Requirement Version ID}
+        ComplianceRequirement: {type: string, maxLength: 30, title: Compliance Requirement}
+        CmplRqRsltProcessingStatus: {type: string, maxLength: 2, title: Processing Status}
+        CmplRqRsltProcessor: {type: string, maxLength: 10, title: Processor}
+        ReleasedByUser: {type: string, maxLength: 10, title: Released By}
+        ValidityStartDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid From, description: Valid-From Date Time Stamp}
+        ValidityEndDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Valid To, description: Valid-To Date Time Stamp}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.SAP__Message'}
+        _CmplRqRsltStorageClassClfn:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type'}
+        _CmplRqRsltStorageClassNote:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type'}
+      title: Storage Class Assessment
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type-create:
+      type: object
+      x-sap-object-node-type: StorageClassAssessment
+      properties:
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.SAP__Message-create'}
+        _CmplRqRsltStorageClassClfn:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type-create'}
+        _CmplRqRsltStorageClassNote:
+          nullable: true
+          allOf:
+          - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type-create'}
+      title: Storage Class Assessment (for create)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type-update:
+      type: object
+      x-sap-object-node-type: StorageClassAssessment
+      properties:
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.SAP__Message-update'}
+      title: Storage Class Assessment (for update)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type:
+      type: object
+      properties:
+        PCPrptyNoteUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: UUID of Note}
+        StorClassNote: {type: string, maxLength: 10000, title: Comments}
+        _CmplRqRsltStorageClass: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type'}
+      title: Storage Class Note
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type-create:
+      type: object
+      properties:
+        StorClassNote: {type: string, maxLength: 10000, title: Comments}
+        _CmplRqRsltStorageClass: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type-create'}
+      title: Storage Class Note (for create)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassNote_Type-update:
+      type: object
+      properties:
+        StorClassNote: {type: string, maxLength: 10000, title: Comments}
+      title: Storage Class Note (for update)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type:
+      type: object
+      properties:
+        StorageClassClfnUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Storage Class}
+        CmplRqRsltUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Compliance Assessment UUID}
+        StorageClassClfnPhrs: {type: string, maxLength: 30, title: Storage Class Classification, description: Phrase ID for Storage Class Phrase}
+        _CmplRqRsltStorageClass: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type'}
+      title: Storage Class Classification
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type-create:
+      type: object
+      properties:
+        _CmplRqRsltStorageClass: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassAssessment_Type-create'}
+      title: Storage Class Classification (for create)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.StorageClassClassification_Type-update: {type: object, title: Storage Class Classification (for update)}
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStrClassNoteCrteP:
+      type: object
+      properties:
+        StorClassNote: {type: string, maxLength: 10000, title: Comments}
+      title: D_CmplRqRsltStrClassNoteCrteP
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStrClassNoteCrteP-create:
+      type: object
+      properties:
+        StorClassNote: {type: string, maxLength: 10000, title: Comments}
+      title: D_CmplRqRsltStrClassNoteCrteP (for create)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStrClassNoteCrteP-update:
+      type: object
+      properties:
+        StorClassNote: {type: string, maxLength: 10000, title: Comments}
+      title: D_CmplRqRsltStrClassNoteCrteP (for update)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStorClassClfnCrteP:
+      type: object
+      properties:
+        StorageClassClfnPhrs: {type: string, maxLength: 30, title: Phrase ID}
+      title: D_CmplRqRsltStorClassClfnCrteP
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStorClassClfnCrteP-create:
+      type: object
+      properties:
+        StorageClassClfnPhrs: {type: string, maxLength: 30, title: Phrase ID}
+      title: D_CmplRqRsltStorClassClfnCrteP (for create)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.D_CmplRqRsltStorClassClfnCrteP-update:
+      type: object
+      properties:
+        StorageClassClfnPhrs: {type: string, maxLength: 30, title: Phrase ID}
+      title: D_CmplRqRsltStorClassClfnCrteP (for update)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_storageclass.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

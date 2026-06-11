@@ -1,0 +1,620 @@
+openapi: 3.0.0
+info: {title: Production Revenue Accounting Contract Volume by Sales Point, version: 1.0.0, description: 'This service contains a contract volume by sales point detail node identified by delivery network, measurement point, sales date, allocation frequency, material, transporter, and contract. It is used to pass volumes as its payload.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/0f/f62581ac2e4e3ea97a310c0973354a/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read, and update contract volume by sales point data using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_PRACONTRVOLBYSLSPOINT, format: plain}
+- name: Business Object
+  values:
+  - {text: PRA Contract Volumes, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_pracontrvolbyslspoint/srvd_a2x/sap/contrvolbyslspoint/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Contract Volume by Sales Point Detail}
+paths:
+  /ContrVolBySlsPointDetail:
+    get:
+      summary: Get entities from ContrVolBySlsPointDetail
+      tags: [Contract Volume by Sales Point Detail]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DeliveryNetwork, DeliveryNetwork desc, MeasurementPoint, MeasurementPoint desc, PRASalesDate, PRASalesDate desc, AllocationFrequency, AllocationFrequency desc, PRAMaterial, PRAMaterial desc, Transporter, Transporter desc, PRAContract, PRAContract desc, PRAContrVolByMsmtPointNumber, PRAContrVolByMsmtPointNumber desc, PRAQuantityUnitOfMeasure, PRAQuantityUnitOfMeasure desc, AllocationPercent, AllocationPercent desc, PRAOriginalNominationQuantity, PRAOriginalNominationQuantity desc, PRAOverrideNominationQuantity, PRAOverrideNominationQuantity desc, PRAPipelineActualValue, PRAPipelineActualValue desc, PRAPipelineImbalanceValue, PRAPipelineImbalanceValue desc, PRAMktgRprstvImbalanceValue, PRAMktgRprstvImbalanceValue desc, PRAAllocVolumeUnitOfMeasure, PRAAllocVolumeUnitOfMeasure desc, PRAAllocationVolume, PRAAllocationVolume desc, PRAAllocEnergyUnitOfMeasure, PRAAllocEnergyUnitOfMeasure desc, PRAAllocationEnergy, PRAAllocationEnergy desc, PRAPhseOneAllocationQuantity, PRAPhseOneAllocationQuantity desc, PRAPhseTwoAllocationQuantity, PRAPhseTwoAllocationQuantity desc, PRAPhseThreeAllocationQuantity, PRAPhseThreeAllocationQuantity desc, PRAImbalanceMakeupQuantity, PRAImbalanceMakeupQuantity desc, CreatedByUser, CreatedByUser desc, CreationDateTime, CreationDateTime desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DeliveryNetwork, MeasurementPoint, PRASalesDate, AllocationFrequency, PRAMaterial, Transporter, PRAContract, PRAContrVolByMsmtPointNumber, PRAQuantityUnitOfMeasure, AllocationPercent, PRAOriginalNominationQuantity, PRAOverrideNominationQuantity, PRAPipelineActualValue, PRAPipelineImbalanceValue, PRAMktgRprstvImbalanceValue, PRAAllocVolumeUnitOfMeasure, PRAAllocationVolume, PRAAllocEnergyUnitOfMeasure, PRAAllocationEnergy, PRAPhseOneAllocationQuantity, PRAPhseTwoAllocationQuantity, PRAPhseThreeAllocationQuantity, PRAImbalanceMakeupQuantity, CreatedByUser, CreationDateTime, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ContrVolBySlsPointDetail_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.ContrVolBySlsPointDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /ContrVolBySlsPointDetail/{DeliveryNetwork}/{MeasurementPoint}/{PRASalesDate}/{AllocationFrequency}/{PRAMaterial}/{Transporter}/{PRAContract}
+  : parameters:
+    - name: DeliveryNetwork
+      in: path
+      required: true
+      description: Delivery network number
+      schema: {type: string, maxLength: 20}
+    - name: MeasurementPoint
+      in: path
+      required: true
+      description: Measurement point number
+      schema: {type: string, maxLength: 20}
+    - name: PRASalesDate
+      in: path
+      required: true
+      description: Sales date
+      schema: {type: string, format: date, example: '2017-04-13'}
+    - name: AllocationFrequency
+      in: path
+      required: true
+      description: Frequency
+      schema: {type: string, maxLength: 1}
+    - name: PRAMaterial
+      in: path
+      required: true
+      description: Material Number
+      schema: {type: string, maxLength: 40}
+    - name: Transporter
+      in: path
+      required: true
+      description: Transporter number
+      schema: {type: string, maxLength: 10}
+    - name: PRAContract
+      in: path
+      required: true
+      description: Contract Number
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from ContrVolBySlsPointDetail by key
+      tags: [Contract Volume by Sales Point Detail]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [DeliveryNetwork, MeasurementPoint, PRASalesDate, AllocationFrequency, PRAMaterial, Transporter, PRAContract, PRAContrVolByMsmtPointNumber, PRAQuantityUnitOfMeasure, AllocationPercent, PRAOriginalNominationQuantity, PRAOverrideNominationQuantity, PRAPipelineActualValue, PRAPipelineImbalanceValue, PRAMktgRprstvImbalanceValue, PRAAllocVolumeUnitOfMeasure, PRAAllocationVolume, PRAAllocEnergyUnitOfMeasure, PRAAllocationEnergy, PRAPhseOneAllocationQuantity, PRAPhseTwoAllocationQuantity, PRAPhseThreeAllocationQuantity, PRAImbalanceMakeupQuantity, CreatedByUser, CreationDateTime, SAP__Messages]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.ContrVolBySlsPointDetail_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in ContrVolBySlsPointDetail
+      tags: [Contract Volume by Sales Point Detail]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.ContrVolBySlsPointDetail_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ContrVolBySlsPointDetail HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.ContrVolBySlsPointDetail_Type:
+      type: object
+      properties:
+        DeliveryNetwork: {type: string, maxLength: 20, title: Delivery Network, description: Delivery network number}
+        MeasurementPoint: {type: string, maxLength: 20, title: Measurement Point, description: Measurement point number}
+        PRASalesDate: {type: string, format: date, example: '2017-04-13', title: Sales Date, description: Sales date}
+        AllocationFrequency: {type: string, maxLength: 1, title: Frequency}
+        PRAMaterial: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Transporter: {type: string, maxLength: 10, title: Transporter, description: Transporter number}
+        PRAContract: {type: string, maxLength: 10, title: Contract, description: Contract Number}
+        PRAContrVolByMsmtPointNumber: {type: string, maxLength: 12, title: CAMPH No, description: Contract volumes by measurement point number}
+        PRAQuantityUnitOfMeasure: {type: string, maxLength: 3, title: UoM, description: Unit of Measure}
+        AllocationPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 9
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -999.999999
+          maximum: 999.999999
+          example: 0
+          title: Allocation Percent
+          description: Allocation Percentage
+        PRAOriginalNominationQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Original Nominations
+          description: Original nomination(energy value or volume)
+        PRAOverrideNominationQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Override Nominations
+          description: Override nomination(energy value or volume)
+        PRAPipelineActualValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Pipeline Actuals
+          description: pipeline actual energy value or volume
+        PRAPipelineImbalanceValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Pipeline Imbalances
+          description: Plant/pipeline imbalance energy value or volume
+        PRAMktgRprstvImbalanceValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Mkt. Group Adj.
+          description: Marketing representative imbalance (Volumetric or Energy)
+        PRAAllocVolumeUnitOfMeasure: {type: string, maxLength: 3, title: Allocation UoM, description: Allocation Volume UoM}
+        PRAAllocationVolume:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Allocated volume
+        PRAAllocEnergyUnitOfMeasure: {type: string, maxLength: 3, title: Alloc. Energy Uom, description: Allocation Energy UoM}
+        PRAAllocationEnergy:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Allocated Energy
+          description: Allocation Energy
+        PRAPhseOneAllocationQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Phase 1 Alloc Qy
+          description: Phase One Allocation Energy Quantity
+        PRAPhseTwoAllocationQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Phase 2 Alloc Qy
+          description: Phase Two Allocation Energy Quantity
+        PRAPhseThreeAllocationQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Phase 3 Alloc Qy
+          description: Phase Three Allocation Energy Quantity
+        PRAImbalanceMakeupQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Imbalance Makeup
+          description: Imbalance Makeup (Volumetric or Energy)
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Short Time Stamp, description: UTC Time Stamp in Short Form (YYYYMMDDhhmmss)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.SAP__Message'}
+      title: Contract Volume by Sales Point Detail
+    com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.ContrVolBySlsPointDetail_Type-create:
+      type: object
+      properties:
+        DeliveryNetwork: {type: string, maxLength: 20, title: Delivery Network, description: Delivery network number}
+        MeasurementPoint: {type: string, maxLength: 20, title: Measurement Point, description: Measurement point number}
+        PRASalesDate: {type: string, format: date, example: '2017-04-13', title: Sales Date, description: Sales date}
+        AllocationFrequency: {type: string, maxLength: 1, title: Frequency}
+        PRAMaterial: {type: string, maxLength: 40, title: Material, description: Material Number}
+        Transporter: {type: string, maxLength: 10, title: Transporter, description: Transporter number}
+        PRAContract: {type: string, maxLength: 10, title: Contract, description: Contract Number}
+        PRAQuantityUnitOfMeasure: {type: string, maxLength: 3, title: UoM, description: Unit of Measure}
+        AllocationPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 9
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -999.999999
+          maximum: 999.999999
+          example: 0
+          title: Allocation Percent
+          description: Allocation Percentage
+        PRAOverrideNominationQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Override Nominations
+          description: Override nomination(energy value or volume)
+        PRAPipelineActualValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Pipeline Actuals
+          description: pipeline actual energy value or volume
+        PRAPipelineImbalanceValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Pipeline Imbalances
+          description: Plant/pipeline imbalance energy value or volume
+        PRAMktgRprstvImbalanceValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Mkt. Group Adj.
+          description: Marketing representative imbalance (Volumetric or Energy)
+        PRAAllocVolumeUnitOfMeasure: {type: string, maxLength: 3, title: Allocation UoM, description: Allocation Volume UoM}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.SAP__Message-create'}
+      required: [DeliveryNetwork, MeasurementPoint, PRASalesDate, AllocationFrequency, PRAMaterial, Transporter, PRAContract]
+      title: Contract Volume by Sales Point Detail (for create)
+    com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.ContrVolBySlsPointDetail_Type-update:
+      type: object
+      properties:
+        PRAQuantityUnitOfMeasure: {type: string, maxLength: 3, title: UoM, description: Unit of Measure}
+        AllocationPercent:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 9
+          x-sap-scale: 6
+          multipleOf: 1.0E-6
+          minimum: -999.999999
+          maximum: 999.999999
+          example: 0
+          title: Allocation Percent
+          description: Allocation Percentage
+        PRAOverrideNominationQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Override Nominations
+          description: Override nomination(energy value or volume)
+        PRAPipelineActualValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Pipeline Actuals
+          description: pipeline actual energy value or volume
+        PRAPipelineImbalanceValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Pipeline Imbalances
+          description: Plant/pipeline imbalance energy value or volume
+        PRAMktgRprstvImbalanceValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Mkt. Group Adj.
+          description: Marketing representative imbalance (Volumetric or Energy)
+        PRAAllocVolumeUnitOfMeasure: {type: string, maxLength: 3, title: Allocation UoM, description: Allocation Volume UoM}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.SAP__Message-update'}
+      title: Contract Volume by Sales Point Detail (for update)
+    com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_pracontrvolbyslspoint.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

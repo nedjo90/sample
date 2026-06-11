@@ -1,0 +1,3166 @@
+openapi: 3.0.0
+info: {title: Transport System, version: 1.0.0, description: 'This service includes its disallowed materials sequence, location assignment, planning materials and its modes of transport. This service also enables you to read, update or delete existing transport systems from the SAP S/4HANA Oil & Gas Downstream solution.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/1d/e99b56a50c4a949261d2cc61df3e61/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create transport systems using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_OIL_TRANSPORTSYSTEM, format: plain}
+- name: Business Object
+  values:
+  - {text: Bulk Transport System, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_oil_transportsystem/srvd_a2x/sap/oil_transportsystem/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: TS Disallowed Material Sequence}
+- {name: Transport syst location assignment}
+- {name: Planning Material}
+- {name: Transport Mode}
+- {name: Transport System}
+paths:
+  /DisallowedMaterials:
+    get:
+      summary: Get entities from DisallowedMaterials
+      tags: [TS Disallowed Material Sequence]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, FromMaterialNumber, FromMaterialNumber desc, ToMaterialNumber, ToMaterialNumber desc, SystemMessageType, SystemMessageType desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, FromMaterialNumber, ToMaterialNumber, SystemMessageType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystDsblMatl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /DisallowedMaterials/{TransportSystem}/{FromMaterialNumber}/{ToMaterialNumber}:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: FromMaterialNumber
+      in: path
+      required: true
+      description: From material number
+      schema: {type: string, maxLength: 40}
+    - name: ToMaterialNumber
+      in: path
+      required: true
+      description: To material number
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from DisallowedMaterials by key
+      tags: [TS Disallowed Material Sequence]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, FromMaterialNumber, ToMaterialNumber, SystemMessageType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in DisallowedMaterials
+      tags: [TS Disallowed Material Sequence]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from DisallowedMaterials
+      tags: [TS Disallowed Material Sequence]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /DisallowedMaterials/{TransportSystem}/{FromMaterialNumber}/{ToMaterialNumber}/_TransportSystem:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: FromMaterialNumber
+      in: path
+      required: true
+      description: From material number
+      schema: {type: string, maxLength: 40}
+    - name: ToMaterialNumber
+      in: path
+      required: true
+      description: To material number
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get related _TransportSystem
+      tags: [TS Disallowed Material Sequence, Transport System]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystemText, TransportSystemHasBook, TransptSystShipgTypeTrMode, ModeOfTransport, BulkShipmentType, TransptSystDfltTranspVeh, TransportSystemVolumeUnit, TransportSystemWeightUnit, TransptSystCycleDurationQty, TransportSystemDurationUnit, TransportSystemCarrier, InTransitPlant, PlantName, InTransitStorageLocation, StorageLocationName, TransptSystNominationMaskText, TransportSystemShipperCode, TransptSystCarrLeadTmeQty, TransptSystConfLeadTmeUnt, TransportationPlnPoint, ToleranceOverRate, ToleranceUnderRate, TransptSystTolOvrQuantity, PhysStkAbsltQtyTolUndrQty, TransportSystemToleranceUnit, UnlimitedOverdeliveryIsAllowed, TransptSystHasBalanceChecked, TransptSystTmpStorLoc, TransportSystemShipmentType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TransptSystOutpDetnProced, TransptSystOutpDetnProcedAppl, TransptSystOutpDetnOutputType, MaxRatePerPeriodQuantity, MinRatePerPeriodQuantity, OpgRatePerPeriodQuantity, RateUnit, RateTimeUnit, TransptSystHasLocSqnc, MaxVolumePerPeriodQuantity, MinVolumePerPeriodQuantity, UsageUnit, UsageTimeUnit, TransptSystHasPplineBatActv, TransptSystAvgVelocityQty, TransptSystMaxVelocityQty, TransptSystMinVelocityQty, RetailNetworkBusinessType, TransportSystemVelocityUnit, TransptSystVelocityTimeUnit, TransptSystRouteToleranceRatio, StockProjectionIsActive, TransptSystHasTktActualization, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransptSystDsblMatl, _TransptSystLocAssgmt, _TransptSystPlngMatl, _TransptSystTransptMode]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationAssignment:
+    get:
+      summary: Get entities from LocationAssignment
+      tags: [Transport syst location assignment]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, TSWLocationID, TSWLocationID desc, TSWLocationName, TSWLocationName desc, TranspSystLocID, TranspSystLocID desc, TransportSystemLocationName, TransportSystemLocationName desc, BusinessLocationIsOrigin, BusinessLocationIsOrigin desc, BusinessLocationIsDestination, BusinessLocationIsDestination desc, LocationIsBunkerConsumption, LocationIsBunkerConsumption desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, TSWLocationIdentifierParent, TSWLocationIdentifierParent desc, TSWBifurcationBranchNumber, TSWBifurcationBranchNumber desc, TSWSequenceNumber, TSWSequenceNumber desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TSWLocationID, TSWLocationName, TranspSystLocID, TransportSystemLocationName, BusinessLocationIsOrigin, BusinessLocationIsDestination, LocationIsBunkerConsumption, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TSWLocationIdentifierParent, TSWBifurcationBranchNumber, TSWSequenceNumber, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystLocAssgmt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationAssignment/{TransportSystem}/{TSWLocationID}:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: TSWLocationID
+      in: path
+      required: true
+      description: Location ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from LocationAssignment by key
+      tags: [Transport syst location assignment]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TSWLocationID, TSWLocationName, TranspSystLocID, TransportSystemLocationName, BusinessLocationIsOrigin, BusinessLocationIsDestination, LocationIsBunkerConsumption, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TSWLocationIdentifierParent, TSWBifurcationBranchNumber, TSWSequenceNumber, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in LocationAssignment
+      tags: [Transport syst location assignment]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from LocationAssignment
+      tags: [Transport syst location assignment]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationAssignment/{TransportSystem}/{TSWLocationID}/SAP__self.CreatePartner:
+    post:
+      summary: Invoke action CreatePartner
+      tags: [Transport syst location assignment]
+      parameters:
+      - name: TransportSystem
+        in: path
+        required: true
+        description: Transport system
+        schema: {type: string, maxLength: 10}
+      - name: TSWLocationID
+        in: path
+        required: true
+        description: Location ID
+        schema: {type: string, maxLength: 10}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Customer: {type: string, maxLength: 10}
+                Supplier: {type: string, maxLength: 10}
+                Plant: {type: string, maxLength: 4}
+                StorageLocation: {type: string, maxLength: 4}
+                PartnerRoleType: {type: string, maxLength: 6}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /LocationAssignment/{TransportSystem}/{TSWLocationID}/_TransportSystem:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: TSWLocationID
+      in: path
+      required: true
+      description: Location ID
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get related _TransportSystem
+      tags: [Transport syst location assignment, Transport System]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystemText, TransportSystemHasBook, TransptSystShipgTypeTrMode, ModeOfTransport, BulkShipmentType, TransptSystDfltTranspVeh, TransportSystemVolumeUnit, TransportSystemWeightUnit, TransptSystCycleDurationQty, TransportSystemDurationUnit, TransportSystemCarrier, InTransitPlant, PlantName, InTransitStorageLocation, StorageLocationName, TransptSystNominationMaskText, TransportSystemShipperCode, TransptSystCarrLeadTmeQty, TransptSystConfLeadTmeUnt, TransportationPlnPoint, ToleranceOverRate, ToleranceUnderRate, TransptSystTolOvrQuantity, PhysStkAbsltQtyTolUndrQty, TransportSystemToleranceUnit, UnlimitedOverdeliveryIsAllowed, TransptSystHasBalanceChecked, TransptSystTmpStorLoc, TransportSystemShipmentType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TransptSystOutpDetnProced, TransptSystOutpDetnProcedAppl, TransptSystOutpDetnOutputType, MaxRatePerPeriodQuantity, MinRatePerPeriodQuantity, OpgRatePerPeriodQuantity, RateUnit, RateTimeUnit, TransptSystHasLocSqnc, MaxVolumePerPeriodQuantity, MinVolumePerPeriodQuantity, UsageUnit, UsageTimeUnit, TransptSystHasPplineBatActv, TransptSystAvgVelocityQty, TransptSystMaxVelocityQty, TransptSystMinVelocityQty, RetailNetworkBusinessType, TransportSystemVelocityUnit, TransptSystVelocityTimeUnit, TransptSystRouteToleranceRatio, StockProjectionIsActive, TransptSystHasTktActualization, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransptSystDsblMatl, _TransptSystLocAssgmt, _TransptSystPlngMatl, _TransptSystTransptMode]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PlannedMaterials:
+    get:
+      summary: Get entities from PlannedMaterials
+      tags: [Planning Material]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, Material, Material desc, TransportSystemText, TransportSystemText desc, MaterialName, MaterialName desc, InTransitPlant, InTransitPlant desc, PhysicalStockQuantityUnit, PhysicalStockQuantityUnit desc, PhysicalStockConversionFactor, PhysicalStockConversionFactor desc, PhysicalStockRollingPeriod, PhysicalStockRollingPeriod desc, PhysicalStockNumberOfPastDays, PhysicalStockNumberOfPastDays desc, ToleranceUnderRate, ToleranceUnderRate desc, PhysStkAbsltQtyTolUndrQty, PhysStkAbsltQtyTolUndrQty desc, EntityHasPhysInvtryInpt, EntityHasPhysInvtryInpt desc, PhysInvtryAtLocExtSrcQty, PhysInvtryAtLocExtSrcQty desc, PhysInvtryUpdtDte, PhysInvtryUpdtDte desc, PhysInvtryHistHrznForFcst, PhysInvtryHistHrznForFcst desc, PhysInvtryNrOfDaysFcstCalc, PhysInvtryNrOfDaysFcstCalc desc, PhysicalInventoryForecastType, PhysicalInventoryForecastType desc, PhysInventoryUpdateDateValue, PhysInventoryUpdateDateValue desc, InventorySourceType, InventorySourceType desc, PhysInvtryHrznForFcstThrput, PhysInvtryHrznForFcstThrput desc, VaporPressureValue, VaporPressureValue desc, PhysicalInventoryPlanningType, PhysicalInventoryPlanningType desc, CalendarUseActiveCode, CalendarUseActiveCode desc, PhysInventoryPlanningCalendar, PhysInventoryPlanningCalendar desc, SftyStkCvrgPerdQty, SftyStkCvrgPerdQty desc, SftyStkPlngHrznQty, SftyStkPlngHrznQty desc, SftyStkPlngPerdUoM, SftyStkPlngPerdUoM desc, SftyStkPlngTransptSyst, SftyStkPlngTransptSyst desc, SafetyStockPlanningUnit, SafetyStockPlanningUnit desc, SftyStkPlngCycPerdQty, SftyStkPlngCycPerdQty desc, SftyStkCycPerdUoM, SftyStkCycPerdUoM desc, PlngMaxBatSizeQty, PlngMaxBatSizeQty desc, PlngMinBatSizeQty, PlngMinBatSizeQty desc, PlngIncrmtlBatSizeQty, PlngIncrmtlBatSizeQty desc, SftyStkPlngInvtryUoM, SftyStkPlngInvtryUoM desc, PlngMaxInvtryLvlQty, PlngMaxInvtryLvlQty desc, PlngTgtInvtryLvlQty, PlngTgtInvtryLvlQty desc, PlngReordPtInvtryLvlQty, PlngReordPtInvtryLvlQty desc, PlngSftyInvtryLvlQty, PlngSftyInvtryLvlQty desc, BlockedInventoryQuantity, BlockedInventoryQuantity desc, PlngMinInvtryLvlQty, PlngMinInvtryLvlQty desc, PlanningSourceTransportSystem, PlanningSourceTransportSystem desc, PlanningSourceLocation, PlanningSourceLocation desc, PlanningSourcePartner, PlanningSourcePartner desc, PlngSrcePrtnObjType, PlngSrcePrtnObjType desc, PlngSrceOffstPerdQty, PlngSrceOffstPerdQty desc, PlngSrceOffstPerdUoM, PlngSrceOffstPerdUoM desc, EntityHasNoPlanningSource, EntityHasNoPlanningSource desc, TransportSystemIsSourcing, TransportSystemIsSourcing desc, LocationIsSourcing, LocationIsSourcing desc, EntityPlanDetail, EntityPlanDetail desc, EntityPlanningIsRun, EntityPlanningIsRun desc, EntityIsSrcObjectPlanningRun, EntityIsSrcObjectPlanningRun desc, SafetyStockServiceLevelValue, SafetyStockServiceLevelValue desc, SafetyStockCoverageProfile, SafetyStockCoverageProfile desc, SafetyStockCalendarProfile, SafetyStockCalendarProfile desc, SafetyStockFactoryCalendar, SafetyStockFactoryCalendar desc, SafetyStockCalculationType, SafetyStockCalculationType desc, SafetyStockHistoryHorizonValue, SafetyStockHistoryHorizonValue desc, TargetStockServiceLevelValue, TargetStockServiceLevelValue desc, TargetStockCoverageProfile, TargetStockCoverageProfile desc, TargetStockCalendarProfile, TargetStockCalendarProfile desc, TgtStkCalcFctryCal, TgtStkCalcFctryCal desc, TargetStockCalculationType, TargetStockCalculationType desc, TargetStockHistoryHorizonValue, TargetStockHistoryHorizonValue desc, StkProjtnRackFcstCal, StkProjtnRackFcstCal desc, StkProjtnRackFcstPrfl, StkProjtnRackFcstPrfl desc, EntityIsUpdatedByTankInterface, EntityIsUpdatedByTankInterface desc, PreferredSafetyLevelQuantity, PreferredSafetyLevelQuantity desc, PreferredHeadroomLevelQuantity, PreferredHeadroomLevelQuantity desc, SafetyStockCalculationIsActive, SafetyStockCalculationIsActive desc, EntityIsCalctTmeDepdntTgtStk, EntityIsCalctTmeDepdntTgtStk desc, ProductionPlanningType, ProductionPlanningType desc, EntityIsSuppressedStkBalcngQts, EntityIsSuppressedStkBalcngQts desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, AutomaticallyIsConfirmed, AutomaticallyIsConfirmed desc, ProdRqmtsConsumptionMode, ProdRqmtsConsumptionMode desc, BackwardCnsmpnPeriodInWorkDays, BackwardCnsmpnPeriodInWorkDays desc, FwdConsumptionPeriodInWorkDays, FwdConsumptionPeriodInWorkDays desc, DefaultScheduleType, DefaultScheduleType desc, ReferenceDocumentCode, ReferenceDocumentCode desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, Material, TransportSystemText, MaterialName, InTransitPlant, PhysicalStockQuantityUnit, PhysicalStockConversionFactor, PhysicalStockRollingPeriod, PhysicalStockNumberOfPastDays, ToleranceUnderRate, PhysStkAbsltQtyTolUndrQty, EntityHasPhysInvtryInpt, PhysInvtryAtLocExtSrcQty, PhysInvtryUpdtDte, PhysInvtryHistHrznForFcst, PhysInvtryNrOfDaysFcstCalc, PhysicalInventoryForecastType, PhysInventoryUpdateDateValue, InventorySourceType, PhysInvtryHrznForFcstThrput, VaporPressureValue, PhysicalInventoryPlanningType, CalendarUseActiveCode, PhysInventoryPlanningCalendar, SftyStkCvrgPerdQty, SftyStkPlngHrznQty, SftyStkPlngPerdUoM, SftyStkPlngTransptSyst, SafetyStockPlanningUnit, SftyStkPlngCycPerdQty, SftyStkCycPerdUoM, PlngMaxBatSizeQty, PlngMinBatSizeQty, PlngIncrmtlBatSizeQty, SftyStkPlngInvtryUoM, PlngMaxInvtryLvlQty, PlngTgtInvtryLvlQty, PlngReordPtInvtryLvlQty, PlngSftyInvtryLvlQty, BlockedInventoryQuantity, PlngMinInvtryLvlQty, PlanningSourceTransportSystem, PlanningSourceLocation, PlanningSourcePartner, PlngSrcePrtnObjType, PlngSrceOffstPerdQty, PlngSrceOffstPerdUoM, EntityHasNoPlanningSource, TransportSystemIsSourcing, LocationIsSourcing, EntityPlanDetail, EntityPlanningIsRun, EntityIsSrcObjectPlanningRun, SafetyStockServiceLevelValue, SafetyStockCoverageProfile, SafetyStockCalendarProfile, SafetyStockFactoryCalendar, SafetyStockCalculationType, SafetyStockHistoryHorizonValue, TargetStockServiceLevelValue, TargetStockCoverageProfile, TargetStockCalendarProfile, TgtStkCalcFctryCal, TargetStockCalculationType, TargetStockHistoryHorizonValue, StkProjtnRackFcstCal, StkProjtnRackFcstPrfl, EntityIsUpdatedByTankInterface, PreferredSafetyLevelQuantity, PreferredHeadroomLevelQuantity, SafetyStockCalculationIsActive, EntityIsCalctTmeDepdntTgtStk, ProductionPlanningType, EntityIsSuppressedStkBalcngQts, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, AutomaticallyIsConfirmed, ProdRqmtsConsumptionMode, BackwardCnsmpnPeriodInWorkDays, FwdConsumptionPeriodInWorkDays, DefaultScheduleType, ReferenceDocumentCode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystPlngMatl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PlannedMaterials/{TransportSystem}/{Material}:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: Material
+      in: path
+      required: true
+      description: Material Number
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get entity from PlannedMaterials by key
+      tags: [Planning Material]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, Material, TransportSystemText, MaterialName, InTransitPlant, PhysicalStockQuantityUnit, PhysicalStockConversionFactor, PhysicalStockRollingPeriod, PhysicalStockNumberOfPastDays, ToleranceUnderRate, PhysStkAbsltQtyTolUndrQty, EntityHasPhysInvtryInpt, PhysInvtryAtLocExtSrcQty, PhysInvtryUpdtDte, PhysInvtryHistHrznForFcst, PhysInvtryNrOfDaysFcstCalc, PhysicalInventoryForecastType, PhysInventoryUpdateDateValue, InventorySourceType, PhysInvtryHrznForFcstThrput, VaporPressureValue, PhysicalInventoryPlanningType, CalendarUseActiveCode, PhysInventoryPlanningCalendar, SftyStkCvrgPerdQty, SftyStkPlngHrznQty, SftyStkPlngPerdUoM, SftyStkPlngTransptSyst, SafetyStockPlanningUnit, SftyStkPlngCycPerdQty, SftyStkCycPerdUoM, PlngMaxBatSizeQty, PlngMinBatSizeQty, PlngIncrmtlBatSizeQty, SftyStkPlngInvtryUoM, PlngMaxInvtryLvlQty, PlngTgtInvtryLvlQty, PlngReordPtInvtryLvlQty, PlngSftyInvtryLvlQty, BlockedInventoryQuantity, PlngMinInvtryLvlQty, PlanningSourceTransportSystem, PlanningSourceLocation, PlanningSourcePartner, PlngSrcePrtnObjType, PlngSrceOffstPerdQty, PlngSrceOffstPerdUoM, EntityHasNoPlanningSource, TransportSystemIsSourcing, LocationIsSourcing, EntityPlanDetail, EntityPlanningIsRun, EntityIsSrcObjectPlanningRun, SafetyStockServiceLevelValue, SafetyStockCoverageProfile, SafetyStockCalendarProfile, SafetyStockFactoryCalendar, SafetyStockCalculationType, SafetyStockHistoryHorizonValue, TargetStockServiceLevelValue, TargetStockCoverageProfile, TargetStockCalendarProfile, TgtStkCalcFctryCal, TargetStockCalculationType, TargetStockHistoryHorizonValue, StkProjtnRackFcstCal, StkProjtnRackFcstPrfl, EntityIsUpdatedByTankInterface, PreferredSafetyLevelQuantity, PreferredHeadroomLevelQuantity, SafetyStockCalculationIsActive, EntityIsCalctTmeDepdntTgtStk, ProductionPlanningType, EntityIsSuppressedStkBalcngQts, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, AutomaticallyIsConfirmed, ProdRqmtsConsumptionMode, BackwardCnsmpnPeriodInWorkDays, FwdConsumptionPeriodInWorkDays, DefaultScheduleType, ReferenceDocumentCode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in PlannedMaterials
+      tags: [Planning Material]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from PlannedMaterials
+      tags: [Planning Material]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /PlannedMaterials/{TransportSystem}/{Material}/_TransportSystem:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: Material
+      in: path
+      required: true
+      description: Material Number
+      schema: {type: string, maxLength: 40}
+    get:
+      summary: Get related _TransportSystem
+      tags: [Planning Material, Transport System]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystemText, TransportSystemHasBook, TransptSystShipgTypeTrMode, ModeOfTransport, BulkShipmentType, TransptSystDfltTranspVeh, TransportSystemVolumeUnit, TransportSystemWeightUnit, TransptSystCycleDurationQty, TransportSystemDurationUnit, TransportSystemCarrier, InTransitPlant, PlantName, InTransitStorageLocation, StorageLocationName, TransptSystNominationMaskText, TransportSystemShipperCode, TransptSystCarrLeadTmeQty, TransptSystConfLeadTmeUnt, TransportationPlnPoint, ToleranceOverRate, ToleranceUnderRate, TransptSystTolOvrQuantity, PhysStkAbsltQtyTolUndrQty, TransportSystemToleranceUnit, UnlimitedOverdeliveryIsAllowed, TransptSystHasBalanceChecked, TransptSystTmpStorLoc, TransportSystemShipmentType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TransptSystOutpDetnProced, TransptSystOutpDetnProcedAppl, TransptSystOutpDetnOutputType, MaxRatePerPeriodQuantity, MinRatePerPeriodQuantity, OpgRatePerPeriodQuantity, RateUnit, RateTimeUnit, TransptSystHasLocSqnc, MaxVolumePerPeriodQuantity, MinVolumePerPeriodQuantity, UsageUnit, UsageTimeUnit, TransptSystHasPplineBatActv, TransptSystAvgVelocityQty, TransptSystMaxVelocityQty, TransptSystMinVelocityQty, RetailNetworkBusinessType, TransportSystemVelocityUnit, TransptSystVelocityTimeUnit, TransptSystRouteToleranceRatio, StockProjectionIsActive, TransptSystHasTktActualization, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransptSystDsblMatl, _TransptSystLocAssgmt, _TransptSystPlngMatl, _TransptSystTransptMode]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportMode:
+    get:
+      summary: Get entities from TransportMode
+      tags: [Transport Mode]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, ModeOfTransport, ModeOfTransport desc, TransportationModeDesc, TransportationModeDesc desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, ModeOfTransport, TransportationModeDesc, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystTranspMode_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportMode/{TransportSystem}/{ModeOfTransport}:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: ModeOfTransport
+      in: path
+      required: true
+      description: Mode of Transport
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from TransportMode by key
+      tags: [Transport Mode]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, ModeOfTransport, TransportationModeDesc, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from TransportMode
+      tags: [Transport Mode]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportMode/{TransportSystem}/{ModeOfTransport}/_TransportSystem:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    - name: ModeOfTransport
+      in: path
+      required: true
+      description: Mode of Transport
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related _TransportSystem
+      tags: [Transport Mode, Transport System]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystemText, TransportSystemHasBook, TransptSystShipgTypeTrMode, ModeOfTransport, BulkShipmentType, TransptSystDfltTranspVeh, TransportSystemVolumeUnit, TransportSystemWeightUnit, TransptSystCycleDurationQty, TransportSystemDurationUnit, TransportSystemCarrier, InTransitPlant, PlantName, InTransitStorageLocation, StorageLocationName, TransptSystNominationMaskText, TransportSystemShipperCode, TransptSystCarrLeadTmeQty, TransptSystConfLeadTmeUnt, TransportationPlnPoint, ToleranceOverRate, ToleranceUnderRate, TransptSystTolOvrQuantity, PhysStkAbsltQtyTolUndrQty, TransportSystemToleranceUnit, UnlimitedOverdeliveryIsAllowed, TransptSystHasBalanceChecked, TransptSystTmpStorLoc, TransportSystemShipmentType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TransptSystOutpDetnProced, TransptSystOutpDetnProcedAppl, TransptSystOutpDetnOutputType, MaxRatePerPeriodQuantity, MinRatePerPeriodQuantity, OpgRatePerPeriodQuantity, RateUnit, RateTimeUnit, TransptSystHasLocSqnc, MaxVolumePerPeriodQuantity, MinVolumePerPeriodQuantity, UsageUnit, UsageTimeUnit, TransptSystHasPplineBatActv, TransptSystAvgVelocityQty, TransptSystMaxVelocityQty, TransptSystMinVelocityQty, RetailNetworkBusinessType, TransportSystemVelocityUnit, TransptSystVelocityTimeUnit, TransptSystRouteToleranceRatio, StockProjectionIsActive, TransptSystHasTktActualization, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransptSystDsblMatl, _TransptSystLocAssgmt, _TransptSystPlngMatl, _TransptSystTransptMode]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem:
+    get:
+      summary: Get entities from TransportSystem
+      tags: [Transport System]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, TransportSystemText, TransportSystemText desc, TransportSystemHasBook, TransportSystemHasBook desc, TransptSystShipgTypeTrMode, TransptSystShipgTypeTrMode desc, ModeOfTransport, ModeOfTransport desc, BulkShipmentType, BulkShipmentType desc, TransptSystDfltTranspVeh, TransptSystDfltTranspVeh desc, TransportSystemVolumeUnit, TransportSystemVolumeUnit desc, TransportSystemWeightUnit, TransportSystemWeightUnit desc, TransptSystCycleDurationQty, TransptSystCycleDurationQty desc, TransportSystemDurationUnit, TransportSystemDurationUnit desc, TransportSystemCarrier, TransportSystemCarrier desc, InTransitPlant, InTransitPlant desc, PlantName, PlantName desc, InTransitStorageLocation, InTransitStorageLocation desc, StorageLocationName, StorageLocationName desc, TransptSystNominationMaskText, TransptSystNominationMaskText desc, TransportSystemShipperCode, TransportSystemShipperCode desc, TransptSystCarrLeadTmeQty, TransptSystCarrLeadTmeQty desc, TransptSystConfLeadTmeUnt, TransptSystConfLeadTmeUnt desc, TransportationPlnPoint, TransportationPlnPoint desc, ToleranceOverRate, ToleranceOverRate desc, ToleranceUnderRate, ToleranceUnderRate desc, TransptSystTolOvrQuantity, TransptSystTolOvrQuantity desc, PhysStkAbsltQtyTolUndrQty, PhysStkAbsltQtyTolUndrQty desc, TransportSystemToleranceUnit, TransportSystemToleranceUnit desc, UnlimitedOverdeliveryIsAllowed, UnlimitedOverdeliveryIsAllowed desc, TransptSystHasBalanceChecked, TransptSystHasBalanceChecked desc, TransptSystTmpStorLoc, TransptSystTmpStorLoc desc, TransportSystemShipmentType, TransportSystemShipmentType desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, TransptSystOutpDetnProced, TransptSystOutpDetnProced desc, TransptSystOutpDetnProcedAppl, TransptSystOutpDetnProcedAppl desc, TransptSystOutpDetnOutputType, TransptSystOutpDetnOutputType desc, MaxRatePerPeriodQuantity, MaxRatePerPeriodQuantity desc, MinRatePerPeriodQuantity, MinRatePerPeriodQuantity desc, OpgRatePerPeriodQuantity, OpgRatePerPeriodQuantity desc, RateUnit, RateUnit desc, RateTimeUnit, RateTimeUnit desc, TransptSystHasLocSqnc, TransptSystHasLocSqnc desc, MaxVolumePerPeriodQuantity, MaxVolumePerPeriodQuantity desc, MinVolumePerPeriodQuantity, MinVolumePerPeriodQuantity desc, UsageUnit, UsageUnit desc, UsageTimeUnit, UsageTimeUnit desc, TransptSystHasPplineBatActv, TransptSystHasPplineBatActv desc, TransptSystAvgVelocityQty, TransptSystAvgVelocityQty desc, TransptSystMaxVelocityQty, TransptSystMaxVelocityQty desc, TransptSystMinVelocityQty, TransptSystMinVelocityQty desc, RetailNetworkBusinessType, RetailNetworkBusinessType desc, TransportSystemVelocityUnit, TransportSystemVelocityUnit desc, TransptSystVelocityTimeUnit, TransptSystVelocityTimeUnit desc, TransptSystRouteToleranceRatio, TransptSystRouteToleranceRatio desc, StockProjectionIsActive, StockProjectionIsActive desc, TransptSystHasTktActualization, TransptSystHasTktActualization desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystemText, TransportSystemHasBook, TransptSystShipgTypeTrMode, ModeOfTransport, BulkShipmentType, TransptSystDfltTranspVeh, TransportSystemVolumeUnit, TransportSystemWeightUnit, TransptSystCycleDurationQty, TransportSystemDurationUnit, TransportSystemCarrier, InTransitPlant, PlantName, InTransitStorageLocation, StorageLocationName, TransptSystNominationMaskText, TransportSystemShipperCode, TransptSystCarrLeadTmeQty, TransptSystConfLeadTmeUnt, TransportationPlnPoint, ToleranceOverRate, ToleranceUnderRate, TransptSystTolOvrQuantity, PhysStkAbsltQtyTolUndrQty, TransportSystemToleranceUnit, UnlimitedOverdeliveryIsAllowed, TransptSystHasBalanceChecked, TransptSystTmpStorLoc, TransportSystemShipmentType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TransptSystOutpDetnProced, TransptSystOutpDetnProcedAppl, TransptSystOutpDetnOutputType, MaxRatePerPeriodQuantity, MinRatePerPeriodQuantity, OpgRatePerPeriodQuantity, RateUnit, RateTimeUnit, TransptSystHasLocSqnc, MaxVolumePerPeriodQuantity, MinVolumePerPeriodQuantity, UsageUnit, UsageTimeUnit, TransptSystHasPplineBatActv, TransptSystAvgVelocityQty, TransptSystMaxVelocityQty, TransptSystMinVelocityQty, RetailNetworkBusinessType, TransportSystemVelocityUnit, TransptSystVelocityTimeUnit, TransptSystRouteToleranceRatio, StockProjectionIsActive, TransptSystHasTktActualization, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransptSystDsblMatl, _TransptSystLocAssgmt, _TransptSystPlngMatl, _TransptSystTransptMode]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransportSystem_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to TransportSystem
+      tags: [Transport System]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from TransportSystem by key
+      tags: [Transport System]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystemText, TransportSystemHasBook, TransptSystShipgTypeTrMode, ModeOfTransport, BulkShipmentType, TransptSystDfltTranspVeh, TransportSystemVolumeUnit, TransportSystemWeightUnit, TransptSystCycleDurationQty, TransportSystemDurationUnit, TransportSystemCarrier, InTransitPlant, PlantName, InTransitStorageLocation, StorageLocationName, TransptSystNominationMaskText, TransportSystemShipperCode, TransptSystCarrLeadTmeQty, TransptSystConfLeadTmeUnt, TransportationPlnPoint, ToleranceOverRate, ToleranceUnderRate, TransptSystTolOvrQuantity, PhysStkAbsltQtyTolUndrQty, TransportSystemToleranceUnit, UnlimitedOverdeliveryIsAllowed, TransptSystHasBalanceChecked, TransptSystTmpStorLoc, TransportSystemShipmentType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TransptSystOutpDetnProced, TransptSystOutpDetnProcedAppl, TransptSystOutpDetnOutputType, MaxRatePerPeriodQuantity, MinRatePerPeriodQuantity, OpgRatePerPeriodQuantity, RateUnit, RateTimeUnit, TransptSystHasLocSqnc, MaxVolumePerPeriodQuantity, MinVolumePerPeriodQuantity, UsageUnit, UsageTimeUnit, TransptSystHasPplineBatActv, TransptSystAvgVelocityQty, TransptSystMaxVelocityQty, TransptSystMinVelocityQty, RetailNetworkBusinessType, TransportSystemVelocityUnit, TransptSystVelocityTimeUnit, TransptSystRouteToleranceRatio, StockProjectionIsActive, TransptSystHasTktActualization, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransptSystDsblMatl, _TransptSystLocAssgmt, _TransptSystPlngMatl, _TransptSystTransptMode]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in TransportSystem
+      tags: [Transport System]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}/SAP__self.CreatePartner:
+    post:
+      summary: Invoke action CreatePartner
+      tags: [Transport System]
+      parameters:
+      - name: TransportSystem
+        in: path
+        required: true
+        description: Transport system
+        schema: {type: string, maxLength: 10}
+      requestBody:
+        description: Action parameters
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Customer: {type: string, maxLength: 10}
+                Supplier: {type: string, maxLength: 10}
+                Plant: {type: string, maxLength: 4}
+                StorageLocation: {type: string, maxLength: 4}
+                PartnerRoleType: {type: string, maxLength: 6}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}/SAP__self.SetItemToNotDeleted:
+    post:
+      summary: Invoke action SetItemToNotDeleted
+      tags: [Transport System]
+      parameters:
+      - name: TransportSystem
+        in: path
+        required: true
+        description: Transport system
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                nullable: true
+                allOf:
+                - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}/SAP__self.SetItemToDeleted:
+    post:
+      summary: Invoke action SetItemToDeleted
+      tags: [Transport System]
+      parameters:
+      - name: TransportSystem
+        in: path
+        required: true
+        description: Transport system
+        schema: {type: string, maxLength: 10}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                nullable: true
+                allOf:
+                - {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}/_TransptSystDsblMatl:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _TransptSystDsblMatl
+      tags: [Transport System, TS Disallowed Material Sequence]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, FromMaterialNumber, FromMaterialNumber desc, ToMaterialNumber, ToMaterialNumber desc, SystemMessageType, SystemMessageType desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, FromMaterialNumber, ToMaterialNumber, SystemMessageType, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystDsblMatl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _TransptSystDsblMatl
+      tags: [Transport System, TS Disallowed Material Sequence]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}/_TransptSystLocAssgmt:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _TransptSystLocAssgmt
+      tags: [Transport System, Transport syst location assignment]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, TSWLocationID, TSWLocationID desc, TSWLocationName, TSWLocationName desc, TranspSystLocID, TranspSystLocID desc, TransportSystemLocationName, TransportSystemLocationName desc, BusinessLocationIsOrigin, BusinessLocationIsOrigin desc, BusinessLocationIsDestination, BusinessLocationIsDestination desc, LocationIsBunkerConsumption, LocationIsBunkerConsumption desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, TSWLocationIdentifierParent, TSWLocationIdentifierParent desc, TSWBifurcationBranchNumber, TSWBifurcationBranchNumber desc, TSWSequenceNumber, TSWSequenceNumber desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TSWLocationID, TSWLocationName, TranspSystLocID, TransportSystemLocationName, BusinessLocationIsOrigin, BusinessLocationIsDestination, LocationIsBunkerConsumption, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, TSWLocationIdentifierParent, TSWBifurcationBranchNumber, TSWSequenceNumber, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystLocAssgmt_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _TransptSystLocAssgmt
+      tags: [Transport System, Transport syst location assignment]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}/_TransptSystPlngMatl:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _TransptSystPlngMatl
+      tags: [Transport System, Planning Material]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, Material, Material desc, TransportSystemText, TransportSystemText desc, MaterialName, MaterialName desc, InTransitPlant, InTransitPlant desc, PhysicalStockQuantityUnit, PhysicalStockQuantityUnit desc, PhysicalStockConversionFactor, PhysicalStockConversionFactor desc, PhysicalStockRollingPeriod, PhysicalStockRollingPeriod desc, PhysicalStockNumberOfPastDays, PhysicalStockNumberOfPastDays desc, ToleranceUnderRate, ToleranceUnderRate desc, PhysStkAbsltQtyTolUndrQty, PhysStkAbsltQtyTolUndrQty desc, EntityHasPhysInvtryInpt, EntityHasPhysInvtryInpt desc, PhysInvtryAtLocExtSrcQty, PhysInvtryAtLocExtSrcQty desc, PhysInvtryUpdtDte, PhysInvtryUpdtDte desc, PhysInvtryHistHrznForFcst, PhysInvtryHistHrznForFcst desc, PhysInvtryNrOfDaysFcstCalc, PhysInvtryNrOfDaysFcstCalc desc, PhysicalInventoryForecastType, PhysicalInventoryForecastType desc, PhysInventoryUpdateDateValue, PhysInventoryUpdateDateValue desc, InventorySourceType, InventorySourceType desc, PhysInvtryHrznForFcstThrput, PhysInvtryHrznForFcstThrput desc, VaporPressureValue, VaporPressureValue desc, PhysicalInventoryPlanningType, PhysicalInventoryPlanningType desc, CalendarUseActiveCode, CalendarUseActiveCode desc, PhysInventoryPlanningCalendar, PhysInventoryPlanningCalendar desc, SftyStkCvrgPerdQty, SftyStkCvrgPerdQty desc, SftyStkPlngHrznQty, SftyStkPlngHrznQty desc, SftyStkPlngPerdUoM, SftyStkPlngPerdUoM desc, SftyStkPlngTransptSyst, SftyStkPlngTransptSyst desc, SafetyStockPlanningUnit, SafetyStockPlanningUnit desc, SftyStkPlngCycPerdQty, SftyStkPlngCycPerdQty desc, SftyStkCycPerdUoM, SftyStkCycPerdUoM desc, PlngMaxBatSizeQty, PlngMaxBatSizeQty desc, PlngMinBatSizeQty, PlngMinBatSizeQty desc, PlngIncrmtlBatSizeQty, PlngIncrmtlBatSizeQty desc, SftyStkPlngInvtryUoM, SftyStkPlngInvtryUoM desc, PlngMaxInvtryLvlQty, PlngMaxInvtryLvlQty desc, PlngTgtInvtryLvlQty, PlngTgtInvtryLvlQty desc, PlngReordPtInvtryLvlQty, PlngReordPtInvtryLvlQty desc, PlngSftyInvtryLvlQty, PlngSftyInvtryLvlQty desc, BlockedInventoryQuantity, BlockedInventoryQuantity desc, PlngMinInvtryLvlQty, PlngMinInvtryLvlQty desc, PlanningSourceTransportSystem, PlanningSourceTransportSystem desc, PlanningSourceLocation, PlanningSourceLocation desc, PlanningSourcePartner, PlanningSourcePartner desc, PlngSrcePrtnObjType, PlngSrcePrtnObjType desc, PlngSrceOffstPerdQty, PlngSrceOffstPerdQty desc, PlngSrceOffstPerdUoM, PlngSrceOffstPerdUoM desc, EntityHasNoPlanningSource, EntityHasNoPlanningSource desc, TransportSystemIsSourcing, TransportSystemIsSourcing desc, LocationIsSourcing, LocationIsSourcing desc, EntityPlanDetail, EntityPlanDetail desc, EntityPlanningIsRun, EntityPlanningIsRun desc, EntityIsSrcObjectPlanningRun, EntityIsSrcObjectPlanningRun desc, SafetyStockServiceLevelValue, SafetyStockServiceLevelValue desc, SafetyStockCoverageProfile, SafetyStockCoverageProfile desc, SafetyStockCalendarProfile, SafetyStockCalendarProfile desc, SafetyStockFactoryCalendar, SafetyStockFactoryCalendar desc, SafetyStockCalculationType, SafetyStockCalculationType desc, SafetyStockHistoryHorizonValue, SafetyStockHistoryHorizonValue desc, TargetStockServiceLevelValue, TargetStockServiceLevelValue desc, TargetStockCoverageProfile, TargetStockCoverageProfile desc, TargetStockCalendarProfile, TargetStockCalendarProfile desc, TgtStkCalcFctryCal, TgtStkCalcFctryCal desc, TargetStockCalculationType, TargetStockCalculationType desc, TargetStockHistoryHorizonValue, TargetStockHistoryHorizonValue desc, StkProjtnRackFcstCal, StkProjtnRackFcstCal desc, StkProjtnRackFcstPrfl, StkProjtnRackFcstPrfl desc, EntityIsUpdatedByTankInterface, EntityIsUpdatedByTankInterface desc, PreferredSafetyLevelQuantity, PreferredSafetyLevelQuantity desc, PreferredHeadroomLevelQuantity, PreferredHeadroomLevelQuantity desc, SafetyStockCalculationIsActive, SafetyStockCalculationIsActive desc, EntityIsCalctTmeDepdntTgtStk, EntityIsCalctTmeDepdntTgtStk desc, ProductionPlanningType, ProductionPlanningType desc, EntityIsSuppressedStkBalcngQts, EntityIsSuppressedStkBalcngQts desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, CreatedByUser, CreatedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, LastChangedByUser, LastChangedByUser desc, IsBlocked, IsBlocked desc, IsDeleted, IsDeleted desc, TicketIsSelectable, TicketIsSelectable desc, AutomaticallyIsConfirmed, AutomaticallyIsConfirmed desc, ProdRqmtsConsumptionMode, ProdRqmtsConsumptionMode desc, BackwardCnsmpnPeriodInWorkDays, BackwardCnsmpnPeriodInWorkDays desc, FwdConsumptionPeriodInWorkDays, FwdConsumptionPeriodInWorkDays desc, DefaultScheduleType, DefaultScheduleType desc, ReferenceDocumentCode, ReferenceDocumentCode desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, Material, TransportSystemText, MaterialName, InTransitPlant, PhysicalStockQuantityUnit, PhysicalStockConversionFactor, PhysicalStockRollingPeriod, PhysicalStockNumberOfPastDays, ToleranceUnderRate, PhysStkAbsltQtyTolUndrQty, EntityHasPhysInvtryInpt, PhysInvtryAtLocExtSrcQty, PhysInvtryUpdtDte, PhysInvtryHistHrznForFcst, PhysInvtryNrOfDaysFcstCalc, PhysicalInventoryForecastType, PhysInventoryUpdateDateValue, InventorySourceType, PhysInvtryHrznForFcstThrput, VaporPressureValue, PhysicalInventoryPlanningType, CalendarUseActiveCode, PhysInventoryPlanningCalendar, SftyStkCvrgPerdQty, SftyStkPlngHrznQty, SftyStkPlngPerdUoM, SftyStkPlngTransptSyst, SafetyStockPlanningUnit, SftyStkPlngCycPerdQty, SftyStkCycPerdUoM, PlngMaxBatSizeQty, PlngMinBatSizeQty, PlngIncrmtlBatSizeQty, SftyStkPlngInvtryUoM, PlngMaxInvtryLvlQty, PlngTgtInvtryLvlQty, PlngReordPtInvtryLvlQty, PlngSftyInvtryLvlQty, BlockedInventoryQuantity, PlngMinInvtryLvlQty, PlanningSourceTransportSystem, PlanningSourceLocation, PlanningSourcePartner, PlngSrcePrtnObjType, PlngSrceOffstPerdQty, PlngSrceOffstPerdUoM, EntityHasNoPlanningSource, TransportSystemIsSourcing, LocationIsSourcing, EntityPlanDetail, EntityPlanningIsRun, EntityIsSrcObjectPlanningRun, SafetyStockServiceLevelValue, SafetyStockCoverageProfile, SafetyStockCalendarProfile, SafetyStockFactoryCalendar, SafetyStockCalculationType, SafetyStockHistoryHorizonValue, TargetStockServiceLevelValue, TargetStockCoverageProfile, TargetStockCalendarProfile, TgtStkCalcFctryCal, TargetStockCalculationType, TargetStockHistoryHorizonValue, StkProjtnRackFcstCal, StkProjtnRackFcstPrfl, EntityIsUpdatedByTankInterface, PreferredSafetyLevelQuantity, PreferredHeadroomLevelQuantity, SafetyStockCalculationIsActive, EntityIsCalctTmeDepdntTgtStk, ProductionPlanningType, EntityIsSuppressedStkBalcngQts, CreationDate, CreationTime, CreatedByUser, LastChangeDate, LastChangeTime, LastChangedByUser, IsBlocked, IsDeleted, TicketIsSelectable, AutomaticallyIsConfirmed, ProdRqmtsConsumptionMode, BackwardCnsmpnPeriodInWorkDays, FwdConsumptionPeriodInWorkDays, DefaultScheduleType, ReferenceDocumentCode, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystPlngMatl_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _TransptSystPlngMatl
+      tags: [Transport System, Planning Material]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TransportSystem/{TransportSystem}/_TransptSystTransptMode:
+    parameters:
+    - name: TransportSystem
+      in: path
+      required: true
+      description: Transport system
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _TransptSystTransptMode
+      tags: [Transport System, Transport Mode]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, TransportSystem desc, ModeOfTransport, ModeOfTransport desc, TransportationModeDesc, TransportationModeDesc desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [TransportSystem, ModeOfTransport, TransportationModeDesc, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _TransportSystem]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of OIL_TransptSystTranspMode_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _TransptSystTransptMode
+      tags: [Transport System, Transport Mode]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET DisallowedMaterials HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        TransportSystemText: {type: string, maxLength: 60, title: System name, description: 'OIL-TSW: Transport system name'}
+        TransportSystemHasBook: {type: boolean, title: Book trans. system, description: Book TS indicator}
+        TransptSystShipgTypeTrMode: {type: string, maxLength: 2, title: Shipping Type}
+        ModeOfTransport: {type: string, maxLength: 2, title: Mode of Transport}
+        BulkShipmentType: {type: string, maxLength: 4, title: Bulk shipment type, description: TD shipment type}
+        TransptSystDfltTranspVeh: {type: string, maxLength: 10, title: Default vehicle no., description: Default vehicle number}
+        TransportSystemVolumeUnit: {type: string, maxLength: 3, title: UoM volume, description: TS standard volume UoM}
+        TransportSystemWeightUnit: {type: string, maxLength: 3, title: UoM weight, description: TS standard weight UoM}
+        TransptSystCycleDurationQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 10
+          multipleOf: 1
+          minimum: -9999999999
+          maximum: 9999999999
+          example: 0
+          title: Cycle duration
+          description: TS cycle duration
+        TransportSystemDurationUnit: {type: string, maxLength: 3, title: UoM, description: TS cycle duration UoM}
+        TransportSystemCarrier: {type: string, maxLength: 10, title: Carrier, description: Transport system Carrier}
+        InTransitPlant: {type: string, maxLength: 4, title: In-transit plant, description: Transport system In-transit Plant}
+        PlantName: {type: string, maxLength: 30, title: Plant Name}
+        InTransitStorageLocation: {type: string, maxLength: 4, title: In-transit S.Loc., description: Transport system In-transit Storage Location}
+        StorageLocationName: {type: string, maxLength: 16, title: Storage Loc. Name, description: Storage Location Name}
+        TransptSystNominationMaskText: {type: string, maxLength: 10, title: Nom/batch mask, description: Nomination mask}
+        TransportSystemShipperCode: {type: string, maxLength: 10, title: Shipper, description: Default TS shipper code}
+        TransptSystCarrLeadTmeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Carrier lead time
+        TransptSystConfLeadTmeUnt: {type: string, maxLength: 3, title: Lead time UoM, description: Confirmation lead time UoM}
+        TransportationPlnPoint: {type: string, maxLength: 4, title: TransportPlanningPt, description: Transportation planning point}
+        ToleranceOverRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty toler. over %
+          description: Quantity tolerance over (percentage)
+        ToleranceUnderRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty. tol. under%
+          description: Quantity tolerance under (%)
+        TransptSystTolOvrQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Absl.tol.qty.over
+          description: Absolute tolerance qty over
+        PhysStkAbsltQtyTolUndrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Abs.tol.qty.under
+          description: Absolute tolerance qty under
+        TransportSystemToleranceUnit: {type: string, maxLength: 3, title: Abs.toler.UoM, description: Absolute tolerance UoM}
+        UnlimitedOverdeliveryIsAllowed: {type: boolean, title: Unltd Overdelivery, description: Unlimited Overdelivery Allowed}
+        TransptSystHasBalanceChecked: {type: boolean, title: Balance check, description: Balance check indicator (default)}
+        TransptSystTmpStorLoc: {type: string, maxLength: 4, title: Clipboard LGORT, description: Transport System In-transit Temporary Storage Location}
+        TransportSystemShipmentType: {type: string, maxLength: 4, title: Shipment Type, description: Shipment type}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created, description: Time of creation}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Changed, description: Time of day the record was changed}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        IsBlocked: {type: boolean, title: Blocking Ind., description: Blocking indicator}
+        IsDeleted: {type: boolean, title: Deletion indicator}
+        TicketIsSelectable: {type: boolean, title: Flag to Select Tkt, description: Flag to Set Tickets Selectable}
+        TransptSystOutpDetnProced: {type: string, maxLength: 6, title: Output determ.proc., description: Output determination procedure for nominations}
+        TransptSystOutpDetnProcedAppl: {type: string, maxLength: 2, title: AppforOutDeterm, description: Application in output determination for nominations}
+        TransptSystOutpDetnOutputType: {type: string, maxLength: 4, title: Output type, description: Output determination/output type for nominations}
+        MaxRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum rate
+          description: Maximum rate per period
+        MinRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum rate
+          description: Minimum rate per period
+        OpgRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: operating rate
+          description: Operating rate per period
+        RateUnit: {type: string, maxLength: 3, title: Rate unit of measure, description: Rate unit}
+        RateTimeUnit: {type: string, maxLength: 3, title: Time UoM, description: Ttime unit of measurement for rate}
+        TransptSystHasLocSqnc: {type: boolean, title: Location seq index, description: Location sequence index}
+        MaxVolumePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Volume
+          description: Maximum volume per period
+        MinVolumePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum Volume
+          description: Minimum volume per period
+        UsageUnit: {type: string, maxLength: 3, title: Usage unit}
+        UsageTimeUnit: {type: string, maxLength: 3, title: Time UoM, description: Time unit of measument for usage}
+        TransptSystHasPplineBatActv: {type: boolean, title: Pipeline Batch activ, description: Pipeline Batching active}
+        TransptSystAvgVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Average velocity
+          description: Average Velocity
+        TransptSystMaxVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum velocity
+          description: Maximum Velocity
+        TransptSystMinVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum velocity
+          description: Minimum Velocity
+        RetailNetworkBusinessType: {type: string, maxLength: 4, title: Business type}
+        TransportSystemVelocityUnit: {type: string, maxLength: 3, title: Velocity UoM}
+        TransptSystVelocityTimeUnit: {type: string, maxLength: 3, title: Velocity / Time, description: Velocity - Time}
+        TransptSystRouteToleranceRatio: {type: integer, format: uint8, title: Route Tolerance, description: Tolerance in percent for stage duration for timestamp check}
+        StockProjectionIsActive: {type: boolean, title: Loc. SP active, description: Stock Projection activation indicator}
+        TransptSystHasTktActualization: {type: boolean, title: Actualize Sub-Item, description: TSW-Ticket Actualization at Subitem Indicator}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message'}
+        _TransptSystDsblMatl:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type'}
+        _TransptSystLocAssgmt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type'}
+        _TransptSystPlngMatl:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type'}
+        _TransptSystTransptMode:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type'}
+      title: Transport System
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-create:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        TransportSystemText: {type: string, maxLength: 60, title: System name, description: 'OIL-TSW: Transport system name'}
+        TransptSystShipgTypeTrMode: {type: string, maxLength: 2, title: Shipping Type}
+        BulkShipmentType: {type: string, maxLength: 4, title: Bulk shipment type, description: TD shipment type}
+        TransptSystDfltTranspVeh: {type: string, maxLength: 10, title: Default vehicle no., description: Default vehicle number}
+        TransportSystemVolumeUnit: {type: string, maxLength: 3, title: UoM volume, description: TS standard volume UoM}
+        TransportSystemWeightUnit: {type: string, maxLength: 3, title: UoM weight, description: TS standard weight UoM}
+        TransptSystCycleDurationQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 10
+          multipleOf: 1
+          minimum: -9999999999
+          maximum: 9999999999
+          example: 0
+          title: Cycle duration
+          description: TS cycle duration
+        TransportSystemDurationUnit: {type: string, maxLength: 3, title: UoM, description: TS cycle duration UoM}
+        TransportSystemCarrier: {type: string, maxLength: 10, title: Carrier, description: Transport system Carrier}
+        InTransitPlant: {type: string, maxLength: 4, title: In-transit plant, description: Transport system In-transit Plant}
+        InTransitStorageLocation: {type: string, maxLength: 4, title: In-transit S.Loc., description: Transport system In-transit Storage Location}
+        TransptSystNominationMaskText: {type: string, maxLength: 10, title: Nom/batch mask, description: Nomination mask}
+        TransportSystemShipperCode: {type: string, maxLength: 10, title: Shipper, description: Default TS shipper code}
+        TransptSystCarrLeadTmeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Carrier lead time
+        TransptSystConfLeadTmeUnt: {type: string, maxLength: 3, title: Lead time UoM, description: Confirmation lead time UoM}
+        TransportationPlnPoint: {type: string, maxLength: 4, title: TransportPlanningPt, description: Transportation planning point}
+        ToleranceOverRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty toler. over %
+          description: Quantity tolerance over (percentage)
+        ToleranceUnderRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty. tol. under%
+          description: Quantity tolerance under (%)
+        TransptSystTolOvrQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Absl.tol.qty.over
+          description: Absolute tolerance qty over
+        PhysStkAbsltQtyTolUndrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Abs.tol.qty.under
+          description: Absolute tolerance qty under
+        TransportSystemToleranceUnit: {type: string, maxLength: 3, title: Abs.toler.UoM, description: Absolute tolerance UoM}
+        UnlimitedOverdeliveryIsAllowed: {type: boolean, title: Unltd Overdelivery, description: Unlimited Overdelivery Allowed}
+        TransptSystTmpStorLoc: {type: string, maxLength: 4, title: Clipboard LGORT, description: Transport System In-transit Temporary Storage Location}
+        MaxRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum rate
+          description: Maximum rate per period
+        MinRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum rate
+          description: Minimum rate per period
+        OpgRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: operating rate
+          description: Operating rate per period
+        RateUnit: {type: string, maxLength: 3, title: Rate unit of measure, description: Rate unit}
+        RateTimeUnit: {type: string, maxLength: 3, title: Time UoM, description: Ttime unit of measurement for rate}
+        TransptSystHasLocSqnc: {type: boolean, title: Location seq index, description: Location sequence index}
+        MaxVolumePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Volume
+          description: Maximum volume per period
+        MinVolumePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum Volume
+          description: Minimum volume per period
+        UsageUnit: {type: string, maxLength: 3, title: Usage unit}
+        UsageTimeUnit: {type: string, maxLength: 3, title: Time UoM, description: Time unit of measument for usage}
+        TransptSystHasPplineBatActv: {type: boolean, title: Pipeline Batch activ, description: Pipeline Batching active}
+        TransptSystAvgVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Average velocity
+          description: Average Velocity
+        TransptSystMaxVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum velocity
+          description: Maximum Velocity
+        TransptSystMinVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum velocity
+          description: Minimum Velocity
+        RetailNetworkBusinessType: {type: string, maxLength: 4, title: Business type}
+        TransportSystemVelocityUnit: {type: string, maxLength: 3, title: Velocity UoM}
+        TransptSystVelocityTimeUnit: {type: string, maxLength: 3, title: Velocity / Time, description: Velocity - Time}
+        TransptSystRouteToleranceRatio: {type: integer, format: uint8, title: Route Tolerance, description: Tolerance in percent for stage duration for timestamp check}
+        StockProjectionIsActive: {type: boolean, title: Loc. SP active, description: Stock Projection activation indicator}
+        TransptSystHasTktActualization: {type: boolean, title: Actualize Sub-Item, description: TSW-Ticket Actualization at Subitem Indicator}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-create'}
+        _TransptSystDsblMatl:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type-create'}
+        _TransptSystLocAssgmt:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type-create'}
+        _TransptSystPlngMatl:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type-create'}
+        _TransptSystTransptMode:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type-create'}
+      required: [TransportSystem]
+      title: Transport System (for create)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-update:
+      type: object
+      properties:
+        TransportSystemText: {type: string, maxLength: 60, title: System name, description: 'OIL-TSW: Transport system name'}
+        BulkShipmentType: {type: string, maxLength: 4, title: Bulk shipment type, description: TD shipment type}
+        TransptSystDfltTranspVeh: {type: string, maxLength: 10, title: Default vehicle no., description: Default vehicle number}
+        TransportSystemVolumeUnit: {type: string, maxLength: 3, title: UoM volume, description: TS standard volume UoM}
+        TransportSystemWeightUnit: {type: string, maxLength: 3, title: UoM weight, description: TS standard weight UoM}
+        TransptSystCycleDurationQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 10
+          multipleOf: 1
+          minimum: -9999999999
+          maximum: 9999999999
+          example: 0
+          title: Cycle duration
+          description: TS cycle duration
+        TransportSystemDurationUnit: {type: string, maxLength: 3, title: UoM, description: TS cycle duration UoM}
+        TransportSystemCarrier: {type: string, maxLength: 10, title: Carrier, description: Transport system Carrier}
+        InTransitPlant: {type: string, maxLength: 4, title: In-transit plant, description: Transport system In-transit Plant}
+        InTransitStorageLocation: {type: string, maxLength: 4, title: In-transit S.Loc., description: Transport system In-transit Storage Location}
+        TransptSystNominationMaskText: {type: string, maxLength: 10, title: Nom/batch mask, description: Nomination mask}
+        TransportSystemShipperCode: {type: string, maxLength: 10, title: Shipper, description: Default TS shipper code}
+        TransptSystCarrLeadTmeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Carrier lead time
+        TransptSystConfLeadTmeUnt: {type: string, maxLength: 3, title: Lead time UoM, description: Confirmation lead time UoM}
+        TransportationPlnPoint: {type: string, maxLength: 4, title: TransportPlanningPt, description: Transportation planning point}
+        ToleranceOverRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty toler. over %
+          description: Quantity tolerance over (percentage)
+        ToleranceUnderRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty. tol. under%
+          description: Quantity tolerance under (%)
+        TransptSystTolOvrQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Absl.tol.qty.over
+          description: Absolute tolerance qty over
+        PhysStkAbsltQtyTolUndrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Abs.tol.qty.under
+          description: Absolute tolerance qty under
+        TransportSystemToleranceUnit: {type: string, maxLength: 3, title: Abs.toler.UoM, description: Absolute tolerance UoM}
+        UnlimitedOverdeliveryIsAllowed: {type: boolean, title: Unltd Overdelivery, description: Unlimited Overdelivery Allowed}
+        TransptSystTmpStorLoc: {type: string, maxLength: 4, title: Clipboard LGORT, description: Transport System In-transit Temporary Storage Location}
+        MaxRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum rate
+          description: Maximum rate per period
+        MinRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum rate
+          description: Minimum rate per period
+        OpgRatePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: operating rate
+          description: Operating rate per period
+        RateUnit: {type: string, maxLength: 3, title: Rate unit of measure, description: Rate unit}
+        RateTimeUnit: {type: string, maxLength: 3, title: Time UoM, description: Ttime unit of measurement for rate}
+        TransptSystHasLocSqnc: {type: boolean, title: Location seq index, description: Location sequence index}
+        MaxVolumePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum Volume
+          description: Maximum volume per period
+        MinVolumePerPeriodQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum Volume
+          description: Minimum volume per period
+        UsageUnit: {type: string, maxLength: 3, title: Usage unit}
+        UsageTimeUnit: {type: string, maxLength: 3, title: Time UoM, description: Time unit of measument for usage}
+        TransptSystHasPplineBatActv: {type: boolean, title: Pipeline Batch activ, description: Pipeline Batching active}
+        TransptSystAvgVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Average velocity
+          description: Average Velocity
+        TransptSystMaxVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum velocity
+          description: Maximum Velocity
+        TransptSystMinVelocityQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum velocity
+          description: Minimum Velocity
+        RetailNetworkBusinessType: {type: string, maxLength: 4, title: Business type}
+        TransportSystemVelocityUnit: {type: string, maxLength: 3, title: Velocity UoM}
+        TransptSystVelocityTimeUnit: {type: string, maxLength: 3, title: Velocity / Time, description: Velocity - Time}
+        TransptSystRouteToleranceRatio: {type: integer, format: uint8, title: Route Tolerance, description: Tolerance in percent for stage duration for timestamp check}
+        StockProjectionIsActive: {type: boolean, title: Loc. SP active, description: Stock Projection activation indicator}
+        TransptSystHasTktActualization: {type: boolean, title: Actualize Sub-Item, description: TSW-Ticket Actualization at Subitem Indicator}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-update'}
+      title: Transport System (for update)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        ModeOfTransport: {type: string, maxLength: 2, title: Mode of Transport}
+        TransportationModeDesc: {type: string, maxLength: 20, title: Transp. Mode Description, description: Transportation Mode Description}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+      title: Transport Mode
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type-create:
+      type: object
+      properties:
+        ModeOfTransport: {type: string, maxLength: 2, title: Mode of Transport}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-create'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-create'}
+      required: [ModeOfTransport]
+      title: Transport Mode (for create)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystTranspMode_Type-update:
+      type: object
+      properties:
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-update'}
+      title: Transport Mode (for update)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        TransportSystemText: {type: string, maxLength: 60, title: System name, description: 'OIL-TSW: Transport system name'}
+        MaterialName: {type: string, maxLength: 40, title: Material Description}
+        InTransitPlant: {type: string, maxLength: 4, title: In-transit plant, description: Transport system In-transit Plant}
+        PhysicalStockQuantityUnit: {type: string, maxLength: 3, title: Stock Projection UoM, description: Stock Projection unit of measure (UoM)}
+        PhysicalStockConversionFactor: {type: string, maxLength: 5, title: Conversion factor, description: 'OIL-TSW: Stock Projection conversion factor'}
+        PhysicalStockRollingPeriod: {type: string, maxLength: 3, title: Rolling period, description: 'OIL-TSW: Rolling period'}
+        PhysicalStockNumberOfPastDays: {type: string, maxLength: 3, title: Days in past, description: 'OIL-TSW: Number of days in the past'}
+        ToleranceUnderRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty. tol. under%
+          description: Quantity tolerance under (%)
+        PhysStkAbsltQtyTolUndrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Abs.tol.qty.under
+          description: Absolute tolerance qty under
+        EntityHasPhysInvtryInpt: {type: boolean, title: Phys.invent.input, description: 'OIL-TSW: Flag indicating physical inventory input'}
+        PhysInvtryAtLocExtSrcQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Physical inv.at loc.
+          description: 'OIL-TSW: Phy inventory at loc.(from external source)'
+        PhysInvtryUpdtDte: {type: string, nullable: true, format: date, example: '2017-04-13', title: Physical Inv. Date, description: 'OIL-TSW: Date for last physical inventory update'}
+        PhysInvtryHistHrznForFcst: {type: string, maxLength: 3, title: Hist.HorizonFc, description: 'OIL-TSW: History horizon for automated rack issue forecast'}
+        PhysInvtryNrOfDaysFcstCalc: {type: string, maxLength: 3, title: No. of offset days, description: 'OIL-TSW: Number of offset days in forecast calculation'}
+        PhysicalInventoryForecastType: {type: string, maxLength: 4, title: Forecast type, description: 'OIL-TSW: Rack issue forecast type'}
+        PhysInventoryUpdateDateValue: {type: string, maxLength: 14, title: Physical Timestamp, description: Timestamp for previous physical inventory update}
+        InventorySourceType: {type: string, maxLength: 1, title: PhysInventory Source, description: 'OIL-TSW: Physical inventory type / source'}
+        PhysInvtryHrznForFcstThrput: {type: string, maxLength: 3, title: Rack issue Forecast, description: 'Oil-TSW: Rack issue / Throughput forecast history horizon'}
+        VaporPressureValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: RVP value
+        PhysicalInventoryPlanningType: {type: string, maxLength: 3, title: Planning type, description: 'OIL-TSW: Planning type'}
+        CalendarUseActiveCode: {type: string, maxLength: 1, title: Calendar use ind., description: 'OIL-TSW: Calendar use indicator'}
+        PhysInventoryPlanningCalendar: {type: string, maxLength: 3, title: Planning calendar}
+        SftyStkCvrgPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Safety coverage
+          description: 'OIL-TSW: Safety stock coverage period (in plan period UoM)'
+        SftyStkPlngHrznQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Planning horizon
+          description: 'OIL-TSW: Planning horizon'
+        SftyStkPlngPerdUoM: {type: string, maxLength: 3, title: Planning period UoM, description: 'OIL-TSW: Planning period UoM'}
+        SftyStkPlngTransptSyst: {type: string, maxLength: 10, title: Planning TS, description: 'OIL-TSW: Planning transport system'}
+        SafetyStockPlanningUnit: {type: string, maxLength: 3, title: Planning UoM, description: 'OIL-TSW: Planning UoM'}
+        SftyStkPlngCycPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Cycle period
+          description: 'OIL-TSW: Planning cycle period'
+        SftyStkCycPerdUoM: {type: string, maxLength: 3, title: Cycle period UoM, description: 'OIL-TSW: Cycle period UoM'}
+        PlngMaxBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum batch size
+          description: 'OIL-TSW: Planning maximum batch (lot) size'
+        PlngMinBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum batch size
+          description: 'OIL-TSW: Planning minimum batch (lot) size'
+        PlngIncrmtlBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Increment batch size
+          description: 'OIL-TSW: Planning incremental batch (lot) size - rounding'
+        SftyStkPlngInvtryUoM: {type: string, maxLength: 3, title: Plan Inventory UoM, description: 'OIL-TSW: Planning inventory UoM'}
+        PlngMaxInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum inventory
+          description: 'OIL-TSW: Planning maximum inventory level'
+        PlngTgtInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Target inventory
+          description: 'OIL-TSW: Planning target inventory level'
+        PlngReordPtInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Reorder point
+          description: 'OIL-TSW: Planning reorder point inventory level'
+        PlngSftyInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safety inventory
+          description: 'OIl-TSW: Planning safety inventory level'
+        BlockedInventoryQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Unpumpable inventory
+          description: 'OIL-TSW: Unpumpable (blocked) inventory'
+        PlngMinInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum inv.
+          description: 'OIL-TSW: Planning minimum inventory level'
+        PlanningSourceTransportSystem: {type: string, maxLength: 10, title: Source TS, description: 'OIL-TSW: Planning source transport system'}
+        PlanningSourceLocation: {type: string, maxLength: 10, title: Source location ID, description: 'OIL-TSW: Planning source location ID'}
+        PlanningSourcePartner: {type: string, maxLength: 10, title: Source supplier, description: 'OIl-TSW: Planning source partner (supplier)'}
+        PlngSrcePrtnObjType: {type: string, maxLength: 2, title: Partner object type, description: 'OIL-TSW: Planning source partner object type (vend/plant)'}
+        PlngSrceOffstPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Source offset period
+          description: 'OIL-TSW: Planning source offset period'
+        PlngSrceOffstPerdUoM: {type: string, maxLength: 3, title: Offset period UoM, description: 'OIL-TSW: Planning source offset period UoM'}
+        EntityHasNoPlanningSource: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button - no planning source'}
+        TransportSystemIsSourcing: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button for TS sourcing'}
+        LocationIsSourcing: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button for TSW location sourcing'}
+        EntityPlanDetail: {type: string, maxLength: 80, title: Planning details, description: 'OIL-TSW: Traffic light indicating presence of plan details'}
+        EntityPlanningIsRun: {type: boolean, title: Planning run flag, description: 'OIL-TSW: Planning run flag (X = plan run done since RD)'}
+        EntityIsSrcObjectPlanningRun: {type: boolean, title: Source plan run flg., description: 'OIL_TSW : Source object planning run flag'}
+        SafetyStockServiceLevelValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Service level
+          description: 'OIL-TSW: Safety stock service level'
+        SafetyStockCoverageProfile: {type: string, maxLength: 3, title: Safety cov.profile, description: 'OIL-TSW: Safety stock coverage profile'}
+        SafetyStockCalendarProfile: {type: string, maxLength: 3, title: Safety cal profile, description: 'OIL-TSW: Safety stock calendar usage profile'}
+        SafetyStockFactoryCalendar: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Factory calendar ID'}
+        SafetyStockCalculationType: {type: string, maxLength: 3, title: Safety stock type, description: 'OIL-TSW: Safety stock calculation type'}
+        SafetyStockHistoryHorizonValue: {type: string, maxLength: 3, title: History horizon, description: 'OIL-TSW: Safety stock history horizon'}
+        TargetStockServiceLevelValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Service level
+          description: 'OIL-TSW: Target stock service level'
+        TargetStockCoverageProfile: {type: string, maxLength: 3, title: Target cov.profil, description: 'OIL-TSW: Target stock coverage profile'}
+        TargetStockCalendarProfile: {type: string, maxLength: 3, title: Target cal prof, description: 'OIL-TSW: Target stock calendar usage profile'}
+        TgtStkCalcFctryCal: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Factory calendar ID for Target stock calculation'}
+        TargetStockCalculationType: {type: string, maxLength: 3, title: Target stock type, description: 'OIL-TSW: Target stock calculation type'}
+        TargetStockHistoryHorizonValue: {type: string, maxLength: 3, title: History horizon, description: 'OIL-TSW: Target stock history horizon'}
+        StkProjtnRackFcstCal: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Stock Projection rack forecast calendar'}
+        StkProjtnRackFcstPrfl: {type: string, maxLength: 3, title: Rack fc profile, description: 'OIL-TSW: Stock Projection rack forecast profile'}
+        EntityIsUpdatedByTankInterface: {type: boolean, title: Tank Inf Flag, description: Flag to indicate  update by  tank interface file}
+        PreferredSafetyLevelQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Prefered safety lvl.
+          description: Preferred Safety Level
+        PreferredHeadroomLevelQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Prefered Hdroom Lvl
+          description: Preferred Headroom Level
+        SafetyStockCalculationIsActive: {type: boolean, title: Time dep. safety, description: Calculate time-dependent safety stock}
+        EntityIsCalctTmeDepdntTgtStk: {type: boolean, title: Time dep. target, description: Calculate time-dependent target stock}
+        ProductionPlanningType: {type: string, maxLength: 4, title: Prod Plann. type, description: Production planning type}
+        EntityIsSuppressedStkBalcngQts: {type: boolean, title: Supress SP Balance, description: Indicator to supress balance quantities in Stock Projection}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created, description: Time of creation}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Changed, description: Time of day the record was changed}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        IsBlocked: {type: boolean, title: Blocking Ind., description: Blocking indicator}
+        IsDeleted: {type: boolean, title: Deletion indicator}
+        TicketIsSelectable: {type: boolean, title: Flag to Select Tkt, description: Flag to Set Tickets Selectable}
+        AutomaticallyIsConfirmed: {type: boolean, title: Autoconfirm, description: Automatic confirmation Flag}
+        ProdRqmtsConsumptionMode: {type: string, maxLength: 1, title: Consumption mode}
+        BackwardCnsmpnPeriodInWorkDays: {type: string, maxLength: 3, title: Bwd consumption per., description: 'Consumption period: backward'}
+        FwdConsumptionPeriodInWorkDays: {type: string, maxLength: 3, title: Fwd consumption per., description: 'Consumption period: forward'}
+        DefaultScheduleType: {type: string, maxLength: 2, title: Def. sched. type, description: Default schedule type}
+        ReferenceDocumentCode: {type: string, maxLength: 1, title: Ref. Doc. Indicator, description: Reference document indicator (PSX)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+      title: Planning Material
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type-create:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        Material: {type: string, maxLength: 40, title: Material, description: Material Number}
+        InTransitPlant: {type: string, maxLength: 4, title: In-transit plant, description: Transport system In-transit Plant}
+        PhysicalStockQuantityUnit: {type: string, maxLength: 3, title: Stock Projection UoM, description: Stock Projection unit of measure (UoM)}
+        PhysicalStockConversionFactor: {type: string, maxLength: 5, title: Conversion factor, description: 'OIL-TSW: Stock Projection conversion factor'}
+        PhysicalStockRollingPeriod: {type: string, maxLength: 3, title: Rolling period, description: 'OIL-TSW: Rolling period'}
+        PhysicalStockNumberOfPastDays: {type: string, maxLength: 3, title: Days in past, description: 'OIL-TSW: Number of days in the past'}
+        ToleranceUnderRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty. tol. under%
+          description: Quantity tolerance under (%)
+        PhysStkAbsltQtyTolUndrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Abs.tol.qty.under
+          description: Absolute tolerance qty under
+        EntityHasPhysInvtryInpt: {type: boolean, title: Phys.invent.input, description: 'OIL-TSW: Flag indicating physical inventory input'}
+        PhysInvtryAtLocExtSrcQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Physical inv.at loc.
+          description: 'OIL-TSW: Phy inventory at loc.(from external source)'
+        PhysInvtryUpdtDte: {type: string, nullable: true, format: date, example: '2017-04-13', title: Physical Inv. Date, description: 'OIL-TSW: Date for last physical inventory update'}
+        PhysInvtryHistHrznForFcst: {type: string, maxLength: 3, title: Hist.HorizonFc, description: 'OIL-TSW: History horizon for automated rack issue forecast'}
+        PhysInvtryNrOfDaysFcstCalc: {type: string, maxLength: 3, title: No. of offset days, description: 'OIL-TSW: Number of offset days in forecast calculation'}
+        PhysicalInventoryForecastType: {type: string, maxLength: 4, title: Forecast type, description: 'OIL-TSW: Rack issue forecast type'}
+        PhysInventoryUpdateDateValue: {type: string, maxLength: 14, title: Physical Timestamp, description: Timestamp for previous physical inventory update}
+        InventorySourceType: {type: string, maxLength: 1, title: PhysInventory Source, description: 'OIL-TSW: Physical inventory type / source'}
+        PhysInvtryHrznForFcstThrput: {type: string, maxLength: 3, title: Rack issue Forecast, description: 'Oil-TSW: Rack issue / Throughput forecast history horizon'}
+        VaporPressureValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: RVP value
+        PhysicalInventoryPlanningType: {type: string, maxLength: 3, title: Planning type, description: 'OIL-TSW: Planning type'}
+        CalendarUseActiveCode: {type: string, maxLength: 1, title: Calendar use ind., description: 'OIL-TSW: Calendar use indicator'}
+        PhysInventoryPlanningCalendar: {type: string, maxLength: 3, title: Planning calendar}
+        SftyStkCvrgPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Safety coverage
+          description: 'OIL-TSW: Safety stock coverage period (in plan period UoM)'
+        SftyStkPlngHrznQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Planning horizon
+          description: 'OIL-TSW: Planning horizon'
+        SftyStkPlngPerdUoM: {type: string, maxLength: 3, title: Planning period UoM, description: 'OIL-TSW: Planning period UoM'}
+        SftyStkPlngTransptSyst: {type: string, maxLength: 10, title: Planning TS, description: 'OIL-TSW: Planning transport system'}
+        SafetyStockPlanningUnit: {type: string, maxLength: 3, title: Planning UoM, description: 'OIL-TSW: Planning UoM'}
+        SftyStkPlngCycPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Cycle period
+          description: 'OIL-TSW: Planning cycle period'
+        SftyStkCycPerdUoM: {type: string, maxLength: 3, title: Cycle period UoM, description: 'OIL-TSW: Cycle period UoM'}
+        PlngMaxBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum batch size
+          description: 'OIL-TSW: Planning maximum batch (lot) size'
+        PlngMinBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum batch size
+          description: 'OIL-TSW: Planning minimum batch (lot) size'
+        PlngIncrmtlBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Increment batch size
+          description: 'OIL-TSW: Planning incremental batch (lot) size - rounding'
+        SftyStkPlngInvtryUoM: {type: string, maxLength: 3, title: Plan Inventory UoM, description: 'OIL-TSW: Planning inventory UoM'}
+        PlngMaxInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum inventory
+          description: 'OIL-TSW: Planning maximum inventory level'
+        PlngTgtInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Target inventory
+          description: 'OIL-TSW: Planning target inventory level'
+        PlngReordPtInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Reorder point
+          description: 'OIL-TSW: Planning reorder point inventory level'
+        PlngSftyInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safety inventory
+          description: 'OIl-TSW: Planning safety inventory level'
+        BlockedInventoryQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Unpumpable inventory
+          description: 'OIL-TSW: Unpumpable (blocked) inventory'
+        PlngMinInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum inv.
+          description: 'OIL-TSW: Planning minimum inventory level'
+        PlanningSourceTransportSystem: {type: string, maxLength: 10, title: Source TS, description: 'OIL-TSW: Planning source transport system'}
+        PlanningSourceLocation: {type: string, maxLength: 10, title: Source location ID, description: 'OIL-TSW: Planning source location ID'}
+        PlanningSourcePartner: {type: string, maxLength: 10, title: Source supplier, description: 'OIl-TSW: Planning source partner (supplier)'}
+        PlngSrcePrtnObjType: {type: string, maxLength: 2, title: Partner object type, description: 'OIL-TSW: Planning source partner object type (vend/plant)'}
+        PlngSrceOffstPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Source offset period
+          description: 'OIL-TSW: Planning source offset period'
+        PlngSrceOffstPerdUoM: {type: string, maxLength: 3, title: Offset period UoM, description: 'OIL-TSW: Planning source offset period UoM'}
+        EntityHasNoPlanningSource: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button - no planning source'}
+        TransportSystemIsSourcing: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button for TS sourcing'}
+        LocationIsSourcing: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button for TSW location sourcing'}
+        EntityPlanDetail: {type: string, maxLength: 80, title: Planning details, description: 'OIL-TSW: Traffic light indicating presence of plan details'}
+        EntityPlanningIsRun: {type: boolean, title: Planning run flag, description: 'OIL-TSW: Planning run flag (X = plan run done since RD)'}
+        EntityIsSrcObjectPlanningRun: {type: boolean, title: Source plan run flg., description: 'OIL_TSW : Source object planning run flag'}
+        SafetyStockServiceLevelValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Service level
+          description: 'OIL-TSW: Safety stock service level'
+        SafetyStockCoverageProfile: {type: string, maxLength: 3, title: Safety cov.profile, description: 'OIL-TSW: Safety stock coverage profile'}
+        SafetyStockCalendarProfile: {type: string, maxLength: 3, title: Safety cal profile, description: 'OIL-TSW: Safety stock calendar usage profile'}
+        SafetyStockFactoryCalendar: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Factory calendar ID'}
+        SafetyStockCalculationType: {type: string, maxLength: 3, title: Safety stock type, description: 'OIL-TSW: Safety stock calculation type'}
+        SafetyStockHistoryHorizonValue: {type: string, maxLength: 3, title: History horizon, description: 'OIL-TSW: Safety stock history horizon'}
+        TargetStockServiceLevelValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Service level
+          description: 'OIL-TSW: Target stock service level'
+        TargetStockCoverageProfile: {type: string, maxLength: 3, title: Target cov.profil, description: 'OIL-TSW: Target stock coverage profile'}
+        TargetStockCalendarProfile: {type: string, maxLength: 3, title: Target cal prof, description: 'OIL-TSW: Target stock calendar usage profile'}
+        TgtStkCalcFctryCal: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Factory calendar ID for Target stock calculation'}
+        TargetStockCalculationType: {type: string, maxLength: 3, title: Target stock type, description: 'OIL-TSW: Target stock calculation type'}
+        TargetStockHistoryHorizonValue: {type: string, maxLength: 3, title: History horizon, description: 'OIL-TSW: Target stock history horizon'}
+        StkProjtnRackFcstCal: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Stock Projection rack forecast calendar'}
+        StkProjtnRackFcstPrfl: {type: string, maxLength: 3, title: Rack fc profile, description: 'OIL-TSW: Stock Projection rack forecast profile'}
+        EntityIsUpdatedByTankInterface: {type: boolean, title: Tank Inf Flag, description: Flag to indicate  update by  tank interface file}
+        PreferredSafetyLevelQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Prefered safety lvl.
+          description: Preferred Safety Level
+        PreferredHeadroomLevelQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Prefered Hdroom Lvl
+          description: Preferred Headroom Level
+        SafetyStockCalculationIsActive: {type: boolean, title: Time dep. safety, description: Calculate time-dependent safety stock}
+        EntityIsCalctTmeDepdntTgtStk: {type: boolean, title: Time dep. target, description: Calculate time-dependent target stock}
+        ProductionPlanningType: {type: string, maxLength: 4, title: Prod Plann. type, description: Production planning type}
+        EntityIsSuppressedStkBalcngQts: {type: boolean, title: Supress SP Balance, description: Indicator to supress balance quantities in Stock Projection}
+        AutomaticallyIsConfirmed: {type: boolean, title: Autoconfirm, description: Automatic confirmation Flag}
+        ProdRqmtsConsumptionMode: {type: string, maxLength: 1, title: Consumption mode}
+        BackwardCnsmpnPeriodInWorkDays: {type: string, maxLength: 3, title: Bwd consumption per., description: 'Consumption period: backward'}
+        FwdConsumptionPeriodInWorkDays: {type: string, maxLength: 3, title: Fwd consumption per., description: 'Consumption period: forward'}
+        DefaultScheduleType: {type: string, maxLength: 2, title: Def. sched. type, description: Default schedule type}
+        ReferenceDocumentCode: {type: string, maxLength: 1, title: Ref. Doc. Indicator, description: Reference document indicator (PSX)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-create'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-create'}
+      required: [TransportSystem, Material]
+      title: Planning Material (for create)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystPlngMatl_Type-update:
+      type: object
+      properties:
+        InTransitPlant: {type: string, maxLength: 4, title: In-transit plant, description: Transport system In-transit Plant}
+        PhysicalStockQuantityUnit: {type: string, maxLength: 3, title: Stock Projection UoM, description: Stock Projection unit of measure (UoM)}
+        PhysicalStockConversionFactor: {type: string, maxLength: 5, title: Conversion factor, description: 'OIL-TSW: Stock Projection conversion factor'}
+        PhysicalStockRollingPeriod: {type: string, maxLength: 3, title: Rolling period, description: 'OIL-TSW: Rolling period'}
+        PhysicalStockNumberOfPastDays: {type: string, maxLength: 3, title: Days in past, description: 'OIL-TSW: Number of days in the past'}
+        ToleranceUnderRate:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: Qty. tol. under%
+          description: Quantity tolerance under (%)
+        PhysStkAbsltQtyTolUndrQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Abs.tol.qty.under
+          description: Absolute tolerance qty under
+        EntityHasPhysInvtryInpt: {type: boolean, title: Phys.invent.input, description: 'OIL-TSW: Flag indicating physical inventory input'}
+        PhysInvtryAtLocExtSrcQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Physical inv.at loc.
+          description: 'OIL-TSW: Phy inventory at loc.(from external source)'
+        PhysInvtryUpdtDte: {type: string, nullable: true, format: date, example: '2017-04-13', title: Physical Inv. Date, description: 'OIL-TSW: Date for last physical inventory update'}
+        PhysInvtryHistHrznForFcst: {type: string, maxLength: 3, title: Hist.HorizonFc, description: 'OIL-TSW: History horizon for automated rack issue forecast'}
+        PhysInvtryNrOfDaysFcstCalc: {type: string, maxLength: 3, title: No. of offset days, description: 'OIL-TSW: Number of offset days in forecast calculation'}
+        PhysicalInventoryForecastType: {type: string, maxLength: 4, title: Forecast type, description: 'OIL-TSW: Rack issue forecast type'}
+        PhysInventoryUpdateDateValue: {type: string, maxLength: 14, title: Physical Timestamp, description: Timestamp for previous physical inventory update}
+        InventorySourceType: {type: string, maxLength: 1, title: PhysInventory Source, description: 'OIL-TSW: Physical inventory type / source'}
+        PhysInvtryHrznForFcstThrput: {type: string, maxLength: 3, title: Rack issue Forecast, description: 'Oil-TSW: Rack issue / Throughput forecast history horizon'}
+        VaporPressureValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 4
+          x-sap-scale: 1
+          multipleOf: 0.1
+          minimum: -999.9
+          maximum: 999.9
+          example: 0
+          title: RVP value
+        PhysicalInventoryPlanningType: {type: string, maxLength: 3, title: Planning type, description: 'OIL-TSW: Planning type'}
+        CalendarUseActiveCode: {type: string, maxLength: 1, title: Calendar use ind., description: 'OIL-TSW: Calendar use indicator'}
+        PhysInventoryPlanningCalendar: {type: string, maxLength: 3, title: Planning calendar}
+        SftyStkCvrgPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Safety coverage
+          description: 'OIL-TSW: Safety stock coverage period (in plan period UoM)'
+        SftyStkPlngHrznQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Planning horizon
+          description: 'OIL-TSW: Planning horizon'
+        SftyStkPlngPerdUoM: {type: string, maxLength: 3, title: Planning period UoM, description: 'OIL-TSW: Planning period UoM'}
+        SftyStkPlngTransptSyst: {type: string, maxLength: 10, title: Planning TS, description: 'OIL-TSW: Planning transport system'}
+        SafetyStockPlanningUnit: {type: string, maxLength: 3, title: Planning UoM, description: 'OIL-TSW: Planning UoM'}
+        SftyStkPlngCycPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Cycle period
+          description: 'OIL-TSW: Planning cycle period'
+        SftyStkCycPerdUoM: {type: string, maxLength: 3, title: Cycle period UoM, description: 'OIL-TSW: Cycle period UoM'}
+        PlngMaxBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum batch size
+          description: 'OIL-TSW: Planning maximum batch (lot) size'
+        PlngMinBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum batch size
+          description: 'OIL-TSW: Planning minimum batch (lot) size'
+        PlngIncrmtlBatSizeQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Increment batch size
+          description: 'OIL-TSW: Planning incremental batch (lot) size - rounding'
+        SftyStkPlngInvtryUoM: {type: string, maxLength: 3, title: Plan Inventory UoM, description: 'OIL-TSW: Planning inventory UoM'}
+        PlngMaxInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Maximum inventory
+          description: 'OIL-TSW: Planning maximum inventory level'
+        PlngTgtInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Target inventory
+          description: 'OIL-TSW: Planning target inventory level'
+        PlngReordPtInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Reorder point
+          description: 'OIL-TSW: Planning reorder point inventory level'
+        PlngSftyInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Safety inventory
+          description: 'OIl-TSW: Planning safety inventory level'
+        BlockedInventoryQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Unpumpable inventory
+          description: 'OIL-TSW: Unpumpable (blocked) inventory'
+        PlngMinInvtryLvlQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Minimum inv.
+          description: 'OIL-TSW: Planning minimum inventory level'
+        PlanningSourceTransportSystem: {type: string, maxLength: 10, title: Source TS, description: 'OIL-TSW: Planning source transport system'}
+        PlanningSourceLocation: {type: string, maxLength: 10, title: Source location ID, description: 'OIL-TSW: Planning source location ID'}
+        PlanningSourcePartner: {type: string, maxLength: 10, title: Source supplier, description: 'OIl-TSW: Planning source partner (supplier)'}
+        PlngSrcePrtnObjType: {type: string, maxLength: 2, title: Partner object type, description: 'OIL-TSW: Planning source partner object type (vend/plant)'}
+        PlngSrceOffstPerdQty:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Source offset period
+          description: 'OIL-TSW: Planning source offset period'
+        PlngSrceOffstPerdUoM: {type: string, maxLength: 3, title: Offset period UoM, description: 'OIL-TSW: Planning source offset period UoM'}
+        EntityHasNoPlanningSource: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button - no planning source'}
+        TransportSystemIsSourcing: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button for TS sourcing'}
+        LocationIsSourcing: {type: boolean, title: Radio button (TSW), description: 'OIL-TSW: Radio button for TSW location sourcing'}
+        EntityPlanDetail: {type: string, maxLength: 80, title: Planning details, description: 'OIL-TSW: Traffic light indicating presence of plan details'}
+        EntityPlanningIsRun: {type: boolean, title: Planning run flag, description: 'OIL-TSW: Planning run flag (X = plan run done since RD)'}
+        EntityIsSrcObjectPlanningRun: {type: boolean, title: Source plan run flg., description: 'OIL_TSW : Source object planning run flag'}
+        SafetyStockServiceLevelValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Service level
+          description: 'OIL-TSW: Safety stock service level'
+        SafetyStockCoverageProfile: {type: string, maxLength: 3, title: Safety cov.profile, description: 'OIL-TSW: Safety stock coverage profile'}
+        SafetyStockCalendarProfile: {type: string, maxLength: 3, title: Safety cal profile, description: 'OIL-TSW: Safety stock calendar usage profile'}
+        SafetyStockFactoryCalendar: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Factory calendar ID'}
+        SafetyStockCalculationType: {type: string, maxLength: 3, title: Safety stock type, description: 'OIL-TSW: Safety stock calculation type'}
+        SafetyStockHistoryHorizonValue: {type: string, maxLength: 3, title: History horizon, description: 'OIL-TSW: Safety stock history horizon'}
+        TargetStockServiceLevelValue:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 3
+          multipleOf: 1
+          minimum: -999
+          maximum: 999
+          example: 0
+          title: Service level
+          description: 'OIL-TSW: Target stock service level'
+        TargetStockCoverageProfile: {type: string, maxLength: 3, title: Target cov.profil, description: 'OIL-TSW: Target stock coverage profile'}
+        TargetStockCalendarProfile: {type: string, maxLength: 3, title: Target cal prof, description: 'OIL-TSW: Target stock calendar usage profile'}
+        TgtStkCalcFctryCal: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Factory calendar ID for Target stock calculation'}
+        TargetStockCalculationType: {type: string, maxLength: 3, title: Target stock type, description: 'OIL-TSW: Target stock calculation type'}
+        TargetStockHistoryHorizonValue: {type: string, maxLength: 3, title: History horizon, description: 'OIL-TSW: Target stock history horizon'}
+        StkProjtnRackFcstCal: {type: string, maxLength: 2, title: Factory calendar, description: 'OIL-TSW: Stock Projection rack forecast calendar'}
+        StkProjtnRackFcstPrfl: {type: string, maxLength: 3, title: Rack fc profile, description: 'OIL-TSW: Stock Projection rack forecast profile'}
+        EntityIsUpdatedByTankInterface: {type: boolean, title: Tank Inf Flag, description: Flag to indicate  update by  tank interface file}
+        PreferredSafetyLevelQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Prefered safety lvl.
+          description: Preferred Safety Level
+        PreferredHeadroomLevelQuantity:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          x-sap-scale: 3
+          multipleOf: 0.001
+          minimum: -9.999999999999E9
+          maximum: 9.999999999999E9
+          example: 0
+          title: Prefered Hdroom Lvl
+          description: Preferred Headroom Level
+        SafetyStockCalculationIsActive: {type: boolean, title: Time dep. safety, description: Calculate time-dependent safety stock}
+        EntityIsCalctTmeDepdntTgtStk: {type: boolean, title: Time dep. target, description: Calculate time-dependent target stock}
+        ProductionPlanningType: {type: string, maxLength: 4, title: Prod Plann. type, description: Production planning type}
+        EntityIsSuppressedStkBalcngQts: {type: boolean, title: Supress SP Balance, description: Indicator to supress balance quantities in Stock Projection}
+        AutomaticallyIsConfirmed: {type: boolean, title: Autoconfirm, description: Automatic confirmation Flag}
+        ProdRqmtsConsumptionMode: {type: string, maxLength: 1, title: Consumption mode}
+        BackwardCnsmpnPeriodInWorkDays: {type: string, maxLength: 3, title: Bwd consumption per., description: 'Consumption period: backward'}
+        FwdConsumptionPeriodInWorkDays: {type: string, maxLength: 3, title: Fwd consumption per., description: 'Consumption period: forward'}
+        DefaultScheduleType: {type: string, maxLength: 2, title: Def. sched. type, description: Default schedule type}
+        ReferenceDocumentCode: {type: string, maxLength: 1, title: Ref. Doc. Indicator, description: Reference document indicator (PSX)}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-update'}
+      title: Planning Material (for update)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        FromMaterialNumber: {type: string, maxLength: 40, title: From material number}
+        ToMaterialNumber: {type: string, maxLength: 40, title: To material number}
+        SystemMessageType: {type: string, maxLength: 1, title: Message Type}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created, description: Time of creation}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Changed, description: Time of day the record was changed}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        IsBlocked: {type: boolean, title: Blocking Ind., description: Blocking indicator}
+        IsDeleted: {type: boolean, title: Deletion indicator}
+        TicketIsSelectable: {type: boolean, title: Flag to Select Tkt, description: Flag to Set Tickets Selectable}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+      title: TS Disallowed Material Sequence
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type-create:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        FromMaterialNumber: {type: string, maxLength: 40, title: From material number}
+        ToMaterialNumber: {type: string, maxLength: 40, title: To material number}
+        SystemMessageType: {type: string, maxLength: 1, title: Message Type}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-create'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-create'}
+      required: [TransportSystem, FromMaterialNumber, ToMaterialNumber]
+      title: TS Disallowed Material Sequence (for create)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystDsblMatl_Type-update:
+      type: object
+      properties:
+        SystemMessageType: {type: string, maxLength: 1, title: Message Type}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-update'}
+      title: TS Disallowed Material Sequence (for update)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type:
+      type: object
+      properties:
+        TransportSystem: {type: string, maxLength: 10, title: Transport system}
+        TSWLocationID: {type: string, maxLength: 10, title: Location ID}
+        TSWLocationName: {type: string, maxLength: 60, title: Location name, description: Location name (used by system owner)}
+        TranspSystLocID: {type: string, maxLength: 10, title: TransSys location ID, description: 'OIL-TSW: Transport system location ID'}
+        TransportSystemLocationName: {type: string, maxLength: 60, title: TransSys loc. name, description: 'OIL-TSW: Name of location in transport system'}
+        BusinessLocationIsOrigin: {type: boolean, title: Origin, description: 'OIL-TSW: Location is origin flag'}
+        BusinessLocationIsDestination: {type: boolean, title: Destination, description: 'OIL-TSW: Location destination flag'}
+        LocationIsBunkerConsumption: {type: boolean, title: Consumption Location, description: 'OIL-TSW: Location bunker consumption dummy location flag'}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created, description: Time of creation}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Changed, description: Time of day the record was changed}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        IsBlocked: {type: boolean, title: Blocking Ind., description: Blocking indicator}
+        IsDeleted: {type: boolean, title: Deletion indicator}
+        TicketIsSelectable: {type: boolean, title: Flag to Select Tkt, description: Flag to Set Tickets Selectable}
+        TSWLocationIdentifierParent: {type: string, maxLength: 10, title: Parent Loc of Branch, description: 'OIL-TSW: Parent Location of Bifurcation Branch'}
+        TSWBifurcationBranchNumber: {type: string, maxLength: 5, title: Number of Branch, description: 'OIL-TSW: Number of Bifurcation Branch'}
+        TSWSequenceNumber: {type: string, maxLength: 5, title: Sequence number, description: 'TSW: Sequence number'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type'}
+      title: Transport syst location assignment
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type-create:
+      type: object
+      properties:
+        TSWLocationID: {type: string, maxLength: 10, title: Location ID}
+        TranspSystLocID: {type: string, maxLength: 10, title: TransSys location ID, description: 'OIL-TSW: Transport system location ID'}
+        TransportSystemLocationName: {type: string, maxLength: 60, title: TransSys loc. name, description: 'OIL-TSW: Name of location in transport system'}
+        BusinessLocationIsOrigin: {type: boolean, title: Origin, description: 'OIL-TSW: Location is origin flag'}
+        BusinessLocationIsDestination: {type: boolean, title: Destination, description: 'OIL-TSW: Location destination flag'}
+        LocationIsBunkerConsumption: {type: boolean, title: Consumption Location, description: 'OIL-TSW: Location bunker consumption dummy location flag'}
+        TSWLocationIdentifierParent: {type: string, maxLength: 10, title: Parent Loc of Branch, description: 'OIL-TSW: Parent Location of Bifurcation Branch'}
+        TSWBifurcationBranchNumber: {type: string, maxLength: 5, title: Number of Branch, description: 'OIL-TSW: Number of Bifurcation Branch'}
+        TSWSequenceNumber: {type: string, maxLength: 5, title: Sequence number, description: 'TSW: Sequence number'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-create'}
+        _TransportSystem: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransportSystem_Type-create'}
+      required: [TSWLocationID]
+      title: Transport syst location assignment (for create)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.OIL_TransptSystLocAssgmt_Type-update:
+      type: object
+      properties:
+        TranspSystLocID: {type: string, maxLength: 10, title: TransSys location ID, description: 'OIL-TSW: Transport system location ID'}
+        TransportSystemLocationName: {type: string, maxLength: 60, title: TransSys loc. name, description: 'OIL-TSW: Name of location in transport system'}
+        BusinessLocationIsOrigin: {type: boolean, title: Origin, description: 'OIL-TSW: Location is origin flag'}
+        BusinessLocationIsDestination: {type: boolean, title: Destination, description: 'OIL-TSW: Location destination flag'}
+        LocationIsBunkerConsumption: {type: boolean, title: Consumption Location, description: 'OIL-TSW: Location bunker consumption dummy location flag'}
+        TSWLocationIdentifierParent: {type: string, maxLength: 10, title: Parent Loc of Branch, description: 'OIL-TSW: Parent Location of Bifurcation Branch'}
+        TSWBifurcationBranchNumber: {type: string, maxLength: 5, title: Number of Branch, description: 'OIL-TSW: Number of Bifurcation Branch'}
+        TSWSequenceNumber: {type: string, maxLength: 5, title: Sequence number, description: 'TSW: Sequence number'}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-update'}
+      title: Transport syst location assignment (for update)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_oil_transportsystem.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

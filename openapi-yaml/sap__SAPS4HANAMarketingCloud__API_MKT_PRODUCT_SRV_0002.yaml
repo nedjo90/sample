@@ -1,0 +1,1316 @@
+openapi: 3.0.0
+info: {title: 'Marketing: Product Integration', version: 2.0.0, description: 'This service is used in marketing-driven and sales-driven processes to replicate product master data to SAP Marketing Cloud. It creates SAP Marketing Cloud products from any source system. In contrast to OData service CUAN_IMPORT, OData service API_MKT_PRODUCT_SRV supports the change of products. Each product is identified by the key of the product in the external system.'}
+x-sap-api-type: ODATA
+x-sap-shortText: Replicate product data to SAP Marketing Cloud
+x-sap-software-min-version: '2408'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: SAP Order Management Integration (SAP_COM_0060), format: plain}
+  - {text: Marketing - Commerce Data Integration (SAP_COM_0082), format: plain}
+  - {text: Marketing - Product Integration (SAP_COM_0171), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[SAP ERP Integration with SAP Marketing Cloud (1KW)](https://me.sap.com/processnavigator/SolP/1KW " Link To BP ")', format: markdown}
+  - {text: '[Dynamic Customer Profiling (JC1)](https://me.sap.com/processnavigator/SolP/JC1 " Link To BP ")', format: markdown}
+  - {text: '[SAP S/4HANA Cloud Integration with SAP Marketing Cloud - retired (1UG)](https://me.sap.com/processnavigator/SolP/1UG " Link To BP ")', format: markdown}
+  - {text: '[SAP S/4HANA Integration with SAP Marketing Cloud (23L)](https://me.sap.com/processnavigator/SolP/23L " Link To BP ")', format: markdown}
+  - {text: '[Trigger-Based Campaigns (JC8)](https://me.sap.com/processnavigator/SolP/JC8 " Link To BP ")', format: markdown}
+  - {text: '[Offer Recommendation (1SW)](https://me.sap.com/processnavigator/SolP/1SW " Link To BP ")', format: markdown}
+  - {text: '[Product Recommendation (JC3)](https://me.sap.com/processnavigator/SolP/JC3 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Marketing Product, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_MKT_PRODUCT_SRV;v=0002
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible:
+  supported: manual
+  description: "If you are working with key user extensibility, the API can be extended by custom fields on the following business contexts (field usage for this API needs to be selected):\r\n* Marketing: Product (MKT_PRODUCT)\r\n\r\n[How to add an extension field to an API](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/ce819b8557194ae0aa180ba4ac6a04de.html)"
+tags:
+- {name: ProductOriginDataSet}
+- {name: ProductOriginDataNames}
+- {name: ProductCategoryAssignments}
+- {name: Products}
+- {name: ProductNames}
+- {name: AdditionalIDs}
+- {name: MarketingAreas}
+paths:
+  /ProductOriginDataSet:
+    get:
+      summary: Get entities from ProductOriginDataSet
+      tags: [ProductOriginDataSet]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, Brand, Brand desc, IsBaseProduct, IsBaseProduct desc, BaseProductID, BaseProductID desc, BaseProductOrigin, BaseProductOrigin desc, ProductValidEndDate, ProductValidEndDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductID, ProductImageURL, WebsiteURL, Brand, IsBaseProduct, BaseProductID, BaseProductOrigin, ProductValidEndDate, ProductNames, ProductCategoryAssignments, Product, MarketingAreaSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductNames, ProductCategoryAssignments, Product, MarketingAreaSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductOriginData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductOriginDataSet(ProductOrigin='{ProductOrigin}',ProductID='{ProductID}'):
+    parameters:
+    - name: ProductOrigin
+      in: path
+      required: true
+      description: Origin of Product
+      schema: {type: string, maxLength: 30}
+    - name: ProductID
+      in: path
+      required: true
+      description: Product ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from ProductOriginDataSet by key
+      tags: [ProductOriginDataSet]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductID, ProductImageURL, WebsiteURL, Brand, IsBaseProduct, BaseProductID, BaseProductOrigin, ProductValidEndDate, ProductNames, ProductCategoryAssignments, Product, MarketingAreaSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductNames, ProductCategoryAssignments, Product, MarketingAreaSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProductOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductOriginDataSet(ProductOrigin='{ProductOrigin}',ProductID='{ProductID}')/ProductNames:
+    parameters:
+    - name: ProductOrigin
+      in: path
+      required: true
+      description: Origin of Product
+      schema: {type: string, maxLength: 30}
+    - name: ProductID
+      in: path
+      required: true
+      description: Product ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related ProductNames
+      tags: [ProductOriginDataSet, ProductOriginDataNames]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductDescription desc, ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, Language, Language desc, Name, Name desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductOrigin, ProductID, Language, Name]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductOriginDataName
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginDataName'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductOriginDataSet(ProductOrigin='{ProductOrigin}',ProductID='{ProductID}')/ProductCategoryAssignments:
+    parameters:
+    - name: ProductOrigin
+      in: path
+      required: true
+      description: Origin of Product
+      schema: {type: string, maxLength: 30}
+    - name: ProductID
+      in: path
+      required: true
+      description: Product ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related ProductCategoryAssignments
+      tags: [ProductOriginDataSet, ProductCategoryAssignments]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, ProductCategoryHierarchyID, ProductCategoryHierarchyID desc, ProductCategoryID, ProductCategoryID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductID, ProductCategoryHierarchyID, ProductCategoryID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductCategoryAssignment
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductOriginDataSet(ProductOrigin='{ProductOrigin}',ProductID='{ProductID}')/Product:
+    parameters:
+    - name: ProductOrigin
+      in: path
+      required: true
+      description: Origin of Product
+      schema: {type: string, maxLength: 30}
+    - name: ProductID
+      in: path
+      required: true
+      description: Product ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get related Product
+      tags: [ProductOriginDataSet, Products]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, ProductOrigin, ProductID, ProductImageURL, WebsiteURL, Brand, IsBaseProduct, BaseProductID, BaseProductOrigin, ProductValidEndDate, ProductNames, ProductCategoryAssignments, ProductOriginDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductNames, ProductCategoryAssignments, ProductOriginDataSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Product
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.Product'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductOriginDataSet(ProductOrigin='{ProductOrigin}',ProductID='{ProductID}')/MarketingAreaSet:
+    parameters:
+    - name: ProductOrigin
+      in: path
+      required: true
+      description: Origin of Product
+      schema: {type: string, maxLength: 30}
+    - name: ProductID
+      in: path
+      required: true
+      description: Product ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related MarketingAreaSet
+      tags: [ProductOriginDataSet, MarketingAreas]
+      parameters:
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductOrigin desc, ProductId, ProductId desc, MktAreaId, MktAreaId desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductId, MktAreaId]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of MarketingArea
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.MarketingArea'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductOriginDataNames:
+    get:
+      summary: Get entities from ProductOriginDataNames
+      tags: [ProductOriginDataNames]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductDescription desc, ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, Language, Language desc, Name, Name desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductOrigin, ProductID, Language, Name]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductOriginDataName
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginDataName'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductOriginDataNames(ProductOrigin='{ProductOrigin}',ProductID='{ProductID}',Language='{Language}'):
+    parameters:
+    - name: ProductOrigin
+      in: path
+      required: true
+      description: Origin of Product
+      schema: {type: string, maxLength: 30}
+    - name: ProductID
+      in: path
+      required: true
+      description: Product ID
+      schema: {type: string, maxLength: 50}
+    - name: Language
+      in: path
+      required: true
+      description: Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from ProductOriginDataNames by key
+      tags: [ProductOriginDataNames]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductOrigin, ProductID, Language, Name]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProductOriginDataName
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginDataName'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductCategoryAssignments:
+    get:
+      summary: Get entities from ProductCategoryAssignments
+      tags: [ProductCategoryAssignments]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, ProductCategoryHierarchyID, ProductCategoryHierarchyID desc, ProductCategoryID, ProductCategoryID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductID, ProductCategoryHierarchyID, ProductCategoryID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductCategoryAssignment
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /ProductCategoryAssignments(ProductOrigin='{ProductOrigin}',ProductID='{ProductID}',ProductCategoryHierarchyID='{ProductCategoryHierarchyID}',ProductCategoryID='{ProductCategoryID}')
+  : parameters:
+    - name: ProductOrigin
+      in: path
+      required: true
+      description: Origin of Product
+      schema: {type: string, maxLength: 30}
+    - name: ProductID
+      in: path
+      required: true
+      description: Product ID
+      schema: {type: string, maxLength: 50}
+    - name: ProductCategoryHierarchyID
+      in: path
+      required: true
+      description: Hierarchy ID
+      schema: {type: string, maxLength: 50}
+    - name: ProductCategoryID
+      in: path
+      required: true
+      description: Category ID
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from ProductCategoryAssignments by key
+      tags: [ProductCategoryAssignments]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductID, ProductCategoryHierarchyID, ProductCategoryID]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProductCategoryAssignment
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Products:
+    get:
+      summary: Get entities from Products
+      tags: [Products]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, Brand, Brand desc, IsBaseProduct, IsBaseProduct desc, BaseProductID, BaseProductID desc, BaseProductOrigin, BaseProductOrigin desc, ProductValidEndDate, ProductValidEndDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, ProductOrigin, ProductID, ProductImageURL, WebsiteURL, Brand, IsBaseProduct, BaseProductID, BaseProductOrigin, ProductValidEndDate, ProductNames, ProductCategoryAssignments, ProductOriginDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductNames, ProductCategoryAssignments, ProductOriginDataSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of Product
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.Product'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Products(guid'{ProductUUID}'):
+    parameters:
+    - name: ProductUUID
+      in: path
+      required: true
+      description: Product UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entity from Products by key
+      tags: [Products]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductUUID, ProductOrigin, ProductID, ProductImageURL, WebsiteURL, Brand, IsBaseProduct, BaseProductID, BaseProductOrigin, ProductValidEndDate, ProductNames, ProductCategoryAssignments, ProductOriginDataSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductNames, ProductCategoryAssignments, ProductOriginDataSet]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: Product
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.Product'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Products(guid'{ProductUUID}')/ProductNames:
+    parameters:
+    - name: ProductUUID
+      in: path
+      required: true
+      description: Product UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related ProductNames
+      tags: [Products, ProductNames]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductDescription desc, Language, Language desc, Name, Name desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductUUID, Language, Name]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductName
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductName'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Products(guid'{ProductUUID}')/ProductCategoryAssignments:
+    parameters:
+    - name: ProductUUID
+      in: path
+      required: true
+      description: Product UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related ProductCategoryAssignments
+      tags: [Products, ProductCategoryAssignments]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, ProductCategoryHierarchyID, ProductCategoryHierarchyID desc, ProductCategoryID, ProductCategoryID desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductID, ProductCategoryHierarchyID, ProductCategoryID]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductCategoryAssignment
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment'}
+        4XX: {$ref: '#/components/responses/error'}
+  /Products(guid'{ProductUUID}')/ProductOriginDataSet:
+    parameters:
+    - name: ProductUUID
+      in: path
+      required: true
+      description: Product UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    get:
+      summary: Get entities from related ProductOriginDataSet
+      tags: [Products, ProductOriginDataSet]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductOrigin desc, ProductID, ProductID desc, Brand, Brand desc, IsBaseProduct, IsBaseProduct desc, BaseProductID, BaseProductID desc, BaseProductOrigin, BaseProductOrigin desc, ProductValidEndDate, ProductValidEndDate desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductOrigin, ProductID, ProductImageURL, WebsiteURL, Brand, IsBaseProduct, BaseProductID, BaseProductOrigin, ProductValidEndDate, ProductNames, ProductCategoryAssignments, Product, MarketingAreaSet]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductNames, ProductCategoryAssignments, Product, MarketingAreaSet]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductOriginData
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductNames:
+    get:
+      summary: Get entities from ProductNames
+      tags: [ProductNames]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductDescription desc, Language, Language desc, Name, Name desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductUUID, Language, Name]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of ProductName
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductName'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProductNames(ProductUUID=guid'{ProductUUID}',Language='{Language}'):
+    parameters:
+    - name: ProductUUID
+      in: path
+      required: true
+      description: Product UUID
+      schema: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef}
+    - name: Language
+      in: path
+      required: true
+      description: Language
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from ProductNames by key
+      tags: [ProductNames]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProductDescription, ProductUUID, Language, Name]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: ProductName
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductName'}
+        4XX: {$ref: '#/components/responses/error'}
+  /DeleteProductCategoryAssignments:
+    post:
+      summary: Delete Product Category Assignments
+      tags: [ProductOriginDataSet]
+      parameters:
+      - name: HierarchyID
+        in: query
+        required: true
+        description: "Hierarchy ID  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 52, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ProductID
+        in: query
+        required: true
+        description: "Product ID  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 52, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ProductOrigin
+        in: query
+        required: true
+        description: "Product Origin  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 32, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: ProductOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /MergeProductOriginData:
+    post:
+      summary: Merge Product Origin Data
+      tags: [ProductOriginDataSet]
+      parameters:
+      - name: ProductOrigin
+        in: query
+        required: true
+        description: "Product Origin  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 32, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: ProductID
+        in: query
+        required: true
+        description: "Product ID  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 52, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: AdditionalProductOrigin
+        in: query
+        required: true
+        description: "Additional Product Origin  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 32, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      - name: AdditionalProductID
+        in: query
+        required: true
+        description: "Additional Product ID  \n(Value needs to be enclosed in single quotes)"
+        schema: {type: string, maxLength: 52, pattern: '^''[^'']*(''''[^'']*)*''$'}
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                title: ProductOriginData
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginData'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ProductOriginDataSet HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    API_MKT_PRODUCT_SRV.ProductOriginData:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        ProductImageURL: {type: string, nullable: true, maxLength: 1333, title: Image URL}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1333, title: Website URL}
+        Brand: {type: string, nullable: true, maxLength: 50, title: Brand}
+        IsBaseProduct: {type: boolean, nullable: true, title: Is Base Product}
+        BaseProductID: {type: string, nullable: true, maxLength: 50, title: Base Product ID}
+        BaseProductOrigin: {type: string, nullable: true, maxLength: 30, title: Base Product Origin}
+        ProductValidEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To}
+        ProductNames:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginDataName'}
+        ProductCategoryAssignments:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment'}
+        Product: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.Product'}
+        MarketingAreaSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.MarketingArea'}
+      title: ProductOriginData
+    API_MKT_PRODUCT_SRV.ProductOriginData-create:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        ProductImageURL: {type: string, nullable: true, maxLength: 1333, title: Image URL}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1333, title: Website URL}
+        Brand: {type: string, nullable: true, maxLength: 50, title: Brand}
+        IsBaseProduct: {type: boolean, nullable: true, title: Is Base Product}
+        BaseProductID: {type: string, nullable: true, maxLength: 50, title: Base Product ID}
+        BaseProductOrigin: {type: string, nullable: true, maxLength: 30, title: Base Product Origin}
+        ProductValidEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To}
+        ProductNames:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginDataName-create'}
+        ProductCategoryAssignments:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment-create'}
+        Product: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.Product-create'}
+        MarketingAreaSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.MarketingArea-create'}
+      required: [ProductOrigin, ProductID]
+      title: ProductOriginData (for create)
+    API_MKT_PRODUCT_SRV.ProductOriginData-update:
+      type: object
+      properties:
+        ProductImageURL: {type: string, nullable: true, maxLength: 1333, title: Image URL}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1333, title: Website URL}
+        Brand: {type: string, nullable: true, maxLength: 50, title: Brand}
+        IsBaseProduct: {type: boolean, nullable: true, title: Is Base Product}
+        BaseProductID: {type: string, nullable: true, maxLength: 50, title: Base Product ID}
+        BaseProductOrigin: {type: string, nullable: true, maxLength: 30, title: Base Product Origin}
+        ProductValidEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To}
+      title: ProductOriginData (for update)
+    API_MKT_PRODUCT_SRV.ProductOriginDataName:
+      type: object
+      properties:
+        ProductDescription: {type: string, nullable: true, title: Long Description}
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        Language: {type: string, maxLength: 2, title: Language}
+        Name: {type: string, nullable: true, maxLength: 120, title: Product Name}
+      title: ProductOriginDataName
+    API_MKT_PRODUCT_SRV.ProductOriginDataName-create:
+      type: object
+      properties:
+        ProductDescription: {type: string, nullable: true, title: Long Description}
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        Language: {type: string, maxLength: 2, title: Language}
+        Name: {type: string, nullable: true, maxLength: 120, title: Product Name}
+      required: [ProductOrigin, ProductID, Language]
+      title: ProductOriginDataName (for create)
+    API_MKT_PRODUCT_SRV.ProductOriginDataName-update:
+      type: object
+      properties:
+        ProductDescription: {type: string, nullable: true, title: Long Description}
+        Name: {type: string, nullable: true, maxLength: 120, title: Product Name}
+      title: ProductOriginDataName (for update)
+    API_MKT_PRODUCT_SRV.ProductCategoryAssignment:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        ProductCategoryHierarchyID: {type: string, maxLength: 50, title: Hierarchy ID}
+        ProductCategoryID: {type: string, maxLength: 50, title: Category ID}
+      title: ProductCategoryAssignment
+    API_MKT_PRODUCT_SRV.ProductCategoryAssignment-create:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        ProductCategoryHierarchyID: {type: string, maxLength: 50, title: Hierarchy ID}
+        ProductCategoryID: {type: string, maxLength: 50, title: Category ID}
+      required: [ProductOrigin, ProductID, ProductCategoryHierarchyID, ProductCategoryID]
+      title: ProductCategoryAssignment (for create)
+    API_MKT_PRODUCT_SRV.ProductCategoryAssignment-update: {type: object, title: ProductCategoryAssignment (for update)}
+    API_MKT_PRODUCT_SRV.Product:
+      type: object
+      properties:
+        ProductUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Product UUID}
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        ProductImageURL: {type: string, nullable: true, maxLength: 1333, title: Image URL}
+        WebsiteURL: {type: string, nullable: true, maxLength: 1333, title: Website URL}
+        Brand: {type: string, nullable: true, maxLength: 50, title: Brand}
+        IsBaseProduct: {type: boolean, nullable: true, title: Is Base Product}
+        BaseProductID: {type: string, nullable: true, maxLength: 50, title: Base Product ID}
+        BaseProductOrigin: {type: string, nullable: true, maxLength: 50, title: Base Product Origin}
+        ProductValidEndDate: {type: string, nullable: true, example: /Date(1492098664000)/, title: Valid To}
+        ProductNames:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductName'}
+        ProductCategoryAssignments:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment'}
+        ProductOriginDataSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginData'}
+      title: Product
+    API_MKT_PRODUCT_SRV.Product-create:
+      type: object
+      properties:
+        ProductNames:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductName-create'}
+        ProductCategoryAssignments:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductCategoryAssignment-create'}
+        ProductOriginDataSet:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/API_MKT_PRODUCT_SRV.ProductOriginData-create'}
+      title: Product (for create)
+    API_MKT_PRODUCT_SRV.Product-update: {type: object, title: Product (for update)}
+    API_MKT_PRODUCT_SRV.ProductName:
+      type: object
+      properties:
+        ProductDescription: {type: string, nullable: true, title: Long Description}
+        ProductUUID: {type: string, format: uuid, example: 01234567-89ab-cdef-0123-456789abcdef, title: Product UUID}
+        Language: {type: string, maxLength: 2, title: Language}
+        Name: {type: string, nullable: true, maxLength: 120, title: Product Name}
+      title: ProductName
+    API_MKT_PRODUCT_SRV.ProductName-create: {type: object, title: ProductName (for create)}
+    API_MKT_PRODUCT_SRV.ProductName-update: {type: object, title: ProductName (for update)}
+    API_MKT_PRODUCT_SRV.AdditionalID:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        AdditionalProductOrigin: {type: string, maxLength: 30, title: Add. Origin}
+        AdditionalProductID: {type: string, maxLength: 50, title: Add. Product ID}
+      title: AdditionalID
+    API_MKT_PRODUCT_SRV.AdditionalID-create:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductID: {type: string, maxLength: 50, title: Product ID}
+        AdditionalProductOrigin: {type: string, maxLength: 30, title: Add. Origin}
+        AdditionalProductID: {type: string, maxLength: 50, title: Add. Product ID}
+      required: [ProductOrigin, ProductID, AdditionalProductOrigin, AdditionalProductID]
+      title: AdditionalID (for create)
+    API_MKT_PRODUCT_SRV.AdditionalID-update: {type: object, title: AdditionalID (for update)}
+    API_MKT_PRODUCT_SRV.MarketingArea:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductId: {type: string, maxLength: 50, title: Product ID}
+        MktAreaId: {type: string, maxLength: 40, title: Marketing Area ID}
+      title: MarketingArea
+    API_MKT_PRODUCT_SRV.MarketingArea-create:
+      type: object
+      properties:
+        ProductOrigin: {type: string, maxLength: 30, title: Origin of Product}
+        ProductId: {type: string, maxLength: 50, title: Product ID}
+        MktAreaId: {type: string, maxLength: 40, title: Marketing Area ID}
+      required: [ProductOrigin, ProductId, MktAreaId]
+      title: MarketingArea (for create)
+    API_MKT_PRODUCT_SRV.MarketingArea-update: {type: object, title: MarketingArea (for update)}
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {API_MKT_PRODUCT_SRV_0002: ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: [API_MKT_PRODUCT_SRV_0002]
+- BasicAuth: []

@@ -1,0 +1,728 @@
+openapi: 3.0.0
+info: {title: Condition Record for Material Determination in Sales (A2X), version: 1.0.0, description: 'You can create, read, update, and delete condition records for material determination from external systems. The service contains entities including the condition record and additional substitute materials. The service supports synchronous and asynchronous processing.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/8d/1c2176c5dd47629a5300d285cbea8a/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Create, read, update, and delete condition records for material determination in Sales using this inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Sales Master Data Integration (SAP_COM_0746), format: plain}
+  - {text: Sales Material Determination Record Integration (SAP_COM_0B03), format: plain}
+  - {text: Agent and Tool Integration Layer for SAPSCORE Integration (SAP_COM_1294), format: plain}
+- name: Scope Items
+  values:
+  - {text: '[Sell from Stock (BD9)](https://me.sap.com/processnavigator/SolP/BD9 " Link To BP ")', format: markdown}
+  - {text: '[Sell from Stock (OD9)](https://me.sap.com/processnavigator/SolP/OD9 " Link To BP ")', format: markdown}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_SLSMATLDETERMINATIONRECORD, format: plain}
+- name: Business Object
+  values:
+  - {text: Sales Material Determination Record, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_slsmatldeterminationrecord/srvd_a2x/sap/slsmatldeterminationrecord/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_slsmatldeterminationrecord/srvd_a2x/sap/slsmatldeterminationrecord/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Condition Record}
+- {name: Additional Substitute Materials}
+paths:
+  /SlsMatlDeterminationRecord:
+    get:
+      summary: Get entities from SlsMatlDeterminationRecord
+      tags: [Condition Record]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, ConditionRecord desc, ConditionApplication, ConditionApplication desc, ConditionType, ConditionType desc, ConditionTable, ConditionTable desc, SalesOrganization, SalesOrganization desc, DistributionChannel, DistributionChannel desc, Division, Division desc, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstituteMaterial desc, SlsMatlDetnSubstitMaterialUoM, SlsMatlDetnSubstitMaterialUoM desc, MaterialSubstitutionReason, MaterialSubstitutionReason desc, ConditionValidityEndDate, ConditionValidityEndDate desc, ConditionValidityStartDate, ConditionValidityStartDate desc, LastChangeDateTime, LastChangeDateTime desc, SDDocumentCategory, SDDocumentCategory desc, SalesDocumentType, SalesDocumentType desc, Customer, Customer desc, CustomerGroup, CustomerGroup desc, SoldToParty, SoldToParty desc, ShipToParty, ShipToParty desc, PayerParty, PayerParty desc, SalesEmployee, SalesEmployee desc, ForwardingAgent, ForwardingAgent desc, Product, Product desc, ProductType, ProductType desc, ProductGroup, ProductGroup desc, MaterialPricingGroup, MaterialPricingGroup desc, OriginallyRequestedMaterial, OriginallyRequestedMaterial desc, PricingReferenceMaterial, PricingReferenceMaterial desc, Plant, Plant desc, PlantCounty, PlantCounty desc, PlantRegion, PlantRegion desc, PlantCity, PlantCity desc, IncotermsClassification, IncotermsClassification desc, IncotermsTransferLocation, IncotermsTransferLocation desc, County, County desc, DepartureCountry, DepartureCountry desc, DestinationCountry, DestinationCountry desc, Region, Region desc, CityCode, CityCode desc, Batch, Batch desc, CompanyCode, CompanyCode desc, PurchasingInfoRecord, PurchasingInfoRecord desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, ConditionApplication, ConditionType, ConditionTable, SalesOrganization, DistributionChannel, Division, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstitMaterialUoM, MaterialSubstitutionReason, ConditionValidityEndDate, ConditionValidityStartDate, LastChangeDateTime, SDDocumentCategory, SalesDocumentType, Customer, CustomerGroup, SoldToParty, ShipToParty, PayerParty, SalesEmployee, ForwardingAgent, Product, ProductType, ProductGroup, MaterialPricingGroup, OriginallyRequestedMaterial, PricingReferenceMaterial, Plant, PlantCounty, PlantRegion, PlantCity, IncotermsClassification, IncotermsTransferLocation, County, DepartureCountry, DestinationCountry, Region, CityCode, Batch, CompanyCode, PurchasingInfoRecord, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SlsMatlDetnRecdAddlSubstit]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SlsMatlDeterminationRecord_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to SlsMatlDeterminationRecord
+      tags: [Condition Record]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SlsMatlDeterminationRecord/{ConditionRecord}:
+    parameters:
+    - name: ConditionRecord
+      in: path
+      required: true
+      description: Number of Condition Record
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from SlsMatlDeterminationRecord by key
+      tags: [Condition Record]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, ConditionApplication, ConditionType, ConditionTable, SalesOrganization, DistributionChannel, Division, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstitMaterialUoM, MaterialSubstitutionReason, ConditionValidityEndDate, ConditionValidityStartDate, LastChangeDateTime, SDDocumentCategory, SalesDocumentType, Customer, CustomerGroup, SoldToParty, ShipToParty, PayerParty, SalesEmployee, ForwardingAgent, Product, ProductType, ProductGroup, MaterialPricingGroup, OriginallyRequestedMaterial, PricingReferenceMaterial, Plant, PlantCounty, PlantRegion, PlantCity, IncotermsClassification, IncotermsTransferLocation, County, DepartureCountry, DestinationCountry, Region, CityCode, Batch, CompanyCode, PurchasingInfoRecord, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SlsMatlDetnRecdAddlSubstit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in SlsMatlDeterminationRecord
+      tags: [Condition Record]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from SlsMatlDeterminationRecord
+      tags: [Condition Record]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /SlsMatlDeterminationRecord/{ConditionRecord}/_SlsMatlDetnRecdAddlSubstit:
+    parameters:
+    - name: ConditionRecord
+      in: path
+      required: true
+      description: Number of Condition Record
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related _SlsMatlDetnRecdAddlSubstit
+      tags: [Condition Record, Additional Substitute Materials]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, ConditionRecord desc, SlsMatlDetnSequenceNumber, SlsMatlDetnSequenceNumber desc, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstituteMaterial desc, SlsMatlDetnSubstitMaterialUoM, SlsMatlDetnSubstitMaterialUoM desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, SlsMatlDetnSequenceNumber, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstitMaterialUoM, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SlsMatlDeterminationRecord]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SlsMatlDetnRecdAddlSubstit_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    post:
+      summary: Add new entity to related _SlsMatlDetnRecdAddlSubstit
+      tags: [Condition Record, Additional Substitute Materials]
+      requestBody:
+        required: true
+        description: New entity
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type-create'}
+      responses:
+        '201':
+          description: Created entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SlsMatlDetnRecdAddlSubstit:
+    get:
+      summary: Get entities from SlsMatlDetnRecdAddlSubstit
+      tags: [Additional Substitute Materials]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, ConditionRecord desc, SlsMatlDetnSequenceNumber, SlsMatlDetnSequenceNumber desc, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstituteMaterial desc, SlsMatlDetnSubstitMaterialUoM, SlsMatlDetnSubstitMaterialUoM desc, SAP__Messages, SAP__Messages desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, SlsMatlDetnSequenceNumber, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstitMaterialUoM, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SlsMatlDeterminationRecord]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of SlsMatlDetnRecdAddlSubstit_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /SlsMatlDetnRecdAddlSubstit/{ConditionRecord}/{SlsMatlDetnSequenceNumber}:
+    parameters:
+    - name: ConditionRecord
+      in: path
+      required: true
+      description: Number of Condition Record
+      schema: {type: string, maxLength: 10}
+    - name: SlsMatlDetnSequenceNumber
+      in: path
+      required: true
+      description: Number
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get entity from SlsMatlDetnRecdAddlSubstit by key
+      tags: [Additional Substitute Materials]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, SlsMatlDetnSequenceNumber, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstitMaterialUoM, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SlsMatlDeterminationRecord]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+    patch:
+      summary: Update entity in SlsMatlDetnRecdAddlSubstit
+      tags: [Additional Substitute Materials]
+      requestBody:
+        required: true
+        description: New property values
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type-update'}
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+    delete:
+      summary: Delete entity from SlsMatlDetnRecdAddlSubstit
+      tags: [Additional Substitute Materials]
+      responses:
+        '204': {description: Success}
+        4XX: {$ref: '#/components/responses/error'}
+  /SlsMatlDetnRecdAddlSubstit/{ConditionRecord}/{SlsMatlDetnSequenceNumber}/_SlsMatlDeterminationRecord:
+    parameters:
+    - name: ConditionRecord
+      in: path
+      required: true
+      description: Number of Condition Record
+      schema: {type: string, maxLength: 10}
+    - name: SlsMatlDetnSequenceNumber
+      in: path
+      required: true
+      description: Number
+      schema: {type: string, maxLength: 3}
+    get:
+      summary: Get related _SlsMatlDeterminationRecord
+      tags: [Additional Substitute Materials, Condition Record]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ConditionRecord, ConditionApplication, ConditionType, ConditionTable, SalesOrganization, DistributionChannel, Division, SlsMatlDetnSubstituteMaterial, SlsMatlDetnSubstitMaterialUoM, MaterialSubstitutionReason, ConditionValidityEndDate, ConditionValidityStartDate, LastChangeDateTime, SDDocumentCategory, SalesDocumentType, Customer, CustomerGroup, SoldToParty, ShipToParty, PayerParty, SalesEmployee, ForwardingAgent, Product, ProductType, ProductGroup, MaterialPricingGroup, OriginallyRequestedMaterial, PricingReferenceMaterial, Plant, PlantCounty, PlantRegion, PlantCity, IncotermsClassification, IncotermsTransferLocation, County, DepartureCountry, DestinationCountry, Region, CityCode, Batch, CompanyCode, PurchasingInfoRecord, SAP__Messages]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _SlsMatlDetnRecdAddlSubstit]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET SlsMatlDeterminationRecord HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type:
+      type: object
+      properties:
+        ConditionRecord: {type: string, maxLength: 10, title: Condition Record No., description: Number of Condition Record}
+        SlsMatlDetnSequenceNumber: {type: string, maxLength: 3, title: Number}
+        SlsMatlDetnSubstituteMaterial: {type: string, maxLength: 40, title: Material, description: Substitute Material}
+        SlsMatlDetnSubstitMaterialUoM: {type: string, maxLength: 3, title: Unit of Measure, description: Substitute Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message'}
+        _SlsMatlDeterminationRecord: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type'}
+      title: Additional Substitute Materials
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type-create:
+      type: object
+      properties:
+        SlsMatlDetnSubstituteMaterial: {type: string, maxLength: 40, title: Material, description: Substitute Material}
+        SlsMatlDetnSubstitMaterialUoM: {type: string, maxLength: 3, title: Unit of Measure, description: Substitute Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message-create'}
+        _SlsMatlDeterminationRecord: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type-create'}
+      required: [SlsMatlDetnSubstituteMaterial]
+      title: Additional Substitute Materials (for create)
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type-update:
+      type: object
+      properties:
+        SlsMatlDetnSubstituteMaterial: {type: string, maxLength: 40, title: Material, description: Substitute Material}
+        SlsMatlDetnSubstitMaterialUoM: {type: string, maxLength: 3, title: Unit of Measure, description: Substitute Unit of Measure}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message-update'}
+      title: Additional Substitute Materials (for update)
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type:
+      type: object
+      properties:
+        ConditionRecord: {type: string, maxLength: 10, title: Condition Record No., description: Number of Condition Record}
+        ConditionApplication: {type: string, maxLength: 2, title: Application}
+        ConditionType: {type: string, maxLength: 4, title: Material Determ.Type, description: Material Determination Type}
+        ConditionTable: {type: string, maxLength: 3, title: Condition Table}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SlsMatlDetnSubstituteMaterial: {type: string, maxLength: 40, title: Material, description: Substitute Material}
+        SlsMatlDetnSubstitMaterialUoM: {type: string, maxLength: 3, title: Unit of Measure, description: Substitute Unit of Measure}
+        MaterialSubstitutionReason: {type: string, maxLength: 4, title: Substitution Reason, description: Reason for material substitution}
+        ConditionValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Validity end date of the condition record}
+        ConditionValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Validity start date of the condition record}
+        LastChangeDateTime: {type: string, nullable: true, format: date-time, example: '2017-04-13T15:51:04Z', title: Time Stamp, description: UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)}
+        SDDocumentCategory: {type: string, nullable: true, maxLength: 4, title: SD Document Category}
+        SalesDocumentType: {type: string, nullable: true, maxLength: 4, title: Sales Document Type}
+        Customer: {type: string, nullable: true, maxLength: 10, title: Customer, description: Customer number}
+        CustomerGroup: {type: string, nullable: true, maxLength: 2, x-sap-object-node-type-reference: CustomerGroup, title: Customer Group}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        ShipToParty: {type: string, nullable: true, maxLength: 10, title: Ship-to Party}
+        PayerParty: {type: string, nullable: true, maxLength: 10, title: Payer}
+        SalesEmployee: {type: string, nullable: true, maxLength: 8, title: Sales Employee}
+        ForwardingAgent: {type: string, nullable: true, maxLength: 10, title: Forwarding Agent}
+        Product: {type: string, nullable: true, maxLength: 40, title: Product}
+        ProductType: {type: string, nullable: true, maxLength: 4, title: Product Type}
+        ProductGroup: {type: string, nullable: true, maxLength: 9, title: Product Group}
+        MaterialPricingGroup: {type: string, nullable: true, maxLength: 2, title: Material Price Grp, description: Material Price Group}
+        OriginallyRequestedMaterial: {type: string, nullable: true, maxLength: 40, title: Material Entered}
+        PricingReferenceMaterial: {type: string, nullable: true, maxLength: 40, title: Pricing Ref. Matl, description: Pricing Reference Material}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantCounty: {type: string, nullable: true, maxLength: 3, title: County of Dlv. Plant, description: County in which plant is located}
+        PlantRegion: {type: string, nullable: true, maxLength: 3, title: Region of Dlv. Plant, description: Region in which plant is located}
+        PlantCity: {type: string, nullable: true, maxLength: 4, title: City of Deliv. Plant, description: City in which plant is located}
+        IncotermsClassification: {type: string, nullable: true, maxLength: 3, x-sap-object-node-type-reference: IncotermsClassification, title: Incoterms, description: Incoterms (Part 1)}
+        IncotermsTransferLocation: {type: string, nullable: true, maxLength: 28, title: Incoterms (Part 2)}
+        County: {type: string, nullable: true, maxLength: 3, title: County Code}
+        DepartureCountry: {type: string, nullable: true, maxLength: 3, title: Departure Ctry/Reg., description: Departure Country/Region (from which the goods are sent)}
+        DestinationCountry: {type: string, nullable: true, maxLength: 3, title: Destination Cntry/R., description: Destination Country/Region}
+        Region: {type: string, nullable: true, maxLength: 3, title: Region, description: 'Region (State, Province, County)'}
+        CityCode: {type: string, nullable: true, maxLength: 4, title: City Code}
+        Batch: {type: string, nullable: true, maxLength: 10, title: Batch, description: Batch Number}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        PurchasingInfoRecord: {type: string, nullable: true, maxLength: 10, title: Purchasing Info Rec., description: Purchasing Info Record Number}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message'}
+        _SlsMatlDetnRecdAddlSubstit:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type'}
+      title: Condition Record
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type-create:
+      type: object
+      properties:
+        ConditionType: {type: string, maxLength: 4, title: Material Determ.Type, description: Material Determination Type}
+        ConditionTable: {type: string, maxLength: 3, title: Condition Table}
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SlsMatlDetnSubstituteMaterial: {type: string, maxLength: 40, title: Material, description: Substitute Material}
+        SlsMatlDetnSubstitMaterialUoM: {type: string, maxLength: 3, title: Unit of Measure, description: Substitute Unit of Measure}
+        MaterialSubstitutionReason: {type: string, maxLength: 4, title: Substitution Reason, description: Reason for material substitution}
+        ConditionValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Validity end date of the condition record}
+        ConditionValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Validity start date of the condition record}
+        SDDocumentCategory: {type: string, nullable: true, maxLength: 4, title: SD Document Category}
+        SalesDocumentType: {type: string, nullable: true, maxLength: 4, title: Sales Document Type}
+        Customer: {type: string, nullable: true, maxLength: 10, title: Customer, description: Customer number}
+        CustomerGroup: {type: string, nullable: true, maxLength: 2, x-sap-object-node-type-reference: CustomerGroup, title: Customer Group}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        ShipToParty: {type: string, nullable: true, maxLength: 10, title: Ship-to Party}
+        PayerParty: {type: string, nullable: true, maxLength: 10, title: Payer}
+        SalesEmployee: {type: string, nullable: true, maxLength: 8, title: Sales Employee}
+        ForwardingAgent: {type: string, nullable: true, maxLength: 10, title: Forwarding Agent}
+        Product: {type: string, nullable: true, maxLength: 40, title: Product}
+        ProductType: {type: string, nullable: true, maxLength: 4, title: Product Type}
+        ProductGroup: {type: string, nullable: true, maxLength: 9, title: Product Group}
+        MaterialPricingGroup: {type: string, nullable: true, maxLength: 2, title: Material Price Grp, description: Material Price Group}
+        OriginallyRequestedMaterial: {type: string, nullable: true, maxLength: 40, title: Material Entered}
+        PricingReferenceMaterial: {type: string, nullable: true, maxLength: 40, title: Pricing Ref. Matl, description: Pricing Reference Material}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantCounty: {type: string, nullable: true, maxLength: 3, title: County of Dlv. Plant, description: County in which plant is located}
+        PlantRegion: {type: string, nullable: true, maxLength: 3, title: Region of Dlv. Plant, description: Region in which plant is located}
+        PlantCity: {type: string, nullable: true, maxLength: 4, title: City of Deliv. Plant, description: City in which plant is located}
+        IncotermsClassification: {type: string, nullable: true, maxLength: 3, x-sap-object-node-type-reference: IncotermsClassification, title: Incoterms, description: Incoterms (Part 1)}
+        IncotermsTransferLocation: {type: string, nullable: true, maxLength: 28, title: Incoterms (Part 2)}
+        County: {type: string, nullable: true, maxLength: 3, title: County Code}
+        DepartureCountry: {type: string, nullable: true, maxLength: 3, title: Departure Ctry/Reg., description: Departure Country/Region (from which the goods are sent)}
+        DestinationCountry: {type: string, nullable: true, maxLength: 3, title: Destination Cntry/R., description: Destination Country/Region}
+        Region: {type: string, nullable: true, maxLength: 3, title: Region, description: 'Region (State, Province, County)'}
+        CityCode: {type: string, nullable: true, maxLength: 4, title: City Code}
+        Batch: {type: string, nullable: true, maxLength: 10, title: Batch, description: Batch Number}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        PurchasingInfoRecord: {type: string, nullable: true, maxLength: 10, title: Purchasing Info Rec., description: Purchasing Info Record Number}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message-create'}
+        _SlsMatlDetnRecdAddlSubstit:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDetnRecdAddlSubstit_Type-create'}
+      required: [SlsMatlDetnSubstituteMaterial]
+      title: Condition Record (for create)
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SlsMatlDeterminationRecord_Type-update:
+      type: object
+      properties:
+        SalesOrganization: {type: string, nullable: true, maxLength: 4, title: Sales Organization}
+        DistributionChannel: {type: string, nullable: true, maxLength: 2, title: Distribution Channel}
+        Division: {type: string, nullable: true, maxLength: 2, title: Division}
+        SlsMatlDetnSubstituteMaterial: {type: string, maxLength: 40, title: Material, description: Substitute Material}
+        SlsMatlDetnSubstitMaterialUoM: {type: string, maxLength: 3, title: Unit of Measure, description: Substitute Unit of Measure}
+        MaterialSubstitutionReason: {type: string, maxLength: 4, title: Substitution Reason, description: Reason for material substitution}
+        ConditionValidityEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid To, description: Validity end date of the condition record}
+        ConditionValidityStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Valid From, description: Validity start date of the condition record}
+        SDDocumentCategory: {type: string, nullable: true, maxLength: 4, title: SD Document Category}
+        SalesDocumentType: {type: string, nullable: true, maxLength: 4, title: Sales Document Type}
+        Customer: {type: string, nullable: true, maxLength: 10, title: Customer, description: Customer number}
+        CustomerGroup: {type: string, nullable: true, maxLength: 2, x-sap-object-node-type-reference: CustomerGroup, title: Customer Group}
+        SoldToParty: {type: string, nullable: true, maxLength: 10, title: Sold-to Party}
+        ShipToParty: {type: string, nullable: true, maxLength: 10, title: Ship-to Party}
+        PayerParty: {type: string, nullable: true, maxLength: 10, title: Payer}
+        SalesEmployee: {type: string, nullable: true, maxLength: 8, title: Sales Employee}
+        ForwardingAgent: {type: string, nullable: true, maxLength: 10, title: Forwarding Agent}
+        Product: {type: string, nullable: true, maxLength: 40, title: Product}
+        ProductType: {type: string, nullable: true, maxLength: 4, title: Product Type}
+        ProductGroup: {type: string, nullable: true, maxLength: 9, title: Product Group}
+        MaterialPricingGroup: {type: string, nullable: true, maxLength: 2, title: Material Price Grp, description: Material Price Group}
+        OriginallyRequestedMaterial: {type: string, nullable: true, maxLength: 40, title: Material Entered}
+        PricingReferenceMaterial: {type: string, nullable: true, maxLength: 40, title: Pricing Ref. Matl, description: Pricing Reference Material}
+        Plant: {type: string, nullable: true, maxLength: 4, title: Plant}
+        PlantCounty: {type: string, nullable: true, maxLength: 3, title: County of Dlv. Plant, description: County in which plant is located}
+        PlantRegion: {type: string, nullable: true, maxLength: 3, title: Region of Dlv. Plant, description: Region in which plant is located}
+        PlantCity: {type: string, nullable: true, maxLength: 4, title: City of Deliv. Plant, description: City in which plant is located}
+        IncotermsClassification: {type: string, nullable: true, maxLength: 3, x-sap-object-node-type-reference: IncotermsClassification, title: Incoterms, description: Incoterms (Part 1)}
+        IncotermsTransferLocation: {type: string, nullable: true, maxLength: 28, title: Incoterms (Part 2)}
+        County: {type: string, nullable: true, maxLength: 3, title: County Code}
+        DepartureCountry: {type: string, nullable: true, maxLength: 3, title: Departure Ctry/Reg., description: Departure Country/Region (from which the goods are sent)}
+        DestinationCountry: {type: string, nullable: true, maxLength: 3, title: Destination Cntry/R., description: Destination Country/Region}
+        Region: {type: string, nullable: true, maxLength: 3, title: Region, description: 'Region (State, Province, County)'}
+        CityCode: {type: string, nullable: true, maxLength: 4, title: City Code}
+        Batch: {type: string, nullable: true, maxLength: 10, title: Batch, description: Batch Number}
+        CompanyCode: {type: string, nullable: true, maxLength: 4, title: Company Code}
+        PurchasingInfoRecord: {type: string, nullable: true, maxLength: 10, title: Purchasing Info Rec., description: Purchasing Info Record Number}
+        SAP__Messages:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message-update'}
+      title: Condition Record (for update)
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message-create:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for create)
+    com.sap.gateway.srvd_a2x.api_slsmatldeterminationrecord.v0001.SAP__Message-update:
+      type: object
+      properties:
+        code: {type: string}
+        message: {type: string}
+        target: {type: string, nullable: true}
+        additionalTargets:
+          type: array
+          items: {type: string}
+        transition: {type: boolean}
+        numericSeverity: {type: integer, format: uint8}
+        longtextUrl: {type: string, nullable: true}
+      title: SAP__Message (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {'OV4:API_SLSMATLDETERMINATIONRECORD': ''}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: ['OV4:API_SLSMATLDETERMINATIONRECORD']
+- BasicAuth: []

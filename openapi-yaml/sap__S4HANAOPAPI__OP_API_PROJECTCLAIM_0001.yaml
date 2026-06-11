@@ -1,0 +1,905 @@
+openapi: 3.0.0
+info:
+  title: Project Claim
+  version: 1.2.0
+  description: "This service also enables you to read partner information of project claims. \r\n\r\nThe service uses the OData V4 protocol and can be accessed by applications and other user interfaces."
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/50/e43b11664243d8843d83fc920c9425/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read Project Claims and statuses using this synchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: API_PROJECTCLAIM, format: plain}
+- name: Business Object
+  values:
+  - {text: Project Claim, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/api_projectclaim/srvd_a2x/sap/projectclaim/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Project Claim}
+- {name: Project Claim Partner}
+- {name: Project Claim Status}
+paths:
+  /ProjectClaim:
+    get:
+      summary: Get entities from ProjectClaim
+      tags: [Project Claim]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaim desc, ProjectClaimType, ProjectClaimType desc, ProjectClaimShortText, ProjectClaimShortText desc, ProjectClaimOpponent, ProjectClaimOpponent desc, Customer, Customer desc, Supplier, Supplier desc, ProjectClaimProcessingPhase, ProjectClaimProcessingPhase desc, WBSElementInternalID, WBSElementInternalID desc, WBSElementExternalID, WBSElementExternalID desc, WBSDescription, WBSDescription desc, CompanyCode, CompanyCode desc, ProjectInternalID, ProjectInternalID desc, ProjectExternalID, ProjectExternalID desc, ProjectDescription, ProjectDescription desc, PurchaseOrderByCustomer, PurchaseOrderByCustomer desc, PurchaseOrder, PurchaseOrder desc, PurchaseOrderItem, PurchaseOrderItem desc, SalesOrder, SalesOrder desc, SalesOrderItem, SalesOrderItem desc, DeliveryDocument, DeliveryDocument desc, DeliveryDocumentItem, DeliveryDocumentItem desc, ProjectClaimPriority, ProjectClaimPriority desc, ProjectClaimChance, ProjectClaimChance desc, ProjectClaimCatalog, ProjectClaimCatalog desc, ProjectClaimCodeGroup, ProjectClaimCodeGroup desc, ProjectClaimCode, ProjectClaimCode desc, ProjectClaimCauseCodeCatalog, ProjectClaimCauseCodeCatalog desc, ProjectClaimCauseCodeGroup, ProjectClaimCauseCodeGroup desc, ProjectClaimCauseCode, ProjectClaimCauseCode desc, ProjectClaimCauseText, ProjectClaimCauseText desc, ProjectClaimExternalReference, ProjectClaimExternalReference desc, ProjectClaimCurrency, ProjectClaimCurrency desc, ProjectEstimatedCost, ProjectEstimatedCost desc, ProjectClaimedCost, ProjectClaimedCost desc, ProjectResultCost, ProjectResultCost desc, ProjectClaimHasLongText, ProjectClaimHasLongText desc, ProjectClaimObject, ProjectClaimObject desc, ReferenceProjectClaim, ReferenceProjectClaim desc, ReportedByUser, ReportedByUser desc, ProjectClaimCreationDate, ProjectClaimCreationDate desc, ProjectClaimCreationTime, ProjectClaimCreationTime desc, CreatedByUser, CreatedByUser desc, CreationDate, CreationDate desc, CreationTime, CreationTime desc, LastChangedByUser, LastChangedByUser desc, LastChangeDate, LastChangeDate desc, LastChangeTime, LastChangeTime desc, RequiredStartDate, RequiredStartDate desc, RequiredStartTime, RequiredStartTime desc, RequiredEndDate, RequiredEndDate desc, RequiredEndTime, RequiredEndTime desc, ProjectClaimCompletionDate, ProjectClaimCompletionDate desc, ProjectClaimCompletionTime, ProjectClaimCompletionTime desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaimType, ProjectClaimShortText, ProjectClaimOpponent, Customer, Supplier, ProjectClaimProcessingPhase, WBSElementInternalID, WBSElementExternalID, WBSDescription, CompanyCode, ProjectInternalID, ProjectExternalID, ProjectDescription, PurchaseOrderByCustomer, PurchaseOrder, PurchaseOrderItem, SalesOrder, SalesOrderItem, DeliveryDocument, DeliveryDocumentItem, ProjectClaimPriority, ProjectClaimChance, ProjectClaimCatalog, ProjectClaimCodeGroup, ProjectClaimCode, ProjectClaimCauseCodeCatalog, ProjectClaimCauseCodeGroup, ProjectClaimCauseCode, ProjectClaimCauseText, ProjectClaimExternalReference, ProjectClaimCurrency, ProjectEstimatedCost, ProjectClaimedCost, ProjectResultCost, ProjectClaimHasLongText, ProjectClaimObject, ReferenceProjectClaim, ReportedByUser, ProjectClaimCreationDate, ProjectClaimCreationTime, CreatedByUser, CreationDate, CreationTime, LastChangedByUser, LastChangeDate, LastChangeTime, RequiredStartDate, RequiredStartTime, RequiredEndDate, RequiredEndTime, ProjectClaimCompletionDate, ProjectClaimCompletionTime]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProjectClaimPartner, _ProjectClaimStatus]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProjectClaim_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaim/{ProjectClaim}:
+    parameters:
+    - name: ProjectClaim
+      in: path
+      required: true
+      description: Notification Number
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entity from ProjectClaim by key
+      tags: [Project Claim]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaimType, ProjectClaimShortText, ProjectClaimOpponent, Customer, Supplier, ProjectClaimProcessingPhase, WBSElementInternalID, WBSElementExternalID, WBSDescription, CompanyCode, ProjectInternalID, ProjectExternalID, ProjectDescription, PurchaseOrderByCustomer, PurchaseOrder, PurchaseOrderItem, SalesOrder, SalesOrderItem, DeliveryDocument, DeliveryDocumentItem, ProjectClaimPriority, ProjectClaimChance, ProjectClaimCatalog, ProjectClaimCodeGroup, ProjectClaimCode, ProjectClaimCauseCodeCatalog, ProjectClaimCauseCodeGroup, ProjectClaimCauseCode, ProjectClaimCauseText, ProjectClaimExternalReference, ProjectClaimCurrency, ProjectEstimatedCost, ProjectClaimedCost, ProjectResultCost, ProjectClaimHasLongText, ProjectClaimObject, ReferenceProjectClaim, ReportedByUser, ProjectClaimCreationDate, ProjectClaimCreationTime, CreatedByUser, CreationDate, CreationTime, LastChangedByUser, LastChangeDate, LastChangeTime, RequiredStartDate, RequiredStartTime, RequiredEndDate, RequiredEndTime, ProjectClaimCompletionDate, ProjectClaimCompletionTime]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProjectClaimPartner, _ProjectClaimStatus]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaim/{ProjectClaim}/_ProjectClaimPartner:
+    parameters:
+    - name: ProjectClaim
+      in: path
+      required: true
+      description: Notification Number
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entities from related _ProjectClaimPartner
+      tags: [Project Claim, Project Claim Partner]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaim desc, PartnerFunction, PartnerFunction desc, ProjectObjectPartner, ProjectObjectPartner desc, ProjectClaimObject, ProjectClaimObject desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, PartnerFunction, ProjectObjectPartner, ProjectClaimObject]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProjectClaimPartner_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaim/{ProjectClaim}/_ProjectClaimStatus:
+    parameters:
+    - name: ProjectClaim
+      in: path
+      required: true
+      description: Notification Number
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entities from related _ProjectClaimStatus
+      tags: [Project Claim, Project Claim Status]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaim desc, StatusCode, StatusCode desc, StatusObject, StatusObject desc, StatusProfile, StatusProfile desc, StatusIsActive, StatusIsActive desc, IsUserStatus, IsUserStatus desc, StatusShortName, StatusShortName desc, StatusName, StatusName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, StatusCode, StatusObject, StatusProfile, StatusIsActive, IsUserStatus, StatusShortName, StatusName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProjectClaim]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProjectClaimStatus_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaimPartner:
+    get:
+      summary: Get entities from ProjectClaimPartner
+      tags: [Project Claim Partner]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaim desc, PartnerFunction, PartnerFunction desc, ProjectObjectPartner, ProjectObjectPartner desc, ProjectClaimObject, ProjectClaimObject desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, PartnerFunction, ProjectObjectPartner, ProjectClaimObject]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProjectClaimPartner_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaimPartner/{ProjectClaim}/{PartnerFunction}/{ProjectObjectPartner}:
+    parameters:
+    - name: ProjectClaim
+      in: path
+      required: true
+      description: Notification Number
+      schema: {type: string, maxLength: 12}
+    - name: PartnerFunction
+      in: path
+      required: true
+      description: Partner Function
+      schema: {type: string, maxLength: 2}
+    - name: ProjectObjectPartner
+      in: path
+      required: true
+      description: Partner
+      schema: {type: string, maxLength: 12}
+    get:
+      summary: Get entity from ProjectClaimPartner by key
+      tags: [Project Claim Partner]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, PartnerFunction, ProjectObjectPartner, ProjectClaimObject]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaimStatus:
+    get:
+      summary: Get entities from ProjectClaimStatus
+      tags: [Project Claim Status]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaim desc, StatusCode, StatusCode desc, StatusObject, StatusObject desc, StatusProfile, StatusProfile desc, StatusIsActive, StatusIsActive desc, IsUserStatus, IsUserStatus desc, StatusShortName, StatusShortName desc, StatusName, StatusName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, StatusCode, StatusObject, StatusProfile, StatusIsActive, IsUserStatus, StatusShortName, StatusName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProjectClaim]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ProjectClaimStatus_Type
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaimStatus/{ProjectClaim}/{StatusCode}:
+    parameters:
+    - name: ProjectClaim
+      in: path
+      required: true
+      description: Notification Number
+      schema: {type: string, maxLength: 12}
+    - name: StatusCode
+      in: path
+      required: true
+      description: Object status
+      schema: {type: string, maxLength: 5}
+    get:
+      summary: Get entity from ProjectClaimStatus by key
+      tags: [Project Claim Status]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, StatusCode, StatusObject, StatusProfile, StatusIsActive, IsUserStatus, StatusShortName, StatusName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProjectClaim]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ProjectClaimStatus/{ProjectClaim}/{StatusCode}/_ProjectClaim:
+    parameters:
+    - name: ProjectClaim
+      in: path
+      required: true
+      description: Notification Number
+      schema: {type: string, maxLength: 12}
+    - name: StatusCode
+      in: path
+      required: true
+      description: Object status
+      schema: {type: string, maxLength: 5}
+    get:
+      summary: Get related _ProjectClaim
+      tags: [Project Claim Status, Project Claim]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ProjectClaim, ProjectClaimType, ProjectClaimShortText, ProjectClaimOpponent, Customer, Supplier, ProjectClaimProcessingPhase, WBSElementInternalID, WBSElementExternalID, WBSDescription, CompanyCode, ProjectInternalID, ProjectExternalID, ProjectDescription, PurchaseOrderByCustomer, PurchaseOrder, PurchaseOrderItem, SalesOrder, SalesOrderItem, DeliveryDocument, DeliveryDocumentItem, ProjectClaimPriority, ProjectClaimChance, ProjectClaimCatalog, ProjectClaimCodeGroup, ProjectClaimCode, ProjectClaimCauseCodeCatalog, ProjectClaimCauseCodeGroup, ProjectClaimCauseCode, ProjectClaimCauseText, ProjectClaimExternalReference, ProjectClaimCurrency, ProjectEstimatedCost, ProjectClaimedCost, ProjectResultCost, ProjectClaimHasLongText, ProjectClaimObject, ReferenceProjectClaim, ReportedByUser, ProjectClaimCreationDate, ProjectClaimCreationTime, CreatedByUser, CreationDate, CreationTime, LastChangedByUser, LastChangeDate, LastChangeTime, RequiredStartDate, RequiredStartTime, RequiredEndDate, RequiredEndTime, ProjectClaimCompletionDate, ProjectClaimCompletionTime]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', _ProjectClaimPartner, _ProjectClaimStatus]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ProjectClaim HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type:
+      type: object
+      properties:
+        ProjectClaim: {type: string, maxLength: 12, title: Notification, description: Notification Number}
+        ProjectClaimType: {type: string, maxLength: 2, title: Notification Type}
+        ProjectClaimShortText: {type: string, maxLength: 40, title: Description, description: Short Text}
+        ProjectClaimOpponent: {type: string, maxLength: 2, title: Partner Type}
+        Customer: {type: string, maxLength: 10, title: Customer, description: Account Number of Customer}
+        Supplier: {type: string, maxLength: 10, title: Supplier, description: Supplier Account Number}
+        ProjectClaimProcessingPhase: {type: string, maxLength: 1, title: Notification Phase, description: Notification Processing Phase}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS Internal ID, description: WBS Element}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        WBSDescription: {type: string, maxLength: 40}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        ProjectInternalID: {type: string, maxLength: 8, title: Project Def., description: Project (internal)}
+        ProjectExternalID: {type: string, maxLength: 24, title: Project Definition, description: Project Number (External) Edited}
+        ProjectDescription: {type: string, maxLength: 40}
+        PurchaseOrderByCustomer: {type: string, maxLength: 35, title: Customer Reference}
+        PurchaseOrder: {type: string, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        PurchaseOrderItem: {type: string, maxLength: 5, title: Item purchasing doc., description: Item Number of Purchasing Document}
+        SalesOrder: {type: string, maxLength: 10, title: Sales Order, description: Sales Order Number}
+        SalesOrderItem: {type: string, maxLength: 6, title: Item (SD), description: Item number of the SD document}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        DeliveryDocumentItem: {type: string, maxLength: 6, title: Delivery item, description: Delivery Item}
+        ProjectClaimPriority: {type: string, maxLength: 1, title: Priority}
+        ProjectClaimChance: {type: string, maxLength: 2, title: Chance, description: Chance of Completing a Claim}
+        ProjectClaimCatalog: {type: string, maxLength: 1, title: Catalog Coding, description: Catalog Type - Coding}
+        ProjectClaimCodeGroup: {type: string, maxLength: 8, title: Code Group, description: Code Group - Coding}
+        ProjectClaimCode: {type: string, maxLength: 4, title: Coding Code, description: Coding}
+        ProjectClaimCauseCodeCatalog: {type: string, maxLength: 1, title: Causes, description: Catalog Type - Causes}
+        ProjectClaimCauseCodeGroup: {type: string, maxLength: 8, title: Cause, description: Code Group - Causes}
+        ProjectClaimCauseCode: {type: string, maxLength: 4, title: Cause Code}
+        ProjectClaimCauseText: {type: string, maxLength: 40, title: Cause Text}
+        ProjectClaimExternalReference: {type: string, maxLength: 20, title: Reference number, description: External Reference Number}
+        ProjectClaimCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        ProjectEstimatedCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Estimated
+          description: Estimated Costs for a Claim
+        ProjectClaimedCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Required
+          description: Costs Claimed
+        ProjectResultCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Accepted
+          description: Costs Accepted
+        ProjectClaimHasLongText: {type: boolean, title: Long text, description: Object Long Text Available}
+        ProjectClaimObject: {type: string, maxLength: 22, title: Object number, description: Object Number for Status Management}
+        ReferenceProjectClaim: {type: string, maxLength: 12, title: Notification, description: Reference Notification Number}
+        ReportedByUser: {type: string, maxLength: 12, title: Reported By, description: Name of Person Reporting Notification}
+        ProjectClaimCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Notification Date, description: Date of Notification}
+        ProjectClaimCreationTime: {type: string, format: time, example: '15:51:04', title: Notification Time, description: Time of Notification}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created At, description: Time at Which Record Was Added}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Time of Change}
+        RequiredStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Req. Start Date, description: Required Start Date}
+        RequiredStartTime: {type: string, format: time, example: '15:51:04', title: Req. start time, description: Required Start Time}
+        RequiredEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Req. End Date, description: Required End Date}
+        RequiredEndTime: {type: string, format: time, example: '15:51:04', title: Req. end time, description: Required End Time}
+        ProjectClaimCompletionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Completion by Date, description: Date for Notification Completion}
+        ProjectClaimCompletionTime: {type: string, format: time, example: '15:51:04', title: Completion Time, description: Completion Time of Notification}
+        _ProjectClaimPartner:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type'}
+        _ProjectClaimStatus:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type'}
+      title: Project Claim
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type-create:
+      type: object
+      properties:
+        ProjectClaim: {type: string, maxLength: 12, title: Notification, description: Notification Number}
+        ProjectClaimType: {type: string, maxLength: 2, title: Notification Type}
+        ProjectClaimShortText: {type: string, maxLength: 40, title: Description, description: Short Text}
+        ProjectClaimOpponent: {type: string, maxLength: 2, title: Partner Type}
+        Customer: {type: string, maxLength: 10, title: Customer, description: Account Number of Customer}
+        Supplier: {type: string, maxLength: 10, title: Supplier, description: Supplier Account Number}
+        ProjectClaimProcessingPhase: {type: string, maxLength: 1, title: Notification Phase, description: Notification Processing Phase}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS Internal ID, description: WBS Element}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        WBSDescription: {type: string, maxLength: 40}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        ProjectInternalID: {type: string, maxLength: 8, title: Project Def., description: Project (internal)}
+        ProjectExternalID: {type: string, maxLength: 24, title: Project Definition, description: Project Number (External) Edited}
+        ProjectDescription: {type: string, maxLength: 40}
+        PurchaseOrderByCustomer: {type: string, maxLength: 35, title: Customer Reference}
+        PurchaseOrder: {type: string, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        PurchaseOrderItem: {type: string, maxLength: 5, title: Item purchasing doc., description: Item Number of Purchasing Document}
+        SalesOrder: {type: string, maxLength: 10, title: Sales Order, description: Sales Order Number}
+        SalesOrderItem: {type: string, maxLength: 6, title: Item (SD), description: Item number of the SD document}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        DeliveryDocumentItem: {type: string, maxLength: 6, title: Delivery item, description: Delivery Item}
+        ProjectClaimPriority: {type: string, maxLength: 1, title: Priority}
+        ProjectClaimChance: {type: string, maxLength: 2, title: Chance, description: Chance of Completing a Claim}
+        ProjectClaimCatalog: {type: string, maxLength: 1, title: Catalog Coding, description: Catalog Type - Coding}
+        ProjectClaimCodeGroup: {type: string, maxLength: 8, title: Code Group, description: Code Group - Coding}
+        ProjectClaimCode: {type: string, maxLength: 4, title: Coding Code, description: Coding}
+        ProjectClaimCauseCodeCatalog: {type: string, maxLength: 1, title: Causes, description: Catalog Type - Causes}
+        ProjectClaimCauseCodeGroup: {type: string, maxLength: 8, title: Cause, description: Code Group - Causes}
+        ProjectClaimCauseCode: {type: string, maxLength: 4, title: Cause Code}
+        ProjectClaimCauseText: {type: string, maxLength: 40, title: Cause Text}
+        ProjectClaimExternalReference: {type: string, maxLength: 20, title: Reference number, description: External Reference Number}
+        ProjectClaimCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        ProjectEstimatedCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Estimated
+          description: Estimated Costs for a Claim
+        ProjectClaimedCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Required
+          description: Costs Claimed
+        ProjectResultCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Accepted
+          description: Costs Accepted
+        ProjectClaimHasLongText: {type: boolean, title: Long text, description: Object Long Text Available}
+        ProjectClaimObject: {type: string, maxLength: 22, title: Object number, description: Object Number for Status Management}
+        ReferenceProjectClaim: {type: string, maxLength: 12, title: Notification, description: Reference Notification Number}
+        ReportedByUser: {type: string, maxLength: 12, title: Reported By, description: Name of Person Reporting Notification}
+        ProjectClaimCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Notification Date, description: Date of Notification}
+        ProjectClaimCreationTime: {type: string, format: time, example: '15:51:04', title: Notification Time, description: Time of Notification}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created At, description: Time at Which Record Was Added}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Time of Change}
+        RequiredStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Req. Start Date, description: Required Start Date}
+        RequiredStartTime: {type: string, format: time, example: '15:51:04', title: Req. start time, description: Required Start Time}
+        RequiredEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Req. End Date, description: Required End Date}
+        RequiredEndTime: {type: string, format: time, example: '15:51:04', title: Req. end time, description: Required End Time}
+        ProjectClaimCompletionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Completion by Date, description: Date for Notification Completion}
+        ProjectClaimCompletionTime: {type: string, format: time, example: '15:51:04', title: Completion Time, description: Completion Time of Notification}
+        _ProjectClaimPartner:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type-create'}
+        _ProjectClaimStatus:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type-create'}
+      required: [ProjectClaim]
+      title: Project Claim (for create)
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type-update:
+      type: object
+      properties:
+        ProjectClaimType: {type: string, maxLength: 2, title: Notification Type}
+        ProjectClaimShortText: {type: string, maxLength: 40, title: Description, description: Short Text}
+        ProjectClaimOpponent: {type: string, maxLength: 2, title: Partner Type}
+        Customer: {type: string, maxLength: 10, title: Customer, description: Account Number of Customer}
+        Supplier: {type: string, maxLength: 10, title: Supplier, description: Supplier Account Number}
+        ProjectClaimProcessingPhase: {type: string, maxLength: 1, title: Notification Phase, description: Notification Processing Phase}
+        WBSElementInternalID: {type: string, maxLength: 8, title: WBS Internal ID, description: WBS Element}
+        WBSElementExternalID: {type: string, maxLength: 24, title: WBS Element, description: Work Breakdown Structure Element (WBS Element) Edited}
+        WBSDescription: {type: string, maxLength: 40}
+        CompanyCode: {type: string, maxLength: 4, title: Company Code}
+        ProjectInternalID: {type: string, maxLength: 8, title: Project Def., description: Project (internal)}
+        ProjectExternalID: {type: string, maxLength: 24, title: Project Definition, description: Project Number (External) Edited}
+        ProjectDescription: {type: string, maxLength: 40}
+        PurchaseOrderByCustomer: {type: string, maxLength: 35, title: Customer Reference}
+        PurchaseOrder: {type: string, maxLength: 10, title: Purchasing Document, description: Purchasing Document Number}
+        PurchaseOrderItem: {type: string, maxLength: 5, title: Item purchasing doc., description: Item Number of Purchasing Document}
+        SalesOrder: {type: string, maxLength: 10, title: Sales Order, description: Sales Order Number}
+        SalesOrderItem: {type: string, maxLength: 6, title: Item (SD), description: Item number of the SD document}
+        DeliveryDocument: {type: string, maxLength: 10, title: Delivery}
+        DeliveryDocumentItem: {type: string, maxLength: 6, title: Delivery item, description: Delivery Item}
+        ProjectClaimPriority: {type: string, maxLength: 1, title: Priority}
+        ProjectClaimChance: {type: string, maxLength: 2, title: Chance, description: Chance of Completing a Claim}
+        ProjectClaimCatalog: {type: string, maxLength: 1, title: Catalog Coding, description: Catalog Type - Coding}
+        ProjectClaimCodeGroup: {type: string, maxLength: 8, title: Code Group, description: Code Group - Coding}
+        ProjectClaimCode: {type: string, maxLength: 4, title: Coding Code, description: Coding}
+        ProjectClaimCauseCodeCatalog: {type: string, maxLength: 1, title: Causes, description: Catalog Type - Causes}
+        ProjectClaimCauseCodeGroup: {type: string, maxLength: 8, title: Cause, description: Code Group - Causes}
+        ProjectClaimCauseCode: {type: string, maxLength: 4, title: Cause Code}
+        ProjectClaimCauseText: {type: string, maxLength: 40, title: Cause Text}
+        ProjectClaimExternalReference: {type: string, maxLength: 20, title: Reference number, description: External Reference Number}
+        ProjectClaimCurrency: {type: string, maxLength: 3, title: Currency, description: Currency Key}
+        ProjectEstimatedCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Estimated
+          description: Estimated Costs for a Claim
+        ProjectClaimedCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Required
+          description: Costs Claimed
+        ProjectResultCost:
+          anyOf:
+          - {type: number}
+          - {type: string}
+          format: decimal
+          x-sap-precision: 13
+          minimum: -9999999999999
+          maximum: 9999999999999
+          example: 0
+          title: Accepted
+          description: Costs Accepted
+        ProjectClaimHasLongText: {type: boolean, title: Long text, description: Object Long Text Available}
+        ProjectClaimObject: {type: string, maxLength: 22, title: Object number, description: Object Number for Status Management}
+        ReferenceProjectClaim: {type: string, maxLength: 12, title: Notification, description: Reference Notification Number}
+        ReportedByUser: {type: string, maxLength: 12, title: Reported By, description: Name of Person Reporting Notification}
+        ProjectClaimCreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Notification Date, description: Date of Notification}
+        ProjectClaimCreationTime: {type: string, format: time, example: '15:51:04', title: Notification Time, description: Time of Notification}
+        CreatedByUser: {type: string, maxLength: 12, title: Created By, description: Name of Person Responsible for Creating the Object}
+        CreationDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Created On, description: Record Created On}
+        CreationTime: {type: string, format: time, example: '15:51:04', title: Created At, description: Time at Which Record Was Added}
+        LastChangedByUser: {type: string, maxLength: 12, title: Changed By, description: Name of Person Who Changed Object}
+        LastChangeDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Changed On, description: Last Changed On}
+        LastChangeTime: {type: string, format: time, example: '15:51:04', title: Time of Change}
+        RequiredStartDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Req. Start Date, description: Required Start Date}
+        RequiredStartTime: {type: string, format: time, example: '15:51:04', title: Req. start time, description: Required Start Time}
+        RequiredEndDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Req. End Date, description: Required End Date}
+        RequiredEndTime: {type: string, format: time, example: '15:51:04', title: Req. end time, description: Required End Time}
+        ProjectClaimCompletionDate: {type: string, nullable: true, format: date, example: '2017-04-13', title: Completion by Date, description: Date for Notification Completion}
+        ProjectClaimCompletionTime: {type: string, format: time, example: '15:51:04', title: Completion Time, description: Completion Time of Notification}
+      title: Project Claim (for update)
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type:
+      type: object
+      properties:
+        ProjectClaim: {type: string, maxLength: 12, title: Notification, description: Notification Number}
+        PartnerFunction: {type: string, maxLength: 2, title: Partner Function}
+        ProjectObjectPartner: {type: string, maxLength: 12, title: Partner}
+        ProjectClaimObject: {type: string, maxLength: 22, title: Object number}
+      title: Project Claim Partner
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type-create:
+      type: object
+      properties:
+        ProjectClaim: {type: string, maxLength: 12, title: Notification, description: Notification Number}
+        PartnerFunction: {type: string, maxLength: 2, title: Partner Function}
+        ProjectObjectPartner: {type: string, maxLength: 12, title: Partner}
+        ProjectClaimObject: {type: string, maxLength: 22, title: Object number}
+      required: [ProjectClaim, PartnerFunction, ProjectObjectPartner]
+      title: Project Claim Partner (for create)
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimPartner_Type-update:
+      type: object
+      properties:
+        ProjectClaimObject: {type: string, maxLength: 22, title: Object number}
+      title: Project Claim Partner (for update)
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type:
+      type: object
+      properties:
+        ProjectClaim: {type: string, maxLength: 12, title: Notification, description: Notification Number}
+        StatusCode: {type: string, maxLength: 5, title: Status, description: Object status}
+        StatusObject: {type: string, maxLength: 22, title: Object number}
+        StatusProfile: {type: string, maxLength: 8, title: Status Profile}
+        StatusIsActive: {type: string, maxLength: 1}
+        IsUserStatus: {type: string, maxLength: 1}
+        StatusShortName: {type: string, maxLength: 4, title: Status, description: Individual status of an object (short form)}
+        StatusName: {type: string, maxLength: 30, title: Status, description: Individual Status of an Object}
+        _ProjectClaim: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type'}
+      title: Project Claim Status
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type-create:
+      type: object
+      properties:
+        ProjectClaim: {type: string, maxLength: 12, title: Notification, description: Notification Number}
+        StatusCode: {type: string, maxLength: 5, title: Status, description: Object status}
+        StatusObject: {type: string, maxLength: 22, title: Object number}
+        StatusProfile: {type: string, maxLength: 8, title: Status Profile}
+        StatusIsActive: {type: string, maxLength: 1}
+        IsUserStatus: {type: string, maxLength: 1}
+        StatusShortName: {type: string, maxLength: 4, title: Status, description: Individual status of an object (short form)}
+        StatusName: {type: string, maxLength: 30, title: Status, description: Individual Status of an Object}
+        _ProjectClaim: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaim_Type-create'}
+      required: [ProjectClaim, StatusCode]
+      title: Project Claim Status (for create)
+    com.sap.gateway.srvd_a2x.api_projectclaim.v0001.ProjectClaimStatus_Type-update:
+      type: object
+      properties:
+        StatusObject: {type: string, maxLength: 22, title: Object number}
+        StatusProfile: {type: string, maxLength: 8, title: Status Profile}
+        StatusIsActive: {type: string, maxLength: 1}
+        IsUserStatus: {type: string, maxLength: 1}
+        StatusShortName: {type: string, maxLength: 4, title: Status, description: Individual status of an object (short form)}
+        StatusName: {type: string, maxLength: 30, title: Status, description: Individual Status of an Object}
+      title: Project Claim Status (for update)
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,502 @@
+openapi: 3.0.0
+info: {title: Pure Substance Component Type - Read, version: 1.0.0, description: 'This service reads data from specifications with category pure substance, and can retrieve which component type is allowed for pure substances in the standard composition. You can use the Pure Substance - Read API to read the header data and description of pure substances.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/25/6a9ba4500b47cd88c1c51f2f3f3cde/frameset.htm'}
+x-sap-api-type: ODATA
+x-sap-shortText: Read pure substance component types using this asynchronous inbound service
+x-sap-software-min-version: '2025'
+x-sap-ext-overview:
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Business Object
+  values:
+  - {text: Recipe Pure Substance, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata/sap/API_PURESUBSTCOMPONENTTYPE
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Pure Substance Component Type Code List}
+- {name: Pure Substance Component Type Text}
+paths:
+  /PureSubstanceComponentType:
+    get:
+      summary: Get entities from PureSubstanceComponentType
+      tags: [Pure Substance Component Type Code List]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, PureSubstanceComponentType desc, PureSubstanceComponentTypeDesc, PureSubstanceComponentTypeDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, PureSubstanceComponentTypeDesc, to_PureSubstComponentTypeText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_PureSubstComponentTypeText]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of PureSubstanceComponentTypeType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PureSubstanceComponentType('{PureSubstanceComponentType}'):
+    parameters:
+    - name: PureSubstanceComponentType
+      in: path
+      required: true
+      description: Pure Substance Component Type
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entity from PureSubstanceComponentType by key
+      tags: [Pure Substance Component Type Code List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, PureSubstanceComponentTypeDesc, to_PureSubstComponentTypeText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_PureSubstComponentTypeText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: PureSubstanceComponentTypeType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PureSubstanceComponentType('{PureSubstanceComponentType}')/to_PureSubstComponentTypeText:
+    parameters:
+    - name: PureSubstanceComponentType
+      in: path
+      required: true
+      description: Pure Substance Component Type
+      schema: {type: string, maxLength: 10}
+    get:
+      summary: Get entities from related to_PureSubstComponentTypeText
+      tags: [Pure Substance Component Type Code List, Pure Substance Component Type Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, PureSubstanceComponentType desc, Language, Language desc, PureSubstanceComponentTypeDesc, PureSubstanceComponentTypeDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, Language, PureSubstanceComponentTypeDesc, to_PureSubstanceComponentType]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_PureSubstanceComponentType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of PureSubstComponentTypeTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PureSubstComponentTypeText:
+    get:
+      summary: Get entities from PureSubstComponentTypeText
+      tags: [Pure Substance Component Type Text]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/search'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=64)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, PureSubstanceComponentType desc, Language, Language desc, PureSubstanceComponentTypeDesc, PureSubstanceComponentTypeDesc desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, Language, PureSubstanceComponentTypeDesc, to_PureSubstanceComponentType]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_PureSubstanceComponentType]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Wrapper
+                type: object
+                properties:
+                  d:
+                    title: Collection of PureSubstComponentTypeTextType
+                    type: object
+                    properties:
+                      __count: {$ref: '#/components/schemas/count'}
+                      results:
+                        type: array
+                        items: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /PureSubstComponentTypeText(PureSubstanceComponentType='{PureSubstanceComponentType}',Language='{Language}'):
+    parameters:
+    - name: PureSubstanceComponentType
+      in: path
+      required: true
+      description: Pure Substance Component Type
+      schema: {type: string, maxLength: 10}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get entity from PureSubstComponentTypeText by key
+      tags: [Pure Substance Component Type Text]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, Language, PureSubstanceComponentTypeDesc, to_PureSubstanceComponentType]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_PureSubstanceComponentType]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: PureSubstComponentTypeTextType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType'}
+        4XX: {$ref: '#/components/responses/error'}
+  ? /PureSubstComponentTypeText(PureSubstanceComponentType='{PureSubstanceComponentType}',Language='{Language}')/to_PureSubstanceComponentType
+  : parameters:
+    - name: PureSubstanceComponentType
+      in: path
+      required: true
+      description: Pure Substance Component Type
+      schema: {type: string, maxLength: 10}
+    - name: Language
+      in: path
+      required: true
+      description: Language Key
+      schema: {type: string, maxLength: 2}
+    get:
+      summary: Get related to_PureSubstanceComponentType
+      tags: [Pure Substance Component Type Text, Pure Substance Component Type Code List]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=68)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [PureSubstanceComponentType, PureSubstanceComponentTypeDesc, to_PureSubstComponentTypeText]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=63)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [to_PureSubstComponentTypeText]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema:
+                title: PureSubstanceComponentTypeType
+                type: object
+                properties:
+                  d: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=152).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET PureSubstanceComponentType HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '202':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType:
+      type: object
+      properties:
+        PureSubstanceComponentType: {type: string, maxLength: 10, title: Component Type, description: Pure Substance Component Type}
+        PureSubstanceComponentTypeDesc: {type: string, nullable: true, maxLength: 40, title: Component Type, description: Desc. for the Component Type}
+        to_PureSubstComponentTypeText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType'}
+      title: Pure Substance Component Type Code List
+    cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType-create:
+      type: object
+      properties:
+        PureSubstanceComponentType: {type: string, maxLength: 10, title: Component Type, description: Pure Substance Component Type}
+        PureSubstanceComponentTypeDesc: {type: string, nullable: true, maxLength: 40, title: Component Type, description: Desc. for the Component Type}
+        to_PureSubstComponentTypeText:
+          type: object
+          properties:
+            results:
+              type: array
+              items: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType-create'}
+      required: [PureSubstanceComponentType]
+      title: Pure Substance Component Type Code List (for create)
+    cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType-update:
+      type: object
+      properties:
+        PureSubstanceComponentTypeDesc: {type: string, nullable: true, maxLength: 40, title: Component Type, description: Desc. for the Component Type}
+      title: Pure Substance Component Type Code List (for update)
+    cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType:
+      type: object
+      properties:
+        PureSubstanceComponentType: {type: string, maxLength: 10, title: Component Type, description: Pure Substance Component Type}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        PureSubstanceComponentTypeDesc: {type: string, nullable: true, maxLength: 40, title: Component Type, description: Desc. for the Component Type}
+        to_PureSubstanceComponentType: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType'}
+      title: Pure Substance Component Type Text
+    cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType-create:
+      type: object
+      properties:
+        PureSubstanceComponentType: {type: string, maxLength: 10, title: Component Type, description: Pure Substance Component Type}
+        Language: {type: string, maxLength: 2, title: Language Key}
+        PureSubstanceComponentTypeDesc: {type: string, nullable: true, maxLength: 40, title: Component Type, description: Desc. for the Component Type}
+        to_PureSubstanceComponentType: {$ref: '#/components/schemas/cds_api_puresubstcomponenttype.PureSubstanceComponentTypeType-create'}
+      required: [PureSubstanceComponentType, Language]
+      title: Pure Substance Component Type Text (for create)
+    cds_api_puresubstcomponenttype.PureSubstComponentTypeTextType-update:
+      type: object
+      properties:
+        PureSubstanceComponentTypeDesc: {type: string, nullable: true, maxLength: 40, title: Component Type, description: Desc. for the Component Type}
+      title: Pure Substance Component Type Text (for update)
+    count: {type: string, description: 'The number of entities in the collection. Available when using the [$inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67) query option.'}
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message:
+              type: object
+              required: [lang, value]
+              properties:
+                lang: {type: string}
+                value: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=66)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=65)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $inlinecount
+      in: query
+      description: Include count of items, see [Inlinecount](https://help.sap.com/doc/5890d27be418427993fafa6722cdc03b/Cloud/en-US/OdataV2.pdf#page=67)
+      schema:
+        type: string
+        enum: [allpages, none]
+    search:
+      name: search
+      in: query
+      description: Search items by search phrases, see [Searching](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0#SAPAnnotationsforODataVersion2.0-Query_Option_searchQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    OAuth2Auth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          scopes: {}
+          refreshUrl: https://{host}:{port}
+          authorizationUrl: https://{host}:{port}
+          tokenUrl: https://{host}:{port}
+    BasicAuth: {type: http, scheme: basic}
+security:
+- OAuth2Auth: []
+- BasicAuth: []

@@ -1,0 +1,467 @@
+openapi: 3.0.0
+info: {title: Content Security Policy - Read, version: 1.0.0, description: 'The service provides Content Security Policy details. Moreover, you can read Content Security Policy statuses and trusted sites.'}
+externalDocs: {description: Business Documentation, url: 'https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/87/5afe7dfd11469a92855a691730d0dd/frameset.htm'}
+x-sap-api-type: ODATAV4
+x-sap-shortText: Read Content Security Policy (CSP) using this synchronous inbound service
+x-sap-software-min-version: '2602'
+x-sap-ext-overview:
+- name: Communication Scenario
+  values:
+  - {text: Content Security Policy Read Integration (SAP_COM_0A08), format: plain}
+- name: Authentication Methods
+  values:
+  - {text: x509, format: plain}
+- name: Service Group Name
+  values:
+  - {text: APS_SEC_API_CSP_READ, format: plain}
+servers:
+- url: https://{host}:{port}/sap/opu/odata4/sap/aps_sec_api_csp_read/srvd_a2x/sap/contentsecuritypolicy/0001
+  variables:
+    host: {default: ''}
+    port: {default: ''}
+- {url: 'https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/aps_sec_api_csp_read/srvd_a2x/sap/contentsecuritypolicy/0001'}
+x-sap-extensible: {supported: 'no'}
+tags:
+- {name: Content Security Policy Status}
+- {name: Trusted Content}
+- {name: Trusted Sites}
+paths:
+  /ContentSecurityPolicyStatus:
+    get:
+      summary: Get entities from ContentSecurityPolicyStatus
+      tags: [Content Security Policy Status]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentSecurityPolicyStatus, ContentSecurityPolicyStatus desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentSecurityPolicyStatus]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of ContentSecurityPolicyStatusType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.ContentSecurityPolicyStatusType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /ContentSecurityPolicyStatus/{ContentSecurityPolicyStatus}:
+    parameters:
+    - name: ContentSecurityPolicyStatus
+      in: path
+      required: true
+      description: Content Security Policy Status
+      schema: {type: boolean}
+    get:
+      summary: Get entity from ContentSecurityPolicyStatus by key
+      tags: [Content Security Policy Status]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ContentSecurityPolicyStatus]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.ContentSecurityPolicyStatusType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrustedSiteContent:
+    get:
+      summary: Get entities from TrustedSiteContent
+      tags: [Trusted Content]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName, ListName desc, TrustedSite, TrustedSite desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName, TrustedSite]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrustedSiteContentType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrustedSiteContent/{ListName}/{TrustedSite}:
+    parameters:
+    - name: ListName
+      in: path
+      required: true
+      description: Trusted Site List Name
+      schema: {type: string, maxLength: 50}
+    - name: TrustedSite
+      in: path
+      required: true
+      description: Trusted Site
+      schema: {type: string, maxLength: 255}
+    get:
+      summary: Get entity from TrustedSiteContent by key
+      tags: [Trusted Content]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName, TrustedSite]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrustedSites:
+    get:
+      summary: Get entities from TrustedSites
+      tags: [Trusted Sites]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - name: $filter
+        in: query
+        description: Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)
+        schema: {type: string}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName, ListName desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', TrustedContent]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrustedSitesType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSitesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrustedSites/{ListName}:
+    parameters:
+    - name: ListName
+      in: path
+      required: true
+      description: Trusted Site List Name
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entity from TrustedSites by key
+      tags: [Trusted Sites]
+      parameters:
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName]
+      - name: $expand
+        in: query
+        description: Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: ['*', TrustedContent]
+      responses:
+        '200':
+          description: Retrieved entity
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSitesType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /TrustedSites/{ListName}/TrustedContent:
+    parameters:
+    - name: ListName
+      in: path
+      required: true
+      description: Trusted Site List Name
+      schema: {type: string, maxLength: 50}
+    get:
+      summary: Get entities from related TrustedContent
+      tags: [Trusted Sites, Trusted Content]
+      parameters:
+      - {$ref: '#/components/parameters/top'}
+      - {$ref: '#/components/parameters/skip'}
+      - {$ref: '#/components/parameters/count'}
+      - name: $orderby
+        in: query
+        description: Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName, ListName desc, TrustedSite, TrustedSite desc]
+      - name: $select
+        in: query
+        description: Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)
+        explode: false
+        schema:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ListName, TrustedSite]
+      responses:
+        '200':
+          description: Retrieved entities
+          content:
+            application/json:
+              schema:
+                title: Collection of TrustedSiteContentType
+                type: object
+                properties:
+                  '@odata.count': {$ref: '#/components/schemas/count'}
+                  value:
+                    type: array
+                    items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType'}
+        4XX: {$ref: '#/components/responses/error'}
+  /$batch:
+    post:
+      summary: Send a group of requests
+      description: |-
+        Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).
+
+        *Please note that "Try it out" is not supported for this request.*
+      tags: [Batch Requests]
+      requestBody:
+        required: true
+        description: Batch request
+        content:
+          multipart/mixed;boundary=request-separator:
+            schema: {type: string}
+            example: |-
+              --request-separator
+              Content-Type: application/http
+              Content-Transfer-Encoding: binary
+
+              GET ContentSecurityPolicyStatus HTTP/1.1
+              Accept: application/json
+
+
+              --request-separator--
+      responses:
+        '200':
+          description: Batch response
+          content:
+            multipart/mixed:
+              schema: {type: string}
+              example: |-
+                --response-separator
+                Content-Type: application/http
+
+                HTTP/1.1 200 OK
+                Content-Type: application/json
+
+                {...}
+                --response-separator--
+        4XX: {$ref: '#/components/responses/error'}
+components:
+  schemas:
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSitesType:
+      type: object
+      properties:
+        ListName: {type: string, maxLength: 50, title: Trusted Site List Name, description: Trusted Site List Name}
+        TrustedContent:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType'}
+      title: Trusted Sites
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSitesType-create:
+      type: object
+      properties:
+        ListName: {type: string, maxLength: 50, title: Trusted Site List Name, description: Trusted Site List Name}
+        TrustedContent:
+          type: array
+          items: {$ref: '#/components/schemas/com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType-create'}
+      required: [ListName]
+      title: Trusted Sites (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSitesType-update: {type: object, title: Trusted Sites (for update)}
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.ContentSecurityPolicyStatusType:
+      type: object
+      properties:
+        ContentSecurityPolicyStatus: {type: boolean, title: Content Security Policy Status, description: Content Security Policy Status}
+      title: Content Security Policy Status
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.ContentSecurityPolicyStatusType-create:
+      type: object
+      properties:
+        ContentSecurityPolicyStatus: {type: boolean, title: Content Security Policy Status, description: Content Security Policy Status}
+      required: [ContentSecurityPolicyStatus]
+      title: Content Security Policy Status (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.ContentSecurityPolicyStatusType-update: {type: object, title: Content Security Policy Status (for update)}
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType:
+      type: object
+      properties:
+        ListName: {type: string, maxLength: 50, title: Trusted Site List Name, description: Trusted Site List Name}
+        TrustedSite: {type: string, maxLength: 255, title: Trusted Site, description: Trusted Site}
+      title: Trusted Content
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType-create:
+      type: object
+      properties:
+        ListName: {type: string, maxLength: 50, title: Trusted Site List Name, description: Trusted Site List Name}
+        TrustedSite: {type: string, maxLength: 255, title: Trusted Site, description: Trusted Site}
+      required: [ListName, TrustedSite]
+      title: Trusted Content (for create)
+    com.sap.gateway.srvd_a2x.aps_sec_api_csp_read.v0001.TrustedSiteContentType-update: {type: object, title: Trusted Content (for update)}
+    count:
+      anyOf:
+      - {type: number}
+      - {type: string}
+      description: The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option.
+    error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            target: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [code, message]
+                properties:
+                  code: {type: string}
+                  message: {type: string}
+                  target: {type: string}
+            innererror: {type: object, description: The structure of this object is service-specific}
+  parameters:
+    top:
+      name: $top
+      in: query
+      description: Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)
+      schema: {type: integer, minimum: 0}
+      example: 50
+    skip:
+      name: $skip
+      in: query
+      description: Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)
+      schema: {type: integer, minimum: 0}
+    count:
+      name: $count
+      in: query
+      description: Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)
+      schema: {type: boolean}
+    search:
+      name: $search
+      in: query
+      description: Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)
+      schema: {type: string}
+  responses:
+    error:
+      description: Error
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/error'}
+  securitySchemes:
+    BasicAuth: {type: http, scheme: basic}
+security:
+- BasicAuth: []
